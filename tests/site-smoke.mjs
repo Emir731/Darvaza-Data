@@ -61,7 +61,8 @@ try {
     });
     const languageButtons = page.locator("#language-switch [data-language]");
     if (await languageButtons.count() !== 2) failures.push(`${viewport.name}: English/Turkmen language switch is missing`);
-    if (await page.locator("html").getAttribute("lang") !== "en") failures.push(`${viewport.name}: English is not the default language`);
+    if (await page.locator("html").getAttribute("lang") !== "tk") failures.push(`${viewport.name}: Turkmen is not the default language`);
+    if (await page.locator("#language-switch [data-language=tm]").getAttribute("aria-pressed") !== "true") failures.push("Turkmen is not selected by default");
     await page.locator('#language-switch [data-language="tm"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "tk" &&
