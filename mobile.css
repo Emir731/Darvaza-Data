@@ -143,3 +143,34 @@
   .sidebar { transition: none; }
   .analysis-grid { scroll-behavior: auto; }
 }
+
+
+/* Dedicated close control for the mobile navigation drawer. */
+.sidebar-close {
+  display: none;
+}
+@media (max-width: 900px) {
+  .sidebar { padding-top: 68px; }
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 17px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(255,255,255,.04);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .sidebar-close:focus-visible,
+  .mobile-menu-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
