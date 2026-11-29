@@ -59,6 +59,29 @@ try {
     await page.waitForFunction(() => document.documentElement.dataset.dataStatus === "live", null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: public manifest did not load`);
     });
+    const languageButtons = page.locator("#language-switch [data-language]");
+    if (await languageButtons.count() !== 2) failures.push(`${viewport.name}: English/Turkmen language switch is missing`);
+    if (await page.locator("html").getAttribute("lang") !== "en") failures.push(`${viewport.name}: English is not the default language`);
+    await page.locator('#language-switch [data-language="tk"]').click();
+    await page.waitForFunction(() =>
+      document.documentElement.lang === "tk" &&
+      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Baş sahypa" &&
+      document.querySelector(".live-label")?.textContent.includes("MAGLUMAT AKYMY")
+    );
+    const turkmenState = await page.evaluate(() => ({
+      heading: document.querySelector("h1")?.textContent || "",
+      analysis: document.querySelector("#analysis-status")?.textContent || "",
+      saved: localStorage.getItem("darvaza-watch-language")
+    }));
+    if (!turkmenState.heading.includes("Daşky gurşawa gözegçilik")) failures.push(`${viewport.name}: main heading did not switch to Turkmen`);
+    if (!turkmenState.analysis.includes("SYNAG RASTERLERI ÇAP EDILDI") && !turkmenState.analysis.includes("YLMY TASSYKLAMA SANAWY")) failures.push(`${viewport.name}: dynamically loaded analysis status did not switch to Turkmen`);
+    if (turkmenState.saved !== "tk") failures.push(`${viewport.name}: Turkmen language choice was not persisted`);
+    await page.locator('#language-switch [data-language="en"]').click();
+    await page.waitForFunction(() =>
+      document.documentElement.lang === "en" &&
+      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Overview" &&
+      document.querySelector(".live-label")?.textContent.includes("DATA FEED")
+    );
     // Force the three analysis-panel thumbnails to load even when below the fold.
     await page.evaluate(() => { for (const img of document.querySelectorAll("#thermal-panel img, #surface-change-panel img")) img.loading = "eager"; });
     await page.waitForFunction(() => {
