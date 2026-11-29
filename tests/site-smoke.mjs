@@ -62,7 +62,7 @@ try {
     const languageButtons = page.locator("#language-switch [data-language]");
     if (await languageButtons.count() !== 2) failures.push(`${viewport.name}: English/Turkmen language switch is missing`);
     if (await page.locator("html").getAttribute("lang") !== "en") failures.push(`${viewport.name}: English is not the default language`);
-    await page.locator('#language-switch [data-language="tk"]').click();
+    await page.locator('#language-switch [data-language="tm"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "tk" &&
       document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Baş sahypa" &&
@@ -75,7 +75,7 @@ try {
     }));
     if (!turkmenState.heading.includes("Daşky gurşawa gözegçilik")) failures.push(`${viewport.name}: main heading did not switch to Turkmen`);
     if (!turkmenState.analysis.includes("SYNAG RASTERLERI ÇAP EDILDI") && !turkmenState.analysis.includes("YLMY TASSYKLAMA SANAWY")) failures.push(`${viewport.name}: dynamically loaded analysis status did not switch to Turkmen`);
-    if (turkmenState.saved !== "tk") failures.push(`${viewport.name}: Turkmen language choice was not persisted`);
+    if (turkmenState.saved !== "tm") failures.push(`${viewport.name}: Turkmen language choice was not persisted`);
     await page.locator('#language-switch [data-language="en"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "en" &&
