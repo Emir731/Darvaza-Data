@@ -223,7 +223,23 @@
     "Open navigation":"Menýuny aç",
     "Select language":"Dili saýla",
     "English":"Iňlisçe",
-    "Turkmen":"Türkmençe"
+    "Turkmen":"Türkmençe",
+    "≤ 10% cloud":"≤ 10% bulut",
+    "≤ 30% cloud":"≤ 30% bulut",
+    "≤ 50% cloud":"≤ 50% bulut",
+    "MIN":"IŇ AZ",
+    "MEAN":"ORTAÇA",
+    "MAX":"IŇ KÖP",
+    "OPEN ST_B10 COG":"ST_B10 COG FAÝLYNY AÇ",
+    "OPTICAL VALID":"OPTIKI MAGLUMAT BARLAGY",
+    "THERMAL VALID":"ÝYLYLYK MAGLUMAT BARLAGY",
+    "SCENE ID":"SURAT ID-SI",
+    "Unknown scene":"Näbelli surat",
+    "unknown":"näbelli",
+    "ALL SOURCES":"ÄHLI ÇEŞMELER",
+    "Any cloud cover":"Islendik bulutlylyk",
+    "OPEN MAP FALLBACK":"ADATY KARTA GEÇ",
+    "DATA FEED":"MAGLUMAT AKYMY"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
