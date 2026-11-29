@@ -144,7 +144,7 @@
     "NO VALID PIXELS":"ÝARAMLY PIKSELLER ÝOK",
     "NORTH":"DEMIRGAZYK",
     "EAST":"GÜNDOGAR",
-    "SOUTH":"GÜNBATAR",
+    "SOUTH":"GÜNORTA",
     "WEST":"GÜNBATAR",
     "MEDIAN":"ORTAÇA MEDIANA",
     "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW":"UGURLAR BOÝUNÇA ÝERÜSTI ÜÝTGEŞME · KRATER MERKEZLI 3 KM × 3 KM MEÝDAN",
@@ -250,16 +250,13 @@
 
   function translateText(node) {
     const current = node.nodeValue;
-    if (lastApplied.has(node) && lastApplied.get(node) === current) return;
-    if (!originals.has(node) || lastApplied.get(node) !== current) originals.set(node,current);
+    const previous = lastApplied.get(node);
+    if (previous && previous.value === current && previous.language === language) return;
+    if (!previous || previous.value !== current) originals.set(node,current);
     const source = originals.get(node);
     const next = convert(source);
-    if (next !== current) {
-      node.nodeValue = next;
-      lastApplied.set(node,next);
-    } else {
-      lastApplied.set(node,current);
-    }
+    if (next !== current) node.nodeValue = next;
+    lastApplied.set(node,{value:next,language});
   }
 
   function translateAttribute(element,name) {
@@ -269,11 +266,11 @@
     if (!saved) { saved = {}; attrOriginals.set(element,saved); }
     let applied = attrLast.get(element);
     if (!applied) { applied = {}; attrLast.set(element,applied); }
-    if (applied[name] === current) return;
-    saved[name] = current;
-    const next = convert(saved[name]);
+    if (applied[name] && applied[name].value === current && applied[name].language === language) return;
+    if (!applied[name] || applied[name].value !== current) saved[name] = current;
+    const next = convert(saved[name] ?? current);
     if (next !== current) element.setAttribute(name,next);
-    applied[name] = next;
+    applied[name] = {value:next,language};
   }
 
   function walk(root) {
