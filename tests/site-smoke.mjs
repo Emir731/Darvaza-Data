@@ -251,6 +251,13 @@ try {
       await page.locator("#mobile-menu-toggle").click();
       const opened = await page.locator("body").evaluate(el => el.classList.contains("nav-open"));
       if (!opened) failures.push("mobile: navigation did not open");
+      if (await page.locator("#sidebar-close").count() !== 1) failures.push("mobile: dedicated close button is missing");
+      await page.locator("#sidebar-close").click();
+      const closedByButton = await page.locator("body").evaluate(el => !el.classList.contains("nav-open"));
+      if (!closedByButton) failures.push("mobile: dedicated close button did not close navigation");
+      await page.locator("#mobile-menu-toggle").click();
+      const reopened = await page.locator("body").evaluate(el => el.classList.contains("nav-open"));
+      if (!reopened) failures.push("mobile: navigation did not reopen after closing");
       await page.locator('.nav-link[href="#observations"]').evaluate(el => el.click());
       const closed = await page.locator("body").evaluate(el => !el.classList.contains("nav-open"));
       if (!closed) failures.push("mobile: navigation did not close after selection");
