@@ -331,6 +331,7 @@
     }
     let saved = "en";
     try { saved = localStorage.getItem("darvaza-watch-language") || "en"; } catch (_) {}
+    if (saved === "tk") saved = "tm";
     setLanguage(saved);
     const observer = new MutationObserver(records => {
       if (translating) return;
