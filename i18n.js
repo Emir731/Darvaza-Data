@@ -329,8 +329,8 @@
         if (button) setLanguage(button.dataset.language);
       });
     }
-    let saved = "en";
-    try { saved = localStorage.getItem("darvaza-watch-language") || "en"; } catch (_) {}
+    let saved = "tm";
+    try { saved = localStorage.getItem("darvaza-watch-language") || "tm"; } catch (_) {}
     if (saved === "tk") saved = "tm";
     setLanguage(saved);
     const observer = new MutationObserver(records => {
