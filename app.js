@@ -6,7 +6,27 @@ const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").fo
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>{if(!v)return"—";const d=new Date(v);return isNaN(d)? "—":new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(d)};
 const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const u=new URL(v,DATA_URL);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
-function nav(){const b=$("mobile-menu-toggle");b?.addEventListener("click",()=>{let open=document.body.classList.toggle("nav-open");b.setAttribute("aria-expanded",String(open));b.innerHTML=open?'<i class="ph ph-x"></i>':'<i class="ph ph-list"></i>'});document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("nav-open");b?.setAttribute("aria-expanded","false");if(b)b.innerHTML='<i class="ph ph-list"></i>';document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n===a))}));}
+function nav(){
+  const b=$("mobile-menu-toggle"),close=$("sidebar-close");
+  const setOpen=open=>{
+    document.body.classList.toggle("nav-open",open);
+    b?.setAttribute("aria-expanded",String(open));
+    if(b){
+      b.innerHTML=open?'<i class="ph ph-x"></i>':'<i class="ph ph-list"></i>';
+      b.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+    }
+  };
+  b?.addEventListener("click",()=>setOpen(!document.body.classList.contains("nav-open")));
+  close?.addEventListener("click",()=>setOpen(false));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")setOpen(false)});
+  document.addEventListener("click",event=>{
+    if(document.body.classList.contains("nav-open") && event.target===document.body) setOpen(false);
+  });
+  document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>{
+    setOpen(false);
+    document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n===a));
+  }));
+}
 function globe(){
   const root=$("map");
   if(!root)return;
