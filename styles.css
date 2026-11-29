@@ -683,3 +683,45 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
     margin-top: 4px;
   }
 }
+
+
+/* Thermal preview layout correction: constrain raster imagery and give the
+   temperature panel enough width at laptop / compact-desktop breakpoints. */
+@media (min-width: 901px) {
+  .analysis-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #thermal-panel .analysis-thumb-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #thermal-panel .analysis-thumb {
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+    align-items: start;
+  }
+  #thermal-panel .analysis-thumb > a:first-child {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    align-self: start;
+  }
+  #thermal-panel .analysis-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .analysis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #thermal-card {
+    grid-column: 1 / -1;
+  }
+  #thermal-panel .analysis-thumb {
+    grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+  }
+}
