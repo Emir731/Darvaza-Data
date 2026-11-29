@@ -551,3 +551,32 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
   .language-switch{padding:2px;gap:1px}
   .language-option{min-width:25px;height:22px;font-size:8px}
 }
+
+
+/* Mobile typography: comfortable reading sizes and predictable wrapping. */
+@media (max-width: 600px) {
+  body { font-size: 14px; line-height: 1.65; }
+  .breadcrumb { font-size: 11px; }
+  .topbar-right .live-label { font-size: 9px; }
+  .language-option { min-width: 30px; height: 26px; padding: 0 7px; font-size: 10px; }
+  .page-intro { padding-top: 25px; padding-bottom: 20px; }
+  .intro-row h1 { font-size: clamp(32px, 9vw, 42px); line-height: 1.12; overflow-wrap: anywhere; }
+  .page-intro p, .section-description { font-size: 13px; line-height: 1.7; }
+  .metric-top { font-size: 10px; line-height: 1.45; }
+  .metric-value { font-size: 27px; }
+  .metric-foot { font-size: 11px; line-height: 1.5; }
+  .panel-heading h2, .method-card h2 { font-size: 19px; line-height: 1.3; }
+  .panel-heading .eyebrow, .panel-index { font-size: 10px; line-height: 1.5; }
+  .map-caption, .footer { font-size: 10px; line-height: 1.6; }
+  .source-card strong, .activity-title { font-size: 14px; line-height: 1.4; }
+  .source-card p, .method-card p, .analysis-status p,
+  .analysis-note, .raster-disclaimer, .change-workspace-heading p { font-size: 12px; line-height: 1.7; }
+  .analysis-card-head { font-size: 10px; line-height: 1.5; }
+  .analysis-empty strong, .raster-empty strong, .change-empty strong { font-size: 13px; line-height: 1.45; }
+  .analysis-empty p, .raster-empty p, .change-empty p { font-size: 12px; line-height: 1.7; }
+  .temperature-summary span, .temperature-range, .directional-change > span { font-size: 11px; line-height: 1.55; }
+  .table-wrap th { font-size: 10px; }
+  .table-wrap td { font-size: 12px; }
+  .scene-link { font-size: 11px; }
+  .pill { font-size: 10px; }
+}
