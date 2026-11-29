@@ -598,7 +598,9 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
   padding:8px 9px;
   background:rgba(255,255,255,.025);
 }
-.temperature-summary span::first-line{
+.temperature-summary span small{
+  display:block;
+  color:var(--muted);
   font:500 8px var(--mono);
   letter-spacing:.08em;
 }
