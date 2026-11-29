@@ -1,0 +1,343 @@
+(() => {
+  "use strict";
+  const translations = {
+    "Darvaza Watch — Environmental Observatory":"Darwaza Watch — Daşky gurşaw obserwatoriýasy",
+    "OBSERVATORY":"OBSERWATORIÝA",
+    "Overview":"Baş sahypa",
+    "Observations":"Gözegçilikler",
+    "Map & area":"Karta we sebit",
+    "Data sources":"Maglumat çeşmeleri",
+    "Analysis":"Seljeriş",
+    "Methodology":"Usulyýet",
+    "Design lab":"Taslama studiýasy",
+    "PUBLIC DATA VIEW":"AÇYK MAGLUMATLAR",
+    "Independent environmental monitoring":"Daşky gurşawa garaşsyz gözegçilik",
+    "Darvaza, Turkmenistan":"Darwaza, Türkmenistan",
+    "Pipeline repository":"Maglumat akymy ammary",
+    "DATA FEED":"MAGLUMAT AKYMY",
+    "SNAPSHOT":"MAGLUMAT ÝAZGYSY",
+    "ENVIRONMENTAL INTELLIGENCE":"DAŞKY GURŞAW BARADAKY MAGLUMAT",
+    "Darvaza":"Darwaza",
+    "Environmental Watch":"Daşky gurşawa gözegçilik",
+    "A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.":"Garagum çölündäki Darwaza gaz krateriniň töwereginde daşky gurşawyň üýtgemegine hemra arkaly gözegçilik.",
+    "TURKMENISTAN":"TÜRKMENISTAN",
+    "CATALOGUE OBSERVATIONS":"KATALOG GÖZEGÇILIKLERI",
+    "Loading the latest published manifest…":"Iň soňky çap edilen maglumat sanawy ýüklenýär…",
+    "PROCESSED SCENES":"IŞLENEN SURATLAR",
+    "Landsat scenes with published raster processing":"Raster görnüşinde işlenen we çap edilen Landsat suratlary",
+    "PUBLISHED RASTER ASSETS":"ÇAP EDILEN RASTER FAÝLLARY",
+    "PNG previews and Cloud Optimized GeoTIFFs":"PNG deslapky görnüşleri we Cloud Optimized GeoTIFF faýllary",
+    "ACTIVE DATA SOURCES":"IŞJEŇ MAGLUMAT ÇEŞMELERI",
+    "Sources with catalogue observations":"Katalogda gözegçilik ýazgylary bolan çeşmeler",
+    "PIPELINE RUNS":"MAGLUMAT AKYMYNYŇ IŞLEÝŞI",
+    "Successful published pipeline runs":"Üstünlikli tamamlanan we çap edilen işler",
+    "GEOGRAPHIC CONTEXT":"GEOGRAFIK KONTEKST",
+    "Area of interest":"Gözegçilik edilýän sebit",
+    "INITIALISING EARTH VIEW…":"ÝER ŞARYNYŇ GÖRNÜŞI TAÝÝARLANÝAR…",
+    "DARVAZA GAS CRATER":"DARWAZA GAZ KRATERI",
+    "WGS84 · 40.252 / 58.439 · VIEW LOCKED":"WGS84 · 40.252 / 58.439 · GÖRNÜŞ BERKIDILDI",
+    "OBSERVATION RECORD":"GÖZEGÇILIK ÝAZGYSY",
+    "Latest activity":"Soňky hereketler",
+    "Data feed not connected":"Maglumat akymy birikdirilmedi",
+    "The dashboard will populate when the pipeline publishes manifest.json to this repository.":"Maglumat akymy manifest.json faýlyny şu ammara çap edenden soň dolandyryş paneli maglumatlar bilen doldurylar.",
+    "View observation catalogue":"Gözegçilik katalogyny gör",
+    "SATELLITE CATALOGUE":"HEMRA KATALOGY",
+    "Observation catalogue":"Gözegçilik katalogy",
+    "Search and filter the published scene metadata. Catalogue records are not processed imagery.":"Çap edilen surat maglumatlaryny gözläň we süzüň. Katalog ýazgylary işlenen suratlaryň özi däldir.",
+    "Search scene ID or satellite…":"Surat ID-sini ýa-da hemrany gözläň…",
+    "All sources":"Ähli çeşmeler",
+    "Any cloud cover":"Islendik bulutlylyk",
+    "ACQUISITION":"ALNAN SENESI",
+    "SOURCE":"ÇEŞME",
+    "SCENE ID":"SURAT ID-SI",
+    "CLOUD":"BULUTLYLYK",
+    "RESOLUTION":"GIŇELIK",
+    "STATUS":"ÝAGDAÝ",
+    "No published observation records yet.":"Entek çap edilen gözegçilik ýazgylary ýok.",
+    "RECORDS":"ÝAZGY",
+    "PAGE":"SAHYPA",
+    "Times shown in UTC":"Wagt UTC boýunça görkezilýär",
+    "CHANGE DETECTION WORKSPACE":"ÜÝTGEŞMELERI ANYKLAÝYŞ IŞ MEÝDANY",
+    "Environmental analysis":"Daşky gurşaw seljermesi",
+    "Catalogue discovery is complete. Exploratory optical-index and land-surface-temperature rasters are published below; crater segmentation, temporal change and independent validation remain in progress.":"Katalog gözlegi tamamlandy. Spektral indeksleriň we ýeriň üst temperaturasynyň synag rasterleri aşakda çap edildi; krateri segmentlere bölmek, wagt boýunça üýtgeşmeleri we garaşsyz tassyklamany ýerine ýetirmek dowam edýär.",
+    "CATALOGUE AVAILABLE · VALIDATION IN PROGRESS":"KATALOG ELÝETERLI · TASSYKLAMA DOWAM EDÝÄR",
+    "Exploratory Landsat raster products are linked below. They are not independently validated environmental measurements.":"Synag maksatly Landsat raster önümleri aşakda görkezilýär. Olar garaşsyz tassyklanan daşky gurşaw ölçegleri däldir.",
+    "HISTORICAL IMAGE COMPARISON":"TARYHY SURATLARY DEŇEŞDIRME",
+    "Before / after explorer":"Öň / soň deňeşdirijisi",
+    "Co-registered Landsat observations on a shared 30 m grid. Drag the divider to compare dates; use the difference layer for continuous index change.":"Birmeňzeş 30 m toruna gabat getirilen Landsat gözegçilikleri. Seneleri deňeşdirmek üçin bölüjini süýşüriň; indeks üýtgemesini görmek üçin tapawut gatlagyny ulanyň.",
+    "DATE-PAIR VIEW":"SENELERIŇ JÜBÜT GÖRNÜŞI",
+    "Waiting for published date-pair products":"Seneleri deňeşdirýän önümleriň çap edilmegine garaşylýar",
+    "Individual scene rasters are available. This comparison viewer will populate when the pipeline publishes co-registered before/after products with shared valid-pixel coverage.":"Aýratyn suratlaryň rasterleri elýeterlidir. Maglumat akymy deňeşdirilen öňki/soňky önümleri we umumy ygtybarly piksel örtügini çap edeninde bu deňeşdiriji görkeziji maglumatlar bilen doldurylar.",
+    "DATE PAIR":"SENELERIŇ JÜBÜTI",
+    "SHOW DIFFERENCE":"TAPAWUDY GÖRKEZ",
+    "HIDE DIFFERENCE":"TAPAWUDY GIZLE",
+    "MOVE COMPARISON DIVIDER":"DEŇEŞDIRME BÖLÜJISINI SÜÝŞÜR",
+    "BEFORE":"ÖŇ",
+    "AFTER":"SOŇ",
+    "Difference = later observation − earlier observation. This is an exploratory spectral screening layer, not proof of crater growth or a validated physical measurement.":"Tapawut = soňky gözegçilik − öňki gözegçilik. Bu spektral seljeriş üçin synag gatlagydyr; krateriň ulalandygyny subut etmeýär we tassyklanan fiziki ölçeg däldir.",
+    "THERMAL ACTIVITY":"ÝYLYLYK IŞJEŇLIGI",
+    "Loading published ST_B10 products":"Çap edilen ST_B10 önümleri ýüklenýär",
+    "Reading the latest Landsat surface-temperature previews and COGs from the live manifest.":"Işjeň maglumat sanawyndan iň soňky Landsat ýerüsti temperatura deslapky görnüşleri we COG faýllary okalýar.",
+    "LANDSAT ST_B10 · LAND-SURFACE TEMPERATURE · 30 M":"LANDSAT ST_B10 · ÝERÜSTI TEMPERATURA · 30 M",
+    "CRATER FOOTPRINT":"KRATERIŇ MEÝDANY",
+    "Footprint assessment not published":"Krater meýdanynyň bahalandyrmasy çap edilmedi",
+    "A defensible boundary requires a dedicated high-resolution segmentation and uncertainty assessment. No area is inferred from coarse Landsat pixels.":"Ygtybarly araçäk üçin ýokary çözgütli aýratyn segmentasiýa we näbellilik bahalandyrmasy zerurdyr. Pes çözgütli Landsat piksellerinden meýdan kesgitlenmeýär.",
+    "SENTINEL-2 · 10 M CANDIDATE INPUT · SEGMENTATION NOT VALIDATED":"SENTINEL-2 · 10 M BAŞLANGYÇ MAGLUMAT · SEGMENTASIÝA TASSYKLANYLMADY",
+    "SURFACE CHANGE":"ÝERÜSTI ÜÝTGEŞME",
+    "Loading co-registered comparisons":"Deňeşdirilen suratlar ýüklenýär",
+    "Reading published before/after products and shared-valid-pixel coverage.":"Çap edilen öňki/soňky önümler we umumy ygtybarly piksel örtügi okalýar.",
+    "LANDSAT · CO-REGISTERED 30 M DATE-PAIR SCREENING":"LANDSAT · DEŇEŞDIRILEN 30 M SENELER JÜBÜTI",
+    "Loading published raster products":"Çap edilen raster önümleri ýüklenýär",
+    "Exploratory raster previews will appear here when available in the public manifest.":"Jemgyýetçilik maglumat sanawynda elýeterli bolan synag rasterleriniň deslapky görnüşleri şu ýerde görkeziler.",
+    "DATA INFRASTRUCTURE":"MAGLUMAT INFRASTRUKTURASY",
+    "Source network":"Çeşmeler ulgamy",
+    "Catalogue connectivity and raster-processing readiness are reported separately; catalogue access does not mean imagery has been analysed.":"Katalogyň elýeterliligi we raster işlenişiniň taýýarlygy aýratyn görkezilýär; kataloga girmegiň özi suratlaryň seljerilendigini aňlatmaýar.",
+    "Source status will appear after the first manifest is published.":"Ilkinji maglumat sanawy çap edilenden soň çeşmeleriň ýagdaýy görkeziler.",
+    "SCIENTIFIC INTEGRITY":"YLMy DOGRUÇYLLYK",
+    "Discovery is not analysis.":"Tapmak seljermek däldir.",
+    "Satellite catalogue records identify available scenes. They do not establish environmental change. Processing, cloud and shadow screening, co-registration, uncertainty estimation and independent validation are required before publishing change metrics.":"Hemra katalogynyň ýazgylary elýeterli suratlary görkezýär. Olar daşky gurşawyň üýtgändigini subut etmeýär. Üýtgeşme görkezijilerini çap etmezden öň işlemek, bulut we kölege barlagy, suratlary deňeşdirmek, näbelliligi bahalandyrmak we garaşsyz tassyklama zerurdyr.",
+    "Read pipeline methodology":"Maglumat akymynyň usulyýetini oka",
+    "THERMAL DATA LIMITATION":"ÝYLYLYK MAGLUMATLARYNYŇ ÇÄKLENDIRMESI",
+    "Hotspot detections are not crater temperature.":"Ýyly nokatlaryň anyklanmagy krateriň temperaturasyny görkezmeýär.",
+    "FIRMS VIIRS and MODIS records are point detections at coarse spatial resolution. They must not be interpreted as calibrated crater-temperature measurements.":"FIRMS VIIRS we MODIS ýazgylary pes giňişlik çözgüdindäki nokatlaýyn anyklamalardyr. Olary krater temperaturasynyň kalibrlenen ölçegleri hökmünde düşündirmek bolmaz.",
+    "PROJECT WORKSPACE":"TASLAMA IŞ MEÝDANY",
+    "Design lab & project resources":"Taslama studiýasy we taslama çeşmeleri",
+    "Explore the visual system, collaborative planning board and presentation behind Darvaza Watch.":"Darwaza Watch taslamasynyň wizual ulgamyny, bilelikdäki meýilnama tagtasyny we tanyşdyrylyşyny öwreniň.",
+    "VISUAL DESIGN":"WIZUAL DIZAÝN",
+    "Canva design":"Canva dizaýny",
+    "Visual concept and presentation-ready design materials for the observatory.":"Obserwatoriýanyň wizual konsepsiýasy we tanyşdyrylyşa taýýar dizaýn materiallary.",
+    "Open Canva":"Canva-ny aç",
+    "COLLABORATIVE WORKSPACE":"BILELIKDÄKI IŞ MEÝDANY",
+    "Miro design board":"Miro dizaýn tagtasy",
+    "The design lab with interface structure, visual rules and scientific-integrity notes.":"Interfeýs gurluşy, wizual düzgünler we ylmy dogruçyllyk bellikleri bolan dizaýn studiýasy.",
+    "Open Miro":"Miro-ny aç",
+    "DESIGN SYSTEM DECK":"DIZAÝN ULGAMYNYŇ TANYŞDYRYLYŞY",
+    "Gamma presentation":"Gamma tanyşdyrylyşy",
+    "The Darvaza Watch visual design system, including its palette and interface direction.":"Darwaza Watch taslamasynyň reňk palitrasyny we interfeýs ugruny öz içine alýan wizual dizaýn ulgamy.",
+    "Open Gamma":"Gamma-ny aç",
+    "These are companion design resources. The live observatory and its satellite data remain in this website.":"Bular goşmaça dizaýn çeşmeleridir. Işjeň obserwatoriýa we onuň hemra maglumatlary şu web sahypasynda ýerleşýär.",
+    "OPEN DATA · REPRODUCIBLE METHODS · TURKMENISTAN":"AÇYK MAGLUMATLAR · GAÝTALAP BOLÝAN USULLAR · TÜRKMENISTAN",
+    "SOURCE CODE":"ÇEŞME KODY",
+    "Satellite imagery centred on the Darvaza gas crater":"Darwaza gaz krateriniň merkezindäki hemra suraty",
+    "3D Earth context view focused on Darvaza":"Darwaza gönükdirilen 3D Ýer şary görnüşi",
+    "Darvaza gas crater burning at night, photographed in 2018":"2018-nji ýylda düşürilen, gijesine ýanýan Darwaza gaz krateri",
+    "Satellite map library unavailable · see crater photo below":"Hemra kartasynyň kitaphanasy elýeterli däl · aşakdaky krater suratyna serediň",
+    "3D Earth unavailable · satellite view active":"3D Ýer şary elýeterli däl · hemra görnüşi işjeň",
+    "Satellite layers unavailable · open map fallback":"Hemra gatlaklary elýeterli däl · adaty karta ulanylýar",
+    "Sentinel-2 cloudless mosaic · fallback":"Sentinel-2 bulutsyz mozaikasy · ätiýaçlyk görnüş",
+    "DARVAZA · SATELLITE VIEW":"DARWAZA · HEMRA GÖRNÜŞI",
+    "3D EARTH · LOCKED TO DARVAZA":"3D ÝER ŞARY · DARWAZA BERKIDILDI",
+    "CRATER REFERENCE · FIELD PHOTOGRAPH · 2018":"KRATER SALGY SURATY · MEÝDAN SURATY · 2018",
+    "OPEN COG":"COG FAÝLYNY AÇ",
+    "EXPLORATORY":"SYNAG",
+    "No processed raster products published":"Işlenen raster önümleri çap edilmedi",
+    "Catalogue records are available, but no matching optical-index or land-surface-temperature rasters are linked to the public manifest yet.":"Katalog ýazgylary elýeterli, ýöne degişli spektral indeks ýa-da ýerüsti temperatura rasterleri entek jemgyýetçilik maglumat sanawyna birikdirilmedi.",
+    "CATALOGUE AVAILABLE · NO RASTER PRODUCTS PUBLISHED":"KATALOG ELÝETERLI · RASTER ÖNÜMLERI ÇAP EDILMEDI",
+    "Scene metadata is available. No published raster products are currently linked to this website.":"Suratlaryň metamaglumatlary elýeterli. Häzirki wagtda bu web sahypasyna çap edilen raster önümleri birikdirilmedi.",
+    "EXPLORATORY RASTERS PUBLISHED · VALIDATION PENDING":"SYNAG RASTERLERI ÇAP EDILDI · TASSYKLAMA GARAŞÝAR",
+    "Landsat scenes have optical-index and/or land-surface-temperature products. They are exploratory and not validated crater measurements.":"Landsat suratlarynda spektral indeks we/ýa-da ýerüsti temperatura önümleri bar. Bular synag maglumatlarydyr, krateriň tassyklanan ölçegleri däldir.",
+    "PROCESSED SCENES":"IŞLENEN SURATLAR",
+    "LANDSAT C2 L2 · OPTICAL + THERMAL":"LANDSAT C2 L2 · OPTIKI + ÝYLYLYK",
+    "OPTICAL VALID:":"OPTIKI MAGLUMAT BARLAGY:",
+    "THERMAL VALID:":"ÝYLYLYK MAGLUMAT BARLAGY:",
+    "NDVI and NDMI describe spectral vegetation/moisture context; MNDWI is a water index. Landsat ST_B10 is land-surface temperature, not flame or crater-core temperature. None of these products alone establishes crater-boundary change.":"NDVI we NDMI ösümlik örtüginiň/çyglylygyň spektral ýagdaýyny görkezýär; MNDWI suw indeksidir. Landsat ST_B10 ýeriň üst temperaturasydyr, alawyň ýa-da krater merkeziniň temperaturasy däldir. Bu önümleriň hiç biri ýeke özi krater araçäginiň üýtgändigini subut etmeýär.",
+    "NO VALID PIXELS":"ÝARAMLY PIKSELLER ÝOK",
+    "NORTH":"DEMIRGAZYK",
+    "EAST":"GÜNDOGAR",
+    "SOUTH":"GÜNBATAR",
+    "WEST":"GÜNBATAR",
+    "MEDIAN":"ORTAÇA MEDIANA",
+    "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW":"UGURLAR BOÝUNÇA ÝERÜSTI ÜÝTGEŞME · KRATER MERKEZLI 3 KM × 3 KM MEÝDAN",
+    "Positive/negative areas count pixels with signed index or temperature differences. They do not measure crater-rim movement. A reliable expansion direction requires validated boundaries for both dates.":"Oňyn/otrisatel meýdanlar indeks ýa-da temperatura tapawudy bolan pikselleri sanaýar. Olar krateriň gyrasynyň hereketini ölçemeýär. Giňelme ugruny ygtybarly kesgitlemek üçin iki senäniň hem araçäkleri tassyklanmaly.",
+    "SCIENTIFIC VALIDATION REGISTER":"YLMY TASSYKLAMA SANAWY",
+    "PRODUCT FAMILIES":"ÖNÜM TOPARLARY",
+    "product families still require independent reference evidence. Automated tests and raster QA are not independent scientific validation.":"önüm topary henizem garaşsyz salgylanma subutnamasyny talap edýär. Awtomatiki synaglar we raster hil barlagy garaşsyz ylmy tassyklama däldir.",
+    "No ST_B10 raster linked":"ST_B10 rasteri birikdirilmedi",
+    "The live manifest has no processed Landsat land-surface-temperature preview. This is a data-publication status, not a zero-temperature reading.":"Işjeň maglumat sanawynda işlenen Landsat ýerüsti temperatura deslapky görnüşi ýok. Bu maglumat çap edilişiniň ýagdaýydyr, temperatura nola deň diýmek däldir.",
+    "SCENES WITH ST_B10":"ST_B10 MAGLUMATLY SURATLAR",
+    "land-surface temperature":"ýerüsti temperatura",
+    "Numeric temperature summary pending next raster processing run":"Sanly temperatura jemlemesi indiki raster işlenişine garaşýar",
+    "valid pixels":"ýaramly piksel",
+    "Values summarize valid 30 m land-surface-temperature pixels across the Darvaza area of interest. They are not flame or crater-core temperatures; overpass time, clouds, atmosphere and mixed pixels affect interpretation.":"Bu bahalar Darwaza gözegçilik zolagyndaky ýaramly 30 m ýerüsti temperatura piksellerini jemleýär. Olar alawyň ýa-da krater merkeziniň temperaturasy däldir; hemranyň geçiş wagty, bulutlar, atmosfera we garyşyk pikseller düşündirişe täsir edýär.",
+    "SCENES SEGMENTED":"SEGMENTLERE BÖLEN SURATLAR",
+    "exploratory candidate polygons":"synag maksatly dalaşgär poligonlar",
+    "NOT AN INDEPENDENTLY VERIFIED CRATER RIM":"GARAŞSYZ TASSYKLANYLAN KRATER GYRASY DÄL",
+    "These are algorithmic candidates, not a confirmed crater boundary.":"Bular algoritm arkaly alnan dalaşgär araçäklerdir, tassyklanan krater araçägi däldir.",
+    "AREA SENSITIVITY":"MEÝDANYŇ DUÝGURLYLYGY",
+    "Median candidate":"Dalaşgärleriň medianasy",
+    "variants":"görnüş",
+    "AREA WITHHELD":"MEÝDAN GÖRKEZILMEDI",
+    "Candidate areas vary too widely across threshold variants; no area summary is published.":"Çäk görnüşleriniň arasynda dalaşgär meýdanlary örän tapawutlanýar; meýdan jemlemesi çap edilmeýär.",
+    "Clear-pixel coverage is too low for an exploratory area summary.":"Arassa piksel örtügi synag meýdan jemlemesi üçin örän pes.",
+    "Independent reference comparison completed; pre-registered metric thresholds met. Expert review and reference provenance remain essential.":"Garaşsyz salgylanma deňeşdirmesi tamamlandy; öňünden bellenen ölçeg çäkleri ýerine ýetirildi. Hünärmen seljermesi we salgylanmanyň gelip çykyşy henizem zerurdyr.",
+    "Independent reference comparison completed; one or more operational thresholds were not met.":"Garaşsyz salgylanma deňeşdirmesi tamamlandy; bir ýa-da birnäçe iş ölçeg çägi ýerine ýetirilmedi.",
+    "Independent reference polygon and two-person annotation review are still missing. No validated boundary or true crater area is published.":"Garaşsyz salgylanma poligony we iki hünärmeniň belliklerine syn henizem ýok. Tassyklanan araçäk ýa-da hakyky krater meýdany çap edilmeýär.",
+    "OPEN CANDIDATE BOUNDARIES GEOJSON":"GEOJSON DALAGÄR ARAÇÄKLERINI AÇ",
+    "Area min/median/max describe sensitivity to algorithms and thresholds only. They are not a statistical confidence interval. Sentinel-2 B11/SCL inputs are natively 20 m and resampled to the 10 m output grid.":"Meýdanyň min/mediana/max bahalary diňe algoritmlere we çäklere duýgurlygy görkezýär. Olar statistik ynam aralygy däldir. Sentinel-2 B11/SCL giriş maglumatlarynyň asyl ölçegi 20 m bolup, 10 m çykyş toruna gaýtadan ölçeglendirildi.",
+    "SENTINEL-2 CATALOGUE SCENES":"SENTINEL-2 KATALOG SURATLARY",
+    "native multispectral input":"asyl köp spektrli giriş maglumaty",
+    "scenes at ≤30% catalogue cloud":"katalogda bulutlylygy ≤30% bolan suratlar",
+    "Potential segmentation inputs · processing pending":"Segmentasiýa üçin mümkin girişler · işlenmegine garaşylýar",
+    "No candidate segmentation is published yet. Catalogue discovery alone does not establish a crater boundary or area.":"Entäk dalaşgär segmentasiýasy çap edilmedi. Diňe katalog gözlegi krateriň araçägini ýa-da meýdanyny kesgitlemeýär.",
+    "No low-cloud Sentinel-2 candidates in this manifest":"Bu maglumat sanawynda buludy az bolan Sentinel-2 dalaşgärleri ýok",
+    "Segmentation remains unpublished until suitable scenes are available and processed.":"Amatly suratlar elýeterli bolup işlenýänçä segmentasiýa çap edilmez.",
+    "No published date-pair previews":"Seneleriň jübüt deslapky görnüşleri çap edilmedi",
+    "The public manifest currently has no usable co-registered comparison preview. No change claim is made.":"Jemgyýetçilik maglumat sanawynda häzirki wagtda deňeşdirmek üçin ulanyp boljak gabat getirilen deslapky görnüş ýok. Üýtgeşme barada netije çykarylmaýar.",
+    "CO-REGISTERED PRODUCTS":"GABAT GETIRILEN ÖNÜMLER",
+    "date-pair/index records · exploratory":"seneler jübüti/indeks ýazgylary · synag",
+    "common valid pixels":"umumy ýaramly pikseller",
+    "OPEN BEFORE / AFTER EXPLORER":"ÖŇ / SOŇ DEŇEŞDIRIJISINI AÇ",
+    "Continuous index / LST differences are exploratory screening signals, not validated crater growth, fire intensity or causal environmental change.":"Üznüksiz indeks / LST tapawutlary synag barlag alamatlarydyr; olar krateriň ulalmagyny, ýangynyň güýjüni ýa-da sebäpli daşky gurşaw üýtgemesini tassyklamaýar.",
+    "No observations published":"Gözegçilikler çap edilmedi",
+    "The catalogue currently contains no scene records.":"Katalogda häzirki wagtda surat ýazgylary ýok.",
+    "No scenes match these filters. Try a broader search.":"Bu süzgüçlere laýyk surat ýok. Has giň gözleg synap görüň.",
+    "PROCESSED":"IŞLENEN",
+    "DISCOVERY ONLY":"DIŇE TAPYLAN",
+    "CATALOGUE ONLINE":"KATALOG ONLAÝN",
+    "Provider not specified":"Üpjün ediji görkezilmedi",
+    "Sensor details unavailable":"Sensor maglumatlary elýeterli däl",
+    "catalogue scenes":"katalog suratlary",
+    "Loading the latest published manifest…":"Iň soňky çap edilen maglumat sanawy ýüklenýär…",
+    "LOADING LIVE DATA":"IŞJEŇ MAGLUMATLAR ÝÜKLENÝÄR",
+    "Live manifest unavailable · counts withheld":"Işjeň maglumat sanawy elýeterli däl · sanlar görkezilmeýär",
+    "LIVE DATA UNAVAILABLE":"IŞJEŇ MAGLUMATLAR ELÝETERLI DÄL",
+    "LIVE DATA COULD NOT BE LOADED":"IŞJEŇ MAGLUMATLARY ÝÜKLEMEK MÜMKIN BOLMADI",
+    "The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.":"Web sahypasy çap edilen maglumat sanawyny alyp bilmedi. Sanlar we raster önümleri köne nol bahalar bilen çalşyrylman, görkezilmeýär.",
+    "Published data feed unavailable":"Çap edilen maglumat akymy elýeterli däl",
+    "Refresh the page later. No claim is made that raster products are absent.":"Sahypany soňrak täzeläň. Raster önümleriniň ýokdugy barada netije çykarylmaýar.",
+    "Catalogue records":"Katalog ýazgylary",
+    "sample data":"nusga maglumatlary",
+    "published manifest":"çap edilen maglumat sanawy",
+    "previews":"deslapky görnüşler",
+    "Cloud Optimized GeoTIFFs":"Cloud Optimized GeoTIFF faýllary",
+    "UPDATED":"TÄZELENDI",
+    "UPDATE TIME UNKNOWN":"TÄZELENEN WAGTY NÄBELLI",
+    "Satellite imagery":"Hemra suraty",
+    "3D EARTH":"3D ÝER ŞARY",
+    "Pipeline":"Maglumat akymy",
+    "Search":"Gözleg",
+    "Filter by satellite source":"Hemra çeşmesi boýunça süz",
+    "Filter by cloud cover":"Bulutlylyk boýunça süz",
+    "Previous page":"Öňki sahypa",
+    "Next page":"Indiki sahypa",
+    "Open navigation":"Menýuny aç",
+    "Select language":"Dili saýla",
+    "English":"Iňlisçe",
+    "Turkmen":"Türkmençe"
+  };
+
+  const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+  const originals = new WeakMap();
+  const lastApplied = new WeakMap();
+  const attrOriginals = new WeakMap();
+  const attrLast = new WeakMap();
+  let language = "en";
+  let translating = false;
+
+  function convert(value) {
+    if (language === "en" || !value) return value;
+    let result = value;
+    for (const [source,target] of entries) {
+      const escaped = source.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      result = result.replace(new RegExp(escaped,"gi"), match => {
+        if (match === match.toUpperCase()) return target.toUpperCase();
+        if (match === match.toLowerCase()) return target.toLowerCase();
+        return target;
+      });
+    }
+    return result;
+  }
+
+  function translateText(node) {
+    const current = node.nodeValue;
+    if (lastApplied.has(node) && lastApplied.get(node) === current) return;
+    if (!originals.has(node) || lastApplied.get(node) !== current) originals.set(node,current);
+    const source = originals.get(node);
+    const next = convert(source);
+    if (next !== current) {
+      node.nodeValue = next;
+      lastApplied.set(node,next);
+    } else {
+      lastApplied.set(node,current);
+    }
+  }
+
+  function translateAttribute(element,name) {
+    const current = element.getAttribute(name);
+    if (current == null) return;
+    let saved = attrOriginals.get(element);
+    if (!saved) { saved = {}; attrOriginals.set(element,saved); }
+    let applied = attrLast.get(element);
+    if (!applied) { applied = {}; attrLast.set(element,applied); }
+    if (applied[name] === current) return;
+    saved[name] = current;
+    const next = convert(saved[name]);
+    if (next !== current) element.setAttribute(name,next);
+    applied[name] = next;
+  }
+
+  function walk(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node=walker.nextNode())) {
+      const parent=node.parentElement;
+      if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(parent.tagName)) continue;
+      translateText(node);
+    }
+    const elements = root.nodeType===1 ? [root,...root.querySelectorAll("*")] : [...root.querySelectorAll("*")];
+    for (const el of elements) {
+      for (const attr of ["placeholder","aria-label","title","alt"]) translateAttribute(el,attr);
+    }
+  }
+
+  function setLanguage(next) {
+    language = next === "tk" ? "tk" : "en";
+    document.documentElement.lang = language;
+    document.documentElement.dataset.language = language;
+    document.title = language === "tk" ? translations["Darvaza Watch — Environmental Observatory"] : "Darvaza Watch — Environmental Observatory";
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.content = language === "tk"
+      ? "Darwaza gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi."
+      : "Darvaza Watch — satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan.";
+    walk(document.body);
+    document.querySelectorAll("[data-language]").forEach(button => {
+      const active = button.dataset.language === language;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
+    try { localStorage.setItem("darvaza-watch-language",language); } catch (_) {}
+  }
+
+  function init() {
+    const switcher = document.getElementById("language-switch");
+    if (switcher) {
+      switcher.addEventListener("click",event => {
+        const button = event.target.closest("[data-language]");
+        if (button) setLanguage(button.dataset.language);
+      });
+    }
+    let saved = "en";
+    try { saved = localStorage.getItem("darvaza-watch-language") || "en"; } catch (_) {}
+    setLanguage(saved);
+    const observer = new MutationObserver(records => {
+      if (translating) return;
+      translating = true;
+      for (const record of records) {
+        if (record.type === "characterData") translateText(record.target);
+        else {
+          record.addedNodes.forEach(node => {
+            if (node.nodeType === 3) translateText(node);
+            else if (node.nodeType === 1) walk(node);
+          });
+        }
+        if (record.type === "attributes") translateAttribute(record.target,record.attributeName);
+      }
+      translating = false;
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
+})();
