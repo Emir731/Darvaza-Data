@@ -219,7 +219,7 @@
     "Filter by cloud cover":"Bulutlylyk boýunça süz",
     "Previous page":"Öňki sahypa",
     "Next page":"Indiki sahypa",
-    "Open navigation":"Menýuny aç",
+    "Open navigation":"Menýuny aç",\n    "Close navigation":"Menýuny ýap",\n    "Close menu":"Menýuny ýap",
     "Select language":"Dili saýla",
     "English":"Iňlisçe",
     "Turkmen":"Türkmençe",
