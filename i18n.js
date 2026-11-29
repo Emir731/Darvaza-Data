@@ -304,12 +304,12 @@
   }
 
   function setLanguage(next) {
-    language = next === "tk" ? "tk" : "en";
-    document.documentElement.lang = language;
+    language = next === "tm" ? "tm" : "en";
+    document.documentElement.lang = language === "tm" ? "tk" : "en";
     document.documentElement.dataset.language = language;
-    document.title = language === "tk" ? translations["Darvaza Watch — Environmental Observatory"] : "Darvaza Watch — Environmental Observatory";
+    document.title = language === "tm" ? translations["Darvaza Watch — Environmental Observatory"] : "Darvaza Watch — Environmental Observatory";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = language === "tk"
+    if (meta) meta.content = language === "tm"
       ? "Darwaza gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi."
       : "Darvaza Watch — satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan.";
     walk(document.body);
