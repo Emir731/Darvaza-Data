@@ -282,7 +282,7 @@
     lastApplied.set(node,{value:next,language});
   }
 
-  function translateAttribute(element,name) {
+  function translateAttribute(element,name) {\n    if (element.closest && element.closest("[data-no-translate]")) return;
     const current = element.getAttribute(name);
     if (current == null) return;
     let saved = attrOriginals.get(element);
@@ -301,7 +301,7 @@
     const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     let node;
     while ((node=walker.nextNode())) {
-      const parent=node.parentElement;
+      const parent=node.parentElement;\n      if (parent && parent.closest("[data-no-translate]")) continue;
       if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(parent.tagName)) continue;
       translateText(node);
     }
