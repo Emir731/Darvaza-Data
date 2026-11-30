@@ -254,7 +254,7 @@
   const lastApplied = new WeakMap();
   const attrOriginals = new WeakMap();
   const attrLast = new WeakMap();
-  let language = "en";
+  let language = "tm";
   let translating = false;
 
   function convert(value) {
@@ -340,7 +340,16 @@
       });
     }
     let saved = "tm";
-    try { saved = localStorage.getItem("darvaza-watch-language") || "tm"; } catch (_) {}
+    try {
+      const defaultApplied = localStorage.getItem("darvaza-watch-language-default-tm-v1");
+      if (!defaultApplied) {
+        saved = "tm";
+        localStorage.setItem("darvaza-watch-language","tm");
+        localStorage.setItem("darvaza-watch-language-default-tm-v1","1");
+      } else {
+        saved = localStorage.getItem("darvaza-watch-language") || "tm";
+      }
+    } catch (_) {}
     if (saved === "tk") saved = "tm";
     setLanguage(saved);
     const observer = new MutationObserver(records => {
