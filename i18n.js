@@ -301,7 +301,8 @@
     const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     let node;
     while ((node=walker.nextNode())) {
-      const parent=node.parentElement;\n      if (parent && parent.closest("[data-no-translate]")) continue;
+      const parent=node.parentElement;
+      if (parent && parent.closest("[data-no-translate]")) continue;
       if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(parent.tagName)) continue;
       translateText(node);
     }
