@@ -282,7 +282,8 @@
     lastApplied.set(node,{value:next,language});
   }
 
-  function translateAttribute(element,name) {\n    if (element.closest && element.closest("[data-no-translate]")) return;
+  function translateAttribute(element,name) {
+    if (element.closest && element.closest("[data-no-translate]")) return;
     const current = element.getAttribute(name);
     if (current == null) return;
     let saved = attrOriginals.get(element);
