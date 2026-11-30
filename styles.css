@@ -730,8 +730,8 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 /* Closing national message section */
 .national-message{margin:34px 0 22px;padding:clamp(26px,4vw,52px) clamp(18px,4vw,48px);overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(23,49,36,.72),rgba(12,24,18,.96))}
 .national-message-inner{max-width:1120px;margin:0 auto}
-.national-symbol-row{display:grid;grid-template-columns:minmax(90px,190px) minmax(180px,340px) minmax(90px,190px);align-items:center;justify-content:center;gap:clamp(18px,4vw,54px);margin:0 auto 34px}
-.national-flag,.national-emblem{display:block;width:100%;height:auto;max-height:190px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
+.national-symbol-row{display:grid;grid-template-columns:minmax(90px,190px) minmax(180px,340px) minmax(90px,190px);align-items:center;justify-content:center;gap:clamp(18px,4vw,54px);margin:0 auto 34px;min-width:0}
+.national-flag,.national-emblem{display:block;visibility:visible;opacity:1;width:100%;min-width:0;height:auto;max-height:190px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
 .national-portrait{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border:1px solid rgba(220,194,115,.45);border-radius:5px;background:rgba(255,255,255,.04)}
 .national-message-copy{max-width:1000px;margin:0 auto}
 .national-message-copy p{margin:0;color:#f0f2ec;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,1.65vw,22px);font-weight:700;line-height:1.85;letter-spacing:.005em;text-wrap:pretty;text-shadow:0 1px 1px rgba(0,0,0,.18)}
