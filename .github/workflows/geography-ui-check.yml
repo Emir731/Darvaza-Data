@@ -77,7 +77,7 @@ jobs:
           temperature = next(module for module in catalog["modules"] if module["id"] == "temperature")
           rivers = next(module for module in catalog["modules"] if module["id"] == "rivers")
           water = next(module for module in catalog["modules"] if module["id"] == "water")
-          assert desert.get("layers") == "esa-worldcover-ndvi-10m-2021-v2_ndvi"
+          assert desert.get("layers") == "MODIS_Terra_NDVI_8Day"
           assert temperature.get("layers") == "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day"
           assert water.get("layers") == "SWIM_WE"
           assert rivers.get("type") == "geojson"
@@ -95,9 +95,9 @@ jobs:
           services = [
               ("https://titiler.terrascope.be/wms", {
                   "esa-worldcover-map-10m-2021-v2_map",
-                  "esa-worldcover-ndvi-10m-2021-v2_ndvi",
               }),
               ("https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi", {
+                  "MODIS_Terra_NDVI_8Day",
                   "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day",
               }),
               ("https://geoservice.dlr.de/eoc/swim/wms", {"SWIM_WE"}),
