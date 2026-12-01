@@ -76,10 +76,11 @@ test("change-detection module provides two-date visual NDVI comparison", () => {
   assert.match(script, /ndvi-after-map/);
 });
 
-test("module status legend explains partial and available states", () => {
+test("module guide explains preview status in plain language", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /STATUS GUIDE/);
-  assert.match(script, /complete national analytical product is not yet published/);
+  assert.match(script, /HOW TO USE THIS EXPLORER/);
+  assert.match(script, /not a completed scientific measurement/);
+  assert.match(script, /PREVIEW · MORE DATA NEEDED/);
 });
 
 
