@@ -107,9 +107,10 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Ashgabat historical climate</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Interactive low-resolution elevation mesh. Drag to rotate; this is not a substitute for the 30 m Copernicus DEM.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Ashgabat historical climate</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article>';
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
+    $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
     $("load-climate-series").addEventListener("click",loadClimateSeries);
   }
   async function loadElevationProfile(){
@@ -125,6 +126,53 @@
       const points=svgLine(values);
       output.innerHTML='<div class="tool-stat-row"><strong>'+Math.min(...values).toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+Math.max(...values).toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">52° E</text><text x="650" y="168">67.5° E</text></svg><small>32 sampled points · 39.5° N · Open-Meteo elevation service · source DEM varies by location</small>';
     }catch(error){output.textContent="Profile unavailable: "+error.message;}
+    finally{button.disabled=false;}
+  }
+  async function loadTerrainMesh(){
+    const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
+    button.disabled=true;output.textContent="Sampling 100 elevation points…";
+    try{
+      const coords=[];
+      for(let row=0;row<10;row++)for(let col=0;col<10;col++){
+        coords.push({lat:36+(6*row/9),lon:52+(15.5*col/9)});
+      }
+      const params=new URLSearchParams({
+        latitude:coords.map(p=>p.lat.toFixed(4)).join(","),
+        longitude:coords.map(p=>p.lon.toFixed(4)).join(",")
+      });
+      const response=await fetch("https://api.open-meteo.com/v1/elevation?"+params.toString());
+      if(!response.ok)throw new Error("Elevation API HTTP "+response.status);
+      const data=await response.json(),values=Array.isArray(data.elevation)?data.elevation:[data.elevation];
+      if(values.length!==100||values.some(v=>!Number.isFinite(v)))throw new Error("Expected 100 valid elevation samples");
+      const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=960;canvas.height=520;canvas.setAttribute("aria-label","Rotatable sampled three-dimensional terrain of Turkmenistan");
+      output.innerHTML="";output.appendChild(canvas);
+      const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
+      const vertexSource="attribute vec3 aPosition; attribute vec3 aColor; uniform float uYaw; uniform float uPitch; varying vec3 vColor; void main(){float cy=cos(uYaw);float sy=sin(uYaw);float cp=cos(uPitch);float sp=sin(uPitch);float x=aPosition.x*cy-aPosition.z*sy;float z=aPosition.x*sy+aPosition.z*cy;float y=aPosition.y*cp-z*sp;float rz=aPosition.y*sp+z*cp;gl_Position=vec4(x*0.86,y*0.78,rz*0.22,1.0);vColor=aColor;}";
+      const fragmentSource="precision mediump float; varying vec3 vColor; void main(){gl_FragColor=vec4(vColor,1.0);}";
+      const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||"Shader compile failed");return s;};
+      const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"WebGL program link failed");
+      const min=Math.min(...values),max=Math.max(...values),span=max-min||1,vertices=[],colors=[];
+      const vertex=(row,col)=>{const index=row*10+col,h=(values[index]-min)/span;return [col/9*2-1,h*0.72-0.18,(row/9*2-1)];};
+      const color=(row,col)=>{const h=(values[row*10+col]-min)/span;return [0.55+0.20*h,0.43+0.32*h,0.28+0.12*h];};
+      const push=(r,c)=>{vertices.push(...vertex(r,c));colors.push(...color(r,c));};
+      for(let r=0;r<9;r++)for(let col=0;col<9;col++){push(r,col);push(r+1,col);push(r,col+1);push(r,col+1);push(r+1,col);push(r+1,col+1);}
+      const buffer=(values)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);return b;};
+      const positionBuffer=buffer(vertices),colorBuffer=buffer(colors);
+      const positionLocation=gl.getAttribLocation(program,"aPosition"),colorLocation=gl.getAttribLocation(program,"aColor");
+      gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,positionBuffer);gl.enableVertexAttribArray(positionLocation);gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,colorBuffer);gl.enableVertexAttribArray(colorLocation);gl.vertexAttribPointer(colorLocation,3,gl.FLOAT,false,0,0);
+      gl.enable(gl.DEPTH_TEST);gl.clearColor(0.10,0.13,0.11,1);
+      const yawLocation=gl.getUniformLocation(program,"uYaw"),pitchLocation=gl.getUniformLocation(program,"uPitch");
+      let yaw=-0.55,pitch=0.55,dragging=false,lastX=0,lastY=0;
+      const draw=()=>{gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLocation,yaw);gl.uniform1f(pitchLocation,pitch);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);};
+      canvas.addEventListener("pointerdown",event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
+      canvas.addEventListener("pointermove",event=>{if(!dragging)return;yaw+=(event.clientX-lastX)*0.008;pitch=Math.max(-1.1,Math.min(1.1,pitch+(event.clientY-lastY)*0.008));lastX=event.clientX;lastY=event.clientY;draw();});
+      canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
+      draw();
+      const stats=document.createElement("small");stats.textContent="100 sampled points · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · drag to rotate · Open-Meteo elevation service";
+      output.appendChild(stats);
+    }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
   async function loadClimateSeries(){
