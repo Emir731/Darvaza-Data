@@ -137,11 +137,35 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Interactive low-resolution elevation mesh. Drag to rotate; this is not a substitute for the 30 m Copernicus DEM.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Interactive low-resolution elevation mesh. Drag to rotate; this is not a substitute for the 30 m Copernicus DEM.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
     $("load-climate-series").addEventListener("click",loadClimateSeries);
+    $("load-ndvi-comparison").addEventListener("click",loadNdviComparison);
+  }
+  let ndviBeforeMap=null,ndviAfterMap=null;
+  function loadNdviComparison(){
+    const before=$("ndvi-before-date")?.value,after=$("ndvi-after-date")?.value,error=$("ndvi-compare-error");
+    if(!before||!after||before>=after){if(error)error.textContent="Choose two valid dates, with the earlier date first.";return;}
+    if(error)error.textContent="Loading NASA MODIS NDVI tiles…";
+    if(ndviBeforeMap){ndviBeforeMap.remove();ndviBeforeMap=null;}
+    if(ndviAfterMap){ndviAfterMap.remove();ndviAfterMap=null;}
+    const endpoint="https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi";
+    const create=(id,date)=>{
+      const instance=L.map(id,{zoomControl:true,scrollWheelZoom:false,worldCopyJump:false,maxBounds:COUNTRY_BOUNDS,maxBoundsViscosity:.85});
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Basemap © Esri"}).addTo(instance);
+      const ndvi=L.tileLayer.wms(endpoint,{layers:"MODIS_Terra_NDVI_8Day",format:"image/png",transparent:true,version:"1.3.0",time:date,opacity:.88,attribution:"NASA EOSDIS GIBS · MODIS Terra NDVI"});
+      ndvi.addTo(instance);
+      ndvi.on("tileerror",()=>{if(error)error.textContent="A selected date is unavailable from NASA GIBS. Try another date.";});
+      instance.fitBounds(COUNTRY_BOUNDS,{padding:[8,8]});
+      return instance;
+    };
+    try{
+      ndviBeforeMap=create("ndvi-before-map",before);
+      ndviAfterMap=create("ndvi-after-map",after);
+      if(error)error.textContent="Side-by-side visual comparison loaded. Match seasons when interpreting vegetation.";
+    }catch(err){if(error)error.textContent="Comparison unavailable: "+err.message;}
   }
   async function loadElevationProfile(){
     const output=$("elevation-profile-result"),button=$("load-elevation-profile");if(!output||!button)return;
