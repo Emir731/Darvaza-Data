@@ -76,10 +76,11 @@ test("change-detection module provides two-date visual NDVI comparison", () => {
   assert.match(script, /ndvi-after-map/);
 });
 
-test("module status legend explains partial and available states", () => {
+test("module guide explains preview status in plain language", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /STATUS GUIDE/);
-  assert.match(script, /complete national analytical product is not yet published/);
+  assert.match(script, /HOW TO USE THIS EXPLORER/);
+  assert.match(script, /not a completed scientific measurement/);
+  assert.match(script, /PREVIEW · MORE DATA NEEDED/);
 });
 
 
@@ -126,4 +127,28 @@ test("WMS layers do not send the invalid literal default as a TIME parameter", (
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.ok(script.includes("const time=/^\\d{4}-\\d{2}-\\d{2}$/"));
   assert.match(script, /time,opacity:/);
+});
+
+test("judge-friendly explorer explains the three steps and exposes twelve direct module actions", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(html, /country-judge-guide/);
+  assert.match(html, /No mapping experience is needed/);
+  assert.equal((script.match(/actionLabel:"(?:SHOW TERRAIN|VIEW VEGETATION|SHOW WATER NETWORK|VIEW WATER|SHOW LAND COVER|SHOW FAULTS|BUILD 3D MODEL|VIEW CASPIAN COAST|LOAD CITY CLIMATE|COMPARE TWO DATES|SHOW SURFACE TEMPERATURE|OPEN DARVAZA ANALYSIS)"/g)||[]).length, 12);
+  assert.match(script, /function runModuleAction/);
+  assert.match(script, /Data source & limitations/);
+});
+
+test("judge-facing geography guide and module actions have Turkmen translations", () => {
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  for (const phrase of [
+    "HOW TO USE THIS EXPLORER",
+    "BUILD 3D MODEL",
+    "COMPARE TWO DATES",
+    "SHOW SURFACE TEMPERATURE",
+    "Data source & limitations",
+    "LIVE MAP LAYER"
+  ]) assert.ok(translations.includes(phrase), `Missing Turkmen translation source: ${phrase}`);
+  assert.ok(translations.includes("BU KARTANY NÄDIP ULMANMALY"));
+  assert.ok(translations.includes("3D MODELI DÖRET"));
 });

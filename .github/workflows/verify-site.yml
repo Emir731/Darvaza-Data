@@ -14,6 +14,7 @@ on:
       - feature/huggingface-data-feed
       - main
       - fix/geography-explorer-render-and-terrain
+      - feature/judge-friendly-geography-workspace
   workflow_dispatch:
 
 permissions:

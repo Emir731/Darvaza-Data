@@ -6,23 +6,23 @@
   ];
   const COUNTRY_BOUNDS = [[35.0,52.0],[43.0,67.5]];
   const MODULES = [
-    {id:"topography",name:"Topographic Explorer",summary:"Terrain relief context and elevation profile.",source:"Esri World Hillshade · Copernicus DEM"},
-    {id:"desertification",name:"Desertification Mapping",summary:"Season-aware vegetation condition screening.",source:"NASA MODIS Terra NDVI"},
-    {id:"rivers",name:"River & Water Network",summary:"Mapped rivers, canals, streams and water bodies.",source:"OpenStreetMap · ODbL"},
-    {id:"water",name:"Groundwater & Surface Water",summary:"Satellite surface-water observations and regional storage context.",source:"DLR SWIM · JRC · GRACE"},
-    {id:"land-cover",name:"Land Cover Map",summary:"10 m land-cover classes for the 2021 reference year.",source:"ESA WorldCover"},
-    {id:"geology",name:"Geological Explorer",summary:"Global active-fault compilation, not a complete lithology map.",source:"GEM Global Active Faults"},
-    {id:"elevation-3d",name:"Elevation 3D Map",summary:"Interactive elevation cross-section; full 3D DEM mesh pending.",source:"Open-Meteo elevation · Copernicus DEM"},
-    {id:"caspian-coast",name:"Caspian Coastal Geography",summary:"Satellite surface-water extent for coastal inspection.",source:"DLR SWIM · Landsat"},
-    {id:"climate",name:"Climate Geography",summary:"Historical temperature and precipitation from reanalysis.",source:"ERA5-Land via Open-Meteo"},
-    {id:"change-detection",name:"Geographic Change Detection",summary:"Time-enabled imagery for screening; validated deltas pending.",source:"NASA MODIS NDVI · Landsat"},
-    {id:"temperature",name:"Temperature Explorer",summary:"Daily daytime land-surface temperature visualisation.",source:"NASA MODIS Terra LST"},
-    {id:"darvaza",name:"Darvaza Watch",summary:"Crater-centred observations and exploratory raster products.",source:"Darvaza Watch pipeline"}
+    {id:"topography",name:"Topographic Explorer",summary:"See where the land is high, low, flat or mountainous.",source:"Esri hillshade · Copernicus elevation",plain:"A shaded relief map helps you recognise mountains, plateaus and plains across Turkmenistan.",action:"layer",actionLabel:"SHOW TERRAIN"},
+    {id:"desertification",name:"Desertification Mapping",summary:"Compare vegetation conditions using satellite observations.",source:"NASA MODIS Terra · 250 m",plain:"This map shows how green or sparse vegetation appears from space. A single image does not prove that land is becoming desert.",action:"layer",actionLabel:"VIEW VEGETATION"},
+    {id:"rivers",name:"River & Water Network",summary:"Explore mapped rivers, canals, streams and water bodies.",source:"OpenStreetMap contributors · ODbL",plain:"Follow the country's mapped rivers and irrigation canals. These are map records, not live water-flow measurements.",action:"layer",actionLabel:"SHOW WATER NETWORK"},
+    {id:"water",name:"Groundwater & Surface Water",summary:"View satellite-observed surface water and regional water-storage context.",source:"DLR SWIM · JRC · NASA GRACE",plain:"See where surface water has been observed. The satellite data shown here cannot directly measure the depth of local groundwater wells.",action:"layer",actionLabel:"VIEW WATER"},
+    {id:"land-cover",name:"Land Cover Map",summary:"Explore the main types of land seen from satellites.",source:"ESA WorldCover · 10 m · 2021",plain:"The map classifies land such as cropland, built-up areas, water and bare ground. It is a 2021 reference map, not a live land survey.",action:"layer",actionLabel:"SHOW LAND COVER"},
+    {id:"geology",name:"Geological Explorer",summary:"Inspect the locations of faults included in a global reference database.",source:"GEM Global Active Faults",plain:"This layer highlights faults recorded in a global database. It is not a complete geological map and does not show every rock type.",action:"layer",actionLabel:"SHOW FAULTS"},
+    {id:"elevation-3d",name:"Elevation 3D Map",summary:"Rotate a three-dimensional model of the country's terrain.",source:"Open-Meteo Elevation · Copernicus GLO-90",plain:"Explore a sampled 3D view of the country's high and low areas. It is a national overview, not a detailed engineering model.",action:"terrain",actionLabel:"BUILD 3D MODEL"},
+    {id:"caspian-coast",name:"Caspian Coastal Geography",summary:"Inspect satellite-observed surface water along the Caspian coast.",source:"DLR SWIM · Landsat references",plain:"Explore water along Turkmenistan's Caspian coast. A measured shoreline-retreat result has not yet been published.",action:"layer",actionLabel:"VIEW CASPIAN COAST"},
+    {id:"climate",name:"Climate Geography",summary:"Explore recent temperature and rainfall patterns for five cities.",source:"ERA5-Land reanalysis · Open-Meteo",plain:"Compare a year of estimated climate conditions for selected cities. These are model-based reanalysis values, not readings from local weather stations.",action:"climate",actionLabel:"LOAD CITY CLIMATE"},
+    {id:"change-detection",name:"Geographic Change Detection",summary:"Compare satellite vegetation maps from two different dates.",source:"NASA MODIS Terra NDVI · 250 m",plain:"Look at two satellite dates side by side. This helps you spot visual differences but does not calculate a verified amount of environmental change.",action:"compare",actionLabel:"COMPARE TWO DATES"},
+    {id:"temperature",name:"Temperature Explorer",summary:"View daily daytime land-surface temperature from space.",source:"NASA MODIS Terra LST · about 1 km",plain:"This shows how warm the land surface appears to satellites. It is not air temperature and not the temperature of the Darvaza fire.",action:"layer",actionLabel:"SHOW SURFACE TEMPERATURE"},
+    {id:"darvaza",name:"Darvaza Watch",summary:"Explore satellite observations focused on the Darvaza Gas Crater.",source:"Landsat · Sentinel · published project data",plain:"The original project tracks satellite observations around the crater. Some mapped boundaries are experimental and have not yet been independently verified.",action:"analysis",actionLabel:"OPEN DARVAZA ANALYSIS"}
   ];
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map=null, layerRecords=[], activeLayers=new Map();
-  const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PARTIAL MAP SERVICE" : "LIVE MAP LAYER") : item.status==="available" ? "DATA PUBLISHED" : item.status==="partial" ? "PARTIAL" : "SOURCE CATALOGUED";
+  const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PREVIEW · MORE DATA NEEDED" : "LIVE MAP LAYER") : item.status==="available" ? "DATASET LINKED" : item.status==="partial" ? "INCOMPLETE · REFERENCE ONLY" : "NOT YET AVAILABLE";
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   function initMap(){
@@ -98,15 +98,17 @@
   function renderModules(records){
     const list=$("country-layer-list"),cards=$("country-module-grid");
     if(!list||!cards)return;
-    const merged=MODULES.map(base=>{const remote=records.find(item=>item.id===base.id)||{};return {...base,...remote,status:remote.status||"planned"};});
+    const merged=MODULES.map(base=>{const remote=records.find(item=>item.id===base.id)||{};return {...base,...remote,plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};});
     layerRecords=merged;
     list.innerHTML=merged.map(item=>{
       const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","geojson"].includes(item.type);
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
-      return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+statusLabel(item)+'</span></div>';
+      return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
     }).join("");
-    cards.innerHTML='<div class="country-module-status-note"><strong>STATUS GUIDE</strong><span>PARTIAL: a live source or visual tool exists, but the complete national analytical product is not yet published.</span><span>AVAILABLE: a dataset is linked; independent scientific validation may still be pending.</span><span>PLANNED: source metadata only; no live layer is connected.</span></div>'+merged.map(item=>{
-      return '<article class="country-module-card" data-status="'+esc(item.status)+'"><div class="country-module-card-top"><span>'+esc(statusLabel(item))+'</span><i class="ph ph-globe"></i></div><h3>'+esc(item.name)+'</h3><p>'+esc(item.summary)+'</p><small>'+esc(item.source)+'</small>'+(item.display_note?'<p class="country-module-note">'+esc(item.display_note)+'</p>':"")+(item.datasets||[]).filter(dataset=>isHttps(dataset.url)).map(dataset=>'<a class="country-module-source" href="'+esc(dataset.url)+'" target="_blank" rel="noopener noreferrer">'+esc(dataset.name)+' ↗</a>').join("")+'</article>';
+    cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose one of the 12 topics below.</span><span>2. Press its action button to open the map layer or interactive tool.</span><span>3. Read the short explanation and source note. “Preview” means the data is useful for exploration but is not a completed scientific measurement.</span></div>'+merged.map(item=>{
+      const note=item.display_note||"";
+      const sources=(item.datasets||[]).filter(dataset=>isHttps(dataset.url)).map(dataset=>'<a class="country-module-source" href="'+esc(dataset.url)+'" target="_blank" rel="noopener noreferrer">'+esc(dataset.name)+' ↗</a>').join("");
+      return '<article class="country-module-card" data-module-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><div class="country-module-card-top"><span>'+esc(statusLabel(item))+'</span><i class="ph ph-globe"></i></div><h3>'+esc(item.name)+'</h3><p class="module-plain-summary">'+esc(item.plain)+'</p><button class="module-action" type="button" data-module-action="'+esc(item.id)+'">'+esc(item.actionLabel)+'</button><details class="module-evidence"><summary>Data source & limitations</summary><p>'+esc(note||item.summary)+'</p><div class="module-source-list">'+sources+'</div></details></article>';
     }).join("");
     list.querySelectorAll("[data-layer-toggle]").forEach(input=>input.addEventListener("change",()=>toggleLayer(input.dataset.layerToggle,input.checked)));
     list.querySelectorAll("[data-layer-date]").forEach(input=>input.addEventListener("change",()=>{
@@ -116,7 +118,19 @@
       const layer=activeLayers.get(record.id);
       if(layer&&layer.setParams)layer.setParams({time:input.value});
     }));
+    cards.querySelectorAll("[data-module-action]").forEach(button=>button.addEventListener("click",()=>runModuleAction(button.dataset.moduleAction,button)));
     renderInteractiveTools();
+  }
+  function runModuleAction(id,button){
+    const record=layerRecords.find(item=>item.id===id);if(!record)return;
+    if(record.action==="terrain"){ $("load-terrain-mesh")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
+    if(record.action==="climate"){ $("load-climate-series")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
+    if(record.action==="compare"){ $("load-ndvi-comparison")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
+    if(record.action==="analysis"){ $("analysis")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
+    const checkbox=document.querySelector('[data-layer-toggle="'+CSS.escape(id)+'"]');
+    if(!checkbox||checkbox.disabled){button.textContent="LAYER NOT AVAILABLE";button.disabled=true;return;}
+    checkbox.checked=!checkbox.checked;checkbox.dispatchEvent(new Event("change",{bubbles:true}));
+    button.textContent=checkbox.checked?"HIDE LAYER":record.actionLabel;
   }
   function toggleLayer(id,enabled){
     const record=layerRecords.find(item=>item.id===id);if(!record||!map)return;
