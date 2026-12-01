@@ -22,7 +22,7 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map=null, layerRecords=[], activeLayers=new Map();
-  const statusLabel = item => item.type && item.url ? "MAP SERVICE" : item.status==="available" ? "DATA PUBLISHED" : item.status==="partial" ? "PARTIAL" : "SOURCE CATALOGUED";
+  const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PARTIAL MAP SERVICE" : "LIVE MAP LAYER") : item.status==="available" ? "DATA PUBLISHED" : item.status==="partial" ? "PARTIAL" : "SOURCE CATALOGUED";
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   function initMap(){
@@ -55,10 +55,41 @@
     if(record.type==="wms")return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.3.0",time:record.time||undefined,opacity:Number.isFinite(record.opacity)?record.opacity:.82,crossOrigin:true,attribution});
     if(record.type==="geojson"){
       const layer=L.geoJSON(null,{filter:geometryIntersectsCountry,style:feature=>feature.properties?.style||{color:"#d9a441",weight:1.6,fillOpacity:.08},onEachFeature:(feature,item)=>{const p=feature.properties||{};const name=p.name||p.fault_name||p.id||"Mapped feature";item.bindPopup("<strong>"+esc(name)+"</strong><br>"+esc(p.waterway||p.natural||p.fault_type||p.activity||"Reference feature"));}});
-      fetch(record.url,{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error("GeoJSON HTTP "+response.status);return response.json();}).then(data=>{if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");layer.addData(data);const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');if(row){const note=row.querySelector(".layer-status");if(note)note.textContent=data.features.length+" FEATURES";}}).catch(error=>{console.warn("Geographic asset unavailable:",record.id,error);setLayerError(record.id,"DATA LOAD ERROR");});
+      loadGeoJsonRecord(record).then(data=>{if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");layer.addData(data);const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');if(row){const note=row.querySelector(".layer-status");if(note)note.textContent=data.metadata?.fallback_source==="OpenStreetMap Overpass"?"LIVE OSM · "+data.features.length:""+data.features.length+" FEATURES";}}).catch(error=>{console.warn("Geographic asset unavailable:",record.id,error);setLayerError(record.id,"DATA LOAD ERROR");});
       return layer;
     }
     return null;
+  }
+  async function loadGeoJsonRecord(record){
+    try{
+      const response=await fetch(record.url,{cache:"force-cache"});
+      if(!response.ok)throw new Error("GeoJSON HTTP "+response.status);
+      return await response.json();
+    }catch(primaryError){
+      if(record.id!=="rivers")throw primaryError;
+      const south=35,west=52,north=43,east=67.5;
+      const query='[out:json][timeout:120];(way["waterway"~"^(river|canal|stream|ditch|drain|riverbank)$"]('+south+','+west+','+north+','+east+');way["natural"="water"]('+south+','+west+','+north+','+east+');way["landuse"="reservoir"]('+south+','+west+','+north+','+east+'););out geom;';
+      const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
+      let lastError=primaryError;
+      for(let attempt=0;attempt<6;attempt++){
+        try{
+          const endpoint=endpoints[attempt%endpoints.length];
+          const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(query)});
+          if(!response.ok)throw new Error("Overpass HTTP "+response.status);
+          const payload=await response.json();
+          const features=(payload.elements||[]).flatMap(element=>{
+            const points=(element.geometry||[]).filter(p=>Number.isFinite(p.lon)&&Number.isFinite(p.lat)).map(p=>[p.lon,p.lat]);
+            if(points.length<2)return [];
+            const tags=element.tags||{},closed=points.length>=4&&points[0][0]===points[points.length-1][0]&&points[0][1]===points[points.length-1][1];
+            const area=closed&&(tags.natural==="water"||tags.landuse==="reservoir"||tags.waterway==="riverbank");
+            return [{type:"Feature",id:"way/"+element.id,properties:{name:tags.name||null,waterway:tags.waterway||null,natural:tags.natural||null,source:"OpenStreetMap contributors",license:"ODbL"},geometry:area?{type:"Polygon",coordinates:[points]}:{type:"LineString",coordinates:points}}];
+          });
+          if(!features.length)throw new Error("Overpass returned no usable waterway features");
+          return {type:"FeatureCollection",metadata:{fallback_source:"OpenStreetMap Overpass",retrieved_at:new Date().toISOString(),feature_count:features.length,license:"ODbL"},features};
+        }catch(error){lastError=error;console.info("OSM fallback attempt "+(attempt+1)+"/6 failed:",error);if(attempt<5)await wait(Math.min(1000*Math.pow(2,attempt),12000));}
+      }
+      throw lastError;
+    }
   }
   function setLayerError(id,label){
     const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
