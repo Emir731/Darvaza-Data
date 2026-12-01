@@ -119,7 +119,7 @@ try {
       });
       await page.waitForFunction(() => {
         const images = [...document.querySelectorAll(".raster-scene-card .raster-preview-link img")];
-        return images.length === 20 && images.every(img => img.complete && img.naturalWidth > 0);
+        return images.length >= 20 && images.every(img => img.complete && img.naturalWidth > 0);
       }, null, { timeout: 10000 }).catch(() => {});
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
@@ -147,7 +147,8 @@ try {
       if (rtcRange.status !== 206 || !rtcContentRange || !rtcContentRange.startsWith("bytes 0-")) {
         throw new Error("Hugging Face LFS RTC byte-range check failed: HTTP " + rtcRange.status + " · Content-Range " + rtcContentRange);
       }
-      return { observations: (m.observations || []).length, processed: processed.length, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
+      const scenePreviewCount = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview").length, 0);
+      return { observations: (m.observations || []).length, processed: processed.length, scenePreviewCount, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
     const state = await page.evaluate(() => ({
       title: document.title,
@@ -200,11 +201,11 @@ try {
     if (!state.globeLocked) failures.push(`${viewport.name}: 3D globe controls are not locked`);
     if (Math.abs(state.globeLat - 40.25258) > 0.0001 || Math.abs(state.globeLon - 58.43933) > 0.0001) failures.push(`${viewport.name}: globe is not centered on Darvaza`);
     if (state.catalogueCount !== expected.observations) failures.push(`${viewport.name}: expected ${expected.observations} live catalogue observations, found ${state.catalogueCount}`);
-    if (state.processedCount !== 5) failures.push(`${viewport.name}: expected five processed Landsat scenes, found ${state.processedCount}`);
+    if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed Landsat scenes, found ${state.processedCount}`);
     if (state.rasterAssetCount !== expected.rasterAssets) failures.push(`${viewport.name}: expected ${expected.rasterAssets} published raster assets, found ${state.rasterAssetCount}`);
-    if (state.rasterScenes !== 5) failures.push(`${viewport.name}: expected five processed scene cards, found ${state.rasterScenes}`);
-    if (state.rasterPreviews !== 20) failures.push(`${viewport.name}: expected twenty raster previews, found ${state.rasterPreviews}`);
-    if (state.rasterLoaded !== 20) failures.push(`${viewport.name}: all 20 raster previews must load (${state.rasterLoaded}/20)`);
+    if (state.rasterScenes !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed scene cards, found ${state.rasterScenes}`);
+    if (state.rasterPreviews !== expected.scenePreviewCount) failures.push(`${viewport.name}: expected ${expected.scenePreviewCount} raster previews, found ${state.rasterPreviews}`);
+    if (state.rasterLoaded !== expected.scenePreviewCount) failures.push(`${viewport.name}: all ${expected.scenePreviewCount} raster previews must load (${state.rasterLoaded}/${expected.scenePreviewCount})`);
     if (!state.analysisStatus.includes("EXPLORATORY RASTERS PUBLISHED") && !state.analysisStatus.includes("SCIENTIFIC VALIDATION REGISTER")) failures.push(`${viewport.name}: analysis status does not show raster or scientific validation state`);
     if (expected.pairCount < 1) failures.push(`${viewport.name}: no published before/after pairs are available`);
     if (!state.changeViewerVisible || state.changeEmptyVisible) failures.push(`${viewport.name}: before/after viewer did not activate from published pairs`);
