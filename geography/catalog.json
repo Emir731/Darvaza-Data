@@ -121,6 +121,15 @@
           "url": "https://grace.jpl.nasa.gov/data/get-data/",
           "license": "NASA data policy",
           "limitations": "Measures total water storage; not a direct local groundwater observation. Leakage and spatial resolution matter."
+        },
+        {
+          "name": "C3S Satellite Terrestrial Water Storage Anomalies",
+          "provider": "Copernicus Climate Change Service",
+          "resolution": "0.5° monthly grid",
+          "temporal_coverage": "April 2002–September 2025 in the current cited release",
+          "url": "https://cds.climate.copernicus.eu/datasets/satellite-terrestrial-water-storage",
+          "license": "CC BY 4.0",
+          "limitations": "Measures total terrestrial water storage (soil moisture, groundwater, surface water, snow and ice); it is not a direct groundwater-only measurement and is coarse for local aquifers."
         }
       ],
       "url": "https://geoservice.dlr.de/eoc/swim/wms",
@@ -128,7 +137,7 @@
       "layers": "SWIM_WE",
       "version": "1.3.0",
       "attribution": "DLR EOC · Surface Water Inventory and Monitoring (SWIM) · CC BY-NC 4.0",
-      "display_note": "DLR SWIM displays satellite-observed surface water. Groundwater is not directly observed here; GRACE total-water-storage anomalies are coarse regional indicators and need component separation."
+      "display_note": "DLR SWIM displays satellite-observed surface water. Groundwater is not directly observed here; GRACE total-water-storage anomalies are coarse regional indicators and need component separation. A monthly 0.5° GRACE/GRACE-FO total-water-storage dataset is catalogued for regional context; it cannot isolate groundwater without soil-moisture and surface-water components."
     },
     {
       "id": "land-cover",
@@ -233,6 +242,15 @@
           "url": "https://global-surface-water.appspot.com/",
           "license": "See JRC dataset terms",
           "limitations": "Historical water occurrence is not a survey-grade shoreline."
+        },
+        {
+          "name": "Caspian Sea annual water-surface polygons (2016–2025)",
+          "provider": "Frontiers in Earth Science supplementary dataset",
+          "resolution": "Derived from Sentinel-2 and Landsat 8/9; source-dependent",
+          "temporal_coverage": "2016–2025",
+          "url": "https://doi.org/10.3389/feart.2026.1918346.s001",
+          "license": "CC BY 4.0",
+          "limitations": "Research-derived annual polygons; inspect the supplementary GeoPackage, study area, processing notes and validation scope before adopting as a Turkmenistan shoreline reference."
         }
       ],
       "url": "https://geoservice.dlr.de/eoc/swim/wms",
@@ -240,7 +258,7 @@
       "layers": "SWIM_WE",
       "version": "1.3.0",
       "attribution": "DLR EOC · SWIM · CC BY-NC 4.0",
-      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published."
+      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast."
     },
     {
       "id": "climate",
