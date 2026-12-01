@@ -81,3 +81,19 @@ test("module status legend explains partial and available states", () => {
   assert.match(script, /STATUS GUIDE/);
   assert.match(script, /complete national analytical product is not yet published/);
 });
+
+
+test("national message remains in Turkmen and stays directly above the footer", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const sectionStart = html.indexOf('<section class="national-message" id="national-message"');
+  const footerStart = html.indexOf('<footer class="footer"', sectionStart);
+  const sectionEnd = html.indexOf("</section>", sectionStart);
+  assert.ok(sectionStart >= 0, "national message section exists");
+  assert.ok(sectionEnd > sectionStart && footerStart > sectionEnd, "national message remains immediately before the footer");
+  const section = html.slice(sectionStart, sectionEnd);
+  assert.match(section, /data-no-translate/);
+  assert.match(section, /Türkmen halkynyň Milli Lideri Gahryman Arkadagymyzyň/);
+  assert.doesNotMatch(section, /data-i18n=/);
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  assert.match(translations, /parentElement\\.closest\\("\\[data-no-translate\\]"\\)/);
+});
