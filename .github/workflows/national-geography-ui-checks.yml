@@ -1,0 +1,37 @@
+name: National geography UI checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "country-explorer.js"
+      - "country-explorer.css"
+      - "geography/catalog.json"
+      - "index.html"
+      - "tests/national-geography.test.mjs"
+      - ".github/workflows/national-geography-ui-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "country-explorer.js"
+      - "country-explorer.css"
+      - "geography/catalog.json"
+      - "index.html"
+      - "tests/national-geography.test.mjs"
+      - ".github/workflows/national-geography-ui-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: node --check country-explorer.js
+      - name: Test national module catalogue and layer contracts
+        run: node --test tests/national-geography.test.mjs
