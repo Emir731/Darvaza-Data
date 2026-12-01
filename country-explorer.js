@@ -52,7 +52,7 @@
     if(!isHttps(record.url)||!map)return null;
     const attribution=esc(record.attribution||record.source||"Data provider");
     if(record.type==="tile")return L.tileLayer(record.url,{maxZoom:record.max_zoom||18,attribution});
-    if(record.type==="wms")return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.3.0",time:record.time||undefined,opacity:Number.isFinite(record.opacity)?record.opacity:.82,crossOrigin:true,attribution});
+    if(record.type==="wms"){const time=/^\d{4}-\d{2}-\d{2}$/.test(record.time||"")?record.time:undefined;return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.3.0",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,crossOrigin:true,attribution});}
     if(record.type==="geojson"){
       const layer=L.geoJSON(null,{filter:geometryIntersectsCountry,style:feature=>feature.properties?.style||{color:"#d9a441",weight:1.6,fillOpacity:.08},onEachFeature:(feature,item)=>{const p=feature.properties||{};const name=p.name||p.fault_name||p.id||"Mapped feature";item.bindPopup("<strong>"+esc(name)+"</strong><br>"+esc(p.waterway||p.natural||p.fault_type||p.activity||"Reference feature"));}});
       loadGeoJsonRecord(record).then(data=>{if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");layer.addData(data);const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');if(row){const note=row.querySelector(".layer-status");if(note)note.textContent=data.metadata?.fallback_source==="OpenStreetMap Overpass"?"LIVE OSM · "+data.features.length:""+data.features.length+" FEATURES";}}).catch(error=>{console.warn("Geographic asset unavailable:",record.id,error);setLayerError(record.id,"DATA LOAD ERROR");});
@@ -184,48 +184,49 @@
   }
   async function loadTerrainMesh(){
     const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
-    button.disabled=true;output.textContent="Sampling 100 elevation points…";
+    button.disabled=true;output.textContent="Building a higher-detail terrain surface from 576 elevation samples…";
     try{
-      const coords=[];
-      for(let row=0;row<10;row++)for(let col=0;col<10;col++){
-        coords.push({lat:36+(6*row/9),lon:52+(15.5*col/9)});
+      const side=24,coords=[];
+      for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35+(8*row/(side-1)),lon:52+(15.5*col/(side-1))});
+      const batches=[];
+      for(let offset=0;offset<coords.length;offset+=96){
+        const batch=coords.slice(offset,offset+96),params=new URLSearchParams({latitude:batch.map(p=>p.lat.toFixed(4)).join(","),longitude:batch.map(p=>p.lon.toFixed(4)).join(",")});
+        batches.push(fetch("https://api.open-meteo.com/v1/elevation?"+params.toString()).then(async response=>{if(!response.ok)throw new Error("Elevation API HTTP "+response.status);const data=await response.json();return Array.isArray(data.elevation)?data.elevation:[data.elevation];}));
       }
-      const params=new URLSearchParams({
-        latitude:coords.map(p=>p.lat.toFixed(4)).join(","),
-        longitude:coords.map(p=>p.lon.toFixed(4)).join(",")
-      });
-      const response=await fetch("https://api.open-meteo.com/v1/elevation?"+params.toString());
-      if(!response.ok)throw new Error("Elevation API HTTP "+response.status);
-      const data=await response.json(),values=Array.isArray(data.elevation)?data.elevation:[data.elevation];
-      if(values.length!==100||values.some(v=>!Number.isFinite(v)))throw new Error("Expected 100 valid elevation samples");
-      const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=960;canvas.height=520;canvas.setAttribute("aria-label","Rotatable sampled three-dimensional terrain of Turkmenistan");
-      output.innerHTML="";output.appendChild(canvas);
+      const values=(await Promise.all(batches)).flat();
+      if(values.length!==side*side||values.some(v=>!Number.isFinite(v)))throw new Error("Expected 576 valid elevation samples");
+      const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
+      output.innerHTML='<div class="terrain-viewer-toolbar"><span>576-POINT ELEVATION MESH · COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
       const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
-      const vertexSource="attribute vec3 aPosition; attribute vec3 aColor; uniform float uYaw; uniform float uPitch; varying vec3 vColor; void main(){float cy=cos(uYaw);float sy=sin(uYaw);float cp=cos(uPitch);float sp=sin(uPitch);float x=aPosition.x*cy-aPosition.z*sy;float z=aPosition.x*sy+aPosition.z*cy;float y=aPosition.y*cp-z*sp;float rz=aPosition.y*sp+z*cp;gl_Position=vec4(x*0.86,y*0.78,rz*0.22,1.0);vColor=aColor;}";
-      const fragmentSource="precision mediump float; varying vec3 vColor; void main(){gl_FragColor=vec4(vColor,1.0);}";
-      const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||"Shader compile failed");return s;};
-      const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);
-      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"WebGL program link failed");
-      const min=Math.min(...values),max=Math.max(...values),span=max-min||1,vertices=[],colors=[];
-      const vertex=(row,col)=>{const index=row*10+col,h=(values[index]-min)/span;return [col/9*2-1,h*0.72-0.18,(row/9*2-1)];};
-      const color=(row,col)=>{const h=(values[row*10+col]-min)/span;return [0.55+0.20*h,0.43+0.32*h,0.28+0.12*h];};
-      const push=(r,c)=>{vertices.push(...vertex(r,c));colors.push(...color(r,c));};
-      for(let r=0;r<9;r++)for(let col=0;col<9;col++){push(r,col);push(r+1,col);push(r,col+1);push(r,col+1);push(r+1,col);push(r+1,col+1);}
-      const buffer=(values)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);return b;};
-      const positionBuffer=buffer(vertices),colorBuffer=buffer(colors);
-      const positionLocation=gl.getAttribLocation(program,"aPosition"),colorLocation=gl.getAttribLocation(program,"aColor");
-      gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,positionBuffer);gl.enableVertexAttribArray(positionLocation);gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,0,0);
-      gl.bindBuffer(gl.ARRAY_BUFFER,colorBuffer);gl.enableVertexAttribArray(colorLocation);gl.vertexAttribPointer(colorLocation,3,gl.FLOAT,false,0,0);
-      gl.enable(gl.DEPTH_TEST);gl.clearColor(0.10,0.13,0.11,1);
-      const yawLocation=gl.getUniformLocation(program,"uYaw"),pitchLocation=gl.getUniformLocation(program,"uPitch");
-      let yaw=-0.55,pitch=0.55,dragging=false,lastX=0,lastY=0;
-      const draw=()=>{gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLocation,yaw);gl.uniform1f(pitchLocation,pitch);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);};
-      canvas.addEventListener("pointerdown",event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
-      canvas.addEventListener("pointermove",event=>{if(!dragging)return;yaw+=(event.clientX-lastX)*0.008;pitch=Math.max(-1.1,Math.min(1.1,pitch+(event.clientY-lastY)*0.008));lastX=event.clientX;lastY=event.clientY;draw();});
+      const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
+      const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
+      const shader=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)||"Terrain shader compilation failed");return sh;};
+      const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"Terrain shader link failed");
+      const min=Math.min(...values),max=Math.max(...values),span=max-min||1,positions=[],colors=[],normals=[],indices=[];
+      const point=(r,c)=>[c/(side-1)*2-1,((values[r*side+c]-min)/span)*1.12-0.18,r/(side-1)*2-1];
+      const colorAt=h=>h<.24?[.30+.20*h,.34+.20*h,.22+.08*h]:h<.62?[.36+.22*((h-.24)/.38),.39+.17*((h-.24)/.38),.25+.08*((h-.24)/.38)]:[.58+.22*((h-.62)/.38),.56+.20*((h-.62)/.38),.47+.24*((h-.62)/.38)];
+      for(let r=0;r<side;r++)for(let c=0;c<side;c++){
+        const p=point(r,c),left=point(r,Math.max(0,c-1)),right=point(r,Math.min(side-1,c+1)),up=point(Math.max(0,r-1),c),down=point(Math.min(side-1,r+1),c);
+        const dx=[right[0]-left[0],right[1]-left[1],right[2]-left[2]],dz=[down[0]-up[0],down[1]-up[1],down[2]-up[2]];
+        let nx=dx[1]*dz[2]-dx[2]*dz[1],ny=dx[2]*dz[0]-dx[0]*dz[2],nz=dx[0]*dz[1]-dx[1]*dz[0],nl=Math.hypot(nx,ny,nz)||1;if(ny<0){nx=-nx;ny=-ny;nz=-nz;}
+        positions.push(...p);colors.push(...colorAt((values[r*side+c]-min)/span));normals.push(nx/nl,ny/nl,nz/nl);
+        if(r<side-1&&c<side-1){const a=r*side+c,b=a+side;indices.push(a,b,a+1,a+1,b,b+1);}
+      }
+      gl.useProgram(program);
+      const bind=(name,values)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);};
+      bind("aPosition",positions);bind("aColor",colors);bind("aNormal",normals);
+      const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+      gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(.055,.085,.068,1);
+      const yawLoc=gl.getUniformLocation(program,"uYaw"),pitchLoc=gl.getUniformLocation(program,"uPitch"),zoomLoc=gl.getUniformLocation(program,"uZoom");
+      let yaw=-.62,pitch=.72,zoom=1,dragging=false,lastX=0,lastY=0;
+      const draw=()=>{const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLoc,yaw);gl.uniform1f(pitchLoc,pitch);gl.uniform1f(zoomLoc,zoom);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);};
+      canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+      canvas.addEventListener("pointermove",e=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.006;pitch=Math.max(.12,Math.min(1.35,pitch+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;draw();});
       canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
-      draw();
-      const stats=document.createElement("small");stats.textContent="100 sampled points · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · drag to rotate · Open-Meteo elevation service";
-      output.appendChild(stats);
+      canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
+      $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
+      if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="576 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
@@ -260,5 +261,7 @@
     if($("country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
     renderModules(payload.modules);
   }
-  initMap();loadCatalog();
+  renderModules([]);
+  try { initMap(); } catch(error) { console.warn("Country basemap initialisation failed:",error); if($("country-map-status"))$("country-map-status").textContent="MAP SERVICE UNAVAILABLE · MODULES STILL AVAILABLE"; }
+  loadCatalog();
 })();

@@ -40,8 +40,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261201-8/);
-  assert.match(html, /country-explorer\.js\?v=20261201-8/);
+  assert.match(html, /country-explorer\.css\?v=20261202-1/);
+  assert.match(html, /country-explorer\.js\?v=20261202-1/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -97,4 +97,33 @@ test("national message remains in Turkmen and stays directly above the footer", 
   assert.doesNotMatch(section, /data-i18n=/);
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
   assert.ok(translations.includes("node.parentElement.closest(\"[data-no-translate]\")"));
+});
+
+test("Turkmenistan geographic workspace heading is explicitly rendered in Turkmen", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
+  assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
+  assert.match(html, /country-explorer\.js\?v=20261202-1/);
+});
+
+test("all twelve module cards render even if basemap initialisation fails", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /renderModules\(\[\]\);\s*try \{ initMap\(\); \}/);
+  assert.match(script, /loadCatalog\(\);\s*\}\)\(\);/);
+  assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
+});
+
+test("terrain viewer uses a shaded 24 by 24 elevation mesh with orbit and zoom controls", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /const side=24/);
+  assert.match(script, /Expected 576 valid elevation samples/);
+  assert.match(script, /aNormal/);
+  assert.match(script, /terrain-reset-view/);
+  assert.match(script, /canvas\.addEventListener\("wheel"/);
+});
+
+test("WMS layers do not send the invalid literal default as a TIME parameter", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.ok(script.includes("const time=/^\\d{4}-\\d{2}-\\d{2}$/"));
+  assert.match(script, /time,opacity:/);
 });

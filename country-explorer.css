@@ -38,3 +38,11 @@
 
 .country-module-status-note{grid-column:1/-1;display:grid;gap:5px;padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--muted);font-size:10px;line-height:1.5}
 .country-module-status-note strong{color:var(--text);font:9px var(--mono);letter-spacing:.08em}
+
+/* Terrain viewer v2: responsive high-detail shaded relief mesh. */
+.terrain-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
+.terrain-viewer-toolbar button{border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--text);padding:7px 10px;font:9px var(--mono);cursor:pointer}
+.terrain-webgl-canvas{display:block;width:100%;height:390px;min-height:280px;border:1px solid var(--line);border-radius:7px;background:#0e1712;touch-action:pan-y;cursor:grab}
+.terrain-webgl-canvas:active{cursor:grabbing}
+.terrain-model-caption{display:block;margin-top:8px;color:var(--dim);font-size:9px;line-height:1.6}
+@media(max-width:640px){.terrain-webgl-canvas{height:310px;min-height:250px}.terrain-viewer-toolbar{align-items:flex-start;flex-direction:column}}

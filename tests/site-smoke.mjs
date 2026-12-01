@@ -16,6 +16,18 @@ try {
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { timeout: 10000 });
+    await page.waitForFunction(() =>
+      document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
+      document.querySelectorAll("#country-layer-list [data-layer-id]").length === 12 &&
+      document.querySelector("#national-data-tools")
+    , null, { timeout: 20000 }).catch(() => {
+      failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
+    });
+    const geographyHeading = await page.locator("#country-explorer .section-title-row").textContent();
+    if (!geographyHeading?.includes("MILLI GEOGRAFIK IŞ MEÝDANY / 02") ||
+        !geographyHeading?.includes("Türkmenistanyň geografik gözlegçisi")) {
+      failures.push(`${viewport.name}: Turkmen national geography heading is missing or incorrect`);
+    }
     await page.waitForFunction(() => window.L && document.querySelector("#crater-satellite.leaflet-container"), null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: Leaflet map did not initialize`);
     });
