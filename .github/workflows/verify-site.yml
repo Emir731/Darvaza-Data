@@ -15,6 +15,7 @@ on:
       - main
       - fix/geography-explorer-render-and-terrain
       - feature/judge-friendly-geography-workspace
+      - feature/terrain-country-mask-judge-polish
   workflow_dispatch:
 
 permissions:
