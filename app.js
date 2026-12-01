@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const AOI={lat:40.252,lon:58.439},DATA_URL=new URL("./manifest.json?v=20261118-1",location.href).toString(),PAGE_SIZE=15;
+const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261201-1",PAGE_SIZE=15;
 let all=[],page=1,filters={search:"",source:"all",cloud:"all"};
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
