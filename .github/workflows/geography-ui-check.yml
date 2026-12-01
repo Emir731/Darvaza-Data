@@ -2,7 +2,7 @@ name: Turkmenistan geography UI checks
 
 on:
   push:
-    branches: [feature/turkmenistan-geography-platform]
+    branches: ['feature/**']
   pull_request:
     branches: [main]
     paths:
