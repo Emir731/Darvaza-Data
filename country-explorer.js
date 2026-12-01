@@ -59,7 +59,7 @@
     const url = safeHttps(record.url);
     if (!url || !map) return null;
     if (record.type === "tile") return L.tileLayer(url, {maxZoom:record.max_zoom || 18, attribution:esc(record.attribution || record.source || "Data provider")});
-    if (record.type === "wms") return L.tileLayer.wms(url, {layers:record.layers, format:"image/png", transparent:true, version:record.version || "1.3.0", attribution:esc(record.attribution || record.source || "Data provider")});
+    if (record.type === "wms") return L.tileLayer.wms(url, {layers:record.layers, format:"image/png", transparent:true, version:record.version || "1.3.0", opacity:.78, crossOrigin:true, attribution:esc(record.attribution || record.source || "Data provider")});
     if (record.type === "geojson") {
       const layer = L.geoJSON(null, {style:feature => feature.properties?.style || {color:"#d9a441",weight:1.5,fillOpacity:.08}});
       fetch(url, {cache:"force-cache"}).then(response => {
@@ -83,7 +83,7 @@
     });
     layerRecords = merged;
     list.innerHTML = merged.map(item => {
-      const hasLayer = item.status === "available" && !!safeHttps(item.url) && ["tile","wms","geojson"].includes(item.type);
+      const hasLayer = ["available","partial"].includes(item.status) && !!safeHttps(item.url) && ["tile","wms","geojson"].includes(item.type);
       return '<label class="country-layer-row" data-layer-id="' + esc(item.id) + '" data-status="' + esc(item.status) + '">' +
         '<span class="layer-check-wrap"><input type="checkbox" data-layer-toggle="' + esc(item.id) + '"' + (hasLayer ? "" : " disabled") + '><span class="layer-checkmark"></span></span>' +
         '<span class="layer-copy"><strong>' + esc(item.name) + '</strong><small>' + esc(item.source || "Source being evaluated") + '</small></span>' +
