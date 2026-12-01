@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const catalogue = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+const expected = [
+  "topography", "desertification", "rivers", "water", "land-cover", "geology",
+  "elevation-3d", "caspian-coast", "climate", "change-detection", "temperature", "darvaza"
+];
+
+test("national geography catalogue contains exactly the twelve required modules", () => {
+  const ids = catalogue.modules.map(module => module.id);
+  assert.equal(ids.length, 12);
+  assert.deepEqual([...ids].sort(), [...expected].sort());
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test("every module has a source description and a scientifically bounded summary", () => {
+  for (const module of catalogue.modules) {
+    assert.ok(module.name, module.id + " has a name");
+    assert.ok(module.summary, module.id + " has a summary");
+    assert.ok(Array.isArray(module.datasets) && module.datasets.length, module.id + " has source metadata");
+    for (const dataset of module.datasets) {
+      for (const key of ["name", "provider", "resolution", "url", "license", "limitations"]) {
+        assert.ok(dataset[key], module.id + " dataset missing " + key);
+      }
+      assert.equal(new URL(dataset.url).protocol, "https:");
+    }
+  }
+});
+
+test("all configured live layers use supported HTTPS service types", () => {
+  for (const module of catalogue.modules.filter(item => item.type)) {
+    assert.ok(["tile", "wms", "geojson"].includes(module.type), module.id + " unsupported layer type");
+    assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
+    if (module.type === "wms") assert.ok(module.layers, module.id + " missing WMS layer name");
+    if (module.type === "geojson") assert.ok(module.url.endsWith(".geojson"), module.id + " missing GeoJSON endpoint");
+  }
+});
+
+test("website loads the explorer stylesheet and versioned script", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /country-explorer\.css\?v=20261201-3/);
+  assert.match(html, /country-explorer\.js\?v=20261201-3/);
+});
