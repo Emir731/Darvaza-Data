@@ -40,8 +40,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261201-6/);
-  assert.match(html, /country-explorer\.js\?v=20261201-6/);
+  assert.match(html, /country-explorer\.css\?v=20261201-7/);
+  assert.match(html, /country-explorer\.js\?v=20261201-7/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -65,4 +65,13 @@ test("climate tool offers multiple Turkmenistan reference locations", () => {
     assert.ok(script.includes(city), city + " climate location is missing");
   }
   assert.match(script, /C3S Satellite Terrestrial Water Storage Anomalies|climate-location/);
+});
+
+test("change-detection module provides two-date visual NDVI comparison", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /async function loadClimateSeries/);
+  assert.match(script, /function loadNdviComparison/);
+  assert.match(script, /MODIS_Terra_NDVI_8Day/);
+  assert.match(script, /ndvi-before-map/);
+  assert.match(script, /ndvi-after-map/);
 });
