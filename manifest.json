@@ -63,9 +63,9 @@
       "auth_method": "Public Planetary Computer STAC with signed asset URLs",
       "repository_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
       "status": "healthy",
-      "last_checked": "2026-12-01T16:43:27.230875Z",
+      "last_checked": "2026-12-01T16:43:57.155601+00:00",
       "last_successful_acquisition": "2026-11-20T14:03:44.716849Z",
-      "scene_count": 28,
+      "scene_count": 12,
       "native_resolution_m": 10,
       "notes": "Upstream RTC product; local workflow clips and analyses VV/VH backscatter."
     },
@@ -422,42 +422,6 @@
       }
     },
     {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc",
-      "acquired_at": "2026-11-20T14:03:44.716849Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
       "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG",
       "source_id": "sentinel-1-grd",
       "scene_id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG",
@@ -545,56 +509,56 @@
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_ndvi_preview.png",
           "media_type": "image/png",
-          "title": "NDVI preview \u00b7 2026-11-19"
+          "title": "NDVI preview · 2026-11-19"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-ndvi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_ndvi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDVI"
+          "title": "Cloud Optimized GeoTIFF · NDVI"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-ndmi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_ndmi_preview.png",
           "media_type": "image/png",
-          "title": "NDMI preview \u00b7 2026-11-19"
+          "title": "NDMI preview · 2026-11-19"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-ndmi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_ndmi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDMI"
+          "title": "Cloud Optimized GeoTIFF · NDMI"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-mndwi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_mndwi_preview.png",
           "media_type": "image/png",
-          "title": "MNDWI preview \u00b7 2026-11-19"
+          "title": "MNDWI preview · 2026-11-19"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-mndwi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_mndwi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 MNDWI"
+          "title": "Cloud Optimized GeoTIFF · MNDWI"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-lst-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_lst_preview.png",
           "media_type": "image/png",
-          "title": "Land surface temperature preview \u00b7 2026-11-19"
+          "title": "Land surface temperature preview · 2026-11-19"
         },
         {
           "id": "LC09_L2SP_160032_20261119_02_T1-lst-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20261119_02_T1_lst_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 Land surface temperature"
+          "title": "Cloud Optimized GeoTIFF · Land surface temperature"
         }
       ],
       "provenance": {
@@ -623,7 +587,7 @@
         "p90": 21.45,
         "max": 28.79,
         "valid_pixel_count": 50360,
-        "units": "\u00b0C",
+        "units": "°C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
       }
@@ -758,90 +722,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc",
-      "acquired_at": "2026-11-14T02:10:57.377105Z",
-      "processed_at": "2026-11-18T17:50:08.976394Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:08.976414Z"
       }
     },
     {
@@ -1468,56 +1348,56 @@
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_ndvi_preview.png",
           "media_type": "image/png",
-          "title": "NDVI preview \u00b7 2026-10-26"
+          "title": "NDVI preview · 2026-10-26"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-ndvi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_ndvi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDVI"
+          "title": "Cloud Optimized GeoTIFF · NDVI"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-ndmi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_ndmi_preview.png",
           "media_type": "image/png",
-          "title": "NDMI preview \u00b7 2026-10-26"
+          "title": "NDMI preview · 2026-10-26"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-ndmi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_ndmi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDMI"
+          "title": "Cloud Optimized GeoTIFF · NDMI"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-mndwi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_mndwi_preview.png",
           "media_type": "image/png",
-          "title": "MNDWI preview \u00b7 2026-10-26"
+          "title": "MNDWI preview · 2026-10-26"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-mndwi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_mndwi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 MNDWI"
+          "title": "Cloud Optimized GeoTIFF · MNDWI"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-lst-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_lst_preview.png",
           "media_type": "image/png",
-          "title": "Land surface temperature preview \u00b7 2026-10-26"
+          "title": "Land surface temperature preview · 2026-10-26"
         },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-lst-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_lst_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 Land surface temperature"
+          "title": "Cloud Optimized GeoTIFF · Land surface temperature"
         }
       ],
       "provenance": {
@@ -1546,7 +1426,7 @@
         "p90": 24.53,
         "max": 30.71,
         "valid_pixel_count": 50307,
-        "units": "\u00b0C",
+        "units": "°C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
       }
@@ -1629,90 +1509,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc",
-      "acquired_at": "2026-10-21T02:10:58.054364Z",
-      "processed_at": "2026-11-18T17:50:09.089076Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.089085Z"
       }
     },
     {
@@ -1961,97 +1757,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc",
-      "acquired_at": "2026-10-15T14:03:45.410229Z",
-      "processed_at": "2026-11-18T17:50:09.092696Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.092704Z"
       }
     },
     {
@@ -2823,97 +2528,6 @@
       }
     },
     {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc",
-      "acquired_at": "2026-09-27T02:10:58.131537Z",
-      "processed_at": "2026-11-18T17:50:09.305405Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.305426Z"
-      }
-    },
-    {
       "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_B672_COG",
       "source_id": "sentinel-1-grd",
       "scene_id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_B672_COG",
@@ -3052,56 +2666,56 @@
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_ndvi_preview.png",
           "media_type": "image/png",
-          "title": "NDVI preview \u00b7 2026-09-24"
+          "title": "NDVI preview · 2026-09-24"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-ndvi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_ndvi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDVI"
+          "title": "Cloud Optimized GeoTIFF · NDVI"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-ndmi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_ndmi_preview.png",
           "media_type": "image/png",
-          "title": "NDMI preview \u00b7 2026-09-24"
+          "title": "NDMI preview · 2026-09-24"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-ndmi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_ndmi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDMI"
+          "title": "Cloud Optimized GeoTIFF · NDMI"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-mndwi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_mndwi_preview.png",
           "media_type": "image/png",
-          "title": "MNDWI preview \u00b7 2026-09-24"
+          "title": "MNDWI preview · 2026-09-24"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-mndwi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_mndwi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 MNDWI"
+          "title": "Cloud Optimized GeoTIFF · MNDWI"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-lst-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_lst_preview.png",
           "media_type": "image/png",
-          "title": "Land surface temperature preview \u00b7 2026-09-24"
+          "title": "Land surface temperature preview · 2026-09-24"
         },
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-lst-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_160032_20260924_02_T1_lst_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 Land surface temperature"
+          "title": "Cloud Optimized GeoTIFF · Land surface temperature"
         }
       ],
       "provenance": {
@@ -3130,7 +2744,7 @@
         "p90": 44.11,
         "max": 45.58,
         "valid_pixel_count": 50351,
-        "units": "\u00b0C",
+        "units": "°C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
       }
@@ -3221,90 +2835,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc",
-      "acquired_at": "2026-09-21T14:03:45.379887Z",
-      "processed_at": "2026-11-18T17:50:09.309111Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.309120Z"
       }
     },
     {
@@ -4348,97 +3878,6 @@
       }
     },
     {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc",
-      "acquired_at": "2026-08-28T14:03:44.794602Z",
-      "processed_at": "2026-11-18T17:50:09.312777Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.312785Z"
-      }
-    },
-    {
       "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_ADAB_COG",
       "source_id": "sentinel-1-grd",
       "scene_id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_ADAB_COG",
@@ -4744,90 +4183,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc",
-      "acquired_at": "2026-08-22T02:10:56.961728Z",
-      "processed_at": "2026-11-18T17:50:09.555334Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.555357Z"
       }
     },
     {
@@ -5861,56 +5216,56 @@
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_ndvi_preview.png",
           "media_type": "image/png",
-          "title": "NDVI preview \u00b7 2026-07-30"
+          "title": "NDVI preview · 2026-07-30"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-ndvi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_ndvi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDVI"
+          "title": "Cloud Optimized GeoTIFF · NDVI"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-ndmi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_ndmi_preview.png",
           "media_type": "image/png",
-          "title": "NDMI preview \u00b7 2026-07-30"
+          "title": "NDMI preview · 2026-07-30"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-ndmi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_ndmi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDMI"
+          "title": "Cloud Optimized GeoTIFF · NDMI"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-mndwi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_mndwi_preview.png",
           "media_type": "image/png",
-          "title": "MNDWI preview \u00b7 2026-07-30"
+          "title": "MNDWI preview · 2026-07-30"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-mndwi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_mndwi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 MNDWI"
+          "title": "Cloud Optimized GeoTIFF · MNDWI"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-lst-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_lst_preview.png",
           "media_type": "image/png",
-          "title": "Land surface temperature preview \u00b7 2026-07-30"
+          "title": "Land surface temperature preview · 2026-07-30"
         },
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-lst-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260730_02_T1_lst_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 Land surface temperature"
+          "title": "Cloud Optimized GeoTIFF · Land surface temperature"
         }
       ],
       "provenance": {
@@ -5939,7 +5294,7 @@
         "p90": 63.06,
         "max": 65.05,
         "valid_pixel_count": 50351,
-        "units": "\u00b0C",
+        "units": "°C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
       }
@@ -6022,97 +5377,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc",
-      "acquired_at": "2026-07-29T02:10:55.861957Z",
-      "processed_at": "2026-11-18T17:50:09.983528Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:09.983553Z"
       }
     },
     {
@@ -6245,90 +5509,6 @@
           }
         ],
         "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc",
-      "acquired_at": "2026-07-23T14:03:43.149375Z",
-      "processed_at": "2026-11-18T17:50:10.210187Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:10.210208Z"
       }
     },
     {
@@ -7364,90 +6544,6 @@
       }
     },
     {
-      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc",
-      "acquired_at": "2026-06-29T14:03:41.533198Z",
-      "processed_at": "2026-11-18T17:50:10.453150Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:10.453171Z"
-      }
-    },
-    {
       "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_6A12_COG",
       "source_id": "sentinel-1-grd",
       "scene_id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_6A12_COG",
@@ -7580,90 +6676,6 @@
       }
     },
     {
-      "id": "sentinel-1-rtc:S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc",
-      "acquired_at": "2026-06-28T02:11:34.085868Z",
-      "processed_at": "2026-11-18T17:50:10.593927Z",
-      "processing_version": "darvaza-s1-rtc/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": 96.61,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "UPSTREAM_RTC",
-          "severity": "info",
-          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
-        },
-        {
-          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
-          "severity": "warning",
-          "message": "Not independently validated; not a crater boundary or temperature measurement."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vv_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vv_db cog"
-        },
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vv_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vv_db preview"
-        },
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_db cog"
-        },
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_db preview"
-        },
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_vv_ratio_db-cog",
-          "role": "cog",
-          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_vv_ratio_db.tif",
-          "media_type": "image/tiff; application=geotiff",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
-        },
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_vv_ratio_db-preview",
-          "role": "preview",
-          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_vv_ratio_db.png",
-          "media_type": "image/png",
-          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "b7c80587aeaef072806234b1900aa8b65b29ae05",
-        "run_id": "46694519948",
-        "processing_version": "darvaza-s1-rtc/0.1",
-        "input_scene_ids": [
-          "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": "2026-11-18T17:50:10.593975Z"
-      }
-    },
-    {
       "id": "sentinel-1-grd:S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_D043_COG",
       "source_id": "sentinel-1-grd",
       "scene_id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_D043_COG",
@@ -7751,56 +6763,56 @@
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_ndvi_preview.png",
           "media_type": "image/png",
-          "title": "NDVI preview \u00b7 2026-06-27"
+          "title": "NDVI preview · 2026-06-27"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-ndvi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_ndvi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDVI"
+          "title": "Cloud Optimized GeoTIFF · NDVI"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-ndmi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_ndmi_preview.png",
           "media_type": "image/png",
-          "title": "NDMI preview \u00b7 2026-06-27"
+          "title": "NDMI preview · 2026-06-27"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-ndmi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_ndmi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDMI"
+          "title": "Cloud Optimized GeoTIFF · NDMI"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-mndwi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_mndwi_preview.png",
           "media_type": "image/png",
-          "title": "MNDWI preview \u00b7 2026-06-27"
+          "title": "MNDWI preview · 2026-06-27"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-mndwi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_mndwi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 MNDWI"
+          "title": "Cloud Optimized GeoTIFF · MNDWI"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-lst-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_lst_preview.png",
           "media_type": "image/png",
-          "title": "Land surface temperature preview \u00b7 2026-06-27"
+          "title": "Land surface temperature preview · 2026-06-27"
         },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-lst-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC08_L2SP_161032_20260627_02_T1_lst_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 Land surface temperature"
+          "title": "Cloud Optimized GeoTIFF · Land surface temperature"
         }
       ],
       "provenance": {
@@ -7829,7 +6841,7 @@
         "p90": 59.97,
         "max": 62.43,
         "valid_pixel_count": 49451,
-        "units": "\u00b0C",
+        "units": "°C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
       }
@@ -8777,56 +7789,56 @@
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_ndvi_preview.png",
           "media_type": "image/png",
-          "title": "NDVI preview \u00b7 2026-05-27"
+          "title": "NDVI preview · 2026-05-27"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-ndvi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_ndvi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDVI"
+          "title": "Cloud Optimized GeoTIFF · NDVI"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-ndmi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_ndmi_preview.png",
           "media_type": "image/png",
-          "title": "NDMI preview \u00b7 2026-05-27"
+          "title": "NDMI preview · 2026-05-27"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-ndmi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_ndmi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 NDMI"
+          "title": "Cloud Optimized GeoTIFF · NDMI"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-mndwi-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_mndwi_preview.png",
           "media_type": "image/png",
-          "title": "MNDWI preview \u00b7 2026-05-27"
+          "title": "MNDWI preview · 2026-05-27"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-mndwi-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_mndwi_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 MNDWI"
+          "title": "Cloud Optimized GeoTIFF · MNDWI"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-lst-preview",
           "role": "preview",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_lst_preview.png",
           "media_type": "image/png",
-          "title": "Land surface temperature preview \u00b7 2026-05-27"
+          "title": "Land surface temperature preview · 2026-05-27"
         },
         {
           "id": "LC09_L2SP_160032_20260527_02_T1-lst-cog",
           "role": "cog",
           "href": "assets/landsat-processing/LC09_L2SP_160032_20260527_02_T1_lst_cog.tif",
           "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
-          "title": "Cloud Optimized GeoTIFF \u00b7 Land surface temperature"
+          "title": "Cloud Optimized GeoTIFF · Land surface temperature"
         }
       ],
       "provenance": {
@@ -8855,9 +7867,1077 @@
         "p90": 44.79,
         "max": 47.18,
         "valid_pixel_count": 50351,
-        "units": "\u00b0C",
+        "units": "°C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc",
+      "acquired_at": "2026-11-20T14:03:44.716849Z",
+      "processed_at": "2026-12-01T16:47:54.747834Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:54.747853Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc",
+      "acquired_at": "2026-11-14T02:10:57.377105Z",
+      "processed_at": "2026-12-01T16:47:54.751614Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:54.751622Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc",
+      "acquired_at": "2026-10-21T02:10:58.054364Z",
+      "processed_at": "2026-12-01T16:47:54.755185Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:54.755192Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc",
+      "acquired_at": "2026-10-15T14:03:45.410229Z",
+      "processed_at": "2026-12-01T16:47:54.966568Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:54.966591Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc",
+      "acquired_at": "2026-09-27T02:10:58.131537Z",
+      "processed_at": "2026-12-01T16:47:54.970428Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:54.970437Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc",
+      "acquired_at": "2026-09-21T14:03:45.379887Z",
+      "processed_at": "2026-12-01T16:47:54.974111Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:54.974118Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc",
+      "acquired_at": "2026-08-28T14:03:44.794602Z",
+      "processed_at": "2026-12-01T16:47:55.207154Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:55.207175Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc",
+      "acquired_at": "2026-08-22T02:10:56.961728Z",
+      "processed_at": "2026-12-01T16:47:55.210911Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:55.210919Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc",
+      "acquired_at": "2026-07-29T02:10:55.861957Z",
+      "processed_at": "2026-12-01T16:47:55.214561Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:55.214567Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc",
+      "acquired_at": "2026-07-23T14:03:43.149375Z",
+      "processed_at": "2026-12-01T16:47:55.429085Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:55.429105Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc",
+      "acquired_at": "2026-06-29T14:03:41.533198Z",
+      "processed_at": "2026-12-01T16:47:55.432802Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:55.432812Z"
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc",
+      "acquired_at": "2026-06-28T02:11:34.085868Z",
+      "processed_at": "2026-12-01T16:47:55.436559Z",
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": 96.61,
+      "crs": "EPSG:32640",
+      "resolution_m": 10.0,
+      "quality_flags": [
+        {
+          "code": "UPSTREAM_RTC",
+          "severity": "info",
+          "message": "Input is an upstream radiometric terrain-corrected RTC product; local processing clips and derives backscatter summaries."
+        },
+        {
+          "code": "EXPLORATORY_NOT_INDEPENDENTLY_VALIDATED",
+          "severity": "warning",
+          "message": "Not independently validated; not a crater boundary or temperature measurement."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vv_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vv_db cog"
+        },
+        {
+          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vv_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vv_db preview"
+        },
+        {
+          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_db cog"
+        },
+        {
+          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_db preview"
+        },
+        {
+          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_vv_ratio_db-cog",
+          "role": "cog",
+          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_vv_ratio_db.tif",
+          "media_type": "image/tiff; application=geotiff",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db cog"
+        },
+        {
+          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vh_vv_ratio_db-preview",
+          "role": "preview",
+          "href": "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vh_vv_ratio_db.png",
+          "media_type": "image/png",
+          "title": "Sentinel-1 RTC vh_vv_ratio_db preview"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": null,
+        "run_id": null,
+        "processing_version": "darvaza-s1-rtc/0.1",
+        "input_scene_ids": [
+          "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc"
+        ],
+        "software": [
+          {
+            "name": "rasterio"
+          },
+          {
+            "name": "numpy"
+          },
+          {
+            "name": "planetary-computer"
+          }
+        ],
+        "published_at": "2026-12-01T16:47:55.436567Z"
       }
     }
   ],
@@ -8873,7 +8953,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -8959,7 +9039,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9045,7 +9125,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9131,7 +9211,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9139,7 +9219,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 95.12,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -9217,7 +9297,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9303,7 +9383,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9389,7 +9469,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9475,7 +9555,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9483,7 +9563,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 95.12,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -9561,7 +9641,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9647,7 +9727,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9733,7 +9813,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9819,7 +9899,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9827,7 +9907,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 96.85,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -9905,7 +9985,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -9991,7 +10071,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10077,7 +10157,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10163,7 +10243,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10171,7 +10251,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 96.77,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -10251,7 +10331,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10337,7 +10417,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10423,7 +10503,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10509,7 +10589,7 @@
       "temporal_gap_days": 31,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10517,7 +10597,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 95.12,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -10595,7 +10675,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10681,7 +10761,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10767,7 +10847,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10853,7 +10933,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -10861,7 +10941,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 95.12,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -10939,7 +11019,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11025,7 +11105,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11111,7 +11191,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11197,7 +11277,7 @@
       "temporal_gap_days": 56,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11205,7 +11285,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 96.85,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -11283,7 +11363,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11369,7 +11449,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11455,7 +11535,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11541,7 +11621,7 @@
       "temporal_gap_days": 32,
       "crs": "EPSG:32640",
       "resolution_m": 30.0,
-      "preview_focus": "Darvaza crater \u00b7 3 km \u00d7 3 km when within common footprint",
+      "preview_focus": "Darvaza crater · 3 km × 3 km when within common footprint",
       "preview_crater_center_wgs84": [
         58.43933,
         40.25258
@@ -11549,7 +11629,7 @@
       "preview_crater_crop_applied": true,
       "common_valid_pixel_pct": 96.77,
       "spatial_change_summary": {
-        "units": "\u00b0C",
+        "units": "°C",
         "spatial_extent": "3 km x 3 km window centred on Darvaza crater",
         "sectors": {
           "north": {
@@ -12073,6 +12153,18 @@
           "scene_id": "LC09_L2SP_160032_20260831_02_T1"
         }
       ]
+    },
+    {
+      "id": "sentinel1-rtc-2026-12-01T16:43:57.155601+00:00",
+      "source_id": "sentinel-1-rtc",
+      "started_at": "2026-12-01T16:43:57.155601+00:00",
+      "finished_at": "2026-12-01T16:47:55.436605Z",
+      "status": "success",
+      "stage_reached": "rtc_raster_validation",
+      "scenes_discovered": 12,
+      "scenes_published": 12,
+      "processing_version": "darvaza-s1-rtc/0.1",
+      "errors": []
     }
   ],
   "time_series": {
