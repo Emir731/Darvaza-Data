@@ -119,6 +119,7 @@
       if(layer&&layer.setParams)layer.setParams({time:input.value});
     }));
     cards.querySelectorAll("[data-module-action]").forEach(button=>button.addEventListener("click",()=>runModuleAction(button.dataset.moduleAction,button)));
+    document.querySelectorAll("[data-demo-action]").forEach(button=>button.addEventListener("click",()=>cards.querySelector('[data-module-action="'+CSS.escape(button.dataset.demoAction)+'"]')?.click()));
     renderInteractiveTools();
   }
   function runModuleAction(id,button){
@@ -151,7 +152,7 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Interactive low-resolution elevation mesh. Drag to rotate; this is not a substitute for the 30 m Copernicus DEM.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
@@ -198,19 +199,37 @@
   }
   async function loadTerrainMesh(){
     const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
-    button.disabled=true;output.textContent="Building a higher-detail terrain surface from 576 elevation samples…";
+    button.disabled=true;output.textContent="Loading the country outline and sampling a 36 × 36 elevation grid…";
     try{
-      const side=24,coords=[];
-      for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35+(8*row/(side-1)),lon:52+(15.5*col/(side-1))});
+      const boundaryUrl="./geography/turkmenistan-boundary.geojson";
+      const boundaryResponse=await fetch(boundaryUrl,{cache:"force-cache"});
+      if(!boundaryResponse.ok)throw new Error("Natural Earth country outline HTTP "+boundaryResponse.status);
+      const boundaryFeature=await boundaryResponse.json();
+      const geometry=boundaryFeature.type==="Feature"?boundaryFeature.geometry:boundaryFeature;
+      if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Country outline geometry is unavailable");
+      const pointInRing=(point,ring)=>{
+        let inside=false;
+        for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+          const a=ring[i],b=ring[j];
+          if(((a[1]>point[1])!==(b[1]>point[1]))&&(point[0]<(b[0]-a[0])*(point[1]-a[1])/((b[1]-a[1])||1e-12)+a[0]))inside=!inside;
+        }
+        return inside;
+      };
+      const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+      const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
+      const side=36,coords=[];
+      for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
       const batches=[];
       for(let offset=0;offset<coords.length;offset+=96){
         const batch=coords.slice(offset,offset+96),params=new URLSearchParams({latitude:batch.map(p=>p.lat.toFixed(4)).join(","),longitude:batch.map(p=>p.lon.toFixed(4)).join(",")});
         batches.push(fetch("https://api.open-meteo.com/v1/elevation?"+params.toString()).then(async response=>{if(!response.ok)throw new Error("Elevation API HTTP "+response.status);const data=await response.json();return Array.isArray(data.elevation)?data.elevation:[data.elevation];}));
       }
       const values=(await Promise.all(batches)).flat();
-      if(values.length!==side*side||values.some(v=>!Number.isFinite(v)))throw new Error("Expected 576 valid elevation samples");
+      if(values.length!==side*side||values.some(v=>!Number.isFinite(v)))throw new Error("Expected 1,296 valid elevation samples");
+      const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
+      if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
       const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
-      output.innerHTML='<div class="terrain-viewer-toolbar"><span>576-POINT ELEVATION MESH · COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
+      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · NATURAL EARTH 1:50m + COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
       const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
       const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
       const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
@@ -224,7 +243,7 @@
         const dx=[right[0]-left[0],right[1]-left[1],right[2]-left[2]],dz=[down[0]-up[0],down[1]-up[1],down[2]-up[2]];
         let nx=dx[1]*dz[2]-dx[2]*dz[1],ny=dx[2]*dz[0]-dx[0]*dz[2],nz=dx[0]*dz[1]-dx[1]*dz[0],nl=Math.hypot(nx,ny,nz)||1;if(ny<0){nx=-nx;ny=-ny;nz=-nz;}
         positions.push(...p);colors.push(...colorAt((values[r*side+c]-min)/span));normals.push(nx/nl,ny/nl,nz/nl);
-        if(r<side-1&&c<side-1){const a=r*side+c,b=a+side;indices.push(a,b,a+1,a+1,b,b+1);}
+        if(r<side-1&&c<side-1){const a=r*side+c,b=a+side,cellInside=inside[a]&&inside[b]&&inside[a+1]&&inside[b+1]&&isInsideCountry((coords[a].lon+coords[b+1].lon)/2,(coords[a].lat+coords[b+1].lat)/2);if(cellInside)indices.push(a,b,a+1,a+1,b,b+1);}
       }
       gl.useProgram(program);
       const bind=(name,values)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);};
@@ -240,7 +259,7 @@
       canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="576 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised UN-style boundary, not legal survey";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }

@@ -40,8 +40,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261202-1/);
-  assert.match(html, /country-explorer\.js\?v=20261202-1/);
+  assert.match(html, /country-explorer\.css\?v=20261203-2/);
+  assert.match(html, /country-explorer\.js\?v=20261203-2/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -104,7 +104,7 @@ test("Turkmenistan geographic workspace heading is explicitly rendered in Turkme
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
   assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
-  assert.match(html, /country-explorer\.js\?v=20261202-1/);
+  assert.match(html, /country-explorer\.js\?v=20261203-2/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {
@@ -114,10 +114,16 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
-test("terrain viewer uses a shaded 24 by 24 elevation mesh with orbit and zoom controls", () => {
+test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /const side=24/);
-  assert.match(script, /Expected 576 valid elevation samples/);
+  assert.match(script, /const side=36/);
+  assert.match(script, /Expected 1,296 valid elevation samples/);
+  assert.match(script, /boundaryUrl="\.\/geography\/turkmenistan-boundary\.geojson"/);
+  assert.doesNotMatch(script, /geojson-maps\.kyd\.au/);
+  assert.match(script, /pointInRing/);
+  assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
+  assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
+  assert.match(script, /Copernicus GLO-90 \(90 m\)/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
@@ -151,4 +157,38 @@ test("judge-facing geography guide and module actions have Turkmen translations"
   ]) assert.ok(translations.includes(phrase), `Missing Turkmen translation source: ${phrase}`);
   assert.ok(translations.includes("BU KARTANY NÄDIP ULMANMALY"));
   assert.ok(translations.includes("3D MODELI DÖRET"));
+});
+
+
+test("catalogue reports the verified river publication and honest 3D terrain sampling scale", () => {
+  const rivers = catalogue.modules.find(module => module.id === "rivers");
+  const terrain = catalogue.modules.find(module => module.id === "elevation-3d");
+  assert.match(rivers.display_note, /published in the Hugging Face dataset/);
+  assert.match(rivers.display_note, /10.98 MB/);
+  assert.match(terrain.display_note, /1,296 elevation samples/);
+  assert.match(terrain.display_note, /24–31 km apart/);
+  assert.match(terrain.display_note, /not a 90 m-resolution surface/);
+});
+
+
+test("the judge tour offers four direct, plain-language demonstrations", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  for (const id of ["rivers", "climate", "elevation-3d", "darvaza"]) {
+    assert.match(html, new RegExp('data-demo-action="' + id + '"'));
+    assert.ok(script.includes('button.dataset.demoAction'));
+  }
+  assert.match(html, /4-STOP JUDGE TOUR/);
+  assert.match(html, /what the evidence means/);
+});
+
+
+test("the bundled Natural Earth boundary is a valid Turkmenistan multipolygon", () => {
+  const boundary = JSON.parse(readFileSync(new URL("../geography/turkmenistan-boundary.geojson", import.meta.url), "utf8"));
+  assert.equal(boundary.type, "Feature");
+  assert.equal(boundary.id, "TKM");
+  assert.equal(boundary.geometry.type, "MultiPolygon");
+  assert.equal(boundary.properties.source_scale, "1:50m");
+  assert.equal(boundary.properties.license, "Natural Earth data: public domain");
+  assert.equal(boundary.properties.source_commit, "53dae26f52046f4e196ffe2e56b2d7136fb704b0");
 });

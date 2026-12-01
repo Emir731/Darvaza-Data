@@ -96,7 +96,7 @@
       "type": "geojson",
       "asset_path": "geography/assets/turkmenistan-waterways.geojson",
       "attribution": "© OpenStreetMap contributors · Open Database License (ODbL)",
-      "display_note": "OSM waterways GeoJSON is configured, but the latest HF asset publication must pass the pipeline check before this layer can be considered reliably available. Mapped features are not a surveyed flow network."
+      "display_note": "OpenStreetMap waterways GeoJSON is published in the Hugging Face dataset (10.98 MB at the last verification). It includes mapped rivers, canals, streams, drains and water bodies; completeness and flow attributes are not guaranteed, and it is not an authoritative hydrological survey."
     },
     {
       "id": "water",
@@ -226,7 +226,7 @@
           "limitations": "Higher-resolution national terrain processing is not yet integrated into this live 3D mesh; DSM includes vegetation and infrastructure."
         }
       ],
-      "display_note": "Interactive 100-point 3D preview and 32-point transect use the Open-Meteo Elevation API backed by Copernicus DEM GLO-90 (90 m). This is not a full-resolution 3D terrain surface; Copernicus GLO-30 processing remains outstanding."
+      "display_note": "3D preview uses 1,296 elevation samples arranged on a 36 × 36 grid. Samples are roughly 24–31 km apart; the source DEM is Copernicus GLO-90 (90 m). The mesh is clipped to a generalised Natural Earth 1:50m country outline. It is a national overview, not a 90 m-resolution surface or a legal boundary."
     },
     {
       "id": "caspian-coast",
