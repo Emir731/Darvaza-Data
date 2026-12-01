@@ -101,7 +101,13 @@
     if (enabled) {
       let layer = activeLayers.get(id);
       if (!layer) { layer = makeLayer(record); if (layer) activeLayers.set(id, layer); }
-      if (layer) {\n        const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');\n        layer.off("tileerror");\n        layer.on("tileerror", () => { if (row) { row.dataset.status = "error"; const label = row.querySelector(".layer-status"); if (label) label.textContent = "SERVICE ERROR"; } });\n        layer.on("tileload", () => { if (row && row.dataset.status === "error") { row.dataset.status = record.status; const label = row.querySelector(".layer-status"); if (label) label.textContent = statusLabel(record); } });\n        layer.addTo(map);\n      }
+      if (layer) {
+        const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+        layer.off("tileerror");
+        layer.on("tileerror", () => { if (row) { row.dataset.status = "error"; const label = row.querySelector(".layer-status"); if (label) label.textContent = "SERVICE ERROR"; } });
+        layer.on("tileload", () => { if (row && row.dataset.status === "error") { row.dataset.status = record.status; const label = row.querySelector(".layer-status"); if (label) label.textContent = statusLabel(record); } });
+        layer.addTo(map);
+      }
     } else {
       const layer = activeLayers.get(id);
       if (layer && map.hasLayer(layer)) map.removeLayer(layer);
