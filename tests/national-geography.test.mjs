@@ -34,7 +34,7 @@ test("all configured live layers use supported HTTPS service types", () => {
     assert.ok(["tile", "wms", "geojson"].includes(module.type), module.id + " unsupported layer type");
     assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
     if (module.type === "wms") assert.ok(module.layers, module.id + " missing WMS layer name");
-    if (module.type === "geojson") assert.ok(module.url.endsWith(".geojson"), module.id + " missing GeoJSON endpoint");
+    if (module.type === "geojson") assert.ok(new URL(module.url).pathname.endsWith(".geojson"), module.id + " missing GeoJSON endpoint");
   }
 });
 
@@ -49,7 +49,7 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   assert.match(script, /async function loadTerrainMesh/);
   assert.match(script, /async function loadClimateSeries/);
   assert.match(script, /getContext\("webgl"/);
-  assert.match(script, /MODIS_Terra_NDVI_8Day/);
+  assert.equal(catalogue.modules.find(module => module.id === "desertification")?.layers, "MODIS_Terra_NDVI_8Day");
 });
 
 test("waterway layer has an Overpass fallback and retries transient failures", () => {
