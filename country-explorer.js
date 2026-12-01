@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const CATALOG_URL = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/catalog.json?download=true";
+  const CATALOG_URLS = ["https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/catalog.json?download=true", "https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/geography/catalog.json"];
   const COUNTRY_BOUNDS = [[35.0, 52.0], [43.0, 67.5]];
   const MODULES = [
     {id:"topography",name:"Topographic Explorer",summary:"Elevation, mountain ranges, plains and slope.",status:"planned",source:"Copernicus DEM GLO-30"},
@@ -109,10 +109,18 @@
   async function loadCatalog() {
     let remote = [];
     try {
-      const response = await fetch(CATALOG_URL, {cache:"no-store"});
-      if (!response.ok) throw new Error("Catalogue HTTP " + response.status);
-      const payload = await response.json();
-      if (payload.schema_version !== "1.0.0" || !Array.isArray(payload.modules)) throw new Error("Unsupported geography catalogue schema");
+      let payload = null, lastError = null;
+      for (const url of CATALOG_URLS) {
+        try {
+          const response = await fetch(url, {cache:"no-store"});
+          if (!response.ok) throw new Error("Catalogue HTTP " + response.status);
+          const candidate = await response.json();
+          if (candidate.schema_version !== "1.0.0" || !Array.isArray(candidate.modules)) throw new Error("Unsupported geography catalogue schema");
+          payload = candidate;
+          break;
+        } catch (error) { lastError = error; }
+      }
+      if (!payload) throw lastError || new Error("No geography catalogue source available");
       remote = payload.modules;
       $("country-map-status").textContent = "DATA CATALOGUE CONNECTED";
     } catch (error) {
