@@ -23,6 +23,12 @@ try {
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
     });
+    const moduleActions = page.locator("#country-module-grid [data-module-action]");
+    if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
+    if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
+    if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
+    await page.locator('[data-module-action="darvaza"]').click();
+    if (!(await page.locator("#analysis").isVisible())) failures.push(`${viewport.name}: Darvaza analysis action did not navigate to the analysis section`);
     const geographyHeading = await page.locator("#country-explorer .section-title-row").textContent();
     if (!geographyHeading?.includes("MILLI GEOGRAFIK IŞ MEÝDANY / 02") ||
         !geographyHeading?.includes("Türkmenistanyň geografik gözlegçisi")) {
