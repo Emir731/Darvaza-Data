@@ -110,7 +110,7 @@
     {
       "id": "land-cover",
       "name": "Land Cover Map",
-      "status": "planned",
+      "status": "partial",
       "summary": "Desert, cropland, shrubland, built-up areas, wetlands and permanent water classes.",
       "datasets": [
         {
@@ -131,7 +131,13 @@
           "license": "NASA data policy",
           "limitations": "Coarse regional classification; not equivalent to 10 m mapping."
         }
-      ]
+      ],
+      "url": "https://titiler.terrascope.be/wms",
+      "type": "wms",
+      "layers": "WORLDCOVER_2021_MAP",
+      "version": "1.3.0",
+      "attribution": "© ESA WorldCover 2021 / Contains modified Copernicus Sentinel data (2021)",
+      "display_note": "2021 snapshot visualisation only; not a change-analysis product."
     },
     {
       "id": "geology",
