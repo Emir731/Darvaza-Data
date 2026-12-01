@@ -75,8 +75,12 @@ jobs:
           assert land.get("type") == "wms" and land.get("layers") == "esa-worldcover-map-10m-2021-v2_map"
           desert = next(module for module in catalog["modules"] if module["id"] == "desertification")
           temperature = next(module for module in catalog["modules"] if module["id"] == "temperature")
+          rivers = next(module for module in catalog["modules"] if module["id"] == "rivers")
           assert desert.get("layers") == "esa-worldcover-ndvi-10m-2021-v2_ndvi"
           assert temperature.get("layers") == "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day"
+          assert rivers.get("type") == "geojson"
+          assert rivers.get("asset_path") == "geography/assets/turkmenistan-waterways.geojson"
+          assert rivers.get("url", "").startswith("https://huggingface.co/datasets/")
           print("PASS: HTML assets, unique IDs, 12 modules and all configured WMS layer identifiers.")
           PY
 
