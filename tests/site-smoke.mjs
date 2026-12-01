@@ -48,6 +48,8 @@ try {
         failures.push("desktop: Natural Earth country boundary is not fetchable/CORS-readable or failed its geometry sanity checks: " + JSON.stringify(boundaryCheck));
       }
     }
+    const demoActions = page.locator(".country-demo-actions [data-demo-action]");
+    if (await demoActions.count() !== 4) failures.push(`${viewport.name}: the four-stop judge tour is incomplete`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
