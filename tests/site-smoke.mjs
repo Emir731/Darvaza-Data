@@ -13,37 +13,6 @@ try {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    if (baseUrl.startsWith("http://127.0.0.1")) {
-      await page.route("**/manifest.json*", async route => {
-        const live = await page.request.get("https://emir731.github.io/Darvaza-Data/manifest.json");
-        if (!live.ok()) {
-          await route.fulfill({ status: live.status(), body: await live.text() });
-          return;
-        }
-        const manifest = await live.json();
-        for (const observation of manifest.observations || []) {
-          for (const asset of observation.assets || []) {
-            if (typeof asset.href === "string" && asset.href.startsWith("assets/")) {
-              asset.href = "https://emir731.github.io/Darvaza-Data/" + asset.href;
-            }
-          }
-        }
-        for (const pair of (manifest.change_products && manifest.change_products.length ? manifest.change_products : manifest.before_after_pairs) || []) {
-          for (const container of [pair.assets || {}, pair.layer_previews || {}]) {
-            for (const [key, href] of Object.entries(container)) {
-              if (typeof href === "string" && href.startsWith("assets/")) {
-                container[key] = "https://emir731.github.io/Darvaza-Data/" + href;
-              }
-            }
-          }
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify(manifest),
-        });
-      });
-    }
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { timeout: 10000 });
@@ -155,12 +124,21 @@ try {
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
-      const m = await (await fetch("./manifest.json", { cache: "no-store" })).json();
+      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261201-1";
+      const m = await (await fetch(manifestUrl, { cache: "no-store" })).json();
       const processed = (m.observations || []).filter(x => x.processed_at && String(x.processing_version || "").startsWith("landsat-environmental/"));
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
       const sceneAssets = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview" || a.role === "cog").length, 0);
-      return { observations: (m.observations || []).length, processed: processed.length, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length };
+      const cog = processed.flatMap(x => x.assets || []).find(a => a.role === "cog" && typeof a.href === "string");
+      if (!cog) throw new Error("No published COG asset found in Hugging Face manifest");
+      const cogUrl = new URL(cog.href, manifestUrl).href;
+      const range = await fetch(cogUrl, { headers: { Range: "bytes=0-16383" }, cache: "no-store" });
+      const contentRange = range.headers.get("content-range");
+      if (range.status !== 206 || !contentRange || !contentRange.startsWith("bytes 0-")) {
+        throw new Error("Hugging Face COG byte-range check failed: HTTP " + range.status + " · Content-Range " + contentRange);
+      }
+      return { observations: (m.observations || []).length, processed: processed.length, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange };
     });
     const state = await page.evaluate(() => ({
       title: document.title,
