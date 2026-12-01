@@ -316,7 +316,8 @@
       "version": "1.3.0",
       "time": "default",
       "attribution": "NASA EOSDIS GIBS · MODIS Terra daily daytime land-surface temperature · 1 km",
-      "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement."
+      "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement. Date selection uses NASA GIBS time dimension where the requested daily tile is available.",
+      "time_enabled": true
     },
     {
       "id": "darvaza",
