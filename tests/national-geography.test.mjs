@@ -43,3 +43,11 @@ test("website loads the explorer stylesheet and versioned script", () => {
   assert.match(html, /country-explorer\.css\?v=20261201-3/);
   assert.match(html, /country-explorer\.js\?v=20261201-3/);
 });
+
+test("explorer contains interactive elevation mesh and climate series tools", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /async function loadTerrainMesh/);
+  assert.match(script, /async function loadClimateSeries/);
+  assert.match(script, /getContext\("webgl"/);
+  assert.match(script, /MODIS_Terra_NDVI_8Day/);
+});
