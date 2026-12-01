@@ -35,3 +35,6 @@
 .ndvi-compare-grid>div>strong{display:block;margin-bottom:6px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
 .ndvi-compare-map{height:310px;min-height:240px;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;overflow:hidden}
 @media(max-width:640px){.ndvi-compare-grid{grid-template-columns:1fr}.ndvi-compare-map{height:270px}.compare-date-fields{grid-template-columns:1fr}}
+
+.country-module-status-note{grid-column:1/-1;display:grid;gap:5px;padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--muted);font-size:10px;line-height:1.5}
+.country-module-status-note strong{color:var(--text);font:9px var(--mono);letter-spacing:.08em}
