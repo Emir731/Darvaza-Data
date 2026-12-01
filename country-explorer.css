@@ -66,3 +66,18 @@
 .module-source-list .country-module-source{margin-top:3px;line-height:1.45}
 @media(max-width:900px){.country-judge-guide{grid-template-columns:1fr}}
 @media(max-width:640px){.country-module-grid{grid-template-columns:1fr}.country-module-card{padding:14px}.module-action{width:100%}}
+
+
+/* Plain-language demonstration route for first-time teacher judges. */
+.country-demo-tour{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,2fr);gap:18px;margin:18px 0 22px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.country-demo-intro{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.country-demo-intro>strong{font-size:17px;line-height:1.35;color:var(--text)}
+.country-demo-intro>p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.country-demo-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.country-demo-actions button{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;gap:3px 9px;align-content:center;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.country-demo-actions button:hover,.country-demo-actions button:focus-visible{border-color:var(--accent);background:var(--surface-raised);outline:none}
+.country-demo-actions button>span{grid-row:1/3;align-self:start;color:var(--accent);font:500 11px/1.5 var(--mono)}
+.country-demo-actions button>strong{font-size:12px;line-height:1.35}
+.country-demo-actions button>small{color:var(--muted);font-size:11px;line-height:1.4}
+@media(max-width:900px){.country-demo-tour{grid-template-columns:1fr}.country-demo-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.country-demo-actions{grid-template-columns:1fr}.country-demo-actions button{min-height:68px}}
