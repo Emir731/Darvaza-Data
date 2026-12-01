@@ -25,7 +25,7 @@ try {
     });
     if (viewport.name === "desktop") {
       const boundaryCheck = await page.evaluate(async () => {
-        const response = await fetch("https://geojson-maps.kyd.au/countries/10m/TKM.geojson", { cache: "no-store" });
+        const response = await fetch("./geography/turkmenistan-boundary.geojson", { cache: "no-store" });
         if (!response.ok) return { ok: false, reason: "HTTP " + response.status };
         const feature = await response.json();
         const geometry = feature.type === "Feature" ? feature.geometry : feature;
@@ -45,7 +45,7 @@ try {
         return { ok: contains(58.3261, 37.9601), geometry: geometry.type, ashgabatInside: contains(58.3261, 37.9601), outsideControl: contains(70, 40) };
       });
       if (!boundaryCheck.ok || !boundaryCheck.ashgabatInside || boundaryCheck.outsideControl) {
-        failures.push("desktop: Natural Earth country boundary is not fetchable/CORS-readable or failed its geometry sanity checks: " + JSON.stringify(boundaryCheck));
+        failures.push("desktop: bundled Natural Earth country boundary is unavailable or failed its geometry sanity checks: " + JSON.stringify(boundaryCheck));
       }
     }
     const demoActions = page.locator(".country-demo-actions [data-demo-action]");
