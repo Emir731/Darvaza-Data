@@ -51,3 +51,10 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   assert.match(script, /getContext\("webgl"/);
   assert.match(script, /MODIS_Terra_NDVI_8Day/);
 });
+
+test("waterway layer has an Overpass fallback and retries transient failures", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /async function loadGeoJsonRecord/);
+  assert.match(script, /overpass-api\.de/);
+  assert.match(script, /attempt<6/);
+});
