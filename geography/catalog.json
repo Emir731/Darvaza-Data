@@ -32,7 +32,7 @@
     {
       "id": "desertification",
       "name": "Desertification Mapping",
-      "status": "planned",
+      "status": "available",
       "summary": "Multi-year vegetation and land-degradation indicators, with seasonally matched observations.",
       "datasets": [
         {
@@ -53,12 +53,18 @@
           "license": "NASA data policy",
           "limitations": "Coarse pixels are unsuitable for small field-scale conclusions."
         }
-      ]
+      ],
+      "url": "https://titiler.terrascope.be/wms",
+      "type": "wms",
+      "layers": "esa-worldcover-ndvi-10m-2021-v2_ndvi",
+      "version": "1.3.0",
+      "attribution": "ESA WorldCover 2021 NDVI composite · Contains modified Copernicus Sentinel data",
+      "display_note": "2021 annual NDVI percentile composite only. It is a vegetation-condition reference, not a multi-year desertification trend or causal land-degradation diagnosis."
     },
     {
       "id": "rivers",
       "name": "River & Water Network",
-      "status": "planned",
+      "status": "available",
       "summary": "Amu Darya, Murgap, Tejen and connected river, canal and basin networks.",
       "datasets": [
         {
@@ -79,7 +85,12 @@
           "license": "ODbL",
           "limitations": "Community mapping completeness varies; attribute and date of extraction must be recorded."
         }
-      ]
+      ],
+      "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/turkmenistan-waterways.geojson?download=true",
+      "type": "geojson",
+      "asset_path": "geography/assets/turkmenistan-waterways.geojson",
+      "attribution": "© OpenStreetMap contributors · Open Database License (ODbL)",
+      "display_note": "Country-wide extract of mapped OSM rivers, canals, streams, drains and mapped water bodies. Community-mapped coverage varies; this is not a surveyed hydrography or flow model."
     },
     {
       "id": "water",
@@ -110,7 +121,7 @@
     {
       "id": "land-cover",
       "name": "Land Cover Map",
-      "status": "partial",
+      "status": "available",
       "summary": "Desert, cropland, shrubland, built-up areas, wetlands and permanent water classes.",
       "datasets": [
         {
@@ -134,10 +145,10 @@
       ],
       "url": "https://titiler.terrascope.be/wms",
       "type": "wms",
-      "layers": "WORLDCOVER_2021_MAP",
+      "layers": "esa-worldcover-map-10m-2021-v2_map",
       "version": "1.3.0",
-      "attribution": "© ESA WorldCover 2021 / Contains modified Copernicus Sentinel data (2021)",
-      "display_note": "2021 snapshot visualisation only; not a change-analysis product."
+      "attribution": "ESA WorldCover 2021 v200 · Contains modified Copernicus Sentinel data",
+      "display_note": "10 m 2021 land-cover visualisation. The WMS is rendered RGB and is not an analysis/download API."
     },
     {
       "id": "geology",
@@ -245,7 +256,7 @@
     {
       "id": "temperature",
       "name": "Temperature Explorer",
-      "status": "partial",
+      "status": "available",
       "summary": "Existing Darvaza-area Landsat ST_B10 products are available; national-scale temperature layers are not yet published.",
       "datasets": [
         {
@@ -266,7 +277,14 @@
           "license": "NASA data policy",
           "limitations": "Too coarse for direct crater-core temperature."
         }
-      ]
+      ],
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
+      "type": "wms",
+      "layers": "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day",
+      "version": "1.3.0",
+      "time": "default",
+      "attribution": "NASA EOSDIS GIBS · MODIS Terra daily daytime land-surface temperature · 1 km",
+      "display_note": "Latest available daily daytime MODIS LST visualisation. Surface temperature, not crater flame or subsurface temperature."
     },
     {
       "id": "darvaza",

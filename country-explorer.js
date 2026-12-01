@@ -19,9 +19,9 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map, activeLayers = new Map(), layerRecords = [];
-  const statusLabel = status => status === "available" ? "DATA PUBLISHED" : status === "partial" ? "PARTIAL" : "IN PREPARATION";
+  const statusLabel = item => item.type && item.url ? "LIVE MAP LAYER" : item.status === "available" ? "DATA PUBLISHED" : item.status === "partial" ? "PARTIAL" : "SOURCE CATALOGUED";
   function safeHttps(value) {
-    try { const url = new URL(value); return url.protocol === "https:" ? url.href : null; }
+    try { const url = new URL(value); return url.protocol === "https:" ? value : null; }
     catch (_) { return null; }
   }
   function initMap() {
@@ -59,7 +59,7 @@
     const url = safeHttps(record.url);
     if (!url || !map) return null;
     if (record.type === "tile") return L.tileLayer(url, {maxZoom:record.max_zoom || 18, attribution:esc(record.attribution || record.source || "Data provider")});
-    if (record.type === "wms") return L.tileLayer.wms(url, {layers:record.layers, format:"image/png", transparent:true, version:record.version || "1.3.0", opacity:.78, crossOrigin:true, attribution:esc(record.attribution || record.source || "Data provider")});
+    if (record.type === "wms") return L.tileLayer.wms(url, {layers:record.layers, format:"image/png", transparent:true, version:record.version || "1.3.0", time:record.time || undefined, opacity:Number.isFinite(record.opacity) ? record.opacity : .82, crossOrigin:true, attribution:esc(record.attribution || record.source || "Data provider")});
     if (record.type === "geojson") {
       const layer = L.geoJSON(null, {style:feature => feature.properties?.style || {color:"#d9a441",weight:1.5,fillOpacity:.08}});
       fetch(url, {cache:"force-cache"}).then(response => {
@@ -84,14 +84,15 @@
     layerRecords = merged;
     list.innerHTML = merged.map(item => {
       const hasLayer = ["available","partial"].includes(item.status) && !!safeHttps(item.url) && ["tile","wms","geojson"].includes(item.type);
-      return '<label class="country-layer-row" data-layer-id="' + esc(item.id) + '" data-status="' + esc(item.status) + '">' +
+      return '<label class="country-layer-row" data-layer-id="' + esc(item.id) + '" data-status="' + esc(item.status) + '" title="' + esc(item.display_note || item.summary) + '">' +
         '<span class="layer-check-wrap"><input type="checkbox" data-layer-toggle="' + esc(item.id) + '"' + (hasLayer ? "" : " disabled") + '><span class="layer-checkmark"></span></span>' +
         '<span class="layer-copy"><strong>' + esc(item.name) + '</strong><small>' + esc(item.source || "Source being evaluated") + '</small></span>' +
-        '<span class="layer-status">' + statusLabel(item.status) + '</span></label>';
+        '<span class="layer-status">' + statusLabel(item) + '</span></label>';
     }).join("");
     cards.innerHTML = merged.map(item => '<article class="country-module-card" data-status="' + esc(item.status) + '">' +
-      '<div class="country-module-card-top"><span>' + esc(statusLabel(item.status)) + '</span><i class="ph ph-globe"></i></div>' +
-      '<h3>' + esc(item.name) + '</h3><p>' + esc(item.summary) + '</p><small>' + esc(item.source || "Source evaluation in progress") + '</small></article>').join("");
+      '<div class="country-module-card-top"><span>' + esc(statusLabel(item)) + '</span><i class="ph ph-globe"></i></div>' +
+      '<h3>' + esc(item.name) + '</h3><p>' + esc(item.summary) + '</p><small>' + esc(item.source || "Source evaluation in progress") + '</small>' +
+      (item.display_note ? '<p class="country-module-note">' + esc(item.display_note) + '</p>' : '') + '</article>').join("");
     list.querySelectorAll("[data-layer-toggle]").forEach(input => input.addEventListener("change", () => toggleLayer(input.dataset.layerToggle, input.checked)));
   }
   function toggleLayer(id, enabled) {
@@ -100,7 +101,13 @@
     if (enabled) {
       let layer = activeLayers.get(id);
       if (!layer) { layer = makeLayer(record); if (layer) activeLayers.set(id, layer); }
-      if (layer) layer.addTo(map);
+      if (layer) {
+        const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+        layer.off("tileerror");
+        layer.on("tileerror", () => { if (row) { row.dataset.status = "error"; const label = row.querySelector(".layer-status"); if (label) label.textContent = "SERVICE ERROR"; } });
+        layer.on("tileload", () => { if (row && row.dataset.status === "error") { row.dataset.status = record.status; const label = row.querySelector(".layer-status"); if (label) label.textContent = statusLabel(record); } });
+        layer.addTo(map);
+      }
     } else {
       const layer = activeLayers.get(id);
       if (layer && map.hasLayer(layer)) map.removeLayer(layer);
