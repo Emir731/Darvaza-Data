@@ -373,6 +373,8 @@
   }
 
   function translateText(node) {
+    // Keep explicitly protected national-message content unchanged in every language.
+    if (node.parentElement && node.parentElement.closest("[data-no-translate]")) return;
     const current = node.nodeValue;
     const previous = lastApplied.get(node);
     if (previous && previous.value === current && previous.language === language) return;
