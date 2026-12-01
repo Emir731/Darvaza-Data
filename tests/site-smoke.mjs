@@ -23,6 +23,31 @@ try {
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
     });
+    if (viewport.name === "desktop") {
+      const boundaryCheck = await page.evaluate(async () => {
+        const response = await fetch("https://geojson-maps.kyd.au/countries/10m/TKM.geojson", { cache: "no-store" });
+        if (!response.ok) return { ok: false, reason: "HTTP " + response.status };
+        const feature = await response.json();
+        const geometry = feature.type === "Feature" ? feature.geometry : feature;
+        if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) return { ok: false, reason: "unsupported geometry" };
+        const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+        const inRing = (point, ring) => {
+          let inside = false;
+          for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const a = ring[i], b = ring[j];
+            if (((a[1] > point[1]) !== (b[1] > point[1])) &&
+                point[0] < (b[0] - a[0]) * (point[1] - a[1]) / ((b[1] - a[1]) || 1e-12) + a[0]) inside = !inside;
+          }
+          return inside;
+        };
+        const contains = (lon, lat) => polygons.some(rings =>
+          inRing([lon, lat], rings[0]) && !rings.slice(1).some(hole => inRing([lon, lat], hole)));
+        return { ok: contains(58.3261, 37.9601), geometry: geometry.type, ashgabatInside: contains(58.3261, 37.9601), outsideControl: contains(70, 40) };
+      });
+      if (!boundaryCheck.ok || !boundaryCheck.ashgabatInside || boundaryCheck.outsideControl) {
+        failures.push("desktop: Natural Earth country boundary is not fetchable/CORS-readable or failed its geometry sanity checks: " + JSON.stringify(boundaryCheck));
+      }
+    }
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
