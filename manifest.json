@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-20T14:04:02.439861Z",
+  "generated_at": "2026-12-01T16:29:07.872063Z",
   "is_sample": false,
   "aoi": {
     "id": "darvaza-crater",
@@ -31,9 +31,9 @@
       "auth_method": "Public STAC catalogue; scene downloads may require provider access",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-11-20T14:03:50.103392Z",
-      "last_successful_acquisition": "2026-11-03T06:42:17.945372Z",
-      "scene_count": 42,
+      "last_checked": "2026-12-01T16:28:46.543617Z",
+      "last_successful_acquisition": "2026-11-26T06:48:29.270075Z",
+      "scene_count": 41,
       "native_resolution_m": 30
     },
     {
@@ -47,8 +47,8 @@
       "auth_method": "Copernicus Data Space STAC catalogue; product download may require OAuth2",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-11-20T14:03:51.068081Z",
-      "last_successful_acquisition": "2026-11-14T02:10:44.877881Z",
+      "last_checked": "2026-12-01T16:28:47.571681Z",
+      "last_successful_acquisition": "2026-11-26T02:10:44.548326Z",
       "scene_count": 29,
       "native_resolution_m": 10
     },
@@ -63,9 +63,9 @@
       "auth_method": "Public Planetary Computer STAC with signed asset URLs",
       "repository_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
       "status": "healthy",
-      "last_checked": "2026-11-20T14:03:51.721981Z",
-      "last_successful_acquisition": "2026-11-14T02:10:57.377105Z",
-      "scene_count": 29,
+      "last_checked": "2026-12-01T16:28:48.364004Z",
+      "last_successful_acquisition": "2026-11-20T14:03:44.716849Z",
+      "scene_count": 28,
       "native_resolution_m": 10,
       "notes": "Upstream RTC product; local workflow clips and analyses VV/VH backscatter."
     },
@@ -80,8 +80,8 @@
       "auth_method": "Copernicus Data Space STAC catalogue; product download may require OAuth2",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-11-20T14:03:52.016434Z",
-      "last_successful_acquisition": "2026-11-18T06:51:49.024000Z",
+      "last_checked": "2026-12-01T16:28:48.610839Z",
+      "last_successful_acquisition": "2026-11-28T07:03:11.024000Z",
       "scene_count": 80,
       "native_resolution_m": 10
     },
@@ -96,9 +96,9 @@
       "auth_method": "NASA FIRMS MAP_KEY (optional hotspot feed)",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-11-20T14:03:54.114054Z",
-      "last_successful_acquisition": null,
-      "scene_count": 0,
+      "last_checked": "2026-12-01T16:28:50.941308Z",
+      "last_successful_acquisition": "2026-11-29T00:00:00Z",
+      "scene_count": 1,
       "native_resolution_m": 375,
       "notes": "FIRMS hotspot detections are not a thermal raster or a crater-temperature measurement."
     },
@@ -113,7 +113,7 @@
       "auth_method": "NASA FIRMS MAP_KEY (optional hotspot feed)",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-11-20T14:03:54.114054Z",
+      "last_checked": "2026-12-01T16:28:50.941308Z",
       "last_successful_acquisition": null,
       "scene_count": 0,
       "native_resolution_m": 1000,
@@ -121,6 +121,422 @@
     }
   ],
   "observations": [
+    {
+      "id": "viirs-375m:VIIRS_NOAA21_NRT-2026-11-29",
+      "source_id": "viirs-375m",
+      "scene_id": "VIIRS_NOAA21_NRT-2026-11-29",
+      "acquired_at": "2026-11-29T00:00:00Z",
+      "processed_at": null,
+      "processing_version": "firms-discovery/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 375,
+      "quality_flags": [
+        {
+          "code": "HOTSPOT_DETECTIONS_NOT_RASTER",
+          "severity": "warning",
+          "message": "FIRMS point detections only; this is not a calibrated thermal image or crater-temperature estimate."
+        }
+      ],
+      "assets": [
+        {
+          "id": "VIIRS_NOAA21_NRT-2026-11-29-csv",
+          "role": "metadata",
+          "href": "assets/firms/viirs-375m/2026-11-29.csv",
+          "media_type": "text/csv",
+          "title": "FIRMS detections for 2026-11-29"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "firms-discovery/0.1",
+        "input_scene_ids": [
+          "VIIRS_NOAA21_NRT-2026-11-29"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-2-l2a:S2A_MSIL2A_20261128T070311_N0513_R063_T40TFK_20261128T102748",
+      "source_id": "sentinel-2-l2a",
+      "scene_id": "S2A_MSIL2A_20261128T070311_N0513_R063_T40TFK_20261128T102748",
+      "acquired_at": "2026-11-28T07:03:11.024000Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 51.82,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S2A_MSIL2A_20261128T070311_N0513_R063_T40TFK_20261128T102748-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(1f7b5ce4-2dab-4bb0-97b8-767f453431de)/$value",
+          "media_type": "image/jpeg",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S2A_MSIL2A_20261128T070311_N0513_R063_T40TFK_20261128T102748"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-2-l2a:S2B_MSIL2A_20261128T065229_N0513_R020_T40TFK_20261128T091230",
+      "source_id": "sentinel-2-l2a",
+      "scene_id": "S2B_MSIL2A_20261128T065229_N0513_R020_T40TFK_20261128T091230",
+      "acquired_at": "2026-11-28T06:52:29.024000Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 49.15,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S2B_MSIL2A_20261128T065229_N0513_R020_T40TFK_20261128T091230-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(0ee1b253-1dea-4de1-bf2d-3d80aafda2cd)/$value",
+          "media_type": "image/jpeg",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S2B_MSIL2A_20261128T065229_N0513_R020_T40TFK_20261128T091230"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-2-l2a:S2C_MSIL2A_20261126T070221_N0513_R063_T40TFK_20261126T102556",
+      "source_id": "sentinel-2-l2a",
+      "scene_id": "S2C_MSIL2A_20261126T070221_N0513_R063_T40TFK_20261126T102556",
+      "acquired_at": "2026-11-26T07:02:21.025000Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 42.47,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S2C_MSIL2A_20261126T070221_N0513_R063_T40TFK_20261126T102556-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(71ceed67-32fd-41d8-9de1-33c9dde935f7)/$value",
+          "media_type": "image/jpeg",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S2C_MSIL2A_20261126T070221_N0513_R063_T40TFK_20261126T102556"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "landsat-c2-l2:LC09_L2SP_161032_20261126_02_T1",
+      "source_id": "landsat-c2-l2",
+      "scene_id": "LC09_L2SP_161032_20261126_02_T1",
+      "acquired_at": "2026-11-26T06:48:29.270075Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 49.21,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 30,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "LC09_L2SP_161032_20261126_02_T1"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20261126T021044_20261126T021109_005632_00ACDD_8CCA_COG",
+      "source_id": "sentinel-1-grd",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261126T021044_20261126T021109_005632_00ACDD_8CCA_COG",
+      "acquired_at": "2026-11-26T02:10:44.548326Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261126T021044_20261126T021109_005632_00ACDD_8CCA_COG-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(b6a764d8-00c3-4605-b70d-8b7ee8a93577)/$value",
+          "media_type": "image/png",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261126T021044_20261126T021109_005632_00ACDD_8CCA_COG"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-2-l2a:S2B_MSIL2A_20261121T070209_N0513_R063_T40TFK_20261121T102400",
+      "source_id": "sentinel-2-l2a",
+      "scene_id": "S2B_MSIL2A_20261121T070209_N0513_R063_T40TFK_20261121T102400",
+      "acquired_at": "2026-11-21T07:02:09.024000Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 19.41,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S2B_MSIL2A_20261121T070209_N0513_R063_T40TFK_20261121T102400-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(d0e6c4cb-8fd0-4861-81ca-f7c95fea41ae)/$value",
+          "media_type": "image/jpeg",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S2B_MSIL2A_20261121T070209_N0513_R063_T40TFK_20261121T102400"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-1-rtc:S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc",
+      "source_id": "sentinel-1-rtc",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc",
+      "acquired_at": "2026-11-20T14:03:44.716849Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG",
+      "source_id": "sentinel-1-grd",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG",
+      "acquired_at": "2026-11-20T14:03:32.217829Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(faa78fe2-7c2e-47a6-bed2-2dde8f40621b)/$value",
+          "media_type": "image/png",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "landsat-c2-l2:LC09_L2SP_160032_20261119_02_T1",
+      "source_id": "landsat-c2-l2",
+      "scene_id": "LC09_L2SP_160032_20261119_02_T1",
+      "acquired_at": "2026-11-19T06:42:19.371540Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 11.1,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 30,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "LC09_L2SP_160032_20261119_02_T1"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
     {
       "id": "sentinel-2-l2a:S2B_MSIL2A_20261118T065149_N0513_R020_T40TFK_20261118T091248",
       "source_id": "sentinel-2-l2a",
@@ -150,8 +566,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261118T065149_N0513_R020_T40TFK_20261118T091248"
@@ -194,8 +610,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261116T070141_N0513_R063_T40TFK_20261116T102454"
@@ -238,8 +654,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261115T065311_N0513_R020_T40TFK_20261115T101305"
@@ -262,7 +678,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -277,13 +693,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc-vv_db-cog",
           "role": "cog",
@@ -329,8 +738,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc"
@@ -373,8 +782,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_904C_COG"
@@ -417,8 +826,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261113T065121_N0513_R020_T40TFK_20261113T101603"
@@ -461,11 +870,47 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261111T070119_N0513_R063_T40TFK_20261111T105612"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
+    {
+      "id": "landsat-c2-l2:LC08_L2SP_160032_20261111_02_T1",
+      "source_id": "landsat-c2-l2",
+      "scene_id": "LC08_L2SP_160032_20261111_02_T1",
+      "acquired_at": "2026-11-11T06:42:22.461781Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": 29.1,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 30,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "LC08_L2SP_160032_20261111_02_T1"
         ],
         "software": [
           {
@@ -485,7 +930,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -500,13 +945,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_rtc-vv_db-cog",
           "role": "cog",
@@ -552,8 +990,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_rtc"
@@ -596,8 +1034,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_3D1F_COG"
@@ -620,7 +1058,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 79.28,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -629,19 +1067,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_160032_20261103_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20261103_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261103_02_T1"
@@ -664,7 +1094,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 54.42,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -673,19 +1103,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_161032_20261102_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20261102_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20261102_02_T1"
@@ -708,7 +1130,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -717,19 +1139,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261102T021045_20261102T021110_005282_00A0C3_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261102T021045_20261102T021110_005282_00A0C3_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261102T021045_20261102T021110_005282_00A0C3_rtc"
@@ -772,8 +1186,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261102T021045_20261102T021110_005282_00A0C3_7720_COG"
@@ -816,8 +1230,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261101T070029_N0513_R063_T40TFK_20261101T235140"
@@ -860,8 +1274,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261029T065009_N0513_R020_T40TFK_20261029T122802"
@@ -904,8 +1318,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261026T065311_N0513_R020_T40TFK_20261026T101103"
@@ -928,7 +1342,7 @@
       "processing_version": "landsat-environmental/0.2",
       "cloud_cover_pct": 0.17,
       "valid_pixel_pct": 95.94,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -958,13 +1372,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "LC08_L2SP_160032_20261026_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20261026_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "LC08_L2SP_160032_20261026_02_T1-ndvi-preview",
           "role": "preview",
@@ -1024,8 +1431,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC08_L2SP_160032_20261026_02_T1"
@@ -1062,7 +1469,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 11.31,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -1071,19 +1478,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_161032_20261025_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20261025_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20261025_02_T1"
@@ -1126,8 +1525,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261024T064931_N0513_R020_T40TFK_20261024T101157"
@@ -1150,7 +1549,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -1165,13 +1564,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc-vv_db-cog",
           "role": "cog",
@@ -1217,8 +1609,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc"
@@ -1261,8 +1653,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_8D29_COG"
@@ -1305,8 +1697,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261019T070311_N0513_R063_T40TFK_20261019T103003"
@@ -1349,8 +1741,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261019T064909_N0513_R020_T40TFK_20261019T091334"
@@ -1373,7 +1765,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 0.07,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -1382,19 +1774,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_160032_20261018_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20261018_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261018_02_T1"
@@ -1437,8 +1821,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261017T065901_N0513_R063_T40TFK_20261017T102507"
@@ -1461,7 +1845,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 2.13,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -1470,19 +1854,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_161032_20261017_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20261017_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20261017_02_T1"
@@ -1523,7 +1899,7 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         },
@@ -1572,8 +1948,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc"
@@ -1616,8 +1992,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_C288_COG"
@@ -1660,8 +2036,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261014T064831_N0513_R020_T40TFK_20261014T103303"
@@ -1704,8 +2080,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261012T065819_N0513_R063_T40TFK_20261012T110756"
@@ -1728,7 +2104,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 23.28,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -1737,19 +2113,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_160032_20261010_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20261010_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20261010_02_T1"
@@ -1772,7 +2140,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 0.28,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -1781,19 +2149,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_161032_20261009_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20261009_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20261009_02_T1"
@@ -1836,8 +2196,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261009T064759_N0513_R020_T40TFK_20261009T104607"
@@ -1873,15 +2233,15 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_rtc"
@@ -1924,8 +2284,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_B90B_COG"
@@ -1968,8 +2328,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261006T065321_N0513_R020_T40TFK_20261006T101404"
@@ -2012,8 +2372,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261004T064721_N0513_R020_T40TFK_20261004T111111"
@@ -2049,15 +2409,15 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_rtc"
@@ -2100,8 +2460,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_9270_COG"
@@ -2144,8 +2504,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261002T065719_N0513_R063_T40TFK_20261002T111547"
@@ -2181,15 +2541,15 @@
         {
           "id": "LC09_L2SP_160032_20261002_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20261002_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20261002_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261002_02_T1"
@@ -2212,7 +2572,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": 0.09,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 30,
       "quality_flags": [
         {
@@ -2221,19 +2581,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_161032_20261001_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20261001_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20261001_02_T1"
@@ -2276,8 +2628,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260929T070321_N0513_R063_T40TFK_20260929T103026"
@@ -2320,8 +2672,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260929T064629_N0513_R020_T40TFK_20260929T104806"
@@ -2364,8 +2716,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260927T065641_N0513_R063_T40TFK_20260927T121710"
@@ -2406,7 +2758,7 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         },
@@ -2455,8 +2807,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc"
@@ -2499,8 +2851,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_B672_COG"
@@ -2543,8 +2895,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260924T064621_N0513_R020_T40TFK_20260924T111508"
@@ -2600,7 +2952,7 @@
         {
           "id": "LC08_L2SP_160032_20260924_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260924_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260924_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         },
@@ -2663,8 +3015,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260924_02_T1"
@@ -2714,15 +3066,15 @@
         {
           "id": "LC09_L2SP_161032_20260923_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260923_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260923_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260923_02_T1"
@@ -2765,8 +3117,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260922T065619_N0513_R063_T40TFK_20260922T110351"
@@ -2789,7 +3141,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -2804,13 +3156,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc-vv_db-cog",
           "role": "cog",
@@ -2856,8 +3201,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc"
@@ -2900,8 +3245,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_0704_COG"
@@ -2944,8 +3289,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260919T064619_N0512_R020_T40TFK_20260919T104621"
@@ -2988,8 +3333,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260917T065621_N0512_R063_T40TFK_20260917T121802"
@@ -3032,8 +3377,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260916T065321_N0512_R020_T40TFK_20260916T102207"
@@ -3069,15 +3414,15 @@
         {
           "id": "LC09_L2SP_160032_20260916_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260916_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260916_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260916_02_T1"
@@ -3113,15 +3458,15 @@
         {
           "id": "LC08_L2SP_161032_20260915_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260915_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260915_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260915_02_T1"
@@ -3144,7 +3489,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -3153,19 +3498,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260915T021045_20260915T021110_004582_008887_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260915T021045_20260915T021110_004582_008887_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260915T021045_20260915T021110_004582_008887_rtc"
@@ -3208,8 +3545,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260915T021045_20260915T021110_004582_008887_5D5C_COG"
@@ -3252,8 +3589,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260914T064621_N0512_R020_T40TFK_20260914T111315"
@@ -3296,8 +3633,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260912T065619_N0512_R063_T40TFK_20260912T105456"
@@ -3333,15 +3670,15 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_rtc"
@@ -3384,8 +3721,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_7246_COG"
@@ -3428,8 +3765,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260909T070321_N0512_R063_T40TFK_20260909T102513"
@@ -3472,8 +3809,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260909T064619_N0512_R020_T40TFK_20260909T091307"
@@ -3509,15 +3846,15 @@
         {
           "id": "LC08_L2SP_160032_20260908_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260908_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260908_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260908_02_T1"
@@ -3560,8 +3897,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260907T065621_N0512_R063_T40TFK_20260907T121721"
@@ -3597,15 +3934,15 @@
         {
           "id": "LC09_L2SP_161032_20260907_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260907_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260907_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260907_02_T1"
@@ -3648,8 +3985,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260904T064621_N0512_R020_T40TFK_20260904T115810"
@@ -3672,7 +4009,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -3681,19 +4018,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260903T021044_20260903T021109_004407_00827C_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260903T021044_20260903T021109_004407_00827C_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260903T021044_20260903T021109_004407_00827C_rtc"
@@ -3736,8 +4065,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260903T021044_20260903T021109_004407_00827C_F1DC_COG"
@@ -3780,8 +4109,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260902T065619_N0512_R063_T40TFK_20260902T110715"
@@ -3817,15 +4146,15 @@
         {
           "id": "LC09_L2SP_160032_20260831_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260831_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260831_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260831_02_T1"
@@ -3861,15 +4190,15 @@
         {
           "id": "LC08_L2SP_161032_20260830_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260830_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260830_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260830_02_T1"
@@ -3912,8 +4241,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260830T064619_N0512_R020_T40TFK_20260830T101828"
@@ -3954,7 +4283,7 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         },
@@ -4003,8 +4332,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc"
@@ -4047,8 +4376,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_ADAB_COG"
@@ -4091,8 +4420,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260828T065621_N0512_R063_T40TFK_20260828T121314"
@@ -4135,8 +4464,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260827T065321_N0512_R020_T40TFK_20260827T120805"
@@ -4179,8 +4508,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260825T064621_N0512_R020_T40TFK_20260825T115811"
@@ -4223,8 +4552,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260823T065619_N0512_R063_T40TFK_20260823T105748"
@@ -4260,15 +4589,15 @@
         {
           "id": "LC08_L2SP_160032_20260823_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260823_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260823_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260823_02_T1"
@@ -4304,15 +4633,15 @@
         {
           "id": "LC09_L2SP_161032_20260822_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260822_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260822_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260822_02_T1"
@@ -4335,7 +4664,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -4350,13 +4679,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc-vv_db-cog",
           "role": "cog",
@@ -4402,8 +4724,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc"
@@ -4446,8 +4768,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_5192_COG"
@@ -4490,8 +4812,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260820T070321_N0512_R063_T40TFK_20260820T122211"
@@ -4534,8 +4856,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260820T064619_N0512_R020_T40TFK_20260820T103927"
@@ -4578,8 +4900,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260818T065621_N0512_R063_T40TFK_20260818T120810"
@@ -4602,7 +4924,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -4611,19 +4933,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260816T140331_20260816T140356_004152_007989_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260816T140331_20260816T140356_004152_007989_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260816T140331_20260816T140356_004152_007989_rtc"
@@ -4666,8 +4980,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260816T140331_20260816T140356_004152_007989_3F07_COG"
@@ -4710,8 +5024,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260815T064621_N0512_R020_T40TFK_20260815T111308"
@@ -4747,15 +5061,15 @@
         {
           "id": "LC09_L2SP_160032_20260815_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260815_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260815_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260815_02_T1"
@@ -4791,15 +5105,15 @@
         {
           "id": "LC08_L2SP_161032_20260814_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260814_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260814_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260814_02_T1"
@@ -4842,8 +5156,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260813T065619_N0512_R063_T40TFK_20260813T105532"
@@ -4886,8 +5200,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260810T064619_N0512_R020_T40TFK_20260810T101826"
@@ -4910,7 +5224,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -4919,19 +5233,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260810T021044_20260810T021109_004057_00763F_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260810T021044_20260810T021109_004057_00763F_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260810T021044_20260810T021109_004057_00763F_rtc"
@@ -4974,8 +5280,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260810T021044_20260810T021109_004057_00763F_0B0C_COG"
@@ -5018,8 +5324,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260808T065621_N0512_R063_T40TFK_20260808T121319"
@@ -5062,8 +5368,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260807T065321_N0512_R020_T40TFK_20260807T120617"
@@ -5095,19 +5401,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_160032_20260807_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260807_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260807_02_T1"
@@ -5143,15 +5441,15 @@
         {
           "id": "LC09_L2SP_161032_20260806_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260806_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260806_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260806_02_T1"
@@ -5194,8 +5492,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260805T064621_N0512_R020_T40TFK_20260805T115315"
@@ -5218,7 +5516,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -5227,19 +5525,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260804T140331_20260804T140356_003977_007383_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260804T140331_20260804T140356_003977_007383_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260804T140331_20260804T140356_003977_007383_rtc"
@@ -5282,8 +5572,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260804T140331_20260804T140356_003977_007383_5C37_COG"
@@ -5326,8 +5616,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260803T065619_N0512_R063_T40TFK_20260803T105654"
@@ -5370,8 +5660,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260731T070321_N0512_R063_T40TFK_20260731T121810"
@@ -5414,8 +5704,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260731T064629_N0512_R020_T40TFK_20260731T104009"
@@ -5471,7 +5761,7 @@
         {
           "id": "LC09_L2SP_160032_20260730_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260730_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260730_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         },
@@ -5534,8 +5824,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260730_02_T1"
@@ -5592,8 +5882,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260729T065621_N0512_R063_T40TFK_20260729T123254"
@@ -5625,19 +5915,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_161032_20260729_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260729_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260729_02_T1"
@@ -5678,7 +5960,7 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         },
@@ -5727,8 +6009,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc"
@@ -5771,8 +6053,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_27A4_COG"
@@ -5815,8 +6097,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260726T064631_N0512_R020_T40TFK_20260726T115609"
@@ -5859,8 +6141,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260724T065619_N0512_R063_T40TFK_20260724T102301"
@@ -5883,7 +6165,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -5898,13 +6180,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc-vv_db-cog",
           "role": "cog",
@@ -5950,8 +6225,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc"
@@ -5994,8 +6269,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_3BCD_COG"
@@ -6027,19 +6302,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_160032_20260722_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260722_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260722_02_T1"
@@ -6075,15 +6342,15 @@
         {
           "id": "LC09_L2SP_161032_20260721_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260721_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260721_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260721_02_T1"
@@ -6126,8 +6393,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260719T065621_N0512_R063_T40TFK_20260719T121212"
@@ -6170,8 +6437,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260718T065321_N0512_R020_T40TFK_20260718T101758"
@@ -6207,15 +6474,15 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_rtc"
@@ -6258,8 +6525,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_5543_COG"
@@ -6302,8 +6569,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260716T064621_N0512_R020_T40TFK_20260716T115112"
@@ -6346,8 +6613,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260714T065619_N0512_R063_T40TFK_20260714T102330"
@@ -6383,15 +6650,15 @@
         {
           "id": "LC09_L2SP_160032_20260714_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260714_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260714_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260714_02_T1"
@@ -6427,15 +6694,15 @@
         {
           "id": "LC08_L2SP_161032_20260713_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260713_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260713_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260713_02_T1"
@@ -6458,7 +6725,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -6467,19 +6734,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260711T140329_20260711T140354_003627_006763_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260711T140329_20260711T140354_003627_006763_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260711T140329_20260711T140354_003627_006763_rtc"
@@ -6522,8 +6781,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260711T140329_20260711T140354_003627_006763_090E_COG"
@@ -6566,8 +6825,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260711T064619_N0512_R020_T40TFK_20260711T104126"
@@ -6610,8 +6869,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260709T065621_N0512_R063_T40TFK_20260709T121514"
@@ -6654,8 +6913,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260708T065321_N0512_R020_T40TFK_20260708T101104"
@@ -6698,8 +6957,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260706T064621_N0512_R020_T40TFK_20260706T115722"
@@ -6735,15 +6994,15 @@
         {
           "id": "LC08_L2SP_160032_20260706_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260706_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260706_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260706_02_T1"
@@ -6775,19 +7034,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_161032_20260705_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260705_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260705_02_T1"
@@ -6823,15 +7074,15 @@
         {
           "id": "S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_rtc-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03+%2B+log+%2810e-4+-+log+%280.05+%2F+%280.02+%2B+2+%2A+vv%29%29%29%3B0.05+%2B+exp+%280.25+%2A+%28log+%280.01+%2B+2+%2A+vv%29+%2B+log+%280.02+%2B+5+%2A+vh%29%29%29%3B1+-+log+%280.05+%2F+%280.045+-+0.9+%2A+vv%29%29&asset_as_band=True&rescale=0%2C.8000&rescale=0%2C1.000&rescale=0%2C1.000",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_rtc"
@@ -6874,8 +7125,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_9F40_COG"
@@ -6918,8 +7169,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260704T065619_N0512_R063_T40TFK_20260704T105318"
@@ -6962,8 +7213,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260701T070321_N0512_R063_T40TFK_20260701T102716"
@@ -7006,8 +7257,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260701T064619_N0512_R020_T40TFK_20260701T104133"
@@ -7030,7 +7281,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -7045,13 +7296,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc-vv_db-cog",
           "role": "cog",
@@ -7097,8 +7341,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc"
@@ -7141,8 +7385,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_6A12_COG"
@@ -7185,8 +7429,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260629T065621_N0512_R063_T40TFK_20260629T120609"
@@ -7222,15 +7466,15 @@
         {
           "id": "LC09_L2SP_160032_20260628_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260628_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260628_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260628_02_T1"
@@ -7253,7 +7497,7 @@
       "processing_version": "darvaza-s1-rtc/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": 96.61,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -7268,13 +7512,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc-vv_db-cog",
           "role": "cog",
@@ -7320,8 +7557,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc"
@@ -7364,8 +7601,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_D043_COG"
@@ -7418,13 +7655,6 @@
         }
       ],
       "assets": [
-        {
-          "id": "LC08_L2SP_161032_20260627_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260627_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        },
         {
           "id": "LC08_L2SP_161032_20260627_02_T1-ndvi-preview",
           "role": "preview",
@@ -7484,8 +7714,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260627_02_T1"
@@ -7542,8 +7772,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260626T064621_N0512_R020_T40TFK_20260626T112015"
@@ -7586,8 +7816,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260624T065619_N0512_R063_T40TFK_20260624T105220"
@@ -7610,7 +7840,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -7619,19 +7849,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260622T140409_20260622T140434_065083_083414_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20260622T140409_20260622T140434_065083_083414_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260622T140409_20260622T140434_065083_083414_rtc"
@@ -7674,8 +7896,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260622T140409_20260622T140434_065083_083414_A5ED_COG"
@@ -7718,8 +7940,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260621T064619_N0512_R020_T40TFK_20260621T104118"
@@ -7755,15 +7977,15 @@
         {
           "id": "LC08_L2SP_160032_20260620_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260620_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260620_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260620_02_T1"
@@ -7806,8 +8028,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260619T065621_N0512_R063_T40TFK_20260619T121510"
@@ -7843,15 +8065,15 @@
         {
           "id": "LC09_L2SP_161032_20260619_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260619_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260619_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260619_02_T1"
@@ -7894,8 +8116,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260618T065321_N0512_R020_T40TFK_20260618T121104"
@@ -7938,8 +8160,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260616T064621_N0512_R020_T40TFK_20260616T111116"
@@ -7962,7 +8184,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -7971,19 +8193,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260616T021122_20260616T021147_064988_0830B7_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20260616T021122_20260616T021147_064988_0830B7_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260616T021122_20260616T021147_064988_0830B7_rtc"
@@ -8026,8 +8240,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260616T021122_20260616T021147_064988_0830B7_A6D7_COG"
@@ -8070,8 +8284,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260614T065619_N0512_R063_T40TFK_20260614T105546"
@@ -8103,19 +8317,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_160032_20260612_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_160032_20260612_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260612_02_T1"
@@ -8158,8 +8364,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260611T070321_N0512_R063_T40TFK_20260611T103619"
@@ -8195,15 +8401,15 @@
         {
           "id": "LC08_L2SP_161032_20260611_02_T1-rendered_preview",
           "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260611_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
+          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260611_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
           "media_type": "image/png",
           "title": "Catalogue thumbnail (rendered_preview)"
         }
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260611_02_T1"
@@ -8246,8 +8452,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260611T064619_N0512_R020_T40TFK_20260611T104324"
@@ -8270,7 +8476,7 @@
       "processing_version": "catalogue-discovery/0.1",
       "cloud_cover_pct": null,
       "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
+      "crs": "EPSG:4326",
       "resolution_m": 10,
       "quality_flags": [
         {
@@ -8279,19 +8485,11 @@
           "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
         }
       ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260610T140409_20260610T140434_064908_082DED_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20260610T140409_20260610T140434_064908_082DED_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
+      "assets": [],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260610T140409_20260610T140434_064908_082DED_rtc"
@@ -8334,8 +8532,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260610T140409_20260610T140434_064908_082DED_2916_COG"
@@ -8378,8 +8576,8 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260609T065621_N0512_R063_T40TFK_20260609T145128"
@@ -8422,451 +8620,11 @@
       ],
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
+        "commit_sha": "03fccd6902a5b90733e74e22b36a6d298e4ebeb2",
+        "run_id": "46691564594",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260606T064621_N0512_R020_T40TFK_20260606T115910"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-2-l2a:S2B_MSIL2A_20260604T065619_N0512_R063_T40TFK_20260604T105400",
-      "source_id": "sentinel-2-l2a",
-      "scene_id": "S2B_MSIL2A_20260604T065619_N0512_R063_T40TFK_20260604T105400",
-      "acquired_at": "2026-06-04T06:56:19.024000Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 43.1,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S2B_MSIL2A_20260604T065619_N0512_R063_T40TFK_20260604T105400-thumbnail",
-          "role": "thumbnail",
-          "href": "https://datahub.creodias.eu/odata/v1/Assets(a824c5f7-97e0-4336-9e1d-bad5b7ada181)/$value",
-          "media_type": "image/jpeg",
-          "title": "Catalogue thumbnail (thumbnail)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S2B_MSIL2A_20260604T065619_N0512_R063_T40TFK_20260604T105400"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "landsat-c2-l2:LC08_L2SP_160032_20260604_02_T1",
-      "source_id": "landsat-c2-l2",
-      "scene_id": "LC08_L2SP_160032_20260604_02_T1",
-      "acquired_at": "2026-06-04T06:41:16.755419Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 27.5,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
-      "resolution_m": 30,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_160032_20260604_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_160032_20260604_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "LC08_L2SP_160032_20260604_02_T1"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_rtc",
-      "acquired_at": "2026-06-04T02:11:35.520504Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-grd:S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_C91E_COG",
-      "source_id": "sentinel-1-grd",
-      "scene_id": "S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_C91E_COG",
-      "acquired_at": "2026-06-04T02:11:23.021362Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_C91E_COG-thumbnail",
-          "role": "thumbnail",
-          "href": "https://datahub.creodias.eu/odata/v1/Assets(012e8e4c-fadd-4e4b-a6e2-b31425dc9ed3)/$value",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (thumbnail)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S1A_IW_GRDH_1SDV_20260604T021123_20260604T021148_064813_082AA5_C91E_COG"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "landsat-c2-l2:LC09_L2SP_161032_20260603_02_T1",
-      "source_id": "landsat-c2-l2",
-      "scene_id": "LC09_L2SP_161032_20260603_02_T1",
-      "acquired_at": "2026-06-03T06:47:37.018029Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 0.08,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
-      "resolution_m": 30,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "LC09_L2SP_161032_20260603_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC09_L2SP_161032_20260603_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "LC09_L2SP_161032_20260603_02_T1"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-2-l2a:S2B_MSIL2A_20260601T064619_N0512_R020_T40TFK_20260601T101901",
-      "source_id": "sentinel-2-l2a",
-      "scene_id": "S2B_MSIL2A_20260601T064619_N0512_R020_T40TFK_20260601T101901",
-      "acquired_at": "2026-06-01T06:46:19.024000Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 0.02,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S2B_MSIL2A_20260601T064619_N0512_R020_T40TFK_20260601T101901-thumbnail",
-          "role": "thumbnail",
-          "href": "https://datahub.creodias.eu/odata/v1/Assets(5bf79dda-da7f-4f4c-8eb5-d98841874265)/$value",
-          "media_type": "image/jpeg",
-          "title": "Catalogue thumbnail (thumbnail)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S2B_MSIL2A_20260601T064619_N0512_R020_T40TFK_20260601T101901"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-rtc:S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_rtc",
-      "source_id": "sentinel-1-rtc",
-      "scene_id": "S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_rtc",
-      "acquired_at": "2026-05-29T14:04:23.124695Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_rtc-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_rtc&assets=vv&assets=vh&tile_format=png&expression=0.03%20%2B%20log%20(10e-4%20-%20log%20(0.05%20%2F%20(0.02%20%2B%202%20*%20vv)));0.05%20%2B%20exp%20(0.25%20*%20(log%20(0.01%20%2B%202%20*%20vv)%20%2B%20log%20(0.02%20%2B%205%20*%20vh)));1%20-%20log%20(0.05%20%2F%20(0.045%20-%200.9%20*%20vv))&asset_as_band=True&rescale=0,.8000&rescale=0,1.000&rescale=0,1.000&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_rtc"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-1-grd:S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_C3EC_COG",
-      "source_id": "sentinel-1-grd",
-      "scene_id": "S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_C3EC_COG",
-      "acquired_at": "2026-05-29T14:04:10.625037Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": null,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_C3EC_COG-thumbnail",
-          "role": "thumbnail",
-          "href": "https://datahub.creodias.eu/odata/v1/Assets(89c7d575-9843-4f56-936a-7b6b0e2f8952)/$value",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (thumbnail)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S1A_IW_GRDH_1SDV_20260529T140410_20260529T140435_064733_0827CC_C3EC_COG"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-2-l2a:S2A_MSIL2A_20260529T065321_N0512_R020_T40TFK_20260529T101809",
-      "source_id": "sentinel-2-l2a",
-      "scene_id": "S2A_MSIL2A_20260529T065321_N0512_R020_T40TFK_20260529T101809",
-      "acquired_at": "2026-05-29T06:53:21.024000Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 33.16,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S2A_MSIL2A_20260529T065321_N0512_R020_T40TFK_20260529T101809-thumbnail",
-          "role": "thumbnail",
-          "href": "https://datahub.creodias.eu/odata/v1/Assets(61488aa6-0dc6-4538-a9e7-c79b8b81b079)/$value",
-          "media_type": "image/jpeg",
-          "title": "Catalogue thumbnail (thumbnail)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S2A_MSIL2A_20260529T065321_N0512_R020_T40TFK_20260529T101809"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
-      }
-    },
-    {
-      "id": "sentinel-2-l2a:S2C_MSIL2A_20260527T064621_N0512_R020_T40TFK_20260527T115611",
-      "source_id": "sentinel-2-l2a",
-      "scene_id": "S2C_MSIL2A_20260527T064621_N0512_R020_T40TFK_20260527T115611",
-      "acquired_at": "2026-05-27T06:46:21.025000Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 0.01,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:4326",
-      "resolution_m": 10,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "S2C_MSIL2A_20260527T064621_N0512_R020_T40TFK_20260527T115611-thumbnail",
-          "role": "thumbnail",
-          "href": "https://datahub.creodias.eu/odata/v1/Assets(47871077-4a49-46df-84a8-088047dfe451)/$value",
-          "media_type": "image/jpeg",
-          "title": "Catalogue thumbnail (thumbnail)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "S2C_MSIL2A_20260527T064621_N0512_R020_T40TFK_20260527T115611"
         ],
         "software": [
           {
@@ -9009,50 +8767,6 @@
         "units": "\u00b0C",
         "measurement": "land_surface_temperature",
         "interpretation": "AOI pixel distribution; not flame or crater-core temperature"
-      }
-    },
-    {
-      "id": "landsat-c2-l2:LC08_L2SP_161032_20260526_02_T1",
-      "source_id": "landsat-c2-l2",
-      "scene_id": "LC08_L2SP_161032_20260526_02_T1",
-      "acquired_at": "2026-05-26T06:47:27.057593Z",
-      "processed_at": null,
-      "processing_version": "catalogue-discovery/0.1",
-      "cloud_cover_pct": 24.92,
-      "valid_pixel_pct": null,
-      "crs": "EPSG:32640",
-      "resolution_m": 30,
-      "quality_flags": [
-        {
-          "code": "DISCOVERY_ONLY",
-          "severity": "info",
-          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
-        }
-      ],
-      "assets": [
-        {
-          "id": "LC08_L2SP_161032_20260526_02_T1-rendered_preview",
-          "role": "thumbnail",
-          "href": "https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=landsat-c2-l2&item=LC08_L2SP_161032_20260526_02_T1&assets=red&assets=green&assets=blue&color_formula=gamma%20RGB%202.7,%20saturation%201.5,%20sigmoidal%20RGB%2015%200.55&format=png",
-          "media_type": "image/png",
-          "title": "Catalogue thumbnail (rendered_preview)"
-        }
-      ],
-      "provenance": {
-        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
-        "commit_sha": "c7d5204d08abc0a4798f9859c8f834df0cfa3060",
-        "run_id": "44749806433",
-        "processing_version": "catalogue-discovery/0.1",
-        "input_scene_ids": [
-          "LC08_L2SP_161032_20260526_02_T1"
-        ],
-        "software": [
-          {
-            "name": "requests",
-            "version": "2.34.2"
-          }
-        ],
-        "published_at": null
       }
     }
   ],
@@ -11814,22 +11528,22 @@
   ],
   "pipeline_runs": [
     {
-      "id": "landsat-c2-l2-20261120T140350Z",
+      "id": "landsat-c2-l2-20261201T162846Z",
       "source_id": "landsat-c2-l2",
-      "started_at": "2026-11-20T14:03:50.103392Z",
-      "finished_at": "2026-11-20T14:03:51.068062Z",
+      "started_at": "2026-12-01T16:28:46.543617Z",
+      "finished_at": "2026-12-01T16:28:47.571664Z",
       "status": "success",
       "stage_reached": "discovery",
-      "scenes_discovered": 42,
+      "scenes_discovered": 41,
       "scenes_published": 0,
       "processing_version": "catalogue-discovery/0.1",
       "errors": []
     },
     {
-      "id": "sentinel-1-grd-20261120T140351Z",
+      "id": "sentinel-1-grd-20261201T162847Z",
       "source_id": "sentinel-1-grd",
-      "started_at": "2026-11-20T14:03:51.068081Z",
-      "finished_at": "2026-11-20T14:03:51.721969Z",
+      "started_at": "2026-12-01T16:28:47.571681Z",
+      "finished_at": "2026-12-01T16:28:48.363991Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 29,
@@ -11838,22 +11552,22 @@
       "errors": []
     },
     {
-      "id": "sentinel-1-rtc-20261120T140351Z",
+      "id": "sentinel-1-rtc-20261201T162848Z",
       "source_id": "sentinel-1-rtc",
-      "started_at": "2026-11-20T14:03:51.721981Z",
-      "finished_at": "2026-11-20T14:03:52.016422Z",
+      "started_at": "2026-12-01T16:28:48.364004Z",
+      "finished_at": "2026-12-01T16:28:48.610826Z",
       "status": "success",
       "stage_reached": "discovery",
-      "scenes_discovered": 29,
+      "scenes_discovered": 28,
       "scenes_published": 0,
       "processing_version": "catalogue-discovery/0.1",
       "errors": []
     },
     {
-      "id": "sentinel-2-l2a-20261120T140352Z",
+      "id": "sentinel-2-l2a-20261201T162848Z",
       "source_id": "sentinel-2-l2a",
-      "started_at": "2026-11-20T14:03:52.016434Z",
-      "finished_at": "2026-11-20T14:03:54.114039Z",
+      "started_at": "2026-12-01T16:28:48.610839Z",
+      "finished_at": "2026-12-01T16:28:50.941292Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 80,
@@ -11862,22 +11576,22 @@
       "errors": []
     },
     {
-      "id": "viirs-375m-firms-20261120T140354Z",
+      "id": "viirs-375m-firms-20261201T162850Z",
       "source_id": "viirs-375m",
-      "started_at": "2026-11-20T14:03:54.114054Z",
-      "finished_at": "2026-11-20T14:04:02.439773Z",
+      "started_at": "2026-12-01T16:28:50.941308Z",
+      "finished_at": "2026-12-01T16:29:07.871975Z",
       "status": "success",
       "stage_reached": "discovery",
-      "scenes_discovered": 0,
+      "scenes_discovered": 1,
       "scenes_published": 0,
       "processing_version": "firms-discovery/0.2",
       "errors": []
     },
     {
-      "id": "modis-thermal-firms-20261120T140354Z",
+      "id": "modis-thermal-firms-20261201T162850Z",
       "source_id": "modis-thermal",
-      "started_at": "2026-11-20T14:03:54.114054Z",
-      "finished_at": "2026-11-20T14:04:02.439799Z",
+      "started_at": "2026-12-01T16:28:50.941308Z",
+      "finished_at": "2026-12-01T16:29:07.872001Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 0,
@@ -12255,21 +11969,23 @@
   "time_series": {
     "thermal_activity": {
       "method": "FIRMS point-detection quality summary; AOI-bounded coordinates; confidence classes; haversine distance to crater centre",
-      "input_csv_files": 0,
-      "total_detections": 0,
-      "confidence_counts": {},
+      "input_csv_files": 1,
+      "total_detections": 1,
+      "confidence_counts": {
+        "nominal": 1
+      },
       "by_source": {
         "viirs-375m": {
-          "detections": 0,
+          "detections": 1,
           "high_confidence": 0,
-          "nominal_or_high": 0,
+          "nominal_or_high": 1,
           "low_confidence": 0,
-          "within_0_5km": 0,
-          "within_1km": 0,
-          "within_3km": 0,
-          "frp_mw_median": null,
-          "first_date": null,
-          "last_date": null
+          "within_0_5km": 1,
+          "within_1km": 1,
+          "within_3km": 1,
+          "frp_mw_median": 0.63,
+          "first_date": "2026-11-29",
+          "last_date": "2026-11-29"
         },
         "modis-thermal": {
           "detections": 0,
@@ -12284,7 +12000,7 @@
           "last_date": null
         }
       },
-      "status": "no_detections_in_queried_period",
+      "status": "detections_available_exploratory",
       "scientific_status": "exploratory_not_independently_validated",
       "temperature_estimate_c": null,
       "limitations": [
@@ -12297,7 +12013,7 @@
     "crater_footprint": null,
     "surface_change": null,
     "scientific_validation": {
-      "generated_at": "2026-11-20T14:04:02.580118Z",
+      "generated_at": "2026-12-01T16:29:07.998531Z",
       "overall_status": "independent_validation_pending",
       "automated_qa_is_independent_validation": false,
       "products": [
@@ -12354,7 +12070,7 @@
           ],
           "notes": "Microsoft Planetary Computer supplies upstream RTC; local processing clips and converts linear power to dB.",
           "pipeline_evidence": {
-            "catalogue_observations": 29,
+            "catalogue_observations": 28,
             "processed_observations": 0,
             "raster_assets": 0
           },
@@ -12375,7 +12091,7 @@
           ],
           "notes": "ST_B10 is land-surface temperature, not flame or crater-core temperature.",
           "pipeline_evidence": {
-            "catalogue_observations": 42,
+            "catalogue_observations": 41,
             "processed_observations": 0,
             "raster_assets": 0
           },
@@ -12416,10 +12132,10 @@
           ],
           "notes": "Zero detections means none were returned in the queried windows; it does not prove inactivity or a zero temperature.",
           "pipeline_evidence": {
-            "reported_detections": 0,
-            "queried_csv_files": 0
+            "reported_detections": 1,
+            "queried_csv_files": 1
           },
-          "automated_qa_status": "discovery_only",
+          "automated_qa_status": "pipeline_products_available",
           "independent_validation_status": "pending_independent_evidence",
           "independent_validation_complete": false
         }
