@@ -114,10 +114,15 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
-test("terrain viewer uses a shaded 24 by 24 elevation mesh with orbit and zoom controls", () => {
+test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /const side=24/);
-  assert.match(script, /Expected 576 valid elevation samples/);
+  assert.match(script, /const side=36/);
+  assert.match(script, /Expected 1,296 valid elevation samples/);
+  assert.match(script, /geojson-maps\.kyd\.au\/countries\/10m\/TKM\.geojson/);
+  assert.match(script, /pointInRing/);
+  assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
+  assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
+  assert.match(script, /Copernicus GLO-90 \(90 m\)/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
