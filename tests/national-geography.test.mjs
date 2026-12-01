@@ -40,8 +40,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261201-4/);
-  assert.match(html, /country-explorer\.js\?v=20261201-4/);
+  assert.match(html, /country-explorer\.css\?v=20261201-5/);
+  assert.match(html, /country-explorer\.js\?v=20261201-5/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -57,4 +57,12 @@ test("waterway layer has an Overpass fallback and retries transient failures", (
   assert.match(script, /async function loadGeoJsonRecord/);
   assert.match(script, /overpass-api\.de/);
   assert.match(script, /attempt<6/);
+});
+
+test("climate tool offers multiple Turkmenistan reference locations", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  for (const city of ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"]) {
+    assert.ok(script.includes(city), city + " climate location is missing");
+  }
+  assert.match(script, /C3S Satellite Terrestrial Water Storage Anomalies|climate-location/);
 });
