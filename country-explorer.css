@@ -19,3 +19,7 @@
 .tool-stat-row strong{font:600 16px var(--mono);color:var(--text)}
 .tool-stat-row span{font:8px var(--mono);color:var(--dim);margin-right:12px}
 @media(max-width:640px){.national-data-tools{grid-template-columns:1fr}.national-tool-card{padding:14px}.layer-date{max-width:145px}}
+
+.national-terrain-card{grid-column:1/-1}
+.terrain-webgl-canvas{display:block;width:100%;height:auto;max-height:430px;touch-action:pan-y;border-radius:5px;background:#1a211d;cursor:grab}
+.terrain-webgl-canvas:active{cursor:grabbing}
