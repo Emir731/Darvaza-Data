@@ -76,8 +76,10 @@ jobs:
           desert = next(module for module in catalog["modules"] if module["id"] == "desertification")
           temperature = next(module for module in catalog["modules"] if module["id"] == "temperature")
           rivers = next(module for module in catalog["modules"] if module["id"] == "rivers")
+          water = next(module for module in catalog["modules"] if module["id"] == "water")
           assert desert.get("layers") == "esa-worldcover-ndvi-10m-2021-v2_ndvi"
           assert temperature.get("layers") == "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day"
+          assert water.get("layers") == "SWIM_WE"
           assert rivers.get("type") == "geojson"
           assert rivers.get("asset_path") == "geography/assets/turkmenistan-waterways.geojson"
           assert rivers.get("url", "").startswith("https://huggingface.co/datasets/")
@@ -98,6 +100,7 @@ jobs:
               ("https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi", {
                   "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day",
               }),
+              ("https://geoservice.dlr.de/eoc/swim/wms", {"SWIM_WE"}),
           ]
           for endpoint, expected in services:
               url = endpoint + "?service=WMS&request=GetCapabilities&version=1.3.0"
