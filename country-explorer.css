@@ -46,3 +46,23 @@
 .terrain-webgl-canvas:active{cursor:grabbing}
 .terrain-model-caption{display:block;margin-top:8px;color:var(--dim);font-size:9px;line-height:1.6}
 @media(max-width:640px){.terrain-webgl-canvas{height:310px;min-height:250px}.terrain-viewer-toolbar{align-items:flex-start;flex-direction:column}}
+
+/* Judge-friendly module cards: plain-language purpose and direct actions. */
+.country-judge-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.country-judge-guide>div{position:relative;min-width:0;padding:14px 15px 13px 43px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.judge-guide-number{position:absolute;left:13px;top:15px;color:var(--accent);font:10px var(--mono)}
+.country-judge-guide strong{display:block;font-size:12px}
+.country-judge-guide p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.45}
+.country-module-card{display:flex;flex-direction:column;align-items:flex-start;min-height:0}
+.country-module-card h3{line-height:1.35}
+.country-module-card .module-plain-summary{font-size:11px;line-height:1.55;flex:1}
+.module-action{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin:7px 0 3px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--text);font:9px var(--mono);letter-spacing:.04em;cursor:pointer}
+.module-action:hover{border-color:var(--accent);background:rgba(217,164,65,.08)}
+.module-action:focus-visible,.module-evidence summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.module-evidence{width:100%;margin-top:8px;padding-top:7px;border-top:1px solid rgba(95,112,99,.22)}
+.module-evidence summary{color:var(--dim);font-size:9px;cursor:pointer}
+.module-evidence>p{margin:8px 0;color:var(--muted);font-size:9px;line-height:1.55}
+.module-source-list{display:grid;gap:3px}
+.module-source-list .country-module-source{margin-top:3px;line-height:1.45}
+@media(max-width:900px){.country-judge-guide{grid-template-columns:1fr}}
+@media(max-width:640px){.country-module-grid{grid-template-columns:1fr}.country-module-card{padding:14px}.module-action{width:100%}}
