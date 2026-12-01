@@ -1,0 +1,77 @@
+name: Turkmenistan geography UI checks
+
+on:
+  push:
+    branches: [feature/turkmenistan-geography-platform]
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "country-explorer.*"
+      - "i18n.js"
+      - ".github/workflows/geography-ui-check.yml"
+      - "geography/catalog.json"
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check i18n.js
+          node --check country-explorer.js
+      - name: Check HTML assets and module catalogue
+        run: |
+          python - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.local_assets = []
+                  self.explorer = False
+                  self.map = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.append(attrs["id"])
+                  if attrs.get("id") == "country-explorer":
+                      self.explorer = True
+                  if attrs.get("id") == "country-map":
+                      self.map = True
+                  if tag == "script" and attrs.get("src", "").startswith("./"):
+                      self.local_assets.append(attrs["src"].split("?", 1)[0][2:])
+                  if tag == "link" and attrs.get("rel") == "stylesheet" and attrs.get("href", "").startswith("./"):
+                      self.local_assets.append(attrs["href"].split("?", 1)[0][2:])
+
+          parser = Audit()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
+          assert not duplicates, f"Duplicate HTML IDs: {duplicates}"
+          assert parser.explorer and parser.map, "National explorer section/map missing"
+          missing = [asset for asset in parser.local_assets if not Path(asset).is_file()]
+          assert not missing, f"Missing local assets: {missing}"
+
+          catalog = json.loads(Path("geography/catalog.json").read_text(encoding="utf-8"))
+          assert catalog.get("schema_version") == "1.0.0"
+          assert len(catalog.get("modules", [])) == 12
+          ids = [module["id"] for module in catalog["modules"]]
+          assert len(ids) == len(set(ids)), "Duplicate module IDs"
+          land = next(module for module in catalog["modules"] if module["id"] == "land-cover")
+          assert land.get("type") == "wms" and land.get("layers") == "WORLDCOVER_2021_MAP"
+          print("PASS: HTML assets, unique IDs, 12 modules and ESA WorldCover service metadata.")
+          PY
