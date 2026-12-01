@@ -201,7 +201,7 @@
     const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
     button.disabled=true;output.textContent="Loading the country outline and sampling a 36 × 36 elevation grid…";
     try{
-      const boundaryUrl="https://geojson-maps.kyd.au/countries/10m/TKM.geojson";
+      const boundaryUrl="./geography/turkmenistan-boundary.geojson";
       const boundaryResponse=await fetch(boundaryUrl,{cache:"force-cache"});
       if(!boundaryResponse.ok)throw new Error("Natural Earth country outline HTTP "+boundaryResponse.status);
       const boundaryFeature=await boundaryResponse.json();
@@ -229,7 +229,7 @@
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
       const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
-      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · NATURAL EARTH + COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
+      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · NATURAL EARTH 1:50m + COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
       const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
       const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
       const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
@@ -259,7 +259,7 @@
       canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:10m, public domain; generalised de-facto boundary, not legal survey";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised UN-style boundary, not legal survey";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
