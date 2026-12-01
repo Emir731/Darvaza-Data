@@ -180,3 +180,14 @@ test("the judge tour offers four direct, plain-language demonstrations", () => {
   assert.match(html, /4-STOP JUDGE TOUR/);
   assert.match(html, /what the evidence means/);
 });
+
+
+test("the bundled Natural Earth boundary is a valid Turkmenistan multipolygon", () => {
+  const boundary = JSON.parse(readFileSync(new URL("../geography/turkmenistan-boundary.geojson", import.meta.url), "utf8"));
+  assert.equal(boundary.type, "Feature");
+  assert.equal(boundary.id, "TKM");
+  assert.equal(boundary.geometry.type, "MultiPolygon");
+  assert.equal(boundary.properties.source_scale, "1:50m");
+  assert.equal(boundary.properties.license, "Natural Earth data: public domain");
+  assert.equal(boundary.properties.source_commit, "53dae26f52046f4e196ffe2e56b2d7136fb704b0");
+});
