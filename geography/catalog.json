@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "project": "Darvaza Watch — Turkmenistan Geographic Explorer",
+  "country": "Turkmenistan",
+  "crs": "EPSG:4326",
+  "scientific_policy": {
+    "rule": "A module is marked available only when its referenced dataset is published and validated for its stated use.",
+    "missing_data": "Missing regional observations are never interpolated or presented as measurements.",
+    "groundwater": "GRACE and GRACE-FO represent total terrestrial water-storage anomalies at coarse spatial resolution; groundwater requires separation using soil-moisture, surface-water and other components.",
+    "temperature": "Landsat ST_B10 and MODIS LST are land-surface temperature, not crater flame or subsurface temperature.",
+    "land_cover_change": "ESA WorldCover 2020 v100 and 2021 v200 use different algorithm versions; direct differences must not be interpreted as pure land-cover change."
+  },
+  "modules": [
+    {
+      "id": "topography",
+      "name": "Topographic Explorer",
+      "status": "planned",
+      "summary": "Elevation, mountain ranges, plains and slope derived from a documented digital elevation model.",
+      "datasets": [
+        {
+          "name": "Copernicus DEM GLO-30",
+          "provider": "Copernicus",
+          "resolution": "30 m",
+          "temporal_coverage": "Static DSM acquired primarily 2011–2015",
+          "url": "https://doi.org/10.5270/esa-c5d3d65",
+          "license": "Copernicus data terms",
+          "limitations": "DSM includes vegetation and infrastructure; public GLO-30 coverage/access conditions must be checked tile by tile."
+        }
+      ]
+    },
+    {
+      "id": "desertification",
+      "name": "Desertification Mapping",
+      "status": "planned",
+      "summary": "Multi-year vegetation and land-degradation indicators, with seasonally matched observations.",
+      "datasets": [
+        {
+          "name": "Landsat Collection 2 Level-2",
+          "provider": "USGS / NASA",
+          "resolution": "30 m",
+          "temporal_coverage": "1980s–present by mission",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+          "license": "USGS data policy",
+          "limitations": "Cloud, shadow, phenology, soil brightness and sensor differences require explicit controls."
+        },
+        {
+          "name": "MODIS vegetation indices",
+          "provider": "NASA",
+          "resolution": "250 m",
+          "temporal_coverage": "2000–present",
+          "url": "https://modis.gsfc.nasa.gov/data/dataprod/mod13.php",
+          "license": "NASA data policy",
+          "limitations": "Coarse pixels are unsuitable for small field-scale conclusions."
+        }
+      ]
+    },
+    {
+      "id": "rivers",
+      "name": "River & Water Network",
+      "status": "planned",
+      "summary": "Amu Darya, Murgap, Tejen and connected river, canal and basin networks.",
+      "datasets": [
+        {
+          "name": "HydroRIVERS / HydroBASINS",
+          "provider": "HydroSHEDS",
+          "resolution": "Global vector hydrography",
+          "temporal_coverage": "Static reference products",
+          "url": "https://www.hydrosheds.org/products",
+          "license": "See individual product terms",
+          "limitations": "Names and mapped canal details are incomplete in some areas; validate local names and flow connectivity."
+        },
+        {
+          "name": "OpenStreetMap waterways",
+          "provider": "OpenStreetMap contributors",
+          "resolution": "Vector features",
+          "temporal_coverage": "Continuously edited",
+          "url": "https://www.openstreetmap.org/copyright",
+          "license": "ODbL",
+          "limitations": "Community mapping completeness varies; attribute and date of extraction must be recorded."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Groundwater & Surface Water",
+      "status": "planned",
+      "summary": "Surface-water extent and persistence plus coarse regional terrestrial-water-storage indicators.",
+      "datasets": [
+        {
+          "name": "JRC Global Surface Water v1.4",
+          "provider": "European Commission Joint Research Centre",
+          "resolution": "30 m",
+          "temporal_coverage": "1984–2021",
+          "url": "https://global-surface-water.appspot.com/",
+          "license": "See JRC dataset terms",
+          "limitations": "Surface-water history does not measure groundwater."
+        },
+        {
+          "name": "GRACE / GRACE-FO mascon",
+          "provider": "NASA JPL",
+          "resolution": "Coarse regional footprint",
+          "temporal_coverage": "2002–present with mission gaps",
+          "url": "https://grace.jpl.nasa.gov/data/get-data/",
+          "license": "NASA data policy",
+          "limitations": "Measures total water storage; not a direct local groundwater observation. Leakage and spatial resolution matter."
+        }
+      ]
+    },
+    {
+      "id": "land-cover",
+      "name": "Land Cover Map",
+      "status": "planned",
+      "summary": "Desert, cropland, shrubland, built-up areas, wetlands and permanent water classes.",
+      "datasets": [
+        {
+          "name": "ESA WorldCover 2020 v100 / 2021 v200",
+          "provider": "ESA WorldCover",
+          "resolution": "10 m",
+          "temporal_coverage": "2020 and 2021",
+          "url": "https://esa-worldcover.org/en/data-access",
+          "license": "CC BY 4.0",
+          "limitations": "The two years use different algorithm versions; differences are not a clean change series."
+        },
+        {
+          "name": "MODIS MCD12Q1",
+          "provider": "NASA",
+          "resolution": "500 m",
+          "temporal_coverage": "Annual",
+          "url": "https://lpdaac.usgs.gov/products/mcd12q1v061/",
+          "license": "NASA data policy",
+          "limitations": "Coarse regional classification; not equivalent to 10 m mapping."
+        }
+      ]
+    },
+    {
+      "id": "geology",
+      "name": "Geological Explorer",
+      "status": "planned",
+      "summary": "Published geological units and traceable fault datasets with scale and confidence notes.",
+      "datasets": [
+        {
+          "name": "OneGeology / national geological map services",
+          "provider": "OneGeology and national geological agencies",
+          "resolution": "Varies by source map",
+          "temporal_coverage": "Reference mapping",
+          "url": "https://www.onegeology.org/",
+          "license": "Per-source terms",
+          "limitations": "Country-scale coverage and redistribution terms must be verified before republishing."
+        },
+        {
+          "name": "GEM Global Active Faults Database",
+          "provider": "Global Earthquake Model",
+          "resolution": "Regional/global vector compilation",
+          "temporal_coverage": "Versioned reference dataset",
+          "url": "https://github.com/GEMScienceTools/gem-global-active-faults",
+          "license": "Per repository license",
+          "limitations": "Not a complete inventory of all faults; absence of a mapped fault is not evidence of absence."
+        }
+      ]
+    },
+    {
+      "id": "elevation-3d",
+      "name": "Elevation 3D Map",
+      "status": "planned",
+      "summary": "Three-dimensional terrain rendered from the same elevation source as Topographic Explorer.",
+      "datasets": [
+        {
+          "name": "Copernicus DEM GLO-30",
+          "provider": "Copernicus",
+          "resolution": "30 m DSM",
+          "temporal_coverage": "Static reference",
+          "url": "https://doi.org/10.5270/esa-c5d3d65",
+          "license": "Copernicus data terms",
+          "limitations": "Reuse the same DEM tiles; do not store a duplicate copy for 3D rendering."
+        }
+      ]
+    },
+    {
+      "id": "caspian-coast",
+      "name": "Caspian Coastal Geography",
+      "status": "planned",
+      "summary": "Shoreline and surface-water boundary changes with acquisition dates and water-index method.",
+      "datasets": [
+        {
+          "name": "Landsat Collection 2 Level-2",
+          "provider": "USGS / NASA",
+          "resolution": "30 m",
+          "temporal_coverage": "1980s–present",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+          "license": "USGS data policy",
+          "limitations": "Season, tide/water level, turbidity, cloud and registration affect shoreline comparisons."
+        },
+        {
+          "name": "JRC Global Surface Water",
+          "provider": "European Commission JRC",
+          "resolution": "30 m",
+          "temporal_coverage": "1984–2021",
+          "url": "https://global-surface-water.appspot.com/",
+          "license": "See JRC dataset terms",
+          "limitations": "Historical water occurrence is not a survey-grade shoreline."
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "name": "Climate Geography",
+      "status": "planned",
+      "summary": "Temperature, precipitation and climate normals with native resolution clearly stated.",
+      "datasets": [
+        {
+          "name": "ERA5-Land",
+          "provider": "ECMWF / Copernicus Climate Change Service",
+          "resolution": "Approximately 9 km native; CDS regular grid 0.1°",
+          "temporal_coverage": "1950–present",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means",
+          "license": "CC BY 4.0",
+          "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
+        }
+      ]
+    },
+    {
+      "id": "change-detection",
+      "name": "Geographic Change Detection",
+      "status": "planned",
+      "summary": "Co-registered, season-aware optical and SAR change products with uncertainty and valid-pixel masks.",
+      "datasets": [
+        {
+          "name": "Landsat Collection 2 / Sentinel-1 / Sentinel-2",
+          "provider": "USGS / NASA / Copernicus",
+          "resolution": "Sensor-specific",
+          "temporal_coverage": "Mission-dependent",
+          "url": "https://dataspace.copernicus.eu/",
+          "license": "Provider-specific",
+          "limitations": "Optical cloud masking, SAR calibration, terrain effects, co-registration and independent checks are required."
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "name": "Temperature Explorer",
+      "status": "partial",
+      "summary": "Existing Darvaza-area Landsat ST_B10 products are available; national-scale temperature layers are not yet published.",
+      "datasets": [
+        {
+          "name": "Landsat Collection 2 Level-2 ST_B10",
+          "provider": "USGS / NASA",
+          "resolution": "30 m delivered grid; effective thermal resolution is coarser",
+          "temporal_coverage": "Scene acquisition dates in the current manifest",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+          "license": "USGS data policy",
+          "limitations": "Land-surface temperature, not flame/core temperature; mixed pixels and atmospheric conditions matter."
+        },
+        {
+          "name": "MODIS LST",
+          "provider": "NASA",
+          "resolution": "1 km class products",
+          "temporal_coverage": "2000–present",
+          "url": "https://modis.gsfc.nasa.gov/data/dataprod/mod11.php",
+          "license": "NASA data policy",
+          "limitations": "Too coarse for direct crater-core temperature."
+        }
+      ]
+    },
+    {
+      "id": "darvaza",
+      "name": "Darvaza Watch",
+      "status": "available",
+      "summary": "Existing crater-centred catalogue, Landsat optical/thermal products, Sentinel-1 RTC and exploratory change products.",
+      "datasets": [
+        {
+          "name": "Darvaza Watch live manifest and referenced assets",
+          "provider": "Darvaza Watch pipeline",
+          "resolution": "Mixed sensor resolution",
+          "temporal_coverage": "Published observations",
+          "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data",
+          "license": "Upstream source terms apply",
+          "limitations": "Segmentation outputs remain candidates until independent reference validation is complete."
+        }
+      ]
+    }
+  ]
+}
