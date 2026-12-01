@@ -119,6 +119,7 @@
       if(layer&&layer.setParams)layer.setParams({time:input.value});
     }));
     cards.querySelectorAll("[data-module-action]").forEach(button=>button.addEventListener("click",()=>runModuleAction(button.dataset.moduleAction,button)));
+    document.querySelectorAll("[data-demo-action]").forEach(button=>button.addEventListener("click",()=>cards.querySelector('[data-module-action="'+CSS.escape(button.dataset.demoAction)+'"]')?.click()));
     renderInteractiveTools();
   }
   function runModuleAction(id,button){
