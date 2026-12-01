@@ -138,7 +138,16 @@ try {
       if (range.status !== 206 || !contentRange || !contentRange.startsWith("bytes 0-")) {
         throw new Error("Hugging Face COG byte-range check failed: HTTP " + range.status + " · Content-Range " + contentRange);
       }
-      return { observations: (m.observations || []).length, processed: processed.length, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange };
+      // Also verify byte-range CORS on a large Git-LFS-backed Sentinel-1 RTC COG.
+      const rtcCogPath = "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.tif";
+      const rtcRange = await fetch(new URL(rtcCogPath, manifestUrl).href, {
+        headers: { Range: "bytes=0-16383" }, cache: "no-store"
+      });
+      const rtcContentRange = rtcRange.headers.get("content-range");
+      if (rtcRange.status !== 206 || !rtcContentRange || !rtcContentRange.startsWith("bytes 0-")) {
+        throw new Error("Hugging Face LFS RTC byte-range check failed: HTTP " + rtcRange.status + " · Content-Range " + rtcContentRange);
+      }
+      return { observations: (m.observations || []).length, processed: processed.length, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
     const state = await page.evaluate(() => ({
       title: document.title,
