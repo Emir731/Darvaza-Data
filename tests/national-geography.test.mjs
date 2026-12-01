@@ -90,10 +90,11 @@ test("national message remains in Turkmen and stays directly above the footer", 
   const sectionEnd = html.indexOf("</section>", sectionStart);
   assert.ok(sectionStart >= 0, "national message section exists");
   assert.ok(sectionEnd > sectionStart && footerStart > sectionEnd, "national message remains immediately before the footer");
+  assert.equal(html.slice(sectionEnd + "</section>".length, footerStart).trim(), "", "no section may be inserted after the national message");
   const section = html.slice(sectionStart, sectionEnd);
   assert.match(section, /data-no-translate/);
   assert.match(section, /Türkmen halkynyň Milli Lideri Gahryman Arkadagymyzyň/);
   assert.doesNotMatch(section, /data-i18n=/);
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
-  assert.match(translations, /parentElement\\.closest\\("\\[data-no-translate\\]"\\)/);
+  assert.ok(translations.includes("node.parentElement.closest(\"[data-no-translate]\")"));
 });
