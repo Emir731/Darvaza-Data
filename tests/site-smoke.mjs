@@ -13,37 +13,6 @@ try {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    if (baseUrl.startsWith("http://127.0.0.1")) {
-      await page.route("**/manifest.json*", async route => {
-        const live = await page.request.get("https://emir731.github.io/Darvaza-Data/manifest.json");
-        if (!live.ok()) {
-          await route.fulfill({ status: live.status(), body: await live.text() });
-          return;
-        }
-        const manifest = await live.json();
-        for (const observation of manifest.observations || []) {
-          for (const asset of observation.assets || []) {
-            if (typeof asset.href === "string" && asset.href.startsWith("assets/")) {
-              asset.href = "https://emir731.github.io/Darvaza-Data/" + asset.href;
-            }
-          }
-        }
-        for (const pair of (manifest.change_products && manifest.change_products.length ? manifest.change_products : manifest.before_after_pairs) || []) {
-          for (const container of [pair.assets || {}, pair.layer_previews || {}]) {
-            for (const [key, href] of Object.entries(container)) {
-              if (typeof href === "string" && href.startsWith("assets/")) {
-                container[key] = "https://emir731.github.io/Darvaza-Data/" + href;
-              }
-            }
-          }
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify(manifest),
-        });
-      });
-    }
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { timeout: 10000 });
@@ -150,17 +119,36 @@ try {
       });
       await page.waitForFunction(() => {
         const images = [...document.querySelectorAll(".raster-scene-card .raster-preview-link img")];
-        return images.length === 20 && images.every(img => img.complete && img.naturalWidth > 0);
+        return images.length >= 20 && images.every(img => img.complete && img.naturalWidth > 0);
       }, null, { timeout: 10000 }).catch(() => {});
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
-      const m = await (await fetch("./manifest.json", { cache: "no-store" })).json();
+      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261201-1";
+      const m = await (await fetch(manifestUrl, { cache: "no-store" })).json();
       const processed = (m.observations || []).filter(x => x.processed_at && String(x.processing_version || "").startsWith("landsat-environmental/"));
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
       const sceneAssets = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview" || a.role === "cog").length, 0);
-      return { observations: (m.observations || []).length, processed: processed.length, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length };
+      const cog = processed.flatMap(x => x.assets || []).find(a => a.role === "cog" && typeof a.href === "string");
+      if (!cog) throw new Error("No published COG asset found in Hugging Face manifest");
+      const cogUrl = new URL(cog.href, manifestUrl).href;
+      const range = await fetch(cogUrl, { headers: { Range: "bytes=0-16383" }, cache: "no-store" });
+      const contentRange = range.headers.get("content-range");
+      if (range.status !== 206 || !contentRange || !contentRange.startsWith("bytes 0-")) {
+        throw new Error("Hugging Face COG byte-range check failed: HTTP " + range.status + " · Content-Range " + contentRange);
+      }
+      // Also verify byte-range CORS on a large Git-LFS-backed Sentinel-1 RTC COG.
+      const rtcCogPath = "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.tif";
+      const rtcRange = await fetch(new URL(rtcCogPath, manifestUrl).href, {
+        headers: { Range: "bytes=0-16383" }, cache: "no-store"
+      });
+      const rtcContentRange = rtcRange.headers.get("content-range");
+      if (rtcRange.status !== 206 || !rtcContentRange || !rtcContentRange.startsWith("bytes 0-")) {
+        throw new Error("Hugging Face LFS RTC byte-range check failed: HTTP " + rtcRange.status + " · Content-Range " + rtcContentRange);
+      }
+      const scenePreviewCount = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview").length, 0);
+      return { observations: (m.observations || []).length, processed: processed.length, scenePreviewCount, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
     const state = await page.evaluate(() => ({
       title: document.title,
@@ -213,11 +201,11 @@ try {
     if (!state.globeLocked) failures.push(`${viewport.name}: 3D globe controls are not locked`);
     if (Math.abs(state.globeLat - 40.25258) > 0.0001 || Math.abs(state.globeLon - 58.43933) > 0.0001) failures.push(`${viewport.name}: globe is not centered on Darvaza`);
     if (state.catalogueCount !== expected.observations) failures.push(`${viewport.name}: expected ${expected.observations} live catalogue observations, found ${state.catalogueCount}`);
-    if (state.processedCount !== 5) failures.push(`${viewport.name}: expected five processed Landsat scenes, found ${state.processedCount}`);
+    if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed Landsat scenes, found ${state.processedCount}`);
     if (state.rasterAssetCount !== expected.rasterAssets) failures.push(`${viewport.name}: expected ${expected.rasterAssets} published raster assets, found ${state.rasterAssetCount}`);
-    if (state.rasterScenes !== 5) failures.push(`${viewport.name}: expected five processed scene cards, found ${state.rasterScenes}`);
-    if (state.rasterPreviews !== 20) failures.push(`${viewport.name}: expected twenty raster previews, found ${state.rasterPreviews}`);
-    if (state.rasterLoaded !== 20) failures.push(`${viewport.name}: all 20 raster previews must load (${state.rasterLoaded}/20)`);
+    if (state.rasterScenes !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed scene cards, found ${state.rasterScenes}`);
+    if (state.rasterPreviews !== expected.scenePreviewCount) failures.push(`${viewport.name}: expected ${expected.scenePreviewCount} raster previews, found ${state.rasterPreviews}`);
+    if (state.rasterLoaded !== expected.scenePreviewCount) failures.push(`${viewport.name}: all ${expected.scenePreviewCount} raster previews must load (${state.rasterLoaded}/${expected.scenePreviewCount})`);
     if (!state.analysisStatus.includes("EXPLORATORY RASTERS PUBLISHED") && !state.analysisStatus.includes("SCIENTIFIC VALIDATION REGISTER")) failures.push(`${viewport.name}: analysis status does not show raster or scientific validation state`);
     if (expected.pairCount < 1) failures.push(`${viewport.name}: no published before/after pairs are available`);
     if (!state.changeViewerVisible || state.changeEmptyVisible) failures.push(`${viewport.name}: before/after viewer did not activate from published pairs`);

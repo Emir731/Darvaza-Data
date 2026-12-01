@@ -11,6 +11,7 @@ on:
       - feature/analysis-panels
       - feature/crater-segmentation-ui
       - feature/crater-segmentation-ui-v2
+      - feature/huggingface-data-feed
       - main
   workflow_dispatch:
 
