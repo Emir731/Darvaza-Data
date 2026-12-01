@@ -98,3 +98,26 @@ test("national message remains in Turkmen and stays directly above the footer", 
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
   assert.ok(translations.includes("node.parentElement.closest(\"[data-no-translate]\")"));
 });
+
+test("Turkmenistan geographic workspace heading is explicitly rendered in Turkmen", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
+  assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
+  assert.match(html, /country-explorer\.js\?v=20261202-1/);
+});
+
+test("all twelve module cards render even if basemap initialisation fails", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /renderModules\(\[\]\);\s*try \{ initMap\(\); \}/);
+  assert.match(script, /loadCatalog\(\);\s*\}\)\(\);/);
+  assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
+});
+
+test("terrain viewer uses a shaded 28 by 28 elevation mesh with orbit and zoom controls", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /const side=28/);
+  assert.match(script, /Expected 784 valid elevation samples/);
+  assert.match(script, /aNormal/);
+  assert.match(script, /terrain-reset-view/);
+  assert.match(script, /canvas\.addEventListener\("wheel"/);
+});
