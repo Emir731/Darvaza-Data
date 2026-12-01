@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "country-explorer.js"
+      - "i18n.js"
+      - "app.js"
       - "country-explorer.css"
       - "geography/catalog.json"
       - "index.html"
@@ -32,6 +34,9 @@ jobs:
         with:
           node-version: "22"
       - name: Check JavaScript syntax
-        run: node --check country-explorer.js
+        run: |
+          node --check app.js
+          node --check i18n.js
+          node --check country-explorer.js
       - name: Test national module catalogue and layer contracts
         run: node --test tests/national-geography.test.mjs
