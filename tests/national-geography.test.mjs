@@ -157,3 +157,14 @@ test("judge-facing geography guide and module actions have Turkmen translations"
   assert.ok(translations.includes("BU KARTANY NÄDIP ULMANMALY"));
   assert.ok(translations.includes("3D MODELI DÖRET"));
 });
+
+
+test("catalogue reports the verified river publication and honest 3D terrain sampling scale", () => {
+  const rivers = catalogue.modules.find(module => module.id === "rivers");
+  const terrain = catalogue.modules.find(module => module.id === "elevation-3d");
+  assert.match(rivers.display_note, /published in the Hugging Face dataset/);
+  assert.match(rivers.display_note, /10.98 MB/);
+  assert.match(terrain.display_note, /1,296 elevation samples/);
+  assert.match(terrain.display_note, /24–31 km apart/);
+  assert.match(terrain.display_note, /not a 90 m-resolution surface/);
+});
