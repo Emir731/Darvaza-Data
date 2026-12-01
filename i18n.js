@@ -322,6 +322,12 @@
     "FEATURES":"OBÝEKTLER",
     "Select imagery date":"Suratyň senesini saýla",
 
+    "STATUS GUIDE":"ÝAGDAÝ DÜŞÜNDIRIŞI",
+    "PARTIAL: a live source or visual tool exists, but the complete national analytical product is not yet published.":"BÖLEKLEÝIN: işjeň çeşme ýa-da wizual gural bar, ýöne milli seljeriş önümi doly çap edilmedi.",
+    "AVAILABLE: a dataset is linked; independent scientific validation may still be pending.":"ELÝETERLI: maglumat toplumy birikdirildi; garaşsyz ylmy tassyklama henizem garaşylýar.",
+    "PLANNED: source metadata only; no live layer is connected.":"MEÝILLEŞDIRILEN: diňe çeşme metamaglumatlary bar; işjeň karta gatlagy birikdirilmedi."
+,
+
     "VISUAL NDVI DATE COMPARISON · NASA MODIS":"NDVI SURATYNYŇ WAGT BOÝUNÇA DEŇEŞDIRMESI · NASA MODIS",
     "Compare two vegetation observations":"Ösümlik örtüginiň iki gözegçiligini deňeşdir",
     "Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.":"250 m NDVI kartasyny gapdalma-gapdal görmek üçin pasyllary gabat gelýän seneleri saýlaň. Bu wizual deňeşdirmedir, piksel boýunça tassyklanan üýtgeşme önümi däldir.",
