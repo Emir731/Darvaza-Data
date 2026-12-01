@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T17:14:52.994Z",
+  "generated_at": "2026-12-01T00:00:00Z",
   "project": "Darvaza Watch — Turkmenistan Geographic Explorer",
   "country": "Turkmenistan",
   "crs": "EPSG:4326",
@@ -64,7 +64,7 @@
     {
       "id": "rivers",
       "name": "River & Water Network",
-      "status": "planned",
+      "status": "available",
       "summary": "Amu Darya, Murgap, Tejen and connected river, canal and basin networks.",
       "datasets": [
         {
@@ -85,7 +85,12 @@
           "license": "ODbL",
           "limitations": "Community mapping completeness varies; attribute and date of extraction must be recorded."
         }
-      ]
+      ],
+      "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/turkmenistan-waterways.geojson?download=true",
+      "type": "geojson",
+      "asset_path": "geography/assets/turkmenistan-waterways.geojson",
+      "attribution": "© OpenStreetMap contributors · Open Database License (ODbL)",
+      "display_note": "Country-wide extract of mapped OSM rivers, canals, streams, drains and mapped water bodies. Community-mapped coverage varies; this is not a surveyed hydrography or flow model."
     },
     {
       "id": "water",
