@@ -349,7 +349,7 @@
     "Country outline geometry is unavailable":"Ýurt araçäginiň geometriýasy elýeterli däl",
     "Expected 1,296 valid elevation samples":"1 296 dogry beýiklik nusgasy garaşylýardy",
     "Country outline did not overlap the elevation grid as expected":"Ýurt araçägi beýiklik toruna garaşylşy ýaly gabat gelmedi",
-    "1,296-POINT COUNTRY-MASKED MESH · NATURAL EARTH + COPERNICUS GLO-90":"1 296 NOKATLY ÝURT ARAÇÄGI BOÝUNÇA KESILEN MODEL · NATURAL EARTH + COPERNICUS GLO-90"
+    "1,296-POINT COUNTRY-MASKED MESH · NATURAL EARTH + COPERNICUS GLO-90":"1 296 NOKATLY ÝURT ARAÇÄGI BOÝUNÇA KESILEN MODEL · NATURAL EARTH + COPERNICUS GLO-90",
     "BUILD 3D TERRAIN":"3D RELÝEFI GUR",
     "3D terrain not loaded.":"3D relýef ýüklenmedi.",
     "CLIMATE SERIES · ERA5-LAND":"KLIMAT HATARY · ERA5-LAND",
