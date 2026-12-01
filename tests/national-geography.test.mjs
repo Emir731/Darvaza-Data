@@ -127,3 +127,13 @@ test("WMS layers do not send the invalid literal default as a TIME parameter", (
   assert.ok(script.includes("const time=/^\\d{4}-\\d{2}-\\d{2}$/"));
   assert.match(script, /time,opacity:/);
 });
+
+test("judge-friendly explorer explains the three steps and exposes twelve direct module actions", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(html, /country-judge-guide/);
+  assert.match(html, /No mapping experience is needed/);
+  assert.equal((script.match(/actionLabel:"(?:SHOW TERRAIN|VIEW VEGETATION|SHOW WATER NETWORK|VIEW WATER|SHOW LAND COVER|SHOW FAULTS|BUILD 3D MODEL|VIEW CASPIAN COAST|LOAD CITY CLIMATE|COMPARE TWO DATES|SHOW SURFACE TEMPERATURE|OPEN DARVAZA ANALYSIS)"/g)||[]).length, 12);
+  assert.match(script, /function runModuleAction/);
+  assert.match(script, /Data source & limitations/);
+});
