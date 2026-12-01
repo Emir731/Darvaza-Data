@@ -168,3 +168,15 @@ test("catalogue reports the verified river publication and honest 3D terrain sam
   assert.match(terrain.display_note, /24–31 km apart/);
   assert.match(terrain.display_note, /not a 90 m-resolution surface/);
 });
+
+
+test("the judge tour offers four direct, plain-language demonstrations", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  for (const id of ["rivers", "climate", "elevation-3d", "darvaza"]) {
+    assert.match(html, new RegExp('data-demo-action="' + id + '"'));
+    assert.ok(script.includes('button.dataset.demoAction'));
+  }
+  assert.match(html, /4-STOP JUDGE TOUR/);
+  assert.match(html, /what the evidence means/);
+});
