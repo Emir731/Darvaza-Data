@@ -32,6 +32,8 @@ try {
     if (await languageButtons.count() !== 2) failures.push(`${viewport.name}: English/Turkmen language switch is missing`);
     if (await page.locator("html").getAttribute("lang") !== "tk") failures.push(`${viewport.name}: Turkmen is not the default language`);
     if (await page.locator("#language-switch [data-language=tm]").getAttribute("aria-pressed") !== "true") failures.push("Turkmen is not selected by default");
+    const nationalMessageBefore = await page.locator("#national-message .national-message-copy p").textContent();
+    if (!nationalMessageBefore?.includes("Türkmen halkynyň Milli Lideri Gahryman Arkadagymyzyň")) failures.push(`${viewport.name}: national message is missing its original Turkmen text`);
     await page.locator('#language-switch [data-language="tm"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "tk" &&
@@ -52,6 +54,12 @@ try {
       document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Overview" &&
       document.querySelector(".live-label")?.textContent.includes("DATA FEED")
     );
+    const nationalMessageAfter = await page.locator("#national-message .national-message-copy p").textContent();
+    if (nationalMessageAfter !== nationalMessageBefore) failures.push(`${viewport.name}: national message changed during English language selection`);
+    const nationalMessagePlacement = await page.evaluate(() =>
+      document.querySelector("#national-message")?.nextElementSibling?.matches("footer.footer") === true
+    );
+    if (!nationalMessagePlacement) failures.push(`${viewport.name}: national message is no longer immediately above the footer`);
     // Force the three analysis-panel thumbnails to load even when below the fold.
     await page.evaluate(() => { for (const img of document.querySelectorAll("#thermal-panel img, #surface-change-panel img")) img.loading = "eager"; });
     await page.waitForFunction(() => {
