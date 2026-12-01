@@ -320,7 +320,22 @@
     "Climate series unavailable:":"Klimat hatary elýeterli däl:",
     "LIVE OSM":"IŞJEŇ OSM",
     "FEATURES":"OBÝEKTLER",
-    "Select imagery date":"Suratyň senesini saýla"
+    "Select imagery date":"Suratyň senesini saýla",
+
+    "VISUAL NDVI DATE COMPARISON · NASA MODIS":"NDVI SURATYNYŇ WAGT BOÝUNÇA DEŇEŞDIRMESI · NASA MODIS",
+    "Compare two vegetation observations":"Ösümlik örtüginiň iki gözegçiligini deňeşdir",
+    "Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.":"250 m NDVI kartasyny gapdalma-gapdal görmek üçin pasyllary gabat gelýän seneleri saýlaň. Bu wizual deňeşdirmedir, piksel boýunça tassyklanan üýtgeşme önümi däldir.",
+    "EARLIER DATE":"ÖŇKI SENE",
+    "LATER DATE":"SOŇKY SENE",
+    "COMPARE DATES":"SENELERI DEŇEŞDIR",
+    "EARLIER":"ÖŇKI",
+    "LATER":"SOŇKY",
+    "Choose two valid dates, with the earlier date first.":"Iki dogry senäni saýlaň; öňki sene birinji bolmaly.",
+    "Loading NASA MODIS NDVI tiles…":"NASA MODIS NDVI kartalary ýüklenýär…",
+    "A selected date is unavailable from NASA GIBS. Try another date.":"Saýlanan sene NASA GIBS-de elýeterli däl. Başga senäni synap görüň.",
+    "Side-by-side visual comparison loaded. Match seasons when interpreting vegetation.":"Gapdalma-gapdal wizual deňeşdirme ýüklenildi. Ösümlik örtügini düşündirende pasyllary deňeşdiriň.",
+    "Comparison unavailable:":"Deňeşdirme elýeterli däl:"
+
 
   };
 
