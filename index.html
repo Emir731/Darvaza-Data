@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./styles.css?v=20261130-4">
   <link rel="stylesheet" href="./mobile.css?v=20261130-1">
+  <link rel="stylesheet" href="./country-explorer.css?v=20261201-1">
 </head>
 <body>
   <div class="app-shell">
@@ -29,6 +30,7 @@
         <a class="nav-link active" href="#overview"><i class="ph ph-squares-four"></i><span>Overview</span></a>
         <a class="nav-link" href="#observations"><i class="ph ph-satellite"></i><span>Observations</span></a>
         <a class="nav-link" href="#map-section"><i class="ph ph-map-trifold"></i><span>Map & area</span></a>
+        <a class="nav-link" href="#country-explorer"><i class="ph ph-globe-hemisphere-west"></i><span>Turkmenistan Explorer</span></a>
         <a class="nav-link" href="#sources"><i class="ph ph-database"></i><span>Data sources</span></a>
         <a class="nav-link" href="#analysis"><i class="ph ph-chart-line"></i><span>Analysis</span></a>
         <a class="nav-link" href="#method"><i class="ph ph-flask"></i><span>Methodology</span></a>
@@ -79,6 +81,39 @@
           </div>
           <a class="text-link" href="#observations">View observation catalogue <i class="ph ph-arrow-right"></i></a>
         </article>
+      </section>
+
+      <section class="country-explorer-section" id="country-explorer">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">NATIONAL GEOGRAPHIC WORKSPACE / 02</div>
+            <h2>Turkmenistan Geographic Explorer</h2>
+            <p class="section-description">One interactive map for the country's terrain, water, climate, land cover and environmental change. A layer is enabled only when a published, traceable dataset is available.</p>
+          </div>
+          <span class="panel-index">12 MODULES</span>
+        </div>
+        <div class="country-explorer-layout">
+          <div class="country-map-panel">
+            <div class="country-map-toolbar">
+              <div><strong> TURKMENISTAN </strong><span id="country-map-status">INITIALISING MAP</span></div>
+              <div class="country-basemap-switch" role="group" aria-label="Basemap">
+                <button type="button" data-basemap="topographic" class="is-active" aria-pressed="true">TOPOGRAPHIC</button>
+                <button type="button" data-basemap="imagery" aria-pressed="false">SATELLITE</button>
+              </div>
+            </div>
+            <div id="country-map" role="application" aria-label="Interactive map of Turkmenistan"></div>
+            <div class="country-map-footer"><span>WGS84 · TURKMENISTAN</span><span id="country-map-attribution">BASEMAP ATTRIBUTION LOADING</span></div>
+          </div>
+          <aside class="country-layer-panel">
+            <div class="country-layer-heading"><div class="eyebrow">MAP LAYERS</div><strong>Explore the country</strong><p>Choose a layer to display it on the shared map.</p></div>
+            <div id="country-layer-list" class="country-layer-list" aria-live="polite">
+              <div class="country-layer-loading">Loading the geographic data catalogue…</div>
+            </div>
+            <div class="country-layer-legend"><span class="layer-dot ready"></span> DATA PUBLISHED <span class="layer-dot partial"></span> PARTIAL <span class="layer-dot planned"></span> IN PREPARATION</div>
+          </aside>
+        </div>
+        <div class="country-module-grid" id="country-module-grid"></div>
+        <p class="country-data-note" id="country-data-note">Scientific data status is reported separately from interface readiness. Missing regional measurements are never replaced with invented values.</p>
       </section>
 
       <section class="panel observations-panel" id="observations">
@@ -170,5 +205,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./i18n.js?v=20261130-3"></script>
   <script src="./app.js?v=20261129-8"></script>
+  <script src="./country-explorer.js?v=20261201-1"></script>
 </body>
 </html>
