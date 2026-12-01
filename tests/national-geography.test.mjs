@@ -113,10 +113,10 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
-test("terrain viewer uses a shaded 28 by 28 elevation mesh with orbit and zoom controls", () => {
+test("terrain viewer uses a shaded 24 by 24 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /const side=28/);
-  assert.match(script, /Expected 784 valid elevation samples/);
+  assert.match(script, /const side=24/);
+  assert.match(script, /Expected 576 valid elevation samples/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
