@@ -13,6 +13,7 @@ on:
       - feature/crater-segmentation-ui-v2
       - feature/huggingface-data-feed
       - main
+      - fix/geography-explorer-render-and-terrain
   workflow_dispatch:
 
 permissions:
