@@ -138,3 +138,17 @@ test("judge-friendly explorer explains the three steps and exposes twelve direct
   assert.match(script, /function runModuleAction/);
   assert.match(script, /Data source & limitations/);
 });
+
+test("judge-facing geography guide and module actions have Turkmen translations", () => {
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  for (const phrase of [
+    "HOW TO USE THIS EXPLORER",
+    "BUILD 3D MODEL",
+    "COMPARE TWO DATES",
+    "SHOW SURFACE TEMPERATURE",
+    "Data source & limitations",
+    "LIVE MAP LAYER"
+  ]) assert.ok(translations.includes(phrase), `Missing Turkmen translation source: ${phrase}`);
+  assert.ok(translations.includes("BU KARTANY NÄDIP ULMANMALY"));
+  assert.ok(translations.includes("3D MODELI DÖRET"));
+});
