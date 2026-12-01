@@ -40,8 +40,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261201-7/);
-  assert.match(html, /country-explorer\.js\?v=20261201-7/);
+  assert.match(html, /country-explorer\.css\?v=20261201-8/);
+  assert.match(html, /country-explorer\.js\?v=20261201-8/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -74,4 +74,10 @@ test("change-detection module provides two-date visual NDVI comparison", () => {
   assert.match(script, /MODIS_Terra_NDVI_8Day/);
   assert.match(script, /ndvi-before-map/);
   assert.match(script, /ndvi-after-map/);
+});
+
+test("module status legend explains partial and available states", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /STATUS GUIDE/);
+  assert.match(script, /complete national analytical product is not yet published/);
 });
