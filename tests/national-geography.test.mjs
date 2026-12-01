@@ -121,3 +121,9 @@ test("terrain viewer uses a shaded 24 by 24 elevation mesh with orbit and zoom c
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
 });
+
+test("WMS layers do not send the invalid literal default as a TIME parameter", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /const time=\/\^\\\\d\{4\}-\\\\d\{2\}-\\\\d\{2\}\$\//);
+  assert.match(script, /time,opacity:/);
+});
