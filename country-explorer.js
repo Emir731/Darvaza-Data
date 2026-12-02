@@ -168,11 +168,14 @@
         if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");
         layer.addData(data);
         const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');
+        const featureLabel=(data.metadata?.fallback_source==="OpenStreetMap Overpass"?"LIVE OSM · ":"")+data.features.length+" FEATURES";
         if(row){
           const note=row.querySelector(".layer-status");
-          if(note)note.textContent=(data.metadata?.fallback_source==="OpenStreetMap Overpass"?"LIVE OSM · ":"")+data.features.length+" FEATURES";
+          if(note)note.textContent=featureLabel;
           row.dataset.status=record.status||"partial";
         }
+        const card=document.querySelector('[data-module-id="'+CSS.escape(record.id)+'"]');
+        if(card){card.dataset.status=record.status||"partial";const badge=card.querySelector(".country-module-card-top span");if(badge)badge.textContent=record.status==="partial"?"LIVE MAP · PARTIAL EVIDENCE":featureLabel;}
         renderActiveLegend();
       }).catch(error=>{console.warn("Geographic asset unavailable:",record.id,error);setLayerError(record.id,"DATA LOAD ERROR");});
       return layer;
@@ -269,9 +272,10 @@
       loaded++;
       settled=true;
       window.clearTimeout(noResponseTimer);
-      update(errors?"partial":"available",errors
+      const evidencePartial=record.status==="partial";
+      update(errors||evidencePartial?"partial":"available",errors
         ?"PARTIAL TILE COVERAGE"
-        :"LIVE MAP LAYER",loaded+" map tiles loaded");
+        :evidencePartial?"LIVE MAP · PARTIAL EVIDENCE":"LIVE MAP LAYER",loaded+" map tiles loaded");
     });
     layer.on("tileerror",()=>{
       errors++;
