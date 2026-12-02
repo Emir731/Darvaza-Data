@@ -114,6 +114,23 @@ try {
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
+    for (const moduleId of ["topography", "desertification", "rivers", "water", "land-cover", "geology", "caspian-coast", "temperature"]) {
+      const action = page.locator(`#country-module-grid [data-module-action="${moduleId}"]`);
+      const toggle = page.locator(`#country-layer-list input[data-layer-toggle="${moduleId}"]`);
+      if (await action.count() !== 1 || await toggle.count() !== 1) {
+        failures.push(`${viewport.name}: ${moduleId} is missing its direct action or layer toggle`);
+        continue;
+      }
+      const initialState = await toggle.isChecked();
+      await action.click();
+      if (await toggle.isChecked() === initialState) {
+        failures.push(`${viewport.name}: ${moduleId} action did not toggle its map layer`);
+      }
+      await action.click();
+      if (await toggle.isChecked() !== initialState) {
+        failures.push(`${viewport.name}: ${moduleId} action did not restore the original layer state`);
+      }
+    }
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
     if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
     if (viewport.name === "desktop" && await climateSelector.count() === 1) {
