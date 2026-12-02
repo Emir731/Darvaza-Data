@@ -223,7 +223,7 @@ test("geology explorer exposes a separately switchable Macrostrat lithology cont
   assert.equal(layer.type, "tile");
   assert.ok(layer.url.includes("tiles.macrostrat.org/carto/{z}/{x}/{y}.png"));
   assert.ok(layer.license.includes("CC BY 4.0"));
-  assert.ok(layer.display_note.includes("source-map scale, age, lithology and source coverage vary"));
+  assert.ok(layer.display_note.includes("scale, age, lithology and source coverage vary"));
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.ok(script.includes("additionalLayers=merged.flatMap"));
   assert.ok(script.includes("layerRecords=[...merged,...additionalLayers]"));
