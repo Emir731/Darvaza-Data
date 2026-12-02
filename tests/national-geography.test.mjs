@@ -142,7 +142,7 @@ test("judge-friendly explorer explains the three steps and exposes twelve direct
   assert.match(html, /No mapping experience is needed/);
   assert.equal((script.match(/actionLabel:"(?:SHOW TERRAIN|VIEW VEGETATION|SHOW WATER NETWORK|VIEW WATER|SHOW LAND COVER|SHOW FAULTS|BUILD 3D MODEL|VIEW CASPIAN COAST|LOAD CITY CLIMATE|COMPARE TWO DATES|SHOW SURFACE TEMPERATURE|OPEN DARVAZA ANALYSIS)"/g)||[]).length, 12);
   assert.match(script, /function runModuleAction/);
-  assert.match(script, /Data source & limitations/);
+  assert.match(script, /Evidence, method & limitations/);
 });
 
 test("judge-facing geography guide and module actions have Turkmen translations", () => {
