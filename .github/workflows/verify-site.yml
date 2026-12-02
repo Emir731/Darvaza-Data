@@ -60,13 +60,13 @@ jobs:
           done
           cat /tmp/darvaza-site.log
           exit 1
-      - name: Run responsive browser checks five times
+      - name: Run responsive browser checks ten times
         run: |
-          for pass in 1 2 3 4 5; do
-            echo "Browser verification pass ${pass}/5"
+          for pass in 1 2 3 4 5 6 7 8 9 10; do
+            echo "Browser verification pass ${pass}/10"
             node tests/site-smoke.mjs
           done
-      - name: Verify deployed GitHub Pages five times
+      - name: Verify deployed GitHub Pages ten times
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
@@ -81,7 +81,7 @@ jobs:
             fi
             sleep 10
           done
-          for pass in 1 2 3 4 5; do
-            echo "Live website verification pass ${pass}/5"
+          for pass in 1 2 3 4 5 6 7 8 9 10; do
+            echo "Live website verification pass ${pass}/10"
             node tests/site-smoke.mjs
           done
