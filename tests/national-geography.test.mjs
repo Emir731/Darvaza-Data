@@ -161,7 +161,7 @@ test("Turkmenistan geographic workspace heading is explicitly rendered in Turkme
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
   assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
-  assert.match(html, /country-explorer\.js\?v=20261202-2/);
+  assert.match(html, /country-explorer\.js\?v=20261202-3/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {
