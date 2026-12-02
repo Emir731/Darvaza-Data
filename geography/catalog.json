@@ -155,9 +155,9 @@
           "name": "WHYMAP groundwater basins",
           "source": "BGR / UNESCO · global groundwater basins",
           "status": "partial",
-          "url": "https://services.bgr.de/wms/grundwasser/whymap_rgwb/",
+          "url": "https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer",
           "layers": "5",
-          "type": "wms",
+          "type": "arcgis-export",
           "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
           "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
           "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
