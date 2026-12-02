@@ -141,7 +141,7 @@ try {
         const before = document.querySelector("#ndvi-before-date");
         const after = document.querySelector("#ndvi-after-date");
         const values = [...before.options].map(option => option.value);
-        const valid = values.every(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z")));
+        const valid = values.every(value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z")));
         return {
           valid,
           sorted: values.every((value, index) => index === 0 || values[index - 1] < value),
