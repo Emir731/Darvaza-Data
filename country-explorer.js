@@ -399,26 +399,32 @@
     if(error)error.textContent="Requesting both published NDVI observations from NASA GIBS…";
     if(ndviBeforeMap){ndviBeforeMap.remove();ndviBeforeMap=null;}
     if(ndviAfterMap){ndviAfterMap.remove();ndviAfterMap=null;}
-    const create=(id,date)=>{
+    const create=(id,date,label)=>{
       const instance=L.map(id,{zoomControl:true,scrollWheelZoom:false,worldCopyJump:false,maxBounds:COUNTRY_BOUNDS,maxBoundsViscosity:.85});
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Basemap © Esri"}).addTo(instance);
       const ndvi=L.tileLayer.wms(NDVI_WMS_ENDPOINT,{layers:"MODIS_Terra_NDVI_8Day",format:"image/png",transparent:true,version:"1.3.0",time:date,opacity:.88,attribution:"NASA EOSDIS GIBS · MODIS Terra NDVI"});
+      const ready=new Promise((resolve,reject)=>{
+        let loaded=0,errors=0,settled=false;
+        const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);ndvi.off("tileload",onTileLoad);ndvi.off("tileerror",onTileError);ndvi.off("load",onComplete);fn(value);};
+        const onTileLoad=()=>{loaded++;};
+        const onTileError=()=>{errors++;};
+        const onComplete=()=>{
+          if(loaded>0&&errors===0)finish(resolve,true);
+          else finish(reject,new Error(label+" NASA GIBS tiles were incomplete ("+loaded+" loaded, "+errors+" failed)"));
+        };
+        const timer=setTimeout(()=>finish(reject,new Error(label+" NASA GIBS tile request timed out")),20000);
+        ndvi.on("tileload",onTileLoad);
+        ndvi.on("tileerror",onTileError);
+        ndvi.once("load",onComplete);
+      });
       ndvi.addTo(instance);
       instance.fitBounds(COUNTRY_BOUNDS,{padding:[8,8]});
-      return {map:instance,layer:ndvi};
+      return {map:instance,ready};
     };
-    const waitForTiles=(entry,label)=>new Promise((resolve,reject)=>{
-      let settled=false;
-      const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);entry.layer.off("tileload",onLoad);entry.layer.off("tileerror",onError);fn(value);};
-      const onLoad=()=>finish(resolve,true);
-      const onError=()=>finish(reject,new Error(label+" NDVI tiles could not be loaded from NASA GIBS"));
-      const timer=setTimeout(()=>finish(reject,new Error(label+" NDVI tile request timed out")),30000);
-      entry.layer.once("tileload",onLoad);entry.layer.once("tileerror",onError);
-    });
     try{
-      const earlier=create("ndvi-before-map",before),later=create("ndvi-after-map",after);
+      const earlier=create("ndvi-before-map",before,"Earlier date"),later=create("ndvi-after-map",after,"Later date");
       ndviBeforeMap=earlier.map;ndviAfterMap=later.map;
-      Promise.all([waitForTiles(earlier,"Earlier date"),waitForTiles(later,"Later date")]).then(()=>{
+      Promise.all([earlier.ready,later.ready]).then(()=>{
         if(error)error.textContent="Both NASA GIBS observations loaded successfully. Match seasons when interpreting vegetation.";
       }).catch(err=>{
         if(ndviBeforeMap){ndviBeforeMap.remove();ndviBeforeMap=null;}
