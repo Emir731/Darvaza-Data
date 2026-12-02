@@ -136,8 +136,8 @@ test("change-detection module provides two-date visual NDVI comparison", () => {
 test("module guide explains preview status in plain language", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /HOW TO USE THIS EXPLORER/);
-  assert.match(script, /not a completed scientific measurement/);
-  assert.match(script, /REFERENCE LAYER · READY TO TEST/);
+  assert.match(script, /A single image does not prove that land is becoming desert/);
+  assert.match(script, /REFERENCE DATA is useful context, not a complete national measurement/);
   assert.match(script, /INTERACTIVE TOOL/);
   assert.doesNotMatch(script, /INCOMPLETE · REFERENCE ONLY/);
 });
@@ -435,7 +435,7 @@ test("ESA WorldCover uses the official documented Terrascope WMS endpoint and la
 
 test("NASA MODIS daytime LST uses the published GIBS layer identifier", () => {
   const temperature = catalogue.modules.find(module => module.id === "temperature");
-  assert.equal(temperature.layers, "MODIS_Terra_Land_Surface_Temp_Day");
+  assert.equal(temperature.layers, "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day");
   assert.match(temperature.url, /gibs\.earthdata\.nasa\.gov\/wms\/epsg3857\/best\/wms\.cgi/);
 });
 
