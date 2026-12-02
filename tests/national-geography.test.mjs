@@ -182,10 +182,13 @@ test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset wi
   assert.match(script, /Natural Earth 1:50m fallback/);
 });
 
-test("west-east elevation profile excludes samples outside the national boundary", () => {
+test("west-east elevation profile uses a validated national boundary and excludes outside samples", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const boundaryLoader = script.slice(script.indexOf("async function loadNationalBoundary"), script.indexOf("async function loadElevationProfile"));
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
-  assert.match(profile, /turkmenistan-boundary\.geojson/);
+  assert.match(boundaryLoader, /turkmenistan-adm0\.geojson/);
+  assert.match(boundaryLoader, /Natural Earth 1:50m fallback/);
+  assert.match(profile, /loadNationalBoundary\(\)/);
   assert.match(profile, /const samples=candidates\.filter\(point=>isInsideCountry\(point\.lon,point\.lat\)\)/);
   assert.match(profile, /Incomplete in-country elevation samples/);
   assert.match(profile, /only in-country points shown/);
