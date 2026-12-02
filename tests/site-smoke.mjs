@@ -12,7 +12,8 @@ try {
     { name: "mobile", width: 390, height: 844 },
     { name: "mobile-compact", width: 320, height: 740 },
   ]) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    const isTouchViewport = viewport.name.startsWith("mobile") || viewport.name === "tablet";
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, isMobile: isTouchViewport, hasTouch: isTouchViewport, deviceScaleFactor: isTouchViewport ? 2 : 1 });
     const pageErrors = [];
     let climateRequestLocations = 0;
     let climateNormalRequestLocations = 0;
@@ -63,6 +64,23 @@ try {
     });
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
+    if (isTouchViewport) {
+      const menuButton = page.locator("#mobile-menu-toggle");
+      await menuButton.scrollIntoViewIfNeeded();
+      const menuBox = await menuButton.boundingBox();
+      if (!menuBox) failures.push(`${viewport.name}: mobile menu button has no touch target`);
+      else {
+        await page.touchscreen.tap(menuBox.x + menuBox.width / 2, menuBox.y + menuBox.height / 2);
+        if (await page.locator("body").evaluate(el => el.classList.contains("nav-open")) !== true) failures.push(`${viewport.name}: touch tap did not open navigation`);
+        const closeButton = page.locator("#sidebar-close");
+        const closeBox = await closeButton.boundingBox();
+        if (!closeBox) failures.push(`${viewport.name}: sidebar close control has no touch target`);
+        else {
+          await page.touchscreen.tap(closeBox.x + closeBox.width / 2, closeBox.y + closeBox.height / 2);
+          if (await page.locator("body").evaluate(el => el.classList.contains("nav-open"))) failures.push(`${viewport.name}: touch tap did not close navigation`);
+        }
+      }
+    }
     await page.waitForSelector("#map", { timeout: 10000 });
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
