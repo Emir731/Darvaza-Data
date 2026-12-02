@@ -277,13 +277,14 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label>LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison" disabled>COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result" role="status" aria-live="polite">Checking dates published by NASA GIBS…</div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     section.insertAdjacentHTML("beforeend","<article class=\"national-tool-card\"><div class=\"eyebrow\">SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS</div><h3>Summer vegetation sample series</h3><p>Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.</p><label class=\"national-tool-select-label\" for=\"vegetation-site\">REFERENCE LOCATION</label><select id=\"vegetation-site\"><option value=\"all\">Compare all five cities</option><option value=\"Ashgabat\">Ashgabat</option><option value=\"Turkmenbashi\">Turkmenbashi</option><option value=\"Dashoguz\">Dashoguz</option><option value=\"Mary\">Mary</option><option value=\"Turkmenabat\">Turkmenabat</option></select><button type=\"button\" id=\"load-vegetation-series\">LOAD 2016–2025 SAMPLES</button><div id=\"vegetation-series-result\" class=\"national-tool-result\">Vegetation sample series not loaded.</div><small>NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only</small></article>");
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
     $("load-climate-series").addEventListener("click",loadClimateSeries);$("load-climate-normals").addEventListener("click",loadClimateNormals);
     $("load-ndvi-comparison").addEventListener("click",loadNdviComparison);
+    loadNdviAvailability();
     $("load-vegetation-series")?.addEventListener("click",loadVegetationSeries);
     $("vegetation-site")?.addEventListener("change",()=>{if(vegetationData)renderVegetationSeries();});
   }
@@ -326,28 +327,110 @@
     const validPixels=series.reduce((sum,site)=>sum+site.valid.reduce((n,sample)=>n+sample.valid_pixel_count,0),0);
     root.innerHTML='<div class="tool-stat-row"><strong>'+series.length+' location'+(series.length===1?"":"s")+'</strong><span>'+fmt(validPixels)+' valid pixel-observations</span></div><svg viewBox="0 0 720 250" role="img" aria-label="Season-matched MODIS NDVI samples from 2016 to 2025"><g fill="currentColor" font-size="11">'+grid+'<text x="44" y="236">2016</text><text x="684" y="236" text-anchor="end">2025</text></g>'+lines+'</svg><div class="vegetation-series-legend">'+legend+'</div><p class="analysis-note">Each point is a 4 km × 4 km city-centred subset summary from the available 16-day composite nearest mid-July. NDVI is a vegetation greenness index, not a direct desertification measurement. Five city windows are not a national area-weighted sample.</p><a href="https://modis.ornl.gov/documentation.html" target="_blank" rel="noopener noreferrer">ORNL DAAC TESViS method and API documentation ↗</a>';
   }
-  let ndviBeforeMap=null,ndviAfterMap=null;
+  let ndviBeforeMap=null,ndviAfterMap=null,ndviAvailableDates=[];
+  const NDVI_WMTS_ENDPOINT="https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi";
+  const NDVI_WMS_ENDPOINT="https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi";
+  function expandNdviDomain(domain){
+    const dates=[];
+    for(const item of domain.split(",")){
+      const value=item.trim();
+      if(!value)continue;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(value)){dates.push(value);continue;}
+      const match=value.match(/^(\d{4}-\d{2}-\d{2})\/(\d{4}-\d{2}-\d{2})(?:\/(P\d+D))?$/);
+      if(!match)continue;
+      const start=Date.parse(match[1]+"T00:00:00Z"),finish=Date.parse(match[2]+"T00:00:00Z");
+      const step=match[3]?Number(match[3].match(/\d+/)?.[0]||1):1;
+      if(!Number.isFinite(start)||!Number.isFinite(finish)||finish<start||!step)continue;
+      for(let stamp=start;stamp<=finish;stamp+=step*86400000){
+        dates.push(new Date(stamp).toISOString().slice(0,10));
+        if(dates.length>3000)break;
+      }
+    }
+    return dates;
+  }
+  async function loadNdviAvailability(){
+    const before=$("ndvi-before-date"),after=$("ndvi-after-date"),button=$("load-ndvi-comparison"),status=$("ndvi-compare-error");
+    if(!before||!after||!button||!status)return;
+    button.disabled=true;before.disabled=true;after.disabled=true;
+    status.textContent="Loading the actual MODIS NDVI dates published by NASA GIBS…";
+    try{
+      const params=new URLSearchParams({
+        SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",
+        LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m",
+        TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)
+      });
+      const response=await fetch(NDVI_WMTS_ENDPOINT+"?"+params.toString(),{cache:"no-store"});
+      if(!response.ok)throw new Error("NASA GIBS availability request returned HTTP "+response.status);
+      const xmlText=await response.text();
+      const xml=new DOMParser().parseFromString(xmlText,"application/xml");
+      if(xml.querySelector("parsererror"))throw new Error("NASA GIBS returned invalid availability XML");
+      const values=[...xml.getElementsByTagName("*")].filter(node=>node.localName==="Domain").map(node=>node.textContent.trim()).filter(Boolean);
+      const allDates=[...new Set(values.flatMap(expandNdviDomain))].sort();
+      if(!allDates.length)throw new Error("NASA GIBS did not publish any selectable dates for this NDVI layer");
+      ndviAvailableDates=allDates;
+      const options=allDates.map(date=>'<option value="'+date+'">'+date+'</option>').join("");
+      before.innerHTML=options;after.innerHTML=options;
+      const latest=allDates[allDates.length-1];
+      const latestDate=new Date(latest+"T00:00:00Z");
+      const targetEarlier=new Date(Date.UTC(latestDate.getUTCFullYear()-1,latestDate.getUTCMonth(),latestDate.getUTCDate()));
+      let earlier=allDates[0],bestDistance=Infinity;
+      for(const date of allDates){
+        if(date>=latest)break;
+        const distance=Math.abs(Date.parse(date+"T00:00:00Z")-targetEarlier.getTime());
+        if(distance<bestDistance){bestDistance=distance;earlier=date;}
+      }
+      before.value=earlier;after.value=latest;
+      before.disabled=false;after.disabled=false;button.disabled=false;
+      status.textContent=allDates.length+" dates confirmed by NASA GIBS. Only published dates are selectable; the latest season-matched pair is preselected.";
+    }catch(error){
+      before.innerHTML='<option value="">No verified dates available</option>';
+      after.innerHTML='<option value="">No verified dates available</option>';
+      status.textContent="Could not verify NASA GIBS date availability: "+error.message+". Comparison is disabled until the service confirms valid dates.";
+    }
+  }
   function loadNdviComparison(){
-    const before=$("ndvi-before-date")?.value,after=$("ndvi-after-date")?.value,error=$("ndvi-compare-error");
-    if(!before||!after||before>=after){if(error)error.textContent="Choose two valid dates, with the earlier date first.";return;}
-    if(error)error.textContent="Loading NASA MODIS NDVI tiles…";
+    const before=$("ndvi-before-date")?.value,after=$("ndvi-after-date")?.value,error=$("ndvi-compare-error"),button=$("load-ndvi-comparison");
+    if(!ndviAvailableDates.includes(before)||!ndviAvailableDates.includes(after)){
+      if(error)error.textContent="Choose dates from the NASA GIBS published-date list.";
+      return;
+    }
+    if(before>=after){if(error)error.textContent="Choose two available dates, with the earlier date first.";return;}
+    if(button)button.disabled=true;
+    if(error)error.textContent="Requesting both published NDVI observations from NASA GIBS…";
     if(ndviBeforeMap){ndviBeforeMap.remove();ndviBeforeMap=null;}
     if(ndviAfterMap){ndviAfterMap.remove();ndviAfterMap=null;}
-    const endpoint="https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi";
     const create=(id,date)=>{
       const instance=L.map(id,{zoomControl:true,scrollWheelZoom:false,worldCopyJump:false,maxBounds:COUNTRY_BOUNDS,maxBoundsViscosity:.85});
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Basemap © Esri"}).addTo(instance);
-      const ndvi=L.tileLayer.wms(endpoint,{layers:"MODIS_Terra_NDVI_8Day",format:"image/png",transparent:true,version:"1.3.0",time:date,opacity:.88,attribution:"NASA EOSDIS GIBS · MODIS Terra NDVI"});
+      const ndvi=L.tileLayer.wms(NDVI_WMS_ENDPOINT,{layers:"MODIS_Terra_NDVI_8Day",format:"image/png",transparent:true,version:"1.3.0",time:date,opacity:.88,attribution:"NASA EOSDIS GIBS · MODIS Terra NDVI"});
       ndvi.addTo(instance);
-      ndvi.on("tileerror",()=>{if(error)error.textContent="A selected date is unavailable from NASA GIBS. Try another date.";});
       instance.fitBounds(COUNTRY_BOUNDS,{padding:[8,8]});
-      return instance;
+      return {map:instance,layer:ndvi};
     };
+    const waitForTiles=(entry,label)=>new Promise((resolve,reject)=>{
+      let settled=false;
+      const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);entry.layer.off("tileload",onLoad);entry.layer.off("tileerror",onError);fn(value);};
+      const onLoad=()=>finish(resolve,true);
+      const onError=()=>finish(reject,new Error(label+" NDVI tiles could not be loaded from NASA GIBS"));
+      const timer=setTimeout(()=>finish(reject,new Error(label+" NDVI tile request timed out")),30000);
+      entry.layer.once("tileload",onLoad);entry.layer.once("tileerror",onError);
+    });
     try{
-      ndviBeforeMap=create("ndvi-before-map",before);
-      ndviAfterMap=create("ndvi-after-map",after);
-      if(error)error.textContent="Side-by-side visual comparison loaded. Match seasons when interpreting vegetation.";
-    }catch(err){if(error)error.textContent="Comparison unavailable: "+err.message;}
+      const earlier=create("ndvi-before-map",before),later=create("ndvi-after-map",after);
+      ndviBeforeMap=earlier.map;ndviAfterMap=later.map;
+      Promise.all([waitForTiles(earlier,"Earlier date"),waitForTiles(later,"Later date")]).then(()=>{
+        if(error)error.textContent="Both NASA GIBS observations loaded successfully. Match seasons when interpreting vegetation.";
+      }).catch(err=>{
+        if(ndviBeforeMap){ndviBeforeMap.remove();ndviBeforeMap=null;}
+        if(ndviAfterMap){ndviAfterMap.remove();ndviAfterMap=null;}
+        if(error)error.textContent=err.message+". Select another pair of published dates.";
+      }).finally(()=>{if(button)button.disabled=false;});
+    }catch(err){
+      if(ndviBeforeMap){ndviBeforeMap.remove();ndviBeforeMap=null;}
+      if(ndviAfterMap){ndviAfterMap.remove();ndviAfterMap=null;}
+      if(error)error.textContent="Comparison unavailable: "+err.message;
+      if(button)button.disabled=false;
+    }
   }
   async function loadNationalBoundary(){
     const sources=[
