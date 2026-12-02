@@ -376,6 +376,8 @@ test("MODIS vegetation sample UI states the exact MODLAND QA and VI usefulness f
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
   assert.match(script, /MODLAND QA-good \(00\) pixels with VI usefulness 0–1 are retained/);
+  assert.match(script, /Each point is a 4 km × 4 km city-centred subset summary/);
+  assert.match(translations, /şäher merkezindäki 4 km × 4 km meýdanyň/);
   assert.match(translations, /MODLAND QA gowy \(00\) we VI peýdalylyk derejesi 0–1/);
   assert.doesNotMatch(script, /Only VI quality class 0 pixels are retained/);
 });
