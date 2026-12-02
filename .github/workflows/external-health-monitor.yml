@@ -73,7 +73,7 @@ jobs:
               body, _, status = fetch(url, headers={"Accept": "application/json"})
               return json.loads(body), status
 
-          def check_wms(name, endpoint, expected_layers):
+          def check_wms(name, endpoint, expected_layers, optional=False):
               def run():
                   query = urllib.parse.urlencode({
                       "service": "WMS",
@@ -91,7 +91,13 @@ jobs:
                   if missing:
                       raise RuntimeError("missing advertised layer(s): " + ", ".join(sorted(missing)))
                   return f"HTTP {status}; advertised layers verified: {', '.join(expected_layers)}"
-              check(name, run)
+              if optional:
+                  try:
+                      print(f"PASS | {name} | {run()}")
+                  except Exception as error:
+                      print(f"DEGRADED | {name} | {error}")
+              else:
+                  check(name, run)
 
           check("GitHub Pages live document", lambda: f"HTTP {fetch(SITE)[2]}; title present={b'Darvaza Watch' in fetch(SITE)[0][:12000]}")
 
@@ -126,7 +132,28 @@ jobs:
               "MODIS_Terra_NDVI_8Day",
               "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day"
           ])
-          check_wms("DLR SWIM WMS", "https://geoservice.dlr.de/eoc/swim/wms", ["SWIM_WE"])
+
+          def ndvi_dates_check():
+              params = urllib.parse.urlencode({
+                  "service": "WMTS", "request": "DescribeDomains", "version": "1.0.0",
+                  "layer": "MODIS_Terra_NDVI_8Day", "tilematrixset": "250m",
+                  "time": "2016-07-30/" + time.strftime("%Y-%m-%d", time.gmtime())
+              })
+              body, _, status = fetch("https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi?" + params,
+                                      headers={"Accept": "application/xml,text/xml"})
+              root = ET.fromstring(body)
+              domains = [
+                  (node.text or "").strip()
+                  for node in root.iter()
+                  if node.tag.rsplit("}", 1)[-1] == "Domain" and (node.text or "").strip()
+              ]
+              if not domains:
+                  raise RuntimeError("NASA GIBS returned no MODIS NDVI availability domains")
+              return f"HTTP {status}; {len(domains)} availability domain(s) published"
+          check("NASA GIBS MODIS NDVI available-date catalogue", ndvi_dates_check)
+
+          check_wms("DLR SWIM WMS primary service (JRC fallback monitored separately)",
+                    "https://geoservice.dlr.de/eoc/swim/wms", ["SWIM_WE"], optional=True)
           check_wms("ESA WorldCover WMS", "https://titiler.terrascope.be/wms", ["esa-worldcover-map-10m-2021-v2_map"])
           check_wms("WHYMAP groundwater WMS", "https://services.bgr.de/wms/grundwasser/whymap_rgwb/", ["5"])
 
