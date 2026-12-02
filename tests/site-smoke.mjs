@@ -119,7 +119,7 @@ try {
       failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
     } else {
       const whyMapResponse = page.waitForResponse(response =>
-        response.url().includes("services.bgr.de/wms/grundwasser/whymap") && response.ok(), { timeout: 12000 }).catch(() => null);
+        response.url().includes("services.bgr.de/wms/grundwasser/whymap_rgwb/") && response.ok(), { timeout: 12000 }).catch(() => null);
       await whyMapToggle.check();
       if (!(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP groundwater WMS did not return a successful response`);
       await whyMapToggle.uncheck();
