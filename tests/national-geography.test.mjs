@@ -239,7 +239,7 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.equal(layer.layers, "5");
   assert.ok(layer.url.includes("services.bgr.de/wms/grundwasser/whymap_rgwb/"));
   assert.ok(layer.display_note.includes("not local groundwater depth"));
-  assert.ok(layer.license.includes("attribution required"));
+  assert.ok(layer.license.includes("cite WHYMAP"));
 });
 
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
