@@ -107,8 +107,12 @@
     }).join("");
     cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose one of the 12 topics below.</span><span>2. Press its action button to open the map layer or interactive tool.</span><span>3. Read the short explanation and source note. “Preview” means the data is useful for exploration but is not a completed scientific measurement.</span></div>'+merged.map(item=>{
       const note=item.display_note||"";
-      const sources=(item.datasets||[]).filter(dataset=>isHttps(dataset.url)).map(dataset=>'<a class="country-module-source" href="'+esc(dataset.url)+'" target="_blank" rel="noopener noreferrer">'+esc(dataset.name)+' ↗</a>').join("");
-      return '<article class="country-module-card" data-module-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><div class="country-module-card-top"><span>'+esc(statusLabel(item))+'</span><i class="ph ph-globe"></i></div><h3>'+esc(item.name)+'</h3><p class="module-plain-summary">'+esc(item.plain)+'</p><button class="module-action" type="button" data-module-action="'+esc(item.id)+'">'+esc(item.actionLabel)+'</button><details class="module-evidence"><summary>Data source & limitations</summary><p>'+esc(note||item.summary)+'</p><div class="module-source-list">'+sources+'</div></details></article>';
+      const sources=(item.datasets||[]).map(dataset=>{
+        const fields=[["Provider",dataset.provider],["Spatial resolution",dataset.resolution],["Temporal coverage",dataset.temporal_coverage],["Licence",dataset.license],["Limitations",dataset.limitations]].filter(([,value])=>value);
+        return '<article class="module-source-record"><h4>'+(isHttps(dataset.url)?'<a href="'+esc(dataset.url)+'" target="_blank" rel="noopener noreferrer">'+esc(dataset.name)+' ↗</a>':esc(dataset.name))+'</h4><dl>'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join("")+'</dl></article>';
+      }).join("");
+      const serviceMeta=[item.type?'<span><strong>Layer type</strong> '+esc(item.type.toUpperCase())+'</span>':"",item.attribution?'<span><strong>Source attribution</strong> '+esc(item.attribution)+'</span>':""].filter(Boolean).join("");
+      return '<article class="country-module-card" data-module-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><div class="country-module-card-top"><span>'+esc(statusLabel(item))+'</span><i class="ph ph-globe"></i></div><h3>'+esc(item.name)+'</h3><p class="module-plain-summary">'+esc(item.plain)+'</p><button class="module-action" type="button" data-module-action="'+esc(item.id)+'">'+esc(item.actionLabel)+'</button><details class="module-evidence"><summary>Evidence, method & limitations</summary><p class="module-evidence-note">'+esc(note||item.summary)+'</p><div class="module-service-meta">'+serviceMeta+'</div><div class="module-source-list">'+sources+'</div></details></article>';
     }).join("");
     list.querySelectorAll("[data-layer-toggle]").forEach(input=>input.addEventListener("change",()=>toggleLayer(input.dataset.layerToggle,input.checked)));
     list.querySelectorAll("[data-layer-date]").forEach(input=>input.addEventListener("change",()=>{
@@ -119,7 +123,7 @@
       if(layer&&layer.setParams)layer.setParams({time:input.value});
     }));
     cards.querySelectorAll("[data-module-action]").forEach(button=>button.addEventListener("click",()=>runModuleAction(button.dataset.moduleAction,button)));
-    document.querySelectorAll("[data-demo-action]").forEach(button=>button.addEventListener("click",()=>cards.querySelector('[data-module-action="'+CSS.escape(button.dataset.demoAction)+'"]')?.click()));
+    document.querySelectorAll("[data-demo-action]").forEach(button=>button.addEventListener("click",()=>{if(button.dataset.demoAction==="climate"&&$("climate-location"))$("climate-location").value="all";cards.querySelector('[data-module-action="'+CSS.escape(button.dataset.demoAction)+'"]')?.click();}));
     renderInteractiveTools();
   }
   function runModuleAction(id,button){
@@ -152,7 +156,7 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
@@ -266,18 +270,51 @@
   async function loadClimateSeries(){
     const output=$("climate-series-result"),button=$("load-climate-series");if(!output||!button)return;
     button.disabled=true;output.textContent="Loading ERA5-Land daily series…";
+    const cities=[
+      {name:"Ashgabat",coordinates:"37.9601,58.3261"},
+      {name:"Turkmenbashi",coordinates:"40.0222,52.9552"},
+      {name:"Dashoguz",coordinates:"41.8363,59.9666"},
+      {name:"Mary",coordinates:"37.6000,61.8333"},
+      {name:"Turkmenabat",coordinates:"39.0733,63.5786"}
+    ];
     try{
       const end=new Date(Date.now()-5*86400000),start=new Date(end);start.setUTCDate(start.getUTCDate()-364);
-      const iso=d=>d.toISOString().slice(0,10);
-      const location=$("climate-location")?.value||"37.9601,58.3261";const [latitude,longitude]=location.split(",");const place=$("climate-location")?.selectedOptions?.[0]?.textContent||"Ashgabat";const params=new URLSearchParams({latitude,longitude,start_date:iso(start),end_date:iso(end),daily:"temperature_2m_mean,precipitation_sum",timezone:"Asia/Ashgabat",models:"era5_land"});
-      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());if(!response.ok)throw new Error("Climate API HTTP "+response.status);
-      const data=await response.json(),days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
-      const valid=temps.map((v,i)=>({date:days[i],temp:v,rain:rain[i]})).filter(x=>Number.isFinite(x.temp));
-      if(valid.length<30)throw new Error("Insufficient daily climate records");
-      const monthly=new Map();valid.forEach(x=>{const key=x.date.slice(0,7);const item=monthly.get(key)||{sum:0,count:0,rain:0};item.sum+=x.temp;item.count++;item.rain+=Number.isFinite(x.rain)?x.rain:0;monthly.set(key,item);});
-      const means=[...monthly.entries()].map(([month,v])=>({month,temp:v.sum/v.count,rain:v.rain}));
-      const average=valid.reduce((s,x)=>s+x.temp,0)/valid.length,totalRain=valid.reduce((s,x)=>s+(Number.isFinite(x.rain)?x.rain:0),0);
-      output.innerHTML='<div class="tool-stat-row"><strong>'+esc(place)+'</strong><span>LOCATION</span><strong>'+average.toFixed(1)+' °C</strong><span>DAILY MEAN AVG.</span><strong>'+totalRain.toFixed(0)+' mm</strong><span>PRECIP. TOTAL</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Monthly mean air temperature in '+esc(place)+'"><polyline points="'+svgLine(means.map(x=>x.temp))+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+esc(means[0].month)+'</text><text x="650" y="168">'+esc(means[means.length-1].month)+'</text></svg><small>'+valid.length+' daily records · '+esc(valid[0].date)+' to '+esc(valid[valid.length-1].date)+' · ERA5-Land ~0.1° reanalysis · Open-Meteo</small>';
+      const iso=d=>d.toISOString().slice(0,10),selected=$("climate-location")?.value||cities[0].coordinates;
+      const targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
+      if(!targets.length)throw new Error("Select a supported city or all five cities");
+      const coordinates=targets.map(city=>city.coordinates.split(","));
+      const params=new URLSearchParams({
+        latitude:coordinates.map(point=>point[0]).join(","),
+        longitude:coordinates.map(point=>point[1]).join(","),
+        start_date:iso(start),end_date:iso(end),
+        daily:"temperature_2m_mean,precipitation_sum",
+        timezone:"Asia/Ashgabat",models:"era5_land"
+      });
+      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());
+      if(!response.ok)throw new Error("Climate API HTTP "+response.status);
+      const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
+      if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
+      const series=records.map((data,index)=>{
+        const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
+        const valid=temps.map((v,i)=>({date:days[i],temp:v,rain:rain[i]})).filter(x=>Number.isFinite(x.temp));
+        if(valid.length<30)throw new Error(targets[index].name+": insufficient daily climate records");
+        const monthly=new Map();valid.forEach(x=>{const key=x.date.slice(0,7),item=monthly.get(key)||{sum:0,count:0,rain:0};item.sum+=x.temp;item.count++;item.rain+=Number.isFinite(x.rain)?x.rain:0;monthly.set(key,item);});
+        return {name:targets[index].name,valid,months:[...monthly.entries()].map(([month,v])=>({month,temp:v.sum/v.count,rain:v.rain})),average:valid.reduce((sum,x)=>sum+x.temp,0)/valid.length,totalRain:valid.reduce((sum,x)=>sum+(Number.isFinite(x.rain)?x.rain:0),0)};
+      });
+      if(series.length===1){
+        const item=series[0],means=item.months;
+        output.innerHTML='<div class="tool-stat-row"><strong>'+esc(item.name)+'</strong><span>LOCATION</span><strong>'+item.average.toFixed(1)+' °C</strong><span>DAILY MEAN AVG.</span><strong>'+item.totalRain.toFixed(0)+' mm</strong><span>PRECIP. TOTAL</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Monthly mean air temperature in '+esc(item.name)+'"><polyline points="'+svgLine(means.map(x=>x.temp))+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+esc(means[0].month)+'</text><text x="650" y="168">'+esc(means[means.length-1].month)+'</text></svg><small>'+item.valid.length+' daily records · '+esc(item.valid[0].date)+' to '+esc(item.valid[item.valid.length-1].date)+' · ERA5-Land ~0.1° reanalysis · Open-Meteo</small>';
+      }else{
+        const all=series.flatMap(item=>item.months.map(x=>x.temp)),min=Math.floor(Math.min(...all)),max=Math.ceil(Math.max(...all)),span=max-min||1,pad=30,width=720,height=220;
+        const dash=["","9 5","2 4","12 4 2 4","1 5"];
+        const paths=series.map((item,index)=>{
+          const points=item.months.map((month,i)=>((i/(Math.max(1,item.months.length-1)))*(width-2*pad)+pad).toFixed(1)+","+((height-pad)-((month.temp-min)/span)*(height-2*pad)).toFixed(1)).join(" ");
+          return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="'+(index===0?3:2.4)+'" stroke-dasharray="'+dash[index]+'" vector-effect="non-scaling-stroke"/>';
+        }).join("");
+        const stats=series.map(item=>'<article><strong>'+esc(item.name)+'</strong><span>'+item.average.toFixed(1)+' °C</span><small>Annual daily mean</small><span>'+item.totalRain.toFixed(0)+' mm</span><small>Total precipitation</small></article>').join("");
+        const legend=series.map((item,index)=>'<span><i style="border-top-style:'+(index===0?"solid":index===1?"dashed":index===2?"dotted":index===3?"double":"dashed")+'"></i>'+esc(item.name)+'</span>').join("");
+        output.innerHTML='<div class="climate-city-stat-grid">'+stats+'</div><div class="climate-chart-title"><strong>Monthly mean 2 m air temperature</strong><small>Shared vertical scale: '+min+' to '+max+' °C</small></div><svg viewBox="0 0 720 220" role="img" aria-label="Monthly mean air temperature comparison for five Turkmenistan cities">'+paths+'<text x="30" y="212">'+esc(series[0].months[0].month)+'</text><text x="650" y="212">'+esc(series[0].months[series[0].months.length-1].month)+'</text></svg><div class="climate-comparison-legend">'+legend+'</div><small>Five city series · '+series[0].valid.length+' daily records per city · '+esc(series[0].valid[0].date)+' to '+esc(series[0].valid[series[0].valid.length-1].date)+' · ERA5-Land ~0.1° reanalysis · Open-Meteo. Line patterns distinguish cities; all use one shared temperature scale.</small>';
+      }
     }catch(error){output.textContent="Climate series unavailable: "+error.message;}
     finally{button.disabled=false;}
   }

@@ -12,7 +12,30 @@ try {
   ]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     const pageErrors = [];
+    let climateRequestLocations = 0;
     page.on("pageerror", error => pageErrors.push(error.message));
+    if (viewport.name === "desktop") {
+      await page.route("https://archive-api.open-meteo.com/v1/archive**", async route => {
+        const url = new URL(route.request().url());
+        const latitudes = (url.searchParams.get("latitude") || "").split(",");
+        const longitudes = (url.searchParams.get("longitude") || "").split(",");
+        climateRequestLocations = latitudes.length;
+        const start = new Date(url.searchParams.get("start_date") + "T00:00:00Z");
+        const end = new Date(url.searchParams.get("end_date") + "T00:00:00Z");
+        const dates = [];
+        for (const day = new Date(start); day <= end; day.setUTCDate(day.getUTCDate() + 1)) dates.push(day.toISOString().slice(0, 10));
+        const payload = latitudes.map((latitude, index) => ({
+          latitude: Number(latitude),
+          longitude: Number(longitudes[index]),
+          daily: {
+            time: dates,
+            temperature_2m_mean: dates.map((date, day) => 12 + index * 2.1 + 11 * Math.sin((Number(date.slice(5, 7)) - 3) * Math.PI / 6) + Math.sin(day / 17)),
+            precipitation_sum: dates.map((date, day) => Math.max(0, 1.5 + 1.2 * Math.cos((Number(date.slice(5, 7)) - 1) * Math.PI / 6) + Math.sin(day / 9)))
+          }
+        }));
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
+      });
+    }
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { timeout: 10000 });
@@ -50,10 +73,30 @@ try {
     }
     const demoActions = page.locator(".country-demo-actions [data-demo-action]");
     if (await demoActions.count() !== 4) failures.push(`${viewport.name}: the four-stop judge tour is incomplete`);
+    const climateSelector = page.locator("#climate-location");
+    if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
     if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
+    if (viewport.name === "desktop" && await climateSelector.count() === 1) {
+      await page.locator('[data-demo-action="climate"]').click();
+      if (await climateSelector.inputValue() !== "all") failures.push("desktop: climate judge-tour button did not select the all-city comparison");
+      await page.waitForFunction(() =>
+        document.querySelectorAll(".climate-city-stat-grid article").length === 5 ||
+        document.querySelector("#climate-series-result")?.textContent?.includes("Climate series unavailable"),
+        null,
+        { timeout: 15000 }
+      ).catch(() => failures.push("desktop: five-city climate comparison did not finish within 15 seconds"));
+      const cityCards = await page.locator(".climate-city-stat-grid article").count();
+      if (climateRequestLocations !== 5) failures.push(`desktop: expected one archive request for five city coordinates, got ${climateRequestLocations}`);
+      if (cityCards !== 5) failures.push(`desktop: expected five comparable climate city summaries, found ${cityCards}; result: ${(await page.locator("#climate-series-result").textContent())?.slice(0,500)}`);
+      if (cityCards === 5) {
+        const climateChart = page.locator("#climate-series-result svg");
+        if (await climateChart.count() !== 1) failures.push("desktop: shared-scale five-city climate SVG is missing");
+        else if (!(await climateChart.getAttribute("aria-label"))) failures.push("desktop: five-city climate chart is missing its accessible description");
+      }
+    }
     await page.locator('[data-module-action="darvaza"]').click();
     if (!(await page.locator("#analysis").isVisible())) failures.push(`${viewport.name}: Darvaza analysis action did not navigate to the analysis section`);
     const geographyHeading = await page.locator("#country-explorer .section-title-row").textContent();

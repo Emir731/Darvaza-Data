@@ -16,6 +16,7 @@ on:
       - fix/geography-explorer-render-and-terrain
       - feature/judge-friendly-geography-workspace
       - feature/terrain-country-mask-judge-polish
+      - feature/13-judge-climate-comparison
   workflow_dispatch:
 
 permissions:
