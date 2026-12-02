@@ -133,11 +133,12 @@ test("change-detection module provides two-date visual NDVI comparison", () => {
   assert.match(script, /ndvi-after-map/);
 });
 
-test("module guide explains preview status in plain language", () => {
+test("module guide distinguishes a working live layer from incomplete scientific evidence", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /HOW TO USE THIS EXPLORER/);
-  assert.match(script, /not a completed scientific measurement/);
-  assert.match(script, /PREVIEW · MORE DATA NEEDED/);
+  assert.match(script, /A live map can work even when its scientific coverage is incomplete/);
+  assert.match(script, /LIVE MAP · PARTIAL EVIDENCE/);
+  assert.match(script, /PUBLISHED DATASET/);
 });
 
 
