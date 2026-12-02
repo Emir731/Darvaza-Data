@@ -42,6 +42,23 @@ try {
         await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
       });
     }
+    let elevationRequestCount = 0;
+    let elevation429Count = 0;
+    await page.route("https://api.open-meteo.com/v1/elevation**", async route => {
+      elevationRequestCount++;
+      if (elevationRequestCount === 1) {
+        elevation429Count++;
+        await route.fulfill({ status: 429, headers: { "Retry-After": "0" }, body: "rate limited" });
+        return;
+      }
+      const url = new URL(route.request().url());
+      const count = (url.searchParams.get("latitude") || "").split(",").length;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
+      });
+    });
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { timeout: 10000 });
@@ -52,6 +69,20 @@ try {
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
     });
+    const elevationProfileButton = page.locator("#load-elevation-profile");
+    await elevationProfileButton.click();
+    await page.waitForFunction(() => !!document.querySelector("#elevation-profile-result svg"), null, { timeout: 12000 }).catch(() => {
+      failures.push(`${viewport.name}: elevation profile did not recover from a simulated HTTP 429 response`);
+    });
+    if (elevation429Count !== 1 || elevationRequestCount < 2) {
+      failures.push(`${viewport.name}: elevation profile did not retry its simulated 429 response (429=${elevation429Count}, requests=${elevationRequestCount})`);
+    }
+    const elevationRequestsAfterFirstLoad = elevationRequestCount;
+    await elevationProfileButton.click();
+    await page.waitForTimeout(200);
+    if (elevationRequestCount !== elevationRequestsAfterFirstLoad) {
+      failures.push(`${viewport.name}: cached elevation profile unexpectedly called the API again`);
+    }
     if (viewport.name === "desktop") {
       const boundaryCheck = await page.evaluate(async () => {
         const response = await fetch("./geography/turkmenistan-boundary.geojson", { cache: "no-store" });
