@@ -224,15 +224,50 @@
     button.textContent=checkbox.checked?"HIDE LAYER":record.actionLabel;
   }
   function toggleLayer(id,enabled){
-    const record=layerRecords.find(item=>item.id===id);if(!record||!map)return;
+    const record=layerRecords.find(item=>item.id===id);
+    if(!record||!map)return;
+    const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+    const checkbox=document.querySelector('[data-layer-toggle="'+CSS.escape(id)+'"]');
+    const action=document.querySelector('[data-module-action="'+CSS.escape(id)+'"]');
+    const setStatus=label=>{
+      const status=row?.querySelector(".layer-status");
+      if(status)status.textContent=label;
+    };
     if(enabled){
-      let layer=activeLayers.get(id);if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
-      if(layer){
-        const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
-        if(layer.off){layer.off("tileerror");layer.on("tileerror",()=>setLayerError(id,"SERVICE ERROR"));layer.on("tileload",()=>{if(row&&row.dataset.status==="error"){row.dataset.status=record.status;const status=row.querySelector(".layer-status");if(status)status.textContent=statusLabel(record);}});}
-        layer.addTo(map);
+      let layer=activeLayers.get(id);
+      if(!layer){
+        layer=makeLayer(record);
+        if(layer)activeLayers.set(id,layer);
       }
-    }else{const layer=activeLayers.get(id);if(layer&&map.hasLayer(layer))map.removeLayer(layer);}
+      if(!layer){
+        if(checkbox)checkbox.checked=false;
+        setLayerError(id,"LAYER CONFIGURATION ERROR");
+        if(action)action.textContent=record.actionLabel;
+        return;
+      }
+      if(layer.off){
+        layer.off("tileerror");
+        layer.off("tileload");
+        layer.on("tileerror",()=>setLayerError(id,"SERVICE ERROR · RETRY OR CHANGE BASEMAP"));
+        layer.on("tileload",()=>{
+          if(row&&row.dataset.status==="error"){
+            row.dataset.status=record.status;
+            setStatus(statusLabel(record));
+          }
+        });
+      }
+      layer.addTo(map);
+      if(row&&row.dataset.status!=="error"){
+        row.dataset.status=record.status;
+        setStatus(statusLabel(record));
+      }
+      if(action)action.textContent="HIDE LAYER";
+    }else{
+      const layer=activeLayers.get(id);
+      if(layer&&map.hasLayer(layer))map.removeLayer(layer);
+      if(row&&row.dataset.status!=="error")setStatus(statusLabel(record));
+      if(action)action.textContent=record.actionLabel;
+    }
   }
   function svgLine(values,width=720,height=180,pad=28){
     const nums=values.filter(Number.isFinite);if(nums.length<2)return "";
