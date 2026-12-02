@@ -114,6 +114,17 @@ try {
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
+    const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
+    if (await whyMapToggle.count() !== 1) {
+      failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
+    } else {
+      const whyMapResponse = page.waitForResponse(response =>
+        response.url().includes("services.bgr.de/wms/grundwasser/whymap") && response.ok(), { timeout: 12000 }).catch(() => null);
+      await whyMapToggle.check();
+      if (!(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP groundwater WMS did not return a successful response`);
+      await whyMapToggle.uncheck();
+    }
+
     const macrostratToggle = page.locator('#country-layer-list input[data-layer-toggle="geology-lithology"]');
     if (await macrostratToggle.count() !== 1) {
       failures.push(`${viewport.name}: Macrostrat geology layer toggle is missing`);
