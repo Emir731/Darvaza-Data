@@ -229,6 +229,19 @@ test("geology explorer exposes a separately switchable Macrostrat lithology cont
   assert.ok(script.includes("layerRecords=[...merged,...additionalLayers]"));
 });
 
+test("groundwater explorer exposes a separately switchable WHYMAP regional groundwater layer", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  const water = catalog.modules.find(module => module.id === "water");
+  assert.ok(water);
+  const layer = water.additional_layers.find(item => item.id === "water-groundwater-resources");
+  assert.ok(layer);
+  assert.equal(layer.type, "wms");
+  assert.equal(layer.layers, "0");
+  assert.ok(layer.url.includes("services.bgr.de/wms/grundwasser/whymap"));
+  assert.ok(layer.display_note.includes("not local groundwater depth"));
+  assert.ok(layer.license.includes("attribution required"));
+});
+
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
