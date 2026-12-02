@@ -137,14 +137,14 @@ try {
       const cardWidths = moduleCards.map(el => Math.round(el.getBoundingClientRect().width));
       return { unnamed, outOfBounds, moduleCards: moduleCards.length, minCardWidth: Math.min(...cardWidths), maxCardRight: Math.max(...moduleCards.map(el => el.getBoundingClientRect().right)) };
     });
-    if (controlAudit.unnamed.length) failures.push(\`\${viewport.name}: unnamed interactive controls: \${controlAudit.unnamed.join(" | ")}\`);
-    if (controlAudit.outOfBounds.length) failures.push(\`\${viewport.name}: content sections exceed viewport bounds: \${JSON.stringify(controlAudit.outOfBounds)}\`);
+    if (controlAudit.unnamed.length) failures.push(`${viewport.name}: unnamed interactive controls: ${controlAudit.unnamed.join(" | ")}`);
+    if (controlAudit.outOfBounds.length) failures.push(`${viewport.name}: content sections exceed viewport bounds: ${JSON.stringify(controlAudit.outOfBounds)}`);
     if (controlAudit.moduleCards !== 12 || controlAudit.minCardWidth < 0 || controlAudit.maxCardRight > viewport.width + 1) {
-      failures.push(\`\${viewport.name}: module card geometry is invalid: \${JSON.stringify(controlAudit)}\`);
+      failures.push(`${viewport.name}: module card geometry is invalid: ${JSON.stringify(controlAudit)}`);
     }
     const allModuleIds = ["topography", "desertification", "rivers", "water", "land-cover", "geology", "elevation-3d", "caspian-coast", "climate", "change-detection", "temperature", "darvaza"];
     const renderedModuleIds = await page.locator("#country-module-grid .country-module-card").evaluateAll(nodes => nodes.map(node => node.dataset.moduleId));
-    if (allModuleIds.some(id => !renderedModuleIds.includes(id))) failures.push(\`\${viewport.name}: one or more named geography modules are missing\`);
+    if (allModuleIds.some(id => !renderedModuleIds.includes(id))) failures.push(`${viewport.name}: one or more named geography modules are missing`);
     const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
     if (await whyMapToggle.count() !== 1) {
       failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
@@ -186,13 +186,13 @@ try {
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
 
     const evidencePanels = page.locator("#country-module-grid details.module-evidence");
-    if (await evidencePanels.count() !== 12) failures.push(\`\${viewport.name}: not every module exposes its evidence and limitations panel\`);
+    if (await evidencePanels.count() !== 12) failures.push(`${viewport.name}: not every module exposes its evidence and limitations panel`);
     for (let index = 0; index < await evidencePanels.count(); index++) {
       const panel = evidencePanels.nth(index);
       const summary = (await panel.locator("summary").textContent())?.trim();
-      if (!summary) failures.push(\`\${viewport.name}: module \${index + 1} evidence panel has no readable summary\`);
+      if (!summary) failures.push(`${viewport.name}: module ${index + 1} evidence panel has no readable summary`);
       await panel.locator("summary").click();
-      if (!(await panel.locator(".module-evidence-note").isVisible())) failures.push(\`\${viewport.name}: module \${index + 1} evidence panel did not expand\`);
+      if (!(await panel.locator(".module-evidence-note").isVisible())) failures.push(`${viewport.name}: module ${index + 1} evidence panel did not expand`);
       await panel.locator("summary").click();
     }
     if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
