@@ -12,7 +12,7 @@ try {
     { name: "mobile", width: 390, height: 844 },
     { name: "mobile-compact", width: 320, height: 740 },
   ]) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: viewport.name.startsWith("mobile") });
     const pageErrors = [];
     let climateRequestLocations = 0;
     let climateNormalRequestLocations = 0;
@@ -485,6 +485,17 @@ try {
       await page.locator('.nav-link[href="#observations"]').evaluate(el => el.click());
       const closed = await page.locator("body").evaluate(el => !el.classList.contains("nav-open"));
       if (!closed) failures.push("mobile: navigation did not close after selection");
+      const touchToggle = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
+      const touchBounds = await touchToggle.boundingBox();
+      if (!touchBounds) {
+        failures.push("mobile: topography checkbox has no touch target");
+      } else {
+        await page.touchscreen.tap(touchBounds.x + touchBounds.width / 2, touchBounds.y + touchBounds.height / 2);
+        if (!(await touchToggle.isChecked())) failures.push("mobile: touchscreen tap did not enable the topography layer");
+        const updatedBounds = await touchToggle.boundingBox();
+        if (updatedBounds) await page.touchscreen.tap(updatedBounds.x + updatedBounds.width / 2, updatedBounds.y + updatedBounds.height / 2);
+        if (await touchToggle.isChecked()) failures.push("mobile: second touchscreen tap did not disable the topography layer");
+      }
     }
     console.log(`PASS-CHECK ${viewport.name}: ${JSON.stringify(state)}`);
     await page.close();
