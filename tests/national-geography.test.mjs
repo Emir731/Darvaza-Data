@@ -236,8 +236,8 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   const layer = water.additional_layers.find(item => item.id === "water-groundwater-resources");
   assert.ok(layer);
   assert.equal(layer.type, "wms");
-  assert.equal(layer.layers, "0");
-  assert.ok(layer.url.includes("services.bgr.de/wms/grundwasser/whymap"));
+  assert.equal(layer.layers, "5");
+  assert.ok(layer.url.includes("services.bgr.de/wms/grundwasser/whymap_rgwb/"));
   assert.ok(layer.display_note.includes("not local groundwater depth"));
   assert.ok(layer.license.includes("attribution required"));
 });
