@@ -491,10 +491,9 @@ try {
       if (!touchBounds) {
         failures.push("mobile: topography checkbox has no visible touch target");
       } else {
-        await page.touchscreen.tap(touchBounds.x + touchBounds.width / 2, touchBounds.y + touchBounds.height / 2);
+        await touchTarget.tap();
         if (!(await touchToggle.isChecked())) failures.push("mobile: touchscreen tap did not enable the topography layer");
-        const updatedBounds = await touchTarget.boundingBox();
-        if (updatedBounds) await page.touchscreen.tap(updatedBounds.x + updatedBounds.width / 2, updatedBounds.y + updatedBounds.height / 2);
+        await touchTarget.tap();
         if (await touchToggle.isChecked()) failures.push("mobile: second touchscreen tap did not disable the topography layer");
       }
     }
