@@ -283,6 +283,18 @@ test("climate tool supports a five-city shared-scale comparison without implying
 });
 
 
+test("desertification module exposes a season-matched MODIS sample asset and honest scope", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  const desertification = catalog.modules.find(item => item.id === "desertification");
+  assert.equal(desertification.analysis_asset_path, "geography/assets/modis-vegetation-samples.json");
+  assert.match(desertification.display_note, /five fixed city-centred windows/);
+  assert.match(desertification.display_note, /not a national area-weighted trend/);
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /load-vegetation-series/);
+  assert.match(script, /250m_16_days/);
+  assert.match(script, /not a national area-weighted sample/);
+});
+
 test("each geography evidence panel exposes provider, resolution, date coverage, licence and limitations", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   for (const field of ["dataset.provider", "dataset.resolution", "dataset.temporal_coverage", "dataset.license", "dataset.limitations"]) {
