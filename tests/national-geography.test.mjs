@@ -85,6 +85,22 @@ test("waterway layer has an Overpass fallback and retries transient failures", (
   assert.match(script, /attempt<6/);
 });
 
+test("dynamic terrain and climate analysis captions have Turkmen translations", () => {
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  for (const phrase of [
+    "1,296 elevation samples",
+    "coarse sampled slope: mean",
+    "slope spacing ~24–31 km, not a 90 m slope map",
+    "drag to rotate",
+    "scroll to zoom",
+    "1991–2020 annual mean",
+    "Mean annual precipitation",
+    "1991–2020 monthly mean 2 m air temperature",
+    "Mean monthly precipitation normal (mm)",
+    "Monthly precipitation values are climatological averages, not forecasts."
+  ]) assert.ok(translations.includes(phrase), "missing translation for " + phrase);
+});
+
 test("climate tool provides a 1991–2020 ERA5-Land reference climatology with completeness checks", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
