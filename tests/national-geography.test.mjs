@@ -354,6 +354,7 @@ test("desertification module exposes a season-matched MODIS sample asset and hon
   assert.match(desertification.display_note, /five fixed city-centred windows/);
   assert.match(desertification.display_note, /not a national area-weighted trend/);
   assert.match(desertification.display_note, /MODLAND QA-good \(00\) and VI usefulness 0–1/);
+  assert.match(desertification.display_note, /five fixed city-centred 4 km × 4 km windows/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /load-vegetation-series/);
   assert.match(script, /MOD13Q1 250 m/);
