@@ -114,6 +114,16 @@ try {
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
+    const macrostratToggle = page.locator('#country-layer-list input[data-layer-toggle="geology-lithology"]');
+    if (await macrostratToggle.count() !== 1) {
+      failures.push(`${viewport.name}: Macrostrat geology layer toggle is missing`);
+    } else {
+      const tileResponse = page.waitForResponse(response =>
+        response.url().includes("tiles.macrostrat.org/carto/") && response.ok(), { timeout: 12000 }).catch(() => null);
+      await macrostratToggle.check();
+      if (!(await tileResponse)) failures.push(`${viewport.name}: Macrostrat geology tile did not return a successful response`);
+      await macrostratToggle.uncheck();
+    }
     for (const moduleId of ["topography", "desertification", "rivers", "water", "land-cover", "geology", "caspian-coast", "temperature"]) {
       const action = page.locator(`#country-module-grid [data-module-action="${moduleId}"]`);
       const toggle = page.locator(`#country-layer-list input[data-layer-toggle="${moduleId}"]`);
