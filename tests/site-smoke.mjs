@@ -81,11 +81,20 @@ try {
         await page.touchscreen.tap(menuBox.x + menuBox.width / 2, menuBox.y + menuBox.height / 2);
         if (await page.locator("body").evaluate(el => el.classList.contains("nav-open")) !== true) failures.push(`${viewport.name}: touch tap did not open navigation`);
         const closeButton = page.locator("#sidebar-close");
+        // Wait for the drawer's opening transition before measuring/tapping its close target.
+        await page.waitForFunction(() => {
+          const sidebar = document.querySelector("#sidebar");
+          return document.body.classList.contains("nav-open") &&
+            sidebar && getComputedStyle(sidebar).transform === "matrix(1, 0, 0, 1, 0, 0)";
+        }, null, { timeout: 5000 }).catch(() => failures.push(`${viewport.name}: navigation drawer did not finish opening`));
         const closeBox = await closeButton.boundingBox();
         if (!closeBox) failures.push(`${viewport.name}: sidebar close control has no touch target`);
         else {
-          await page.touchscreen.tap(closeBox.x + closeBox.width / 2, closeBox.y + closeBox.height / 2);
-          if (await page.locator("body").evaluate(el => el.classList.contains("nav-open"))) failures.push(`${viewport.name}: touch tap did not close navigation`);
+          // Locator.tap targets the control after layout settles, avoiding stale coordinates
+          // captured while the CSS drawer transition is still moving.
+          await closeButton.tap({ timeout: 5000 }).catch(() => failures.push(`${viewport.name}: sidebar close control did not receive a touch tap`));
+          await page.waitForFunction(() => !document.body.classList.contains("nav-open"), null, { timeout: 5000 })
+            .catch(() => failures.push(`${viewport.name}: touch tap did not close navigation`));
         }
       }
     }
