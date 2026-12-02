@@ -390,6 +390,7 @@
     "Climate normals not loaded.":"Klimat kadalary ýüklenmedi.",
     "Loading 1991–2020 ERA5-Land reference climatology…":"1991–2020 ERA5-Land salgy klimatologiýasy ýüklenýär…",
     "Climate normals unavailable:":"Klimat kadalary elýeterli däl:",
+    "candidate positions; only in-country points shown":"aday nokat; diňe ýurduň içindäki nokatlar görkezilýär",
     "1,296 elevation samples":"1 296 beýiklik nusgasy",
     "coarse sampled slope: mean":"nusgalanan eňňidiň ortaça bahasy",
     ", max ":", iň ýokary ",

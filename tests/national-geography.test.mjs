@@ -170,6 +170,16 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
+test("west-east elevation profile excludes samples outside the national boundary", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
+  assert.match(profile, /turkmenistan-boundary\.geojson/);
+  assert.match(profile, /const samples=candidates\.filter\(point=>isInsideCountry\(point\.lon,point\.lat\)\)/);
+  assert.match(profile, /Incomplete in-country elevation samples/);
+  assert.match(profile, /only in-country points shown/);
+  assert.match(profile, /const path=samples\.map/);
+});
+
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
@@ -183,8 +193,8 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
-  assert.match(script, /Array\(96\)\.fill\("39\.5"\)/);
-  assert.match(script, /96 sampled points/);
+  assert.match(script, /Array\.from\(\{length:96\},\(_,i\)=>\(\{lon:52\+\(15\.5\*i\/95\),lat:39\.5\}\)\)/);
+  assert.match(script, /of 96 candidate positions; only in-country points shown/);
   assert.match(script, /slopeSamples=\[\]/);
   assert.match(script, /Math\.cos\(coords\[index\]\.lat\*Math\.PI\/180\)/);
   assert.match(script, /Math\.atan\(Math\.hypot\(dzdx,dzdy\)\)/);
