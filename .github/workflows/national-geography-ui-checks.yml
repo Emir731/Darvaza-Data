@@ -17,6 +17,8 @@ on:
     paths:
       - "country-explorer.js"
       - "country-explorer.css"
+      - "i18n.js"
+      - "app.js"
       - "geography/catalog.json"
       - "index.html"
       - "tests/national-geography.test.mjs"
