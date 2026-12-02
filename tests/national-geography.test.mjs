@@ -248,6 +248,7 @@ test("surface-water explorer provides a JRC historical fallback independent of t
   const water = catalogue.modules.find(module => module.id === "water");
   const fallback = water?.additional_layers?.find(layer => layer.id === "water-occurrence-jrc");
   assert.ok(fallback, "JRC historical surface-water fallback exists");
+  assert.equal(water.datasets.find(dataset => dataset.name === "JRC Global Surface Water v1.5")?.temporal_coverage, "1984–2024");
   assert.equal(fallback.type, "tile");
   assert.match(fallback.url, /water-world\/tiles2024\/occurrence\/\{z\}\/\{x\}\/\{y\}\.png$/);
   assert.match(fallback.display_note, /not a current water-level measurement/);
