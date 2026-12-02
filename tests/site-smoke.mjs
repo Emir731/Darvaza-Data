@@ -132,7 +132,7 @@ try {
       const before = document.querySelector("#ndvi-before-date");
       const after = document.querySelector("#ndvi-after-date");
       return before && after && before.options.length > 1 && after.options.length > 1 && !before.disabled && !after.disabled;
-    }, null, { timeout: 35000 }).catch(() => {
+    }, null, { timeout: 20000 }).catch(() => {
       failures.push(viewport.name + ": NASA GIBS available-date list did not load");
     });
     if (await ndviEarlier.count() === 1 && await ndviLater.count() === 1 && await ndviEarlier.locator("option").count() > 1) {
