@@ -281,17 +281,26 @@
       const end=new Date(Date.now()-5*86400000),start=new Date(end);start.setUTCDate(start.getUTCDate()-364);
       const iso=d=>d.toISOString().slice(0,10),selected=$("climate-location")?.value||cities[0].coordinates;
       const targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
-      const series=await Promise.all(targets.map(async city=>{
-        const [latitude,longitude]=city.coordinates.split(",");
-        const params=new URLSearchParams({latitude,longitude,start_date:iso(start),end_date:iso(end),daily:"temperature_2m_mean,precipitation_sum",timezone:"Asia/Ashgabat",models:"era5_land"});
-        const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());
-        if(!response.ok)throw new Error(city.name+" climate API HTTP "+response.status);
-        const data=await response.json(),days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
+      if(!targets.length)throw new Error("Select a supported city or all five cities");
+      const coordinates=targets.map(city=>city.coordinates.split(","));
+      const params=new URLSearchParams({
+        latitude:coordinates.map(point=>point[0]).join(","),
+        longitude:coordinates.map(point=>point[1]).join(","),
+        start_date:iso(start),end_date:iso(end),
+        daily:"temperature_2m_mean,precipitation_sum",
+        timezone:"Asia/Ashgabat",models:"era5_land"
+      });
+      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());
+      if(!response.ok)throw new Error("Climate API HTTP "+response.status);
+      const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
+      if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
+      const series=records.map((data,index)=>{
+        const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
         const valid=temps.map((v,i)=>({date:days[i],temp:v,rain:rain[i]})).filter(x=>Number.isFinite(x.temp));
-        if(valid.length<30)throw new Error(city.name+": insufficient daily climate records");
+        if(valid.length<30)throw new Error(targets[index].name+": insufficient daily climate records");
         const monthly=new Map();valid.forEach(x=>{const key=x.date.slice(0,7),item=monthly.get(key)||{sum:0,count:0,rain:0};item.sum+=x.temp;item.count++;item.rain+=Number.isFinite(x.rain)?x.rain:0;monthly.set(key,item);});
-        return {name:city.name,valid,months:[...monthly.entries()].map(([month,v])=>({month,temp:v.sum/v.count,rain:v.rain})),average:valid.reduce((sum,x)=>sum+x.temp,0)/valid.length,totalRain:valid.reduce((sum,x)=>sum+(Number.isFinite(x.rain)?x.rain:0),0)};
-      }));
+        return {name:targets[index].name,valid,months:[...monthly.entries()].map(([month,v])=>({month,temp:v.sum/v.count,rain:v.rain})),average:valid.reduce((sum,x)=>sum+x.temp,0)/valid.length,totalRain:valid.reduce((sum,x)=>sum+(Number.isFinite(x.rain)?x.rain:0),0)};
+      });
       if(series.length===1){
         const item=series[0],means=item.months;
         output.innerHTML='<div class="tool-stat-row"><strong>'+esc(item.name)+'</strong><span>LOCATION</span><strong>'+item.average.toFixed(1)+' °C</strong><span>DAILY MEAN AVG.</span><strong>'+item.totalRain.toFixed(0)+' mm</strong><span>PRECIP. TOTAL</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Monthly mean air temperature in '+esc(item.name)+'"><polyline points="'+svgLine(means.map(x=>x.temp))+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+esc(means[0].month)+'</text><text x="650" y="168">'+esc(means[means.length-1].month)+'</text></svg><small>'+item.valid.length+' daily records · '+esc(item.valid[0].date)+' to '+esc(item.valid[item.valid.length-1].date)+' · ERA5-Land ~0.1° reanalysis · Open-Meteo</small>';
