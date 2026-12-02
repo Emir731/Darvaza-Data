@@ -166,6 +166,18 @@ try {
       if (!(await tileResponse)) failures.push(`${viewport.name}: Macrostrat geology tile did not return a successful response`);
       await macrostratToggle.uncheck();
     }
+    // Exercise every enabled layer control on every viewport, including layers
+    // that do not have a corresponding direct module-card toggle.
+    const allLayerToggles = page.locator("#country-layer-list input[data-layer-toggle]:not(:disabled)");
+    for (let layerIndex = 0; layerIndex < await allLayerToggles.count(); layerIndex++) {
+      const layerToggle = allLayerToggles.nth(layerIndex);
+      const layerId = await layerToggle.getAttribute("data-layer-toggle");
+      await layerToggle.check();
+      if (!(await layerToggle.isChecked())) failures.push(`${viewport.name}: layer ${layerId} did not enable`);
+      await layerToggle.uncheck();
+      if (await layerToggle.isChecked()) failures.push(`${viewport.name}: layer ${layerId} did not disable`);
+    }
+
     for (const moduleId of ["topography", "desertification", "rivers", "water", "land-cover", "geology", "caspian-coast", "temperature"]) {
       const action = page.locator(`#country-module-grid [data-module-action="${moduleId}"]`);
       const toggle = page.locator(`#country-layer-list input[data-layer-toggle="${moduleId}"]`);
