@@ -3,7 +3,7 @@
   const translations = {
     "Darvaza Watch — Environmental Observatory":"Darwaza Watch — Daşky gurşaw obserwatoriýasy",
     "OBSERVATORY":"OBSERWATORIÝA",
-    "HOW TO USE THIS EXPLORER":"BU KARTANY NÄDIP ULMANMALY",
+    "HOW TO USE THIS EXPLORER":"BU GÖZLEŞDIRIJIDEN NÄDIP PEÝDALANMALY",
     "Layer type":"Gatlagyň görnüşi",
     "Source attribution":"Çeşmä salgylanma",
     "Limitations":"Çäklendirmeler",
@@ -489,7 +489,28 @@
     "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags.":"250 m çözgütde iki senäniň wizual deňeşdirmesi elýeterli. Bu piksel boýunça tapawut rasteri, näbellilik önümi ýa-da garaşsyz tassyklanan üýtgeşme ölçegi däldir. Pasyllary gabat getiriň we önümiň hil belliklerini barlaň."
 
 
-
+    "Explore Turkmenistan through 12 geography topics.":"Türkmenistanyň geografik aýratynlyklaryny 12 mowzuk boýunça öwreniň.",
+    "Tick a box to add that data to the map. Some topics open a separate interactive tool.":"Maglumat gatlagyny karta goşmak üçin degişli gutujygy belläň. Käbir mowzuklar aýratyn interaktiw guraly açýar.",
+    "12 MODULES":"12 MOWZUK",
+    "WGS84 · TURKMENISTAN":"WGS84 · TÜRKMENISTAN",
+    "See where the land is high, low, flat or mountainous.":"Ýeriň nirede beýik, pes, tekiz ýa-da daglykdygyny görüň.",
+    "Compare vegetation conditions using satellite observations.":"Hemra gözegçilikleri arkaly ösümlik örtüginiň ýagdaýyny deňeşdiriň.",
+    "Explore mapped rivers, canals, streams and water bodies.":"Kartalaşdyrylan derýalary, suwaryş kanallaryny, akabalary we suw howdanlaryny öwreniň.",
+    "View satellite-observed surface water and regional water-storage context.":"Hemralar arkaly gözegçilik edilen ýerüsti suwlary we sebitleýin suw gorlarynyň ýagdaýyny görüň.",
+    "Explore the main types of land seen from satellites.":"Hemralardan görünýän esasy ýer örtügi görnüşlerini öwreniň.",
+    "Inspect the locations of faults included in a global reference database.":"Dünýä maglumatlar binýadyna girizilen jaýryklaryň ýerleşýän ýerlerini öwreniň.",
+    "Rotate a three-dimensional model of the country's terrain.":"Türkmenistanyň ýer relýefiniň üç ölçegli modelini aýlaň.",
+    "Inspect satellite-observed surface water along the Caspian coast.":"Hazar deňziniň kenarynda hemralar arkaly gözegçilik edilen ýerüsti suwlary öwreniň.",
+    "Explore recent temperature and rainfall patterns for five cities.":"Bäş şäheriň soňky temperatura we ygalyň mukdary boýunça ýagdaýyny öwreniň.",
+    "Compare satellite vegetation maps from two different dates.":"Iki dürli senedäki hemra ösümlik örtügi kartalaryny deňeşdiriň.",
+    "View daily daytime land-surface temperature from space.":"Kosmosdan synlanan ýer üstüniň gündizki gündelik temperaturasyny görüň.",
+    "Explore satellite observations focused on the Darvaza Gas Crater.":"Derweze gaz kraterine gönükdirilen hemra gözegçiliklerini öwreniň.",
+    "Esri World Hillshade · multi-source":"Esri World Hillshade · birnäçe çeşme",
+    "Open-Meteo Elevation · Copernicus GLO-90":"Open-Meteo beýiklik maglumatlary · Copernicus GLO-90",
+    "DLR SWIM · Landsat references":"DLR SWIM · Landsat salgylanmalary",
+    "ERA5-Land · 1991–2020 normals · Open-Meteo":"ERA5-Land · 1991–2020 klimat kadalary · Open-Meteo",
+    "NASA MODIS Terra LST · about 1 km":"NASA MODIS Terra LST · takmynan 1 km",
+    "Landsat · Sentinel · published project data":"Landsat · Sentinel · taslamada çap edilen maglumatlar"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
