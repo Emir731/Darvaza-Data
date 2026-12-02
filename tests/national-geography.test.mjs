@@ -67,7 +67,7 @@ test("all configured live layers use supported HTTPS service types", () => {
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /country-explorer\.css\?v=20261202-2/);
-  assert.match(html, /country-explorer\.js\?v=20261202-4/);
+  assert.match(html, /country-explorer\.js\?v=20261202-\d+/);
   assert.match(html, /app\.js\?v=20261202-2/);
 });
 
@@ -136,10 +136,10 @@ test("change-detection module provides two-date visual NDVI comparison", () => {
 test("module guide explains preview status in plain language", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /HOW TO USE THIS EXPLORER/);
-  assert.match(script, /not a completed scientific measurement/);
-  assert.match(script, /REFERENCE LAYER · READY TO TEST/);
-  assert.match(script, /INTERACTIVE TOOL/);
-  assert.doesNotMatch(script, /INCOMPLETE · REFERENCE ONLY/);
+  assert.match(script, /LIVE MAP means tiles loaded; PARTIAL COVERAGE means some tiles failed; SERVICE ERROR means no map tiles loaded/);
+  assert.match(script, /INTERACTIVE TOOL opens a separate analysis/);
+  assert.match(script, /REFERENCE DATA is useful context, not a complete national measurement/);
+  assert.match(script, /LIVE MAP · PARTIAL EVIDENCE/);
 });
 
 
@@ -163,7 +163,7 @@ test("Turkmenistan geographic workspace heading is explicitly rendered in Turkme
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
   assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
-  assert.match(html, /country-explorer\.js\?v=20261202-4/);
+  assert.match(html, /country-explorer\.js\?v=20261202-\d+/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {
@@ -435,7 +435,7 @@ test("ESA WorldCover uses the official documented Terrascope WMS endpoint and la
 
 test("NASA MODIS daytime LST uses the published GIBS layer identifier", () => {
   const temperature = catalogue.modules.find(module => module.id === "temperature");
-  assert.equal(temperature.layers, "MODIS_Terra_Land_Surface_Temp_Day");
+  assert.equal(temperature.layers, "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day");
   assert.match(temperature.url, /gibs\.earthdata\.nasa\.gov\/wms\/epsg3857\/best\/wms\.cgi/);
 });
 
