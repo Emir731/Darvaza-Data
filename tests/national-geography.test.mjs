@@ -170,6 +170,16 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
+test("west-east elevation profile excludes samples outside the national boundary", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
+  assert.match(profile, /turkmenistan-boundary\.geojson/);
+  assert.match(profile, /const samples=candidates\.filter\(point=>isInsideCountry\(point\.lon,point\.lat\)\)/);
+  assert.match(profile, /Incomplete in-country elevation samples/);
+  assert.match(profile, /only in-country points shown/);
+  assert.match(profile, /const path=samples\.map/);
+});
+
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
