@@ -132,6 +132,15 @@
           "url": "https://cds.climate.copernicus.eu/datasets/satellite-terrestrial-water-storage",
           "license": "CC BY 4.0",
           "limitations": "Measures total terrestrial water storage (soil moisture, groundwater, surface water, snow and ice); it is not a direct groundwater-only measurement and is coarse for local aquifers."
+        },
+        {
+          "name": "WHYMAP global groundwater resources",
+          "provider": "BGR / UNESCO · World-wide Hydrogeological Mapping and Assessment Programme",
+          "resolution": "Global-scale regional groundwater-resource mapping; not a local well survey",
+          "temporal_coverage": "Compiled source maps; source dates vary",
+          "url": "https://services.bgr.de/wms/grundwasser/whymap_rgwb/",
+          "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
+          "limitations": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
         }
       ],
       "url": "https://geoservice.dlr.de/eoc/swim/wms",
@@ -139,7 +148,21 @@
       "layers": "SWIM_WE",
       "version": "1.3.0",
       "attribution": "DLR EOC · Surface Water Inventory and Monitoring (SWIM) · CC BY-NC 4.0",
-      "display_note": "DLR SWIM displays satellite-observed surface water. Groundwater is not directly observed here; GRACE total-water-storage anomalies are coarse regional indicators and need component separation. A monthly 0.5° GRACE/GRACE-FO total-water-storage dataset is catalogued for regional context; it cannot isolate groundwater without soil-moisture and surface-water components."
+      "display_note": "DLR SWIM provides satellite-observed surface-water context; WHYMAP adds global groundwater-basin boundaries. GRACE total-water-storage anomalies are not a direct measurement of local groundwater. No local well-level or water-table dataset is currently integrated.",
+      "additional_layers": [
+        {
+          "id": "water-groundwater-resources",
+          "name": "WHYMAP groundwater basins",
+          "source": "BGR / UNESCO · global groundwater basins",
+          "status": "partial",
+          "url": "https://services.bgr.de/wms/grundwasser/whymap_rgwb/",
+          "layers": "5",
+          "type": "wms",
+          "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
+          "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
+          "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
+        }
+      ]
     },
     {
       "id": "land-cover",
@@ -196,12 +219,35 @@
           "url": "https://github.com/GEMScienceTools/gem-global-active-faults",
           "license": "Per repository license",
           "limitations": "Not a complete inventory of all faults; absence of a mapped fault is not evidence of absence."
+        },
+        {
+          "name": "Macrostrat integrated global geologic map",
+          "provider": "Macrostrat / University of Wisconsin–Madison",
+          "resolution": "Multi-scale integrated map; original source-map scales vary by location",
+          "temporal_coverage": "Original source-map dates vary; this is a compiled reference map",
+          "url": "https://macrostrat.org/docs/data-services",
+          "license": "CC BY 4.0; attribute Macrostrat and original map sources",
+          "limitations": "Global multi-scale compilation, not a uniform-resolution national geological survey. Source-map scale, age, lithology and coverage vary; consult original map references before detailed interpretation."
         }
       ],
       "url": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/master/geojson/gem_active_faults.geojson",
       "type": "geojson",
       "attribution": "GEM Global Active Faults Database · see upstream repository licence",
-      "display_note": "Global active-fault compilation only, not a complete geological-unit or lithology map. Missing faults do not imply absence; inspect upstream metadata and licence before redistribution."
+      "display_note": "GEM active-fault records remain available as a separate layer. The additional Macrostrat map provides global multi-scale geological-unit context; source-map scale, age, lithology and coverage vary by location. Neither layer is a complete national geological survey or a geotechnical hazard assessment.",
+      "additional_layers": [
+        {
+          "id": "geology-lithology",
+          "name": "Macrostrat integrated geology",
+          "source": "Macrostrat · global geologic map · CC BY 4.0",
+          "status": "partial",
+          "url": "https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Macrostrat CC BY 4.0 · original map sources vary",
+          "display_note": "Global multi-scale geological map context. Unit polygons and line features are compiled from many source maps; scale, age, lithology and source coverage vary by location. This is not a uniform-resolution Turkmenistan geological survey or a geotechnical hazard map.",
+          "license": "CC BY 4.0; attribute Macrostrat and original map sources"
+        }
+      ]
     },
     {
       "id": "elevation-3d",

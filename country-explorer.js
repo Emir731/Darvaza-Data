@@ -178,8 +178,9 @@
     const list=$("country-layer-list"),cards=$("country-module-grid");
     if(!list||!cards)return;
     const merged=MODULES.map(base=>{const remote=records.find(item=>item.id===base.id)||{};return {...base,...remote,plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};});
-    layerRecords=merged;
-    list.innerHTML=merged.map(item=>{
+    const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parent_module_id:module.id,status:layer.status||module.status})));
+    layerRecords=[...merged,...additionalLayers];
+    list.innerHTML=layerRecords.map(item=>{
       const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","geojson"].includes(item.type);
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
       return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
@@ -541,6 +542,14 @@
     finally{button.disabled=false;}
   }
   async function loadCatalog(){
+    let localConfig=null;
+    try{
+      const localResponse=await fetch("./geography/catalog.json",{cache:"no-store"});
+      if(localResponse.ok){
+        const candidate=await localResponse.json();
+        if(candidate.schema_version==="1.0.0"&&Array.isArray(candidate.modules))localConfig=candidate;
+      }
+    }catch(error){console.info("Local geography UI metadata unavailable; using published catalogue only.",error);}
     let payload=null,lastError=null;
     for(let attempt=0;attempt<6;attempt++){
       for(const url of CATALOG_URLS){
@@ -549,9 +558,22 @@
       if(payload)break;
       if(attempt<5)await wait(Math.min(1000*Math.pow(2,attempt),12000));
     }
-    if(!payload){console.warn("Geography catalogue unavailable after six attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules([]);return;}
-    if($("country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
-    renderModules(payload.modules);
+    if(!payload){console.warn("Geography catalogue unavailable after six attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules(localConfig?.modules||[]);return;}
+    if($( "country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
+    const localModules=localConfig?.modules||[];
+    const enrichedModules=payload.modules.map(remote=>{
+      const local=localModules.find(item=>item.id===remote.id);
+      if(!local)return remote;
+      const remoteDatasets=remote.datasets||[];
+      const localDatasets=(local.datasets||[]).filter(dataset=>!remoteDatasets.some(item=>item.name===dataset.name));
+      return {
+        ...remote,
+        display_note:local.display_note||remote.display_note,
+        additional_layers:local.additional_layers||remote.additional_layers,
+        datasets:[...remoteDatasets,...localDatasets]
+      };
+    });
+    renderModules(enrichedModules);
   }
   renderModules([]);
   try { initMap(); } catch(error) { console.warn("Country basemap initialisation failed:",error); if($("country-map-status"))$("country-map-status").textContent="MAP SERVICE UNAVAILABLE · MODULES STILL AVAILABLE"; }

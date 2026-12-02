@@ -64,7 +64,7 @@ try {
     await page.waitForSelector("#map", { timeout: 10000 });
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
-      document.querySelectorAll("#country-layer-list [data-layer-id]").length === 12 &&
+      document.querySelectorAll("#country-layer-list [data-layer-id]").length >= 12 &&
       document.querySelector("#national-data-tools")
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
@@ -114,6 +114,27 @@ try {
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
+    const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
+    if (await whyMapToggle.count() !== 1) {
+      failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
+    } else {
+      const whyMapResponse = page.waitForResponse(response =>
+        response.url().includes("services.bgr.de/wms/grundwasser/whymap_rgwb/") && response.ok(), { timeout: 12000 }).catch(() => null);
+      await whyMapToggle.check();
+      if (!(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP groundwater WMS did not return a successful response`);
+      await whyMapToggle.uncheck();
+    }
+
+    const macrostratToggle = page.locator('#country-layer-list input[data-layer-toggle="geology-lithology"]');
+    if (await macrostratToggle.count() !== 1) {
+      failures.push(`${viewport.name}: Macrostrat geology layer toggle is missing`);
+    } else {
+      const tileResponse = page.waitForResponse(response =>
+        response.url().includes("tiles.macrostrat.org/carto/") && response.ok(), { timeout: 12000 }).catch(() => null);
+      await macrostratToggle.check();
+      if (!(await tileResponse)) failures.push(`${viewport.name}: Macrostrat geology tile did not return a successful response`);
+      await macrostratToggle.uncheck();
+    }
     for (const moduleId of ["topography", "desertification", "rivers", "water", "land-cover", "geology", "caspian-coast", "temperature"]) {
       const action = page.locator(`#country-module-grid [data-module-action="${moduleId}"]`);
       const toggle = page.locator(`#country-layer-list input[data-layer-toggle="${moduleId}"]`);
