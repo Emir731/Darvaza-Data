@@ -371,4 +371,10 @@ test("each geography evidence panel exposes provider, resolution, date coverage,
 });
 
 
-test("MODIS vegetation sample UI states the exact MODLAND QA and VI usefulness filters", () => {\n  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");\n  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");\n  assert.match(script, /MODLAND QA-good \\(00\\) pixels with VI usefulness 0–1 are retained/);\n  assert.match(translations, /MODLAND QA gowy \\(00\\) we VI peýdalylyk derejesi 0–1/);\n  assert.doesNotMatch(script, /Only VI quality class 0 pixels are retained/);\n});\n
+test("MODIS vegetation sample UI states the exact MODLAND QA and VI usefulness filters", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  assert.match(script, /MODLAND QA-good \(00\) pixels with VI usefulness 0–1 are retained/);
+  assert.match(translations, /MODLAND QA gowy \(00\) we VI peýdalylyk derejesi 0–1/);
+  assert.doesNotMatch(script, /Only VI quality class 0 pixels are retained/);
+});
