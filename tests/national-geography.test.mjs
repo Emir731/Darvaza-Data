@@ -49,7 +49,7 @@ test("all configured live layers use supported HTTPS service types", () => {
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /country-explorer\.css\?v=20261202-1/);
-  assert.match(html, /country-explorer\.js\?v=20261202-1/);
+  assert.match(html, /country-explorer\.js\?v=20261202-2/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -125,7 +125,7 @@ test("Turkmenistan geographic workspace heading is explicitly rendered in Turkme
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
   assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
-  assert.match(html, /country-explorer\.js\?v=20261202-1/);
+  assert.match(html, /country-explorer\.js\?v=20261202-2/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {
@@ -148,6 +148,11 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
+  assert.match(script, /Array\(96\)\.fill\("39\.5"\)/);
+  assert.match(script, /96 sampled points/);
+  assert.match(script, /slopeSamples=\[\]/);
+  assert.match(script, /Math\.atan\(Math\.hypot\(dzdx,dzdy\)\)/);
+  assert.match(script, /coarse sampled slope/);
 });
 
 test("WMS layers do not send the invalid literal default as a TIME parameter", () => {
