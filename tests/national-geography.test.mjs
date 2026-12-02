@@ -462,3 +462,11 @@ test("NASA MODIS LST and JRC surface-water fallbacks use published layer records
   const coast = catalogue.modules.find(module => module.id === "caspian-coast");
   assert.ok(coast.additional_layers.some(layer => layer.id === "caspian-water-occurrence-jrc" && layer.type === "tile"));
 });
+
+
+test("WMS image layers do not force anonymous CORS when rendered as ordinary map images", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const makeLayer = script.slice(script.indexOf("function makeLayer"), script.indexOf("async function loadGeoJsonRecord"));
+  assert.match(makeLayer, /L\.tileLayer\.wms/);
+  assert.doesNotMatch(makeLayer, /crossOrigin\s*:\s*true/);
+});
