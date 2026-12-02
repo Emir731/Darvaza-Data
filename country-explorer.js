@@ -22,7 +22,13 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map=null, layerRecords=[], activeLayers=new Map();
-  const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PREVIEW · MORE DATA NEEDED" : "LIVE MAP LAYER") : item.status==="available" ? "DATASET LINKED" : item.status==="partial" ? "INCOMPLETE · REFERENCE ONLY" : "NOT YET AVAILABLE";
+  const statusLabel = item => {
+    const hasLiveLayer = item.type && item.url && ["tile","wms","geojson"].includes(item.type) && isHttps(item.url);
+    if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
+    if (item.status === "available") return "PUBLISHED DATASET";
+    if (item.status === "partial") return "REFERENCE DATA · INCOMPLETE";
+    return "NOT PUBLISHED";
+  };
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   const ELEVATION_CACHE_PREFIX = "darvaza-elevation-v2:";
@@ -185,7 +191,7 @@
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
       return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'" aria-label="Toggle '+esc(item.name)+' map layer"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
     }).join("");
-    cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose one of the 12 topics below.</span><span>2. Press its action button to open the map layer or interactive tool.</span><span>3. Read the short explanation and source note. “Preview” means the data is useful for exploration but is not a completed scientific measurement.</span></div>'+merged.map(item=>{
+    cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose one of the 12 topics below.</span><span>2. Press its action button to open the map layer or interactive tool.</span><span>3. Open the evidence panel to see the source, resolution and limits. A live map can work even when its scientific coverage is incomplete.</span></div>'+merged.map(item=>{
       const note=item.display_note||"";
       const sources=(item.datasets||[]).map(dataset=>{
         const fields=[["Provider",dataset.provider],["Spatial resolution",dataset.resolution],["Temporal coverage",dataset.temporal_coverage],["Licence",dataset.license],["Limitations",dataset.limitations]].filter(([,value])=>value);
