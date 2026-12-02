@@ -67,6 +67,17 @@ test("waterway layer has an Overpass fallback and retries transient failures", (
   assert.match(script, /attempt<6/);
 });
 
+test("climate tool provides a 1991–2020 ERA5-Land reference climatology with completeness checks", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  assert.match(script, /async function loadClimateNormals/);
+  assert.match(script, /start_date:"1991-01-01",end_date:"2020-12-31"/);
+  assert.match(script, /value\.count>=25/);
+  assert.match(script, /value\.count>=330/);
+  assert.match(script, /Climate normals not loaded/);
+  assert.match(translations, /LOAD 1991–2020 CLIMATE NORMALS/);
+});
+
 test("climate tool offers multiple Turkmenistan reference locations", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   for (const city of ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"]) {
