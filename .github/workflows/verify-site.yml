@@ -31,8 +31,6 @@ on:
       - feature/terrain-country-mask-judge-polish
       - feature/13-judge-climate-comparison
       - feature/finalize-live-geography-tools
-  schedule:
-    - cron: "0 19 2 12 *"
   workflow_dispatch:
 
 permissions:
@@ -84,7 +82,7 @@ jobs:
         run: |
           for attempt in $(seq 1 72); do
             html="$(curl --fail --silent "$BASE_URL" || true)"
-            if printf '%s' "$html" | grep -Fq 'country-explorer.js?v=20261202-7'; then
+            if printf '%s' "$html" | grep -Fq 'country-explorer.js?v=20261202-8'; then
               break
             fi
             if [ "$attempt" -eq 72 ]; then
