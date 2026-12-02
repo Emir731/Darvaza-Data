@@ -56,6 +56,21 @@ try {
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
     if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
+    if (viewport.name === "desktop" && await climateSelector.count() === 1) {
+      await climateSelector.selectOption("all");
+      await page.locator("#load-climate-series").click();
+      await page.waitForFunction(() =>
+        document.querySelectorAll(".climate-city-stat-grid article").length === 5 ||
+        document.querySelector("#climate-series-result")?.textContent?.includes("Climate series unavailable"),
+        null,
+        { timeout: 60000 }
+      ).catch(() => failures.push("desktop: five-city climate comparison did not finish within 60 seconds"));
+      const cityCards = await page.locator(".climate-city-stat-grid article").count();
+      if (cityCards !== 5) failures.push(`desktop: expected five comparable climate city summaries, found ${cityCards}`);
+      if (cityCards === 5 && !(await page.locator("#climate-series-result svg[aria-label*='five Turkmenistan cities']").count())) {
+        failures.push("desktop: shared-scale five-city climate chart is missing");
+      }
+    }
     await page.locator('[data-module-action="darvaza"]').click();
     if (!(await page.locator("#analysis").isVisible())) failures.push(`${viewport.name}: Darvaza analysis action did not navigate to the analysis section`);
     const geographyHeading = await page.locator("#country-explorer .section-title-row").textContent();
