@@ -396,7 +396,7 @@
     "Climate normals unavailable:":"Klimat kadalary elýeterli däl:",
     "SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS":"MEWSÜMLEÝIN DEŇEŞDIRILEN ÖSÜMLIK NUSGALARY · NASA MODIS",
     "Summer vegetation sample series":"Tomusky ösümlik görkezijileriniň hatary",
-    "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only VI quality class 0 pixels are retained; this is not a national desertification trend.":"2016–2025 ýyllar üçin bäş şäheriň töweregindäki iýul ortasy MOD13Q1 250 m nusgalaryny deňeşdiriň. Diňe VI hiliniň 0-njy synpyndaky piksel ulanylýar; bu milli çölleşme görkezijisi däldir.",
+    "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only VI quality class 0 pixels are retained; this is not a national desertification trend.":"2016–2025 ýyllar üçin bäş şäheriň töweregindäki iýul ortasy MOD13Q1 250 m nusgalaryny deňeşdiriň. Diňe MODLAND QA gowy (00) we VI peýdalylyk derejesi 0–1 bolan piksel ulanylýar; bu milli çölleşme görkezijisi däldir.",
     "REFERENCE LOCATION":"SALGY ÝERI",
     "Compare all five cities":"Bäş şäheriň hemmesini deňeşdir",
     "LOAD 2016–2025 SAMPLES":"2016–2025 NUSGALARY ÝÜKLE",

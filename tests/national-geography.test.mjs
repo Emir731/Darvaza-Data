@@ -353,10 +353,11 @@ test("desertification module exposes a season-matched MODIS sample asset and hon
   assert.equal(desertification.analysis_asset_path, "geography/assets/modis-vegetation-samples.json");
   assert.match(desertification.display_note, /five fixed city-centred windows/);
   assert.match(desertification.display_note, /not a national area-weighted trend/);
+  assert.match(desertification.display_note, /MODLAND QA-good \(00\) and VI usefulness 0–1/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /load-vegetation-series/);
   assert.match(script, /MOD13Q1 250 m/);
-  assert.match(script, /VI quality class 0/);
+  assert.match(script, /MODLAND QA-good \(00\) pixels with VI usefulness 0–1/);
   assert.match(script, /not a national area-weighted sample/);
 });
 
@@ -368,4 +369,13 @@ test("each geography evidence panel exposes provider, resolution, date coverage,
   assert.match(script, /Evidence, method & limitations/);
   assert.match(script, /Source attribution/);
   assert.match(script, /module-source-record/);
+});
+
+
+test("MODIS vegetation sample UI states the exact MODLAND QA and VI usefulness filters", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  assert.match(script, /MODLAND QA-good \(00\) pixels with VI usefulness 0–1 are retained/);
+  assert.match(translations, /MODLAND QA gowy \(00\) we VI peýdalylyk derejesi 0–1/);
+  assert.doesNotMatch(script, /Only VI quality class 0 pixels are retained/);
 });
