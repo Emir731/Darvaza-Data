@@ -195,6 +195,24 @@ test("west-east elevation profile uses a validated national boundary and exclude
   assert.match(profile, /const path=samples\.map/);
 });
 
+test("elevation sampling retries HTTP 429, caches validated batches and avoids parallel request bursts", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const helper = script.slice(script.indexOf("const ELEVATION_CACHE_PREFIX"), script.indexOf("function initMap"));
+  assert.match(helper, /localStorage\.getItem/);
+  assert.match(helper, /localStorage\.setItem/);
+  assert.match(helper, /ELEVATION_CACHE_TTL = 30 \* 24 \* 60 \* 60 \* 1000/);
+  assert.match(helper, /response\.status === 429/);
+  assert.match(helper, /Retry-After/);
+  assert.match(helper, /Math\.pow\(2, attempt\)/);
+  assert.match(helper, /for \(let offset = 0; offset < points\.length; offset \+= batchSize\)/);
+  assert.doesNotMatch(helper, /Promise\.all/);
+  const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
+  const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
+  assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
+  assert.match(terrain, /fetchElevationSamples\(coords,80,"national-3d-mesh"\)/);
+  assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
+});
+
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
