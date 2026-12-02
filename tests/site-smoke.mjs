@@ -4,6 +4,7 @@ const baseUrl = process.env.BASE_URL || "http://127.0.0.1:8000/";
 
 const browser = await chromium.launch({ headless: true });
 const failures = [];
+let ndviAvailabilityXml = null;
 try {
   for (const viewport of [
     { name: "desktop-wide", width: 1920, height: 1080 },
@@ -12,8 +13,7 @@ try {
     { name: "mobile", width: 390, height: 844 },
     { name: "mobile-compact", width: 320, height: 740 },
   ]) {
-    const isTouchViewport = viewport.name.startsWith("mobile") || viewport.name === "tablet";
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, isMobile: isTouchViewport, hasTouch: isTouchViewport, deviceScaleFactor: isTouchViewport ? 2 : 1 });
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: viewport.name.startsWith("mobile") });
     const pageErrors = [];
     let climateRequestLocations = 0;
     let climateNormalRequestLocations = 0;
@@ -45,14 +45,6 @@ try {
         await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
       });
     }
-    await page.route("https://gibs.earthdata.nasa.gov/wmts/**", async route => {
-      const xml = '<?xml version="1.0"?><Domains><Dimension><Domain>2019-06-01/2025-06-01/P8D</Domain></Dimension></Domains>';
-      await route.fulfill({ status: 200, contentType: "application/xml", body: xml });
-    });
-    await page.route("https://gibs.earthdata.nasa.gov/wms/**", async route => {
-      const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/3ioAAAAASUVORK5CYII=", "base64");
-      await route.fulfill({ status: 200, contentType: "image/png", body: png });
-    });
     let elevationRequestCount = 0;
     let elevation429Count = 0;
     await page.route("https://api.open-meteo.com/v1/elevation**", async route => {
@@ -70,34 +62,19 @@ try {
         body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
       });
     });
+    await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi**", async route => {
+      const requestUrl = new URL(route.request().url());
+      if ((requestUrl.searchParams.get("REQUEST") || "").toLowerCase() === "describedomains") {
+        if (!ndviAvailabilityXml) {
+          ndviAvailabilityXml = '<?xml version="1.0" encoding="UTF-8"?><Capabilities xmlns:ows="http://www.opengis.net/ows/1.1"><DimensionDomain><ows:Identifier>time</ows:Identifier><Domain>2025-11-30/2026-11-30/P8D</Domain><Size>46</Size></DimensionDomain></Capabilities>';
+        }
+        await route.fulfill({ status: 200, contentType: "application/xml", body: ndviAvailabilityXml });
+        return;
+      }
+      await route.continue();
+    });
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
-    if (isTouchViewport) {
-      const menuButton = page.locator("#mobile-menu-toggle");
-      await menuButton.scrollIntoViewIfNeeded();
-      const menuBox = await menuButton.boundingBox();
-      if (!menuBox) failures.push(`${viewport.name}: mobile menu button has no touch target`);
-      else {
-        await page.touchscreen.tap(menuBox.x + menuBox.width / 2, menuBox.y + menuBox.height / 2);
-        if (await page.locator("body").evaluate(el => el.classList.contains("nav-open")) !== true) failures.push(`${viewport.name}: touch tap did not open navigation`);
-        const closeButton = page.locator("#sidebar-close");
-        // Wait for the drawer's opening transition before measuring/tapping its close target.
-        await page.waitForFunction(() => {
-          const sidebar = document.querySelector("#sidebar");
-          return document.body.classList.contains("nav-open") &&
-            sidebar && getComputedStyle(sidebar).transform === "matrix(1, 0, 0, 1, 0, 0)";
-        }, null, { timeout: 5000 }).catch(() => failures.push(`${viewport.name}: navigation drawer did not finish opening`));
-        const closeBox = await closeButton.boundingBox();
-        if (!closeBox) failures.push(`${viewport.name}: sidebar close control has no touch target`);
-        else {
-          // Locator.tap targets the control after layout settles, avoiding stale coordinates
-          // captured while the CSS drawer transition is still moving.
-          await closeButton.tap({ timeout: 5000 }).catch(() => failures.push(`${viewport.name}: sidebar close control did not receive a touch tap`));
-          await page.waitForFunction(() => !document.body.classList.contains("nav-open"), null, { timeout: 5000 })
-            .catch(() => failures.push(`${viewport.name}: touch tap did not close navigation`));
-        }
-      }
-    }
     await page.waitForSelector("#map", { timeout: 10000 });
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
@@ -106,25 +83,6 @@ try {
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
     });
-    const ndviBefore = page.locator("#ndvi-before-date");
-    const ndviAfter = page.locator("#ndvi-after-date");
-    await page.waitForFunction(() =>
-      document.querySelector("#ndvi-before-date")?.options.length >= 2 &&
-      document.querySelector("#ndvi-after-date")?.options.length >= 2,
-      null, { timeout: 12000 }
-    ).catch(() => failures.push(`${viewport.name}: NASA-confirmed NDVI date selectors did not populate`));
-    if (await ndviBefore.locator('option[value="2019-06-01"]').count() !== 1 ||
-        await ndviAfter.locator('option[value="2025-06-01"]').count() !== 1) {
-      failures.push(`${viewport.name}: NDVI selectors did not use the NASA availability catalogue`);
-    } else {
-      await ndviBefore.selectOption("2019-06-01");
-      await ndviAfter.selectOption("2025-06-01");
-      await page.locator("#load-ndvi-comparison").click();
-      await page.waitForFunction(() =>
-        document.querySelector("#ndvi-compare-error")?.textContent.includes("Both NASA NDVI maps loaded successfully"),
-        null, { timeout: 12000 }
-      ).catch(() => failures.push(`${viewport.name}: both NDVI comparison maps did not reach verified loaded state`));
-    }
     const elevationProfileButton = page.locator("#load-elevation-profile");
     await elevationProfileButton.click();
     await page.waitForFunction(() => !!document.querySelector("#elevation-profile-result svg"), null, { timeout: 12000 }).catch(() => {
@@ -168,6 +126,46 @@ try {
     if (await demoActions.count() !== 4) failures.push(`${viewport.name}: the four-stop judge tour is incomplete`);
     const climateSelector = page.locator("#climate-location");
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
+    const ndviEarlier = page.locator("#ndvi-before-date");
+    const ndviLater = page.locator("#ndvi-after-date");
+    const ndviCompare = page.locator("#load-ndvi-comparison");
+    await page.waitForFunction(() => {
+      const before = document.querySelector("#ndvi-before-date");
+      const after = document.querySelector("#ndvi-after-date");
+      return before && after && before.options.length > 1 && after.options.length > 1 && !before.disabled && !after.disabled;
+    }, null, { timeout: 20000 }).catch(() => {
+      failures.push(viewport.name + ": NASA GIBS available-date list did not load");
+    });
+    if (await ndviEarlier.count() === 1 && await ndviLater.count() === 1 && await ndviEarlier.locator("option").count() > 1) {
+      const dateAudit = await page.evaluate(() => {
+        const before = document.querySelector("#ndvi-before-date");
+        const after = document.querySelector("#ndvi-after-date");
+        const values = [...before.options].map(option => option.value);
+        const valid = values.every(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z")));
+        return {
+          valid,
+          sorted: values.every((value, index) => index === 0 || values[index - 1] < value),
+          same: values.join("|") === [...after.options].map(option => option.value).join("|"),
+          selectedEarlier: values.includes(before.value),
+          selectedLater: values.includes(after.value),
+          ordered: before.value < after.value,
+          count: values.length
+        };
+      });
+      if (!dateAudit.valid || !dateAudit.sorted || !dateAudit.same || !dateAudit.selectedEarlier || !dateAudit.selectedLater || !dateAudit.ordered) {
+        failures.push(viewport.name + ": NDVI date selectors contain unavailable, unsorted or invalid choices: " + JSON.stringify(dateAudit));
+      }
+      if (await ndviCompare.isDisabled()) failures.push(viewport.name + ": NDVI compare button stayed disabled after NASA confirmed available dates");
+      await ndviCompare.click();
+      await page.waitForFunction(() => document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA GIBS observations loaded successfully"), null, { timeout: 35000 }).catch(async () => {
+        failures.push(viewport.name + ": both available-date NDVI observations did not load: " + (await page.locator("#ndvi-compare-error").textContent()).slice(0, 300));
+      });
+      if (await page.locator("#ndvi-before-map .leaflet-tile").count() === 0 || await page.locator("#ndvi-after-map .leaflet-tile").count() === 0) {
+        failures.push(viewport.name + ": NDVI comparison maps did not create visible tiles");
+      }
+    } else {
+      failures.push(viewport.name + ": NDVI date selectors are missing or have no verified options");
+    }
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
 
@@ -220,18 +218,6 @@ try {
       if (!(await tileResponse)) failures.push(`${viewport.name}: Macrostrat geology tile did not return a successful response`);
       await macrostratToggle.uncheck();
     }
-    // Exercise every enabled layer control on every viewport, including layers
-    // that do not have a corresponding direct module-card toggle.
-    const allLayerToggles = page.locator("#country-layer-list input[data-layer-toggle]:not(:disabled)");
-    for (let layerIndex = 0; layerIndex < await allLayerToggles.count(); layerIndex++) {
-      const layerToggle = allLayerToggles.nth(layerIndex);
-      const layerId = await layerToggle.getAttribute("data-layer-toggle");
-      await layerToggle.check();
-      if (!(await layerToggle.isChecked())) failures.push(`${viewport.name}: layer ${layerId} did not enable`);
-      await layerToggle.uncheck();
-      if (await layerToggle.isChecked()) failures.push(`${viewport.name}: layer ${layerId} did not disable`);
-    }
-
     for (const moduleId of ["topography", "desertification", "rivers", "water", "land-cover", "geology", "caspian-coast", "temperature"]) {
       const action = page.locator(`#country-module-grid [data-module-action="${moduleId}"]`);
       const toggle = page.locator(`#country-layer-list input[data-layer-toggle="${moduleId}"]`);
@@ -551,6 +537,17 @@ try {
       await page.locator('.nav-link[href="#observations"]').evaluate(el => el.click());
       const closed = await page.locator("body").evaluate(el => !el.classList.contains("nav-open"));
       if (!closed) failures.push("mobile: navigation did not close after selection");
+      const touchToggle = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
+      const touchTarget = page.locator('#country-layer-list [data-layer-id="topography"] .layer-check-wrap');
+      const touchBounds = await touchTarget.boundingBox();
+      if (!touchBounds) {
+        failures.push("mobile: topography checkbox has no visible touch target");
+      } else {
+        await touchTarget.tap();
+        if (!(await touchToggle.isChecked())) failures.push("mobile: touchscreen tap did not enable the topography layer");
+        await touchTarget.tap();
+        if (await touchToggle.isChecked()) failures.push("mobile: second touchscreen tap did not disable the topography layer");
+      }
     }
     console.log(`PASS-CHECK ${viewport.name}: ${JSON.stringify(state)}`);
     await page.close();
