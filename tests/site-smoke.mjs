@@ -57,8 +57,8 @@ try {
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
     if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
     if (viewport.name === "desktop" && await climateSelector.count() === 1) {
-      await climateSelector.selectOption("all");
-      await page.locator("#load-climate-series").click();
+      await page.locator('[data-demo-action="climate"]').click();
+      if (await climateSelector.inputValue() !== "all") failures.push("desktop: climate judge-tour button did not select the all-city comparison");
       await page.waitForFunction(() =>
         document.querySelectorAll(".climate-city-stat-grid article").length === 5 ||
         document.querySelector("#climate-series-result")?.textContent?.includes("Climate series unavailable"),
