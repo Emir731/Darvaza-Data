@@ -25,6 +25,74 @@
   const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PREVIEW · MORE DATA NEEDED" : "LIVE MAP LAYER") : item.status==="available" ? "DATASET LINKED" : item.status==="partial" ? "INCOMPLETE · REFERENCE ONLY" : "NOT YET AVAILABLE";
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+  const ELEVATION_CACHE_PREFIX = "darvaza-elevation-v2:";
+  const ELEVATION_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
+  function readElevationCache(key) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(ELEVATION_CACHE_PREFIX + key) || "null");
+      if (cached && Number.isFinite(cached.savedAt) && Date.now() - cached.savedAt < ELEVATION_CACHE_TTL &&
+          Array.isArray(cached.values) && cached.values.every(Number.isFinite)) return cached.values;
+    } catch (_) {}
+    return null;
+  }
+  function writeElevationCache(key, values) {
+    try { localStorage.setItem(ELEVATION_CACHE_PREFIX + key, JSON.stringify({ savedAt: Date.now(), values })); }
+    catch (_) { /* Private browsing or a full storage quota must not break the map. */ }
+  }
+  async function fetchElevationBatch(points, cacheKey) {
+    const cached = readElevationCache(cacheKey);
+    if (cached && cached.length === points.length) return cached;
+    const params = new URLSearchParams({
+      latitude: points.map(point => point.lat.toFixed(4)).join(","),
+      longitude: points.map(point => point.lon.toFixed(4)).join(",")
+    });
+    const url = "https://api.open-meteo.com/v1/elevation?" + params.toString();
+    let lastError = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        const response = await fetch(url, { headers: { Accept: "application/json" } });
+        if (!response.ok) {
+          const retryAfter = Number(response.headers.get("Retry-After"));
+          const error = new Error("Elevation API HTTP " + response.status);
+          if (response.status === 429 || response.status >= 500) {
+            lastError = error;
+            if (attempt < 4) {
+              const delay = Number.isFinite(retryAfter) && retryAfter > 0
+                ? Math.min(retryAfter * 1000, 30000)
+                : Math.min(1500 * Math.pow(2, attempt), 24000);
+              await wait(delay);
+              continue;
+            }
+          }
+          throw error;
+        }
+        const payload = await response.json();
+        const values = Array.isArray(payload.elevation) ? payload.elevation : [payload.elevation];
+        if (values.length !== points.length || values.some(value => !Number.isFinite(value))) {
+          throw new Error("Elevation API returned an incomplete or invalid sample batch");
+        }
+        writeElevationCache(cacheKey, values);
+        return values;
+      } catch (error) {
+        lastError = error;
+        if (attempt < 4) await wait(Math.min(1000 * Math.pow(2, attempt), 16000));
+      }
+    }
+    const stale = readElevationCache(cacheKey);
+    if (stale && stale.length === points.length) return stale;
+    throw new Error((lastError?.message || "Elevation service unavailable") +
+      ". No cached sample is available yet; try again later.");
+  }
+  async function fetchElevationSamples(points, batchSize = 80, cacheScope = "grid") {
+    const results = [];
+    for (let offset = 0; offset < points.length; offset += batchSize) {
+      const batch = points.slice(offset, offset + batchSize);
+      const key = cacheScope + ":" + batch.map(point => point.lat.toFixed(4) + "," + point.lon.toFixed(4)).join("|");
+      // Sequential requests avoid the previous burst of parallel calls that triggered HTTP 429.
+      results.push(...await fetchElevationBatch(batch, key));
+    }
+    return results;
+  }
   function initMap(){
     const root=$("country-map");
     if(!root || !window.L){if($("country-map-status")) $("country-map-status").textContent="MAP LIBRARY UNAVAILABLE";return;}
@@ -219,12 +287,7 @@
       const candidates=Array.from({length:96},(_,i)=>({lon:52+(15.5*i/95),lat:39.5}));
       const samples=candidates.filter(point=>isInsideCountry(point.lon,point.lat));
       if(samples.length<2)throw new Error("Fewer than two in-country profile samples were found");
-      const latitudes=samples.map(point=>point.lat.toFixed(4)).join(",");
-      const longitudes=samples.map(point=>point.lon.toFixed(4)).join(",");
-      const url="https://api.open-meteo.com/v1/elevation?latitude="+latitudes+"&longitude="+longitudes;
-      const response=await fetch(url);if(!response.ok)throw new Error("Elevation API HTTP "+response.status);
-      const data=await response.json();const values=Array.isArray(data.elevation)?data.elevation:[data.elevation];
-      if(values.length!==samples.length||values.some(v=>!Number.isFinite(v)))throw new Error("Incomplete in-country elevation samples");
+      const values=await fetchElevationSamples(samples,80,"west-east-profile");
       const min=Math.min(...values),max=Math.max(...values),span=max-min||1;
       const minLon=samples[0].lon,maxLon=samples[samples.length-1].lon,lonSpan=maxLon-minLon||1;
       const path=samples.map((point,index)=>{
@@ -257,13 +320,8 @@
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const side=36,coords=[];
       for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
-      const batches=[];
-      for(let offset=0;offset<coords.length;offset+=96){
-        const batch=coords.slice(offset,offset+96),params=new URLSearchParams({latitude:batch.map(p=>p.lat.toFixed(4)).join(","),longitude:batch.map(p=>p.lon.toFixed(4)).join(",")});
-        batches.push(fetch("https://api.open-meteo.com/v1/elevation?"+params.toString()).then(async response=>{if(!response.ok)throw new Error("Elevation API HTTP "+response.status);const data=await response.json();return Array.isArray(data.elevation)?data.elevation:[data.elevation];}));
-      }
-      const values=(await Promise.all(batches)).flat();
-      if(values.length!==side*side||values.some(v=>!Number.isFinite(v)))throw new Error("Expected 1,296 valid elevation samples");
+      const values=await fetchElevationSamples(coords,80,"national-3d-mesh");
+      if(values.length!==side*side)throw new Error("Expected 1,296 valid elevation samples");
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
       const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
