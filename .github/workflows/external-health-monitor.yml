@@ -134,13 +134,11 @@ jobs:
           ])
 
           def ndvi_dates_check():
-              params = urllib.parse.urlencode({
-                  "service": "WMTS", "request": "DescribeDomains", "version": "1.0.0",
-                  "layer": "MODIS_Terra_NDVI_8Day", "tilematrixset": "250m",
-                  "time": "2016-07-30/" + time.strftime("%Y-%m-%d", time.gmtime())
-              })
-              body, _, status = fetch("https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi?" + params,
-                                      headers={"Accept": "application/xml,text/xml"})
+              today = time.strftime("%Y-%m-%d", time.gmtime())
+              url = ("https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/"
+                     "1.0.0/MODIS_Terra_NDVI_8Day/default/250m/all/"
+                     "2016-07-30--" + today + ".xml")
+              body, _, status = fetch(url, headers={"Accept": "application/xml,text/xml"})
               root = ET.fromstring(body)
               domains = [
                   (node.text or "").strip()
