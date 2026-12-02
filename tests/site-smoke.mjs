@@ -204,12 +204,12 @@ try {
       const verifyWhyMapService = viewport.name === "desktop";
       const whyMapResponse = verifyWhyMapService
         ? page.waitForResponse(response =>
-            response.url().includes("services.bgr.de/wms/grundwasser/whymap_rgwb/") && response.ok(),
+            response.url().includes("/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer/export") && response.ok() && (response.headers()["content-type"] || "").startsWith("image/"),
             { timeout: 25000 }).catch(() => null)
         : null;
       await whyMapToggle.check();
       if (!await whyMapToggle.isChecked()) failures.push(`${viewport.name}: WHYMAP groundwater layer did not enable`);
-      if (verifyWhyMapService && !(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP groundwater WMS did not return a successful response`);
+      if (verifyWhyMapService && !(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP ArcGIS export did not return a map image`);
       await whyMapToggle.uncheck();
       if (await whyMapToggle.isChecked()) failures.push(`${viewport.name}: WHYMAP groundwater layer did not disable`);
     }
