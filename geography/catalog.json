@@ -161,6 +161,18 @@
           "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
           "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
           "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
+        },
+        {
+          "id": "water-occurrence-jrc",
+          "name": "JRC long-term surface-water occurrence",
+          "source": "EC JRC / Google · Global Surface Water v1.5",
+          "status": "available",
+          "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+          "license": "Copernicus Programme; cite EC JRC/Google and Pekel et al. (2016)",
+          "display_note": "Global Landsat-derived surface-water occurrence history through 2024 at 30 m. This is a long-term historical frequency layer, not a current water-level measurement, daily observation, or groundwater-depth map. Use it as a stable historical context layer when the DLR SWIM service is unavailable."
         }
       ]
     },
