@@ -40,8 +40,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261203-2/);
-  assert.match(html, /country-explorer\.js\?v=20261203-2/);
+  assert.match(html, /country-explorer\.css\?v=20261203-3/);
+  assert.match(html, /country-explorer\.js\?v=20261203-3/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -104,7 +104,7 @@ test("Turkmenistan geographic workspace heading is explicitly rendered in Turkme
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
   assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
-  assert.match(html, /country-explorer\.js\?v=20261203-2/);
+  assert.match(html, /country-explorer\.js\?v=20261203-3/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {
@@ -191,4 +191,19 @@ test("the bundled Natural Earth boundary is a valid Turkmenistan multipolygon", 
   assert.equal(boundary.properties.source_scale, "1:50m");
   assert.equal(boundary.properties.license, "Natural Earth data: public domain");
   assert.equal(boundary.properties.source_commit, "53dae26f52046f4e196ffe2e56b2d7136fb704b0");
+});
+
+
+test("climate tool supports a five-city shared-scale comparison without implying station observations", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const catalogue = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  assert.match(html, /<option value="all">Compare all five cities<\\/option>/);
+  for (const city of ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"]) assert.ok(script.includes('name:"' + city + '"'));
+  assert.match(script, /Shared vertical scale/);
+  assert.match(script, /Promise\.all\(targets\.map/);
+  assert.match(script, /Line patterns distinguish cities/);
+  assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /1,296 elevation points/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /90 m figure describes the source DEM/);
 });
