@@ -201,14 +201,14 @@
     const output=$("elevation-profile-result"),button=$("load-elevation-profile");if(!output||!button)return;
     button.disabled=true;output.textContent="Requesting elevation samples…";
     try{
-      const latitudes=Array(32).fill("39.5").join(",");
-      const longitudes=Array.from({length:32},(_,i)=>(52+(15.5*i/31)).toFixed(4)).join(",");
+      const latitudes=Array(96).fill("39.5").join(",");
+      const longitudes=Array.from({length:96},(_,i)=>(52+(15.5*i/95)).toFixed(4)).join(",");
       const url="https://api.open-meteo.com/v1/elevation?latitude="+latitudes+"&longitude="+longitudes;
       const response=await fetch(url);if(!response.ok)throw new Error("Elevation API HTTP "+response.status);
       const data=await response.json();const values=Array.isArray(data.elevation)?data.elevation:[data.elevation];
       if(values.length<2||values.some(v=>!Number.isFinite(v)))throw new Error("Incomplete elevation samples");
       const points=svgLine(values);
-      output.innerHTML='<div class="tool-stat-row"><strong>'+Math.min(...values).toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+Math.max(...values).toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">52° E</text><text x="650" y="168">67.5° E</text></svg><small>32 sampled points · 39.5° N · Open-Meteo elevation service · source DEM varies by location</small>';
+      output.innerHTML='<div class="tool-stat-row"><strong>'+Math.min(...values).toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+Math.max(...values).toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">52° E</text><text x="650" y="168">67.5° E</text></svg><small>96 sampled points · 39.5° N · Open-Meteo elevation service · source DEM varies by location</small>';
     }catch(error){output.textContent="Profile unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
@@ -250,7 +250,7 @@
       const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
       const shader=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)||"Terrain shader compilation failed");return sh;};
       const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"Terrain shader link failed");
-      const min=Math.min(...values),max=Math.max(...values),span=max-min||1,positions=[],colors=[],normals=[],indices=[];
+      const min=Math.min(...values),max=Math.max(...values),span=max-min||1,positions=[],colors=[],normals=[],indices=[];\n       const latSpacingKm=111.32*(7.65/(side-1)),lonSpacingKm=111.32*Math.cos(39*Math.PI/180)*(14.21/(side-1)),slopeSamples=[];\n       for(let r=1;r<side-1;r++)for(let c=1;c<side-1;c++){const index=r*side+c;if(!inside[index])continue;const dzdx=(values[index+1]-values[index-1])/(2*lonSpacingKm*1000),dzdy=(values[index+side]-values[index-side])/(2*latSpacingKm*1000);slopeSamples.push(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);}\n       if(!slopeSamples.length)throw new Error("No in-country slope samples could be calculated");\n       const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=Math.max(...slopeSamples);
       const point=(r,c)=>[c/(side-1)*2-1,((values[r*side+c]-min)/span)*1.12-0.18,r/(side-1)*2-1];
       const colorAt=h=>h<.24?[.30+.20*h,.34+.20*h,.22+.08*h]:h<.62?[.36+.22*((h-.24)/.38),.39+.17*((h-.24)/.38),.25+.08*((h-.24)/.38)]:[.58+.22*((h-.62)/.38),.56+.20*((h-.62)/.38),.47+.24*((h-.62)/.38)];
       for(let r=0;r<side;r++)for(let c=0;c<side;c++){
@@ -274,7 +274,7 @@
       canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised UN-style boundary, not legal survey";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–31 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised boundary, not legal survey";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
