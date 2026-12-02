@@ -310,17 +310,17 @@
         temps.forEach((temp,i)=>{
           if(!Number.isFinite(temp)||!days[i])return;
           const year=days[i].slice(0,4),month=Number(days[i].slice(5,7)),ym=year+"-"+String(month).padStart(2,"0");
-          const bucket=byYearMonth.get(ym)||{tempSum:0,count:0,rain:0};
-          bucket.tempSum+=temp;bucket.count++;if(Number.isFinite(rain[i]))bucket.rain+=rain[i];byYearMonth.set(ym,bucket);
-          const annual=byYear.get(year)||{tempSum:0,count:0,rain:0};
-          annual.tempSum+=temp;annual.count++;if(Number.isFinite(rain[i]))annual.rain+=rain[i];byYear.set(year,annual);
+          const bucket=byYearMonth.get(ym)||{tempSum:0,count:0,rain:0,rainCount:0};
+          bucket.tempSum+=temp;bucket.count++;if(Number.isFinite(rain[i])){bucket.rain+=rain[i];bucket.rainCount++;}byYearMonth.set(ym,bucket);
+          const annual=byYear.get(year)||{tempSum:0,count:0,rain:0,rainCount:0};
+          annual.tempSum+=temp;annual.count++;if(Number.isFinite(rain[i])){annual.rain+=rain[i];annual.rainCount++;}byYear.set(year,annual);
         });
         const months=Array.from({length:12},(_,i)=>{
-          const month=i+1,values=[...byYearMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count>=25).map(([,value])=>value);
+          const month=i+1,values=[...byYearMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count>=25&&value.rainCount>=25).map(([,value])=>value);
           if(values.length<20)throw new Error(targets[index].name+": fewer than 20 valid years for month "+month);
           return {month,temp:values.reduce((sum,value)=>sum+value.tempSum/value.count,0)/values.length,rain:values.reduce((sum,value)=>sum+value.rain,0)/values.length,years:values.length};
         });
-        const completeYears=[...byYear.values()].filter(value=>value.count>=330);
+        const completeYears=[...byYear.values()].filter(value=>value.count>=330&&value.rainCount>=330);
         if(completeYears.length<20)throw new Error(targets[index].name+": fewer than 20 sufficiently complete annual records");
         return {name:targets[index].name,months,annualMean:completeYears.reduce((sum,value)=>sum+value.tempSum/value.count,0)/completeYears.length,annualRain:completeYears.reduce((sum,value)=>sum+value.rain,0)/completeYears.length,years:completeYears.length};
       });
