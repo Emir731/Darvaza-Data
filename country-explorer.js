@@ -363,13 +363,14 @@
       const instance=L.map(id,{zoomControl:true,scrollWheelZoom:false,worldCopyJump:false,maxBounds:COUNTRY_BOUNDS,maxBoundsViscosity:.85});
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Basemap © Esri"}).addTo(instance);
       const ndvi=L.tileLayer.wms(endpoint,{layers:"MODIS_Terra_NDVI_8Day",format:"image/png",transparent:true,version:"1.3.0",time:date,opacity:.88,attribution:"NASA EOSDIS GIBS · MODIS Terra NDVI"});
+      const ready=waitForFirstTile(ndvi,id==="ndvi-before-map"?"Earlier":"Later");
       ndvi.addTo(instance);instance.fitBounds(COUNTRY_BOUNDS,{padding:[8,8]});
-      return {instance,ndvi};
+      return {instance,ndvi,ready};
     };
     try{
       const beforeMap=create("ndvi-before-map",before),afterMap=create("ndvi-after-map",after);
       ndviBeforeMap=beforeMap.instance;ndviAfterMap=afterMap.instance;
-      await Promise.all([waitForFirstTile(beforeMap.ndvi,"Earlier"),waitForFirstTile(afterMap.ndvi,"Later")]);
+      await Promise.all([beforeMap.ready,afterMap.ready]);
       ndviBeforeMap.invalidateSize();ndviAfterMap.invalidateSize();
       if(error)error.textContent="Both NASA NDVI maps loaded successfully. Dates are confirmed observations; match seasons when interpreting vegetation.";
     }catch(err){
