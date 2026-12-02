@@ -81,3 +81,19 @@
 .country-demo-actions button>small{color:var(--muted);font-size:11px;line-height:1.4}
 @media(max-width:900px){.country-demo-tour{grid-template-columns:1fr}.country-demo-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.country-demo-actions{grid-template-columns:1fr}.country-demo-actions button{min-height:68px}}
+
+
+/* Multi-city climate comparison: shared scale and pattern-only series distinction. */
+.climate-city-stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.climate-city-stat-grid article{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.climate-city-stat-grid article strong{font-size:11px;line-height:1.3}
+.climate-city-stat-grid article span{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.climate-city-stat-grid article small{font-size:10px;color:var(--muted)}
+.climate-chart-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 2px}
+.climate-chart-title strong{font-size:13px}
+.climate-chart-title small{color:var(--muted);font-size:11px}
+.climate-comparison-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 12px}
+.climate-comparison-legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.climate-comparison-legend i{display:inline-block;width:20px;border-top:2px solid currentColor}
+@media(max-width:900px){.climate-city-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.climate-city-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.climate-chart-title{align-items:flex-start;flex-direction:column}}
