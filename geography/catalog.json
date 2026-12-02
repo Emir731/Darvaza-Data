@@ -16,22 +16,22 @@
       "id": "topography",
       "name": "Topographic Explorer",
       "status": "partial",
-      "summary": "Elevation, mountain ranges, plains and slope derived from a documented digital elevation model.",
+      "summary": "Explore multi-source shaded relief and a coarse national elevation overview; detailed DEM and contour processing are not yet integrated.",
       "datasets": [
         {
-          "name": "Copernicus DEM GLO-30",
-          "provider": "Copernicus",
-          "resolution": "30 m",
-          "temporal_coverage": "Static DSM acquired primarily 2011–2015",
-          "url": "https://doi.org/10.5270/esa-c5d3d65",
-          "license": "Copernicus data terms",
-          "limitations": "DSM includes vegetation and infrastructure; public GLO-30 coverage/access conditions must be checked tile by tile."
+          "name": "Esri World Hillshade",
+          "provider": "Esri",
+          "resolution": "Multi-source tiled visualisation; no single national pixel size stated",
+          "temporal_coverage": "Service composite; source acquisition dates vary by input dataset",
+          "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer",
+          "license": "Esri service terms; see service metadata",
+          "limitations": "Rendered shaded relief only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated into this module."
         }
       ],
       "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
       "type": "tile",
       "attribution": "Esri World Hillshade · multi-source elevation visualization",
-      "display_note": "Hillshade context layer is available. It is not a numeric DEM, contour dataset or slope calculation; Copernicus DEM GLO-30 raster processing remains a separate deliverable."
+      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated in this module. The separate 3D preview uses Copernicus GLO-90 samples on a 36 × 36 grid roughly 24–31 km apart; its coarse sampled slope summary is not a 90 m slope map."
     },
     {
       "id": "desertification",
@@ -285,7 +285,7 @@
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
         }
       ],
-      "display_note": "The interactive ERA5-Land series can be loaded for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat), individually or in a shared-scale comparison. The 12-month daily values are reanalysis estimates (~0.1°), not weather-station observations; national gridded exports and long-term climate normals remain separate work."
+      "display_note": "The interactive ERA5-Land daily series can be loaded for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat), individually or in a shared-scale comparison. A separate 1991–2020 reference climatology tool calculates monthly mean 2 m air temperature and precipitation from daily archive data, requiring at least 20 qualifying years with stated completeness thresholds. These are reanalysis-derived reference normals, not official station normals. The 12-month daily values are reanalysis estimates (~0.1°), not weather-station observations; national gridded exports remain separate work."
     },
     {
       "id": "change-detection",
