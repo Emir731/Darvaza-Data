@@ -138,9 +138,9 @@
           "provider": "BGR / UNESCO · World-wide Hydrogeological Mapping and Assessment Programme",
           "resolution": "Global-scale regional groundwater-resource mapping; not a local well survey",
           "temporal_coverage": "Compiled source maps; source dates vary",
-          "url": "https://services.bgr.de/wms/grundwasser/whymap",
-          "license": "BGR service terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
-          "limitations": "Shows major mapped groundwater-resource regions, not local groundwater depth, well levels, salinity, pumping or seasonal recharge measurements."
+          "url": "https://services.bgr.de/wms/grundwasser/whymap_rgwb/",
+          "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
+          "limitations": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
         }
       ],
       "url": "https://geoservice.dlr.de/eoc/swim/wms",
@@ -148,19 +148,19 @@
       "layers": "SWIM_WE",
       "version": "1.3.0",
       "attribution": "DLR EOC · Surface Water Inventory and Monitoring (SWIM) · CC BY-NC 4.0",
-      "display_note": "DLR SWIM provides satellite-observed surface-water context; WHYMAP adds a global compilation of major groundwater-resource regions. GRACE total-water-storage anomalies are not a direct measurement of local groundwater. No local well-level or water-table dataset is currently integrated.",
+      "display_note": "DLR SWIM provides satellite-observed surface-water context; WHYMAP adds global groundwater-basin boundaries. GRACE total-water-storage anomalies are not a direct measurement of local groundwater. No local well-level or water-table dataset is currently integrated.",
       "additional_layers": [
         {
           "id": "water-groundwater-resources",
-          "name": "WHYMAP groundwater resources",
-          "source": "BGR / UNESCO · global hydrogeology",
+          "name": "WHYMAP groundwater basins",
+          "source": "BGR / UNESCO · global groundwater basins",
           "status": "partial",
-          "url": "https://services.bgr.de/wms/grundwasser/whymap",
-          "layers": "0",
+          "url": "https://services.bgr.de/wms/grundwasser/whymap_rgwb/",
+          "layers": "5",
           "type": "wms",
           "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
-          "license": "BGR service terms apply; attribution required",
-          "display_note": "Global-scale compiled map of major groundwater resources. It provides regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
+          "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
+          "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
         }
       ]
     },
