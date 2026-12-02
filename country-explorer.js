@@ -167,11 +167,11 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
-    $("load-climate-series").addEventListener("click",loadClimateSeries);
+    $("load-climate-series").addEventListener("click",loadClimateSeries);$("load-climate-normals").addEventListener("click",loadClimateNormals);
     $("load-ndvi-comparison").addEventListener("click",loadNdviComparison);
   }
   let ndviBeforeMap=null,ndviAfterMap=null;
@@ -276,6 +276,67 @@
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
       const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised UN-style boundary, not legal survey";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
+    finally{button.disabled=false;}
+  }
+  async function loadClimateNormals(){
+    const output=$("climate-normals-result"),button=$("load-climate-normals");if(!output||!button)return;
+    button.disabled=true;output.textContent="Loading 1991–2020 ERA5-Land reference climatology…";
+    const cities=[
+      {name:"Ashgabat",coordinates:"37.9601,58.3261"},
+      {name:"Turkmenbashi",coordinates:"40.0222,52.9552"},
+      {name:"Dashoguz",coordinates:"41.8363,59.9666"},
+      {name:"Mary",coordinates:"37.6000,61.8333"},
+      {name:"Turkmenabat",coordinates:"39.0733,63.5786"}
+    ];
+    try{
+      const selected=$("climate-location")?.value||cities[0].coordinates;
+      const targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
+      if(!targets.length)throw new Error("Select a supported city or all five cities");
+      const coordinates=targets.map(city=>city.coordinates.split(","));
+      const params=new URLSearchParams({
+        latitude:coordinates.map(point=>point[0]).join(","),
+        longitude:coordinates.map(point=>point[1]).join(","),
+        start_date:"1991-01-01",end_date:"2020-12-31",
+        daily:"temperature_2m_mean,precipitation_sum",
+        timezone:"Asia/Ashgabat",models:"era5_land"
+      });
+      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());
+      if(!response.ok)throw new Error("Climate normals API HTTP "+response.status);
+      const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
+      if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
+      const series=records.map((data,index)=>{
+        const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
+        const byYearMonth=new Map(),byYear=new Map();
+        temps.forEach((temp,i)=>{
+          if(!Number.isFinite(temp)||!days[i])return;
+          const year=days[i].slice(0,4),month=Number(days[i].slice(5,7)),ym=year+"-"+String(month).padStart(2,"0");
+          const bucket=byYearMonth.get(ym)||{tempSum:0,count:0,rain:0,rainCount:0};
+          bucket.tempSum+=temp;bucket.count++;if(Number.isFinite(rain[i])){bucket.rain+=rain[i];bucket.rainCount++;}byYearMonth.set(ym,bucket);
+          const annual=byYear.get(year)||{tempSum:0,count:0,rain:0,rainCount:0};
+          annual.tempSum+=temp;annual.count++;if(Number.isFinite(rain[i])){annual.rain+=rain[i];annual.rainCount++;}byYear.set(year,annual);
+        });
+        const months=Array.from({length:12},(_,i)=>{
+          const month=i+1,values=[...byYearMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count>=25&&value.rainCount>=25).map(([,value])=>value);
+          if(values.length<20)throw new Error(targets[index].name+": fewer than 20 valid years for month "+month);
+          return {month,temp:values.reduce((sum,value)=>sum+value.tempSum/value.count,0)/values.length,rain:values.reduce((sum,value)=>sum+value.rain,0)/values.length,years:values.length};
+        });
+        const completeYears=[...byYear.values()].filter(value=>value.count>=330&&value.rainCount>=330);
+        if(completeYears.length<20)throw new Error(targets[index].name+": fewer than 20 sufficiently complete annual records");
+        return {name:targets[index].name,months,annualMean:completeYears.reduce((sum,value)=>sum+value.tempSum/value.count,0)/completeYears.length,annualRain:completeYears.reduce((sum,value)=>sum+value.rain,0)/completeYears.length,years:completeYears.length};
+      });
+      const allTemps=series.flatMap(item=>item.months.map(month=>month.temp));
+      const min=Math.floor(Math.min(...allTemps)),max=Math.ceil(Math.max(...allTemps)),span=max-min||1,pad=30,width=720,height=220;
+      const dash=["","9 5","2 4","12 4 2 4","1 5"];
+      const paths=series.map((item,index)=>{
+        const points=item.months.map((month,i)=>((i/11)*(width-2*pad)+pad).toFixed(1)+","+((height-pad)-((month.temp-min)/span)*(height-2*pad)).toFixed(1)).join(" ");
+        return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="'+(index===0?3:2.4)+'" stroke-dasharray="'+dash[index]+'" vector-effect="non-scaling-stroke"/>';
+      }).join("");
+      const stats=series.map(item=>'<article><strong>'+esc(item.name)+'</strong><span>'+item.annualMean.toFixed(1)+' °C</span><small>1991–2020 annual mean</small><span>'+item.annualRain.toFixed(0)+' mm</span><small>Mean annual precipitation</small><small>'+item.years+'/30 sufficiently complete years</small></article>').join("");
+      const legend=series.map((item,index)=>'<span><i style="border-top-style:'+(index===0?"solid":index===1?"dashed":index===2?"dotted":index===3?"double":"dashed")+'"></i>'+esc(item.name)+'</span>').join("");
+      const rainfall=series.map(item=>'<tr><th>'+esc(item.name)+'</th>'+item.months.map(month=>'<td>'+month.rain.toFixed(0)+'</td>').join("")+'</tr>').join("");
+      const monthNames=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      output.innerHTML='<div class="climate-city-stat-grid">'+stats+'</div><div class="climate-chart-title"><strong>1991–2020 monthly mean 2 m air temperature</strong><small>Shared vertical scale: '+min+' to '+max+' °C</small></div><svg viewBox="0 0 720 220" role="img" aria-label="1991 to 2020 monthly mean air temperature normals for Turkmenistan cities">'+paths+'<text x="30" y="212">JAN</text><text x="650" y="212">DEC</text></svg><div class="climate-comparison-legend">'+legend+'</div><div class="climate-chart-title"><strong>Mean monthly precipitation normal (mm)</strong><small>Average monthly total across valid reference years</small></div><div class="climate-rainfall-table-wrap"><table class="climate-rainfall-table"><thead><tr><th>City</th>'+monthNames.map(month=>'<th>'+month+'</th>').join("")+'</tr></thead><tbody>'+rainfall+'</tbody></table></div><small>ERA5-Land reanalysis · 1991–2020 · monthly temperature means use years with at least 25 valid daily records per month; annual summaries use years with at least 330 valid days. Model-based reference climatology, not official station normals. Monthly precipitation values are climatological averages, not forecasts.</small>';
+    }catch(error){output.textContent="Climate normals unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
   async function loadClimateSeries(){
