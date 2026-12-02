@@ -80,6 +80,8 @@ jobs:
           assert desert.get("layers") == "MODIS_Terra_NDVI_8Day"
           assert temperature.get("layers") == "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day"
           assert water.get("layers") == "SWIM_WE"
+          water_fallback = next(layer for layer in water.get("additional_layers", []) if layer["id"] == "water-occurrence-jrc")
+          assert water_fallback.get("type") == "tile" and "water-world/tiles2024/occurrence/" in water_fallback.get("url", "")
           assert rivers.get("type") == "geojson"
           assert rivers.get("asset_path") == "geography/assets/turkmenistan-waterways.geojson"
           assert rivers.get("url", "").startswith("https://huggingface.co/datasets/")
