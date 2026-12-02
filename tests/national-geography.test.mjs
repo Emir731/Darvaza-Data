@@ -193,7 +193,7 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
-  assert.match(script, /Array\(96\)\.fill\("39\.5"\)/);
+  assert.match(script, /Array\.from\(\{length:96\},\(_,i\)=>\(\{lon:52\+\(15\.5\*i\/95\),lat:39\.5\}\)\)/);
   assert.match(script, /96 sampled points/);
   assert.match(script, /slopeSamples=\[\]/);
   assert.match(script, /Math\.cos\(coords\[index\]\.lat\*Math\.PI\/180\)/);
