@@ -153,7 +153,7 @@ jobs:
           check_wms("DLR SWIM WMS primary service (JRC fallback monitored separately)",
                     "https://geoservice.dlr.de/eoc/swim/wms", ["SWIM_WE"], optional=True)
           check_wms("ESA WorldCover WMS", "https://titiler.terrascope.be/wms", ["esa-worldcover-map-10m-2021-v2_map"])
-          check_wms("WHYMAP groundwater WMS", "https://services.bgr.de/wms/grundwasser/whymap_rgwb/", ["5"])
+          check_wms("WHYMAP WMS metadata reference", "https://services.bgr.de/wms/grundwasser/whymap_rgwb/", ["5"], optional=True)
 
           def check_tile(name, url):
               def run():
@@ -169,6 +169,7 @@ jobs:
           check_tile("Esri hillshade layer", "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/5/11/20")
           check_tile("Macrostrat geology tiles", "https://tiles.macrostrat.org/carto/5/20/11.png")
           check_tile("JRC Global Surface Water occurrence fallback", "https://storage.googleapis.com/water-world/tiles2024/occurrence/5/20/11.png")
+check_tile("WHYMAP groundwater basin ArcGIS export", "https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer/export?bbox=6261721.36%2C3763310.63%2C7514065.63%2C5009377.09&bboxSR=3857&imageSR=3857&size=256%2C256&format=png32&transparent=true&layers=show%3A5&f=image")
 
           def elevation_check():
               params = urllib.parse.urlencode({"latitude": "37.9601,40.2526", "longitude": "58.3261,58.4393"})
