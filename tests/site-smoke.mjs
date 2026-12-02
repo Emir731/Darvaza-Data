@@ -113,6 +113,15 @@ try {
       if (!climateNormalPeriod || climateNormalRequestLocations !== 5) failures.push("desktop: climate normals did not request all five cities for the 1991–2020 reference period");
       if (normalRows !== 5) failures.push(`desktop: expected five 30-year climate-normal rows, found ${normalRows}; result: ${(await page.locator("#climate-normals-result").textContent())?.slice(0,500)}`);
       if (normalRows === 5 && await page.locator("#climate-normals-result svg[aria-label]").count() !== 1) failures.push("desktop: climate-normal temperature chart is missing its accessible description");
+      await page.locator('#language-switch [data-language="en"]').click();
+      await page.waitForFunction(() => document.querySelector("#climate-normals-result .climate-rainfall-table thead th")?.textContent?.trim() === "City");
+      await page.locator('#language-switch [data-language="tm"]').click();
+      await page.waitForFunction(() => document.querySelector("#climate-normals-result .climate-rainfall-table thead th")?.textContent?.trim() === "Şäher");
+      const translatedNormals = await page.locator("#climate-normals-result").textContent();
+      if (!translatedNormals.includes("1991–2020 ýyllyk ortaça") || !translatedNormals.includes("Aýlyk ygalyň mukdary klimatologik ortaça bahalardyr")) {
+        failures.push("desktop: climate-normal dynamic labels or methodology did not translate into Turkmen");
+      }
+
     }
     await page.locator('[data-module-action="darvaza"]').click();
     if (!(await page.locator("#analysis").isVisible())) failures.push(`${viewport.name}: Darvaza analysis action did not navigate to the analysis section`);
