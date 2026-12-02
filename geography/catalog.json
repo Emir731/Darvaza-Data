@@ -221,7 +221,8 @@
           "type": "tile",
           "max_zoom": 13,
           "attribution": "Macrostrat CC BY 4.0 · original map sources vary",
-          "display_note": "Global multi-scale geological map context. Unit polygons and line features are compiled from many source maps; scale, age, lithology and source coverage vary by location. This is not a uniform-resolution Turkmenistan geological survey or a geotechnical hazard map."
+          "display_note": "Global multi-scale geological map context. Unit polygons and line features are compiled from many source maps; scale, age, lithology and source coverage vary by location. This is not a uniform-resolution Turkmenistan geological survey or a geotechnical hazard map.",
+          "license": "CC BY 4.0; attribute Macrostrat and original map sources"
         }
       ]
     },
