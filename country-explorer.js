@@ -201,14 +201,37 @@
     const output=$("elevation-profile-result"),button=$("load-elevation-profile");if(!output||!button)return;
     button.disabled=true;output.textContent="Requesting elevation samples…";
     try{
-      const latitudes=Array(96).fill("39.5").join(",");
-      const longitudes=Array.from({length:96},(_,i)=>(52+(15.5*i/95)).toFixed(4)).join(",");
+      const boundaryResponse=await fetch("./geography/turkmenistan-boundary.geojson",{cache:"force-cache"});
+      if(!boundaryResponse.ok)throw new Error("Country boundary HTTP "+boundaryResponse.status);
+      const boundaryFeature=await boundaryResponse.json();
+      const geometry=boundaryFeature.type==="Feature"?boundaryFeature.geometry:boundaryFeature;
+      if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Country boundary geometry is unavailable");
+      const pointInRing=(point,ring)=>{
+        let inside=false;
+        for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+          const a=ring[i],b=ring[j];
+          if(((a[1]>point[1])!==(b[1]>point[1]))&&(point[0]<(b[0]-a[0])*(point[1]-a[1])/((b[1]-a[1])||1e-12)+a[0]))inside=!inside;
+        }
+        return inside;
+      };
+      const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+      const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
+      const candidates=Array.from({length:96},(_,i)=>({lon:52+(15.5*i/95),lat:39.5}));
+      const samples=candidates.filter(point=>isInsideCountry(point.lon,point.lat));
+      if(samples.length<2)throw new Error("Fewer than two in-country profile samples were found");
+      const latitudes=samples.map(point=>point.lat.toFixed(4)).join(",");
+      const longitudes=samples.map(point=>point.lon.toFixed(4)).join(",");
       const url="https://api.open-meteo.com/v1/elevation?latitude="+latitudes+"&longitude="+longitudes;
       const response=await fetch(url);if(!response.ok)throw new Error("Elevation API HTTP "+response.status);
       const data=await response.json();const values=Array.isArray(data.elevation)?data.elevation:[data.elevation];
-      if(values.length<2||values.some(v=>!Number.isFinite(v)))throw new Error("Incomplete elevation samples");
-      const points=svgLine(values);
-      output.innerHTML='<div class="tool-stat-row"><strong>'+Math.min(...values).toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+Math.max(...values).toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">52° E</text><text x="650" y="168">67.5° E</text></svg><small>96 sampled points · 39.5° N · Open-Meteo elevation service · source DEM varies by location</small>';
+      if(values.length!==samples.length||values.some(v=>!Number.isFinite(v)))throw new Error("Incomplete in-country elevation samples");
+      const min=Math.min(...values),max=Math.max(...values),span=max-min||1;
+      const minLon=samples[0].lon,maxLon=samples[samples.length-1].lon,lonSpan=maxLon-minLon||1;
+      const path=samples.map((point,index)=>{
+        const x=28+((point.lon-minLon)/lonSpan)*664,y=136-((values[index]-min)/span)*104;
+        return (index===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);
+      }).join(" ");
+      output.innerHTML='<div class="tool-stat-row"><strong>'+min.toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+max.toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+minLon.toFixed(2)+'° E</text><text x="650" y="168">'+maxLon.toFixed(2)+'° E</text></svg><small>'+samples.length+' of 96 candidate positions; only in-country points shown · 39.5° N · Open-Meteo elevation service · source DEM varies by location</small>';
     }catch(error){output.textContent="Profile unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
