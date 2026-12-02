@@ -74,6 +74,8 @@ test("climate tool provides a 1991–2020 ERA5-Land reference climatology with c
   assert.match(script, /start_date:"1991-01-01",end_date:"2020-12-31"/);
   assert.match(script, /value\.count>=25/);
   assert.match(script, /value\.count>=330/);
+  assert.match(script, /value\.rainCount>=25/);
+  assert.match(script, /value\.rainCount>=330/);
   assert.match(script, /Climate normals not loaded/);
   assert.match(translations, /LOAD 1991–2020 CLIMATE NORMALS/);
 });
