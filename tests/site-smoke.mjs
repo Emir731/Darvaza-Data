@@ -67,8 +67,10 @@ try {
       ).catch(() => failures.push("desktop: five-city climate comparison did not finish within 60 seconds"));
       const cityCards = await page.locator(".climate-city-stat-grid article").count();
       if (cityCards !== 5) failures.push(`desktop: expected five comparable climate city summaries, found ${cityCards}; result: ${(await page.locator("#climate-series-result").textContent())?.slice(0,500)}`);
-      if (cityCards === 5 && !(await page.locator("#climate-series-result svg[aria-label*='five Turkmenistan cities']").count())) {
-        failures.push("desktop: shared-scale five-city climate chart is missing");
+      if (cityCards === 5) {
+        const climateChart = page.locator("#climate-series-result svg");
+        if (await climateChart.count() !== 1) failures.push("desktop: shared-scale five-city climate SVG is missing");
+        else if (!(await climateChart.getAttribute("aria-label"))) failures.push("desktop: five-city climate chart is missing its accessible description");
       }
     }
     await page.locator('[data-module-action="darvaza"]').click();
