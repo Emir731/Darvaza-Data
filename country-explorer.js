@@ -253,25 +253,29 @@
     if(monitoredTileLayers.has(layer)||!layer.on)return;
     monitoredTileLayers.add(layer);
     let loaded=0,errors=0,settled=false;
-    const update=(state,label)=>{
+    const update=(state,label,detail)=>{
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
-      if(row){row.dataset.status=state;const status=row.querySelector(".layer-status");if(status)status.textContent=label;}
-      if(card){card.dataset.status=state;const badge=card.querySelector(".country-module-card-top span");if(badge)badge.textContent=label;}
+      if(row){row.dataset.status=state;const status=row.querySelector(".layer-status");if(status){status.textContent=label;if(detail)status.title=detail;}}
+      if(card){card.dataset.status=state;const badge=card.querySelector(".country-module-card-top span");if(badge){badge.textContent=label;if(detail)badge.title=detail;}}
     };
+    const noResponseTimer=window.setTimeout(()=>{
+      if(loaded===0&&errors===0)update("error","SERVICE ERROR · NO TILES","No tile response within 15 seconds.");
+    },15000);
     layer.on("tileloadstart",()=>{if(!settled&&loaded===0)update("loading","LOADING MAP TILES…");});
     layer.on("tileload",()=>{
       loaded++;
       settled=true;
+      window.clearTimeout(noResponseTimer);
       update(errors?"partial":"available",errors
-        ?"PARTIAL COVERAGE · "+loaded+" TILES"
-        :"LIVE · "+loaded+" TILES LOADED");
+        ?"PARTIAL TILE COVERAGE"
+        :"LIVE MAP LAYER",loaded+" map tiles loaded");
     });
     layer.on("tileerror",()=>{
       errors++;
       window.setTimeout(()=>{
-        if(loaded===0&&errors>=3)update("error","SERVICE ERROR · NO TILES");
-        else if(loaded>0&&errors>0)update("partial","PARTIAL COVERAGE · "+loaded+" TILES");
+        if(loaded===0&&errors>=3){window.clearTimeout(noResponseTimer);update("error","SERVICE ERROR · NO TILES");}
+        else if(loaded>0&&errors>0)update("partial","PARTIAL TILE COVERAGE",loaded+" map tiles loaded; some tile requests failed.");
       },2500);
     });
   }
