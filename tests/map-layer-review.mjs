@@ -114,8 +114,9 @@ async function reviewPersona(persona, pass) {
       }
     } else if (persona.id === "teacher") {
       const guide = (await page.locator(".country-module-status-note").textContent() || "");
-      if (!guide.includes("Choose a topic") || !guide.includes("Read the active map legend")) {
-        failures.push(persona.label + " pass " + pass + ": the plain-language instructions are incomplete");
+      if (!(guide.includes("Choose a topic") || guide.includes("Mowzugy saýlaň")) ||
+          !(guide.includes("Read the active map legend") || guide.includes("Her çyzygyň, şekiliň we reňkiň manysyny bilmek üçin işjeň karta belgisini okaň."))) {
+        failures.push(persona.label + " pass " + pass + ": the plain-language instructions are incomplete in the selected language");
       }
       if (await page.locator("#country-module-grid .module-plain-summary").count() !== 12) {
         failures.push(persona.label + " pass " + pass + ": plain-language module explanations are missing");
