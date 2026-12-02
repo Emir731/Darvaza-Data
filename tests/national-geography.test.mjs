@@ -213,6 +213,22 @@ test("elevation sampling retries HTTP 429, caches validated batches and avoids p
   assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
 });
 
+test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  const geology = catalog.modules.find(module => module.id === "geology");
+  assert.ok(geology);
+  assert.ok(Array.isArray(geology.additional_layers));
+  const layer = geology.additional_layers.find(item => item.id === "geology-lithology");
+  assert.ok(layer);
+  assert.equal(layer.type, "tile");
+  assert.ok(layer.url.includes("tiles.macrostrat.org/carto/{z}/{x}/{y}.png"));
+  assert.ok(layer.license.includes("CC BY 4.0"));
+  assert.ok(layer.display_note.includes("source-map scale, age, lithology and source coverage vary"));
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.ok(script.includes("additionalLayers=merged.flatMap"));
+  assert.ok(script.includes("layerRecords=[...merged,...additionalLayers]"));
+});
+
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
