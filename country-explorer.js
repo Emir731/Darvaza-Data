@@ -224,6 +224,7 @@
     if(id==="desertification"||id==="change-detection")return {kind:"raster",description:"MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.",keys:[["#6f9f62","Higher positive NDVI: generally greener vegetation"],["#b69a62","Low or near-zero NDVI: often sparse vegetation or bare ground"]],note:"NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation."};
     if(id==="temperature")return {kind:"raster",description:"MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.",keys:[["#d98b52","Provider-rendered temperature raster"]],note:"Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone."};
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 classifies each 10 m pixel into a land-cover category. The WMS is a rendered RGB map, not an analysis raster.",keys:[["#8aa66a","Land-cover class colours"]],note:"Use the ESA class legend to identify each colour. This is a 2021 reference map, not live land cover."};
+    if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 shows how often Landsat observations detected surface water during 1984–2024. It is a historical occurrence layer, not current water level or groundwater.",keys:[["#e7f1f5","Low or no detected water occurrence"],["#83bfd0","Intermittent water occurrence"],["#176c9b","Frequent water occurrence"]],note:"Interpret as historical frequency, not a live water mask. Cloud, season, sensor coverage and classification affect occurrence."};
     if(id==="water"||id==="water-groundwater-resources"||id==="caspian-coast")return {kind:"raster",description:id==="water-groundwater-resources"?"WHYMAP polygons show compiled regional groundwater-resource basins, not local well depth, water-table level or salinity.":"DLR SWIM displays satellite-detected surface-water extent. It does not measure groundwater depth or river discharge.",keys:[["#3f9fc7","Source-mapped water / basin overlay"]],note:"The service legend and metadata define the exact class and observation date. A basin boundary is not a water-body outline."};
     return {kind:"generic",description:record.display_note||record.summary||"Reference map layer.",keys:[],note:"Read the source metadata before interpreting this layer."};
   }
@@ -323,14 +324,32 @@
     button.textContent=checkbox.checked?"HIDE LAYER":record.actionLabel;
   }
   function toggleLayer(id,enabled){
-    const record=layerRecords.find(item=>item.id===id);if(!record||!map)return;
+    const record=layerRecords.find(item=>item.id===id);
+    const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+    const checkbox=document.querySelector('[data-layer-toggle="'+CSS.escape(id)+'"]');
+    const action=document.querySelector('[data-module-action="'+CSS.escape(id)+'"]');
+    if(!record||!map){if(checkbox)checkbox.checked=false;return;}
     if(enabled){
-      let layer=activeLayers.get(id);if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
-      if(layer){
-        if(record.type==="tile"||record.type==="wms")monitorTileLayer(id,layer,record);
-        layer.addTo(map);
+      let layer=activeLayers.get(id);
+      if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
+      if(!layer){
+        if(checkbox)checkbox.checked=false;
+        setLayerError(id,"LAYER CONFIGURATION ERROR");
+        if(action)action.textContent=record.actionLabel;
+        return;
       }
-    }else{const layer=activeLayers.get(id);if(layer&&map.hasLayer(layer))map.removeLayer(layer);}
+      if(record.type==="tile"||record.type==="wms")monitorTileLayer(id,layer,record);
+      layer.addTo(map);
+      if(action)action.textContent="HIDE LAYER";
+    }else{
+      const layer=activeLayers.get(id);
+      if(layer&&map.hasLayer(layer))map.removeLayer(layer);
+      if(action)action.textContent=record.actionLabel;
+    }
+    if(row&&row.dataset.status!=="error"&&row.dataset.status!=="loading"){
+      const status=row.querySelector(".layer-status");
+      if(status&& !activeLayers.get(id))status.textContent=statusLabel(record);
+    }
     renderActiveLegend();
   }
   function svgLine(values,width=720,height=180,pad=28){
