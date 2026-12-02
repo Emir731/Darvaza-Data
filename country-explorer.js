@@ -168,11 +168,53 @@
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
     section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.insertAdjacentHTML("beforeend","<article class=\"national-tool-card\"><div class=\"eyebrow\">SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS</div><h3>Summer vegetation sample series</h3><p>Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only VI quality class 0 pixels are retained; this is not a national desertification trend.</p><label class=\"national-tool-select-label\" for=\"vegetation-site\">REFERENCE LOCATION</label><select id=\"vegetation-site\"><option value=\"all\">Compare all five cities</option><option value=\"Ashgabat\">Ashgabat</option><option value=\"Turkmenbashi\">Turkmenbashi</option><option value=\"Dashoguz\">Dashoguz</option><option value=\"Mary\">Mary</option><option value=\"Turkmenabat\">Turkmenabat</option></select><button type=\"button\" id=\"load-vegetation-series\">LOAD 2016–2025 SAMPLES</button><div id=\"vegetation-series-result\" class=\"national-tool-result\">Vegetation sample series not loaded.</div><small>NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only</small></article>");
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
     $("load-climate-series").addEventListener("click",loadClimateSeries);$("load-climate-normals").addEventListener("click",loadClimateNormals);
     $("load-ndvi-comparison").addEventListener("click",loadNdviComparison);
+    $("load-vegetation-series")?.addEventListener("click",loadVegetationSeries);
+    $("vegetation-site")?.addEventListener("change",()=>{if(vegetationData)renderVegetationSeries();});
+  }
+  let vegetationData=null;
+  async function loadVegetationSeries(){
+    const root=$("vegetation-series-result"),button=$("load-vegetation-series");
+    if(!root||!button)return;
+    button.disabled=true;root.textContent="Loading published MODIS sample series…";
+    const urls=[
+      "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/modis-vegetation-samples.json?download=true",
+    ];
+    try{
+      let data=null,lastError=null;
+      for(const url of urls){
+        try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}
+        catch(error){lastError=error;}
+      }
+      if(!data||!Array.isArray(data.sites)||data.sites.length!==5)throw lastError||new Error("Published sample asset is incomplete");
+      vegetationData=data;renderVegetationSeries();
+    }catch(error){root.textContent="Vegetation sample series unavailable: "+error.message;}
+    finally{button.disabled=false;}
+  }
+  function renderVegetationSeries(){
+    const root=$("vegetation-series-result");if(!root||!vegetationData)return;
+    const selected=$("vegetation-site")?.value||"all";
+    const sites=selected==="all"?vegetationData.sites:vegetationData.sites.filter(site=>site.name===selected);
+    const series=sites.map(site=>({...site,valid:site.samples.filter(sample=>Number.isFinite(sample.mean_ndvi)&&sample.valid_pixel_count>0)})).filter(site=>site.valid.length>=2);
+    if(!series.length){root.textContent="Not enough quality-screened samples are available for this location.";return;}
+    const values=series.flatMap(site=>site.valid.map(sample=>sample.mean_ndvi));
+    const min=Math.min(0,...values),max=Math.max(1,...values),span=max-min||1;
+    const x=year=>44+((year-2016)/9)*640;
+    const y=value=>210-((value-min)/span)*170;
+    const grid=[0,0.25,0.5,0.75,1].map(v=>'<line x1="44" x2="684" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="currentColor" opacity=".13"/><text x="34" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end">'+v.toFixed(2)+'</text>').join("");
+    const dashes=["","7 4","2 4","10 3 2 3","1 4"];
+    const lines=series.map((site,index)=>{
+      const points=site.valid.map(sample=>x(sample.year).toFixed(1)+","+y(sample.mean_ndvi).toFixed(1)).join(" ");
+      return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="'+dashes[index%5]+'" vector-effect="non-scaling-stroke"/>';
+    }).join("");
+    const legend=series.map((site,index)=>'<span><i style="display:inline-block;width:20px;border-top:2px '+(dashes[index%5]?"dashed":"solid")+' currentColor;vertical-align:middle;margin-right:6px"></i>'+esc(site.name)+' · '+site.valid.length+' years</span>').join("");
+    const validPixels=series.reduce((sum,site)=>sum+site.valid.reduce((n,sample)=>n+sample.valid_pixel_count,0),0);
+    root.innerHTML='<div class="tool-stat-row"><strong>'+series.length+' location'+(series.length===1?"":"s")+'</strong><span>'+fmt(validPixels)+' valid pixel-observations</span></div><svg viewBox="0 0 720 250" role="img" aria-label="Season-matched MODIS NDVI samples from 2016 to 2025"><g fill="currentColor" font-size="11">'+grid+'<text x="44" y="236">2016</text><text x="684" y="236" text-anchor="end">2025</text></g>'+lines+'</svg><div class="vegetation-series-legend">'+legend+'</div><p class="analysis-note">Each point is a 2 km × 2 km city-centred subset summary from the available 16-day composite nearest mid-July. NDVI is a vegetation greenness index, not a direct desertification measurement. Five city windows are not a national area-weighted sample.</p><a href="https://modis.ornl.gov/documentation.html" target="_blank" rel="noopener noreferrer">ORNL DAAC TESViS method and API documentation ↗</a>';
   }
   let ndviBeforeMap=null,ndviAfterMap=null;
   function loadNdviComparison(){
@@ -197,13 +239,30 @@
       if(error)error.textContent="Side-by-side visual comparison loaded. Match seasons when interpreting vegetation.";
     }catch(err){if(error)error.textContent="Comparison unavailable: "+err.message;}
   }
+  async function loadNationalBoundary(){
+    const sources=[
+      {url:"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/turkmenistan-adm0.geojson?download=true",label:"geoBoundaries ADM0 administrative reference"},
+      {url:"./geography/turkmenistan-boundary.geojson",label:"Natural Earth 1:50m fallback"}
+    ];
+    let lastError=null;
+    for(const source of sources){
+      try{
+        const response=await fetch(source.url,{cache:"force-cache"});
+        if(!response.ok)throw new Error("Boundary HTTP "+response.status);
+        const feature=await response.json();
+        const geometry=feature.type==="Feature"?feature.geometry:feature;
+        if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Boundary geometry is not polygonal");
+        return {feature,label:source.label};
+      }catch(error){lastError=error;}
+    }
+    throw lastError||new Error("No national boundary source is available");
+  }
   async function loadElevationProfile(){
     const output=$("elevation-profile-result"),button=$("load-elevation-profile");if(!output||!button)return;
     button.disabled=true;output.textContent="Requesting elevation samples…";
     try{
-      const boundaryResponse=await fetch("./geography/turkmenistan-boundary.geojson",{cache:"force-cache"});
-      if(!boundaryResponse.ok)throw new Error("Country boundary HTTP "+boundaryResponse.status);
-      const boundaryFeature=await boundaryResponse.json();
+      const boundaryResult=await loadNationalBoundary();
+      const boundaryFeature=boundaryResult.feature;
       const geometry=boundaryFeature.type==="Feature"?boundaryFeature.geometry:boundaryFeature;
       if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Country boundary geometry is unavailable");
       const pointInRing=(point,ring)=>{
@@ -239,10 +298,8 @@
     const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
     button.disabled=true;output.textContent="Loading the country outline and sampling a 36 × 36 elevation grid…";
     try{
-      const boundaryUrl="./geography/turkmenistan-boundary.geojson";
-      const boundaryResponse=await fetch(boundaryUrl,{cache:"force-cache"});
-      if(!boundaryResponse.ok)throw new Error("Natural Earth country outline HTTP "+boundaryResponse.status);
-      const boundaryFeature=await boundaryResponse.json();
+      const boundaryResult=await loadNationalBoundary();
+      const boundaryFeature=boundaryResult.feature;
       const geometry=boundaryFeature.type==="Feature"?boundaryFeature.geometry:boundaryFeature;
       if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Country outline geometry is unavailable");
       const pointInRing=(point,ring)=>{
@@ -267,7 +324,7 @@
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
       const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
-      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · NATURAL EARTH 1:50m + COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
+      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · '+esc(boundaryResult.label.toUpperCase())+' · COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
       const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
       const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
       const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
@@ -308,7 +365,7 @@
       canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised boundary, not legal survey";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: "+boundaryResult.label+"; generalised administrative boundary, not legal survey";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }

@@ -31,7 +31,8 @@
       "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
       "type": "tile",
       "attribution": "Esri World Hillshade · multi-source elevation visualization",
-      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated in this module. The separate 3D preview uses Copernicus GLO-90 samples on a 36 × 36 grid roughly 24–37 km apart; its coarse sampled slope summary is not a 90 m slope map."
+      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated in this module. The separate 3D preview uses Copernicus GLO-90 samples on a 36 × 36 grid roughly 24–37 km apart; its coarse sampled slope summary is not a 90 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.",
+      "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
       "id": "desertification",
@@ -63,9 +64,10 @@
       "layers": "MODIS_Terra_NDVI_8Day",
       "version": "1.3.0",
       "attribution": "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m",
-      "display_note": "Time-enabled 250 m NDVI visualisation from 2016 onward. Vegetation seasonality, quality masks and multi-year trend analysis are required before diagnosing desertification.",
+      "display_note": "Time-enabled 250 m NDVI visualisation from 2016 onward. Vegetation seasonality, quality masks and multi-year trend analysis are required before diagnosing desertification. A separate season-matched MOD13Q1 reference series samples five fixed city-centred windows (2016–2025, mid-July, VI-quality class 0 only); it is not a national area-weighted trend or a desertification diagnosis.",
       "time": "default",
-      "time_enabled": true
+      "time_enabled": true,
+      "analysis_asset_path": "geography/assets/modis-vegetation-samples.json"
     },
     {
       "id": "rivers",
@@ -226,7 +228,8 @@
           "limitations": "Higher-resolution national terrain processing is not yet integrated into this live 3D mesh; DSM includes vegetation and infrastructure."
         }
       ],
-      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid. Grid spacing is roughly 24–37 km apart; Open-Meteo serves elevations backed by Copernicus DEM GLO-90 (90 m). The mesh is clipped to a generalised Natural Earth 1:50m boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model."
+      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid. Grid spacing is roughly 24–37 km apart; Open-Meteo serves elevations backed by Copernicus DEM GLO-90 (90 m). The mesh is clipped to a generalised geoBoundaries ADM0 administrative reference boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model.",
+      "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
       "id": "caspian-coast",

@@ -121,3 +121,5 @@
 .climate-rainfall-table thead th{color:var(--muted);background:var(--surface-2)}
 .climate-rainfall-table th:first-child{text-align:left}
 .climate-rainfall-table tbody th{color:var(--text);font-family:inherit}
+
+.vegetation-series-legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:9px}.vegetation-series-legend span{white-space:nowrap}

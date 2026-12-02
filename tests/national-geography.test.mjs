@@ -170,10 +170,25 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
-test("west-east elevation profile excludes samples outside the national boundary", () => {
+test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset with a Natural Earth fallback", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  for (const id of ["topography", "elevation-3d"]) {
+    const module = catalog.modules.find(item => item.id === id);
+    assert.equal(module.boundary_asset_path, "geography/assets/turkmenistan-adm0.geojson");
+    assert.match(module.display_note, /geoBoundaries ADM0 administrative reference boundary/);
+  }
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /turkmenistan-adm0\.geojson/);
+  assert.match(script, /Natural Earth 1:50m fallback/);
+});
+
+test("west-east elevation profile uses a validated national boundary and excludes outside samples", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const boundaryLoader = script.slice(script.indexOf("async function loadNationalBoundary"), script.indexOf("async function loadElevationProfile"));
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
-  assert.match(profile, /turkmenistan-boundary\.geojson/);
+  assert.match(boundaryLoader, /turkmenistan-adm0\.geojson/);
+  assert.match(boundaryLoader, /Natural Earth 1:50m fallback/);
+  assert.match(profile, /loadNationalBoundary\(\)/);
   assert.match(profile, /const samples=candidates\.filter\(point=>isInsideCountry\(point\.lon,point\.lat\)\)/);
   assert.match(profile, /Incomplete in-country elevation samples/);
   assert.match(profile, /only in-country points shown/);
@@ -184,7 +199,9 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
   assert.match(script, /Expected 1,296 valid elevation samples/);
-  assert.match(script, /boundaryUrl="\.\/geography\/turkmenistan-boundary\.geojson"/);
+  assert.match(script, /turkmenistan-adm0\.geojson/);
+  assert.match(script, /Natural Earth 1:50m fallback/);
+  assert.match(script, /loadNationalBoundary\(\)/);
   assert.doesNotMatch(script, /geojson-maps\.kyd\.au/);
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
@@ -282,6 +299,19 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /90 m figure describes the source DEM/);
 });
 
+
+test("desertification module exposes a season-matched MODIS sample asset and honest scope", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  const desertification = catalog.modules.find(item => item.id === "desertification");
+  assert.equal(desertification.analysis_asset_path, "geography/assets/modis-vegetation-samples.json");
+  assert.match(desertification.display_note, /five fixed city-centred windows/);
+  assert.match(desertification.display_note, /not a national area-weighted trend/);
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /load-vegetation-series/);
+  assert.match(script, /MOD13Q1 250 m/);
+  assert.match(script, /VI quality class 0/);
+  assert.match(script, /not a national area-weighted sample/);
+});
 
 test("each geography evidence panel exposes provider, resolution, date coverage, licence and limitations", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
