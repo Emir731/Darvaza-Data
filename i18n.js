@@ -3,6 +3,8 @@
   const translations = {
     "Darvaza Watch — Environmental Observatory":"Darwaza Watch — Daşky gurşaw obserwatoriýasy",
     "OBSERVATORY":"OBSERWATORIÝA",
+    "NO OBSERVATIONS":"GÖZEGÇILIK ÝOK",
+    "CATALOGUE ONLINE":"KATALOG ONLAÝN",
     "HOW TO USE THIS EXPLORER":"BU GÖZLEŞDIRIJIDEN NÄDIP PEÝDALANMALY",
     "Layer type":"Gatlagyň görnüşi",
     "Source attribution":"Çeşmä salgylanma",
