@@ -10,7 +10,7 @@ const personas = [
 const layers = [
   { id: "topography", kind: "image", match: "World_Hillshade" },
   { id: "desertification", kind: "image", match: "gibs.earthdata.nasa.gov" },
-  { id: "rivers", kind: "geojson", match: "turkmenistan-waterways.geojson" },
+  { id: "rivers", kind: "geojson", match: ["turkmenistan-waterways.geojson", "overpass-api.de/api/interpreter", "overpass.kumi.systems/api/interpreter"] },
   { id: "water", kind: "image", match: "geoservice.dlr.de" },
   { id: "land-cover", kind: "image", match: "titiler.terrascope.be" },
   { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
@@ -36,7 +36,8 @@ async function reviewLayer(page, persona, pass, spec) {
 
   const responsePromise = page.waitForResponse(response => {
     const url = response.url();
-    if (!url.includes(spec.match) || !response.ok()) return false;
+    const matches = Array.isArray(spec.match) ? spec.match.some(fragment => url.includes(fragment)) : url.includes(spec.match);
+    if (!matches || !response.ok()) return false;
     const resource = response.request().resourceType();
     return spec.kind === "geojson" ? ["fetch", "xhr"].includes(resource) : resource === "image";
   }, { timeout: 30000 }).catch(() => null);
