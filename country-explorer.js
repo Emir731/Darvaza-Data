@@ -44,9 +44,20 @@
   }
   function geometryIntersectsCountry(feature){
     const coords=[];
-    const walk=value=>{if(!Array.isArray(value))return;if(value.length>=2 && typeof value[0]==="number" && typeof value[1]==="number"){coords.push(value);return;}value.forEach(walk);};
+    const walk=value=>{
+      if(!Array.isArray(value))return;
+      if(value.length>=2 && Number.isFinite(value[0]) && Number.isFinite(value[1])){coords.push(value);return;}
+      value.forEach(walk);
+    };
     walk(feature.geometry?.coordinates);
-    return coords.some(([lon,lat])=>lon>=52 && lon<=67.5 && lat>=35 && lat<=43);
+    if(!coords.length)return false;
+    const longitudes=coords.map(point=>point[0]);
+    const latitudes=coords.map(point=>point[1]);
+    const west=Math.min(...longitudes),east=Math.max(...longitudes);
+    const south=Math.min(...latitudes),north=Math.max(...latitudes);
+    // Test the feature envelope, not only its vertices: a long river/fault
+    // can cross the country even when every stored vertex is outside it.
+    return east>=52 && west<=67.5 && north>=35 && south<=43;
   }
   function makeLayer(record){
     if(!isHttps(record.url)||!map)return null;
