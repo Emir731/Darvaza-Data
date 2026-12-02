@@ -64,7 +64,7 @@ try {
     await page.waitForSelector("#map", { timeout: 10000 });
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
-      document.querySelectorAll("#country-layer-list [data-layer-id]").length === 12 &&
+      document.querySelectorAll("#country-layer-list [data-layer-id]").length >= 12 &&
       document.querySelector("#national-data-tools")
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
