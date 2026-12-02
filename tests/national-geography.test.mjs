@@ -444,3 +444,21 @@ test("ESA WorldCover uses the current documented Terrascope WMS endpoint", () =>
   assert.equal(land.url, "https://titiler.terrascope.be/wms");
   assert.equal(land.layers, "esa-worldcover-map-10m-2021-v2_map");
 });
+
+
+test("NASA NDVI date picker uses the documented live DescribeDomains catalogue", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /REQUEST:"DescribeDomains"/);
+  assert.ok(script.includes('TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)'));
+  assert.match(script, /loadNdviAvailableDates\(\);/);
+  assert.match(script, /LIVE MAP · PARTIAL EVIDENCE/);
+});
+
+test("NASA MODIS LST and JRC surface-water fallbacks use published layer records", () => {
+  const temperature = catalogue.modules.find(module => module.id === "temperature");
+  assert.equal(temperature.layers, "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day");
+  const water = catalogue.modules.find(module => module.id === "water");
+  assert.ok(water.additional_layers.some(layer => layer.id === "water-occurrence-jrc" && layer.type === "tile"));
+  const coast = catalogue.modules.find(module => module.id === "caspian-coast");
+  assert.ok(coast.additional_layers.some(layer => layer.id === "caspian-water-occurrence-jrc" && layer.type === "tile"));
+});

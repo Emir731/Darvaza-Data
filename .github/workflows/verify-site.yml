@@ -29,6 +29,7 @@ on:
       - feature/judge-friendly-geography-workspace
       - feature/terrain-country-mask-judge-polish
       - feature/13-judge-climate-comparison
+      - feature/finalize-live-geography-tools
   workflow_dispatch:
 
 permissions:
