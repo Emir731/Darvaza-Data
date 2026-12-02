@@ -1,6 +1,18 @@
 name: Verify Darvaza Watch responsive website
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "country-explorer.js"
+      - "i18n.js"
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "mobile.css"
+      - "country-explorer.css"
+      - "tests/site-smoke.mjs"
   push:
     branches:
       - feature/landsat-products-ui
