@@ -120,4 +120,4 @@
 .climate-rainfall-table th,.climate-rainfall-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .climate-rainfall-table thead th{color:var(--muted);background:var(--surface-2)}
 .climate-rainfall-table th:first-child{text-align:left}
-.climate-rainfall-table tbody th{color:var(--text);font-family:var(--sans)}
+.climate-rainfall-table tbody th{color:var(--text);font-family:inherit}
