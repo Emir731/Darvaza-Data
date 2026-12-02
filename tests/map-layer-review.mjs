@@ -17,7 +17,7 @@ const layers = [
   { id: "caspian-coast", kind: "image", match: "geoservice.dlr.de" },
   { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
   { id: "temperature", kind: "image", match: "gibs.earthdata.nasa.gov" },
-  { id: "water-groundwater-resources", kind: "image", match: "services.bgr.de" },
+  { id: "water-groundwater-resources", kind: "image", match: "MapServer/export" },
   { id: "water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
   { id: "geology-lithology", kind: "image", match: "tiles.macrostrat.org/carto" },
   { id: "caspian-water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" }
