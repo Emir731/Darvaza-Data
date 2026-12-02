@@ -252,7 +252,7 @@
       const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"Terrain shader link failed");
       const min=Math.min(...values),max=Math.max(...values),span=max-min||1,positions=[],colors=[],normals=[],indices=[];
        const latSpacingKm=111.32*(7.65/(side-1)),lonSpacingKm=111.32*Math.cos(39*Math.PI/180)*(14.21/(side-1)),slopeSamples=[];
-       for(let r=1;r<side-1;r++)for(let c=1;c<side-1;c++){const index=r*side+c;if(!inside[index])continue;const dzdx=(values[index+1]-values[index-1])/(2*lonSpacingKm*1000),dzdy=(values[index+side]-values[index-side])/(2*latSpacingKm*1000);slopeSamples.push(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);}
+       for(let r=1;r<side-1;r++)for(let c=1;c<side-1;c++){const index=r*side+c;if(!inside[index]||!inside[index+1]||!inside[index-1]||!inside[index+side]||!inside[index-side])continue;const dzdx=(values[index+1]-values[index-1])/(2*lonSpacingKm*1000),dzdy=(values[index+side]-values[index-side])/(2*latSpacingKm*1000);slopeSamples.push(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);}
        if(!slopeSamples.length)throw new Error("No in-country slope samples could be calculated");
        const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=Math.max(...slopeSamples);
       const point=(r,c)=>[c/(side-1)*2-1,((values[r*side+c]-min)/span)*1.12-0.18,r/(side-1)*2-1];
