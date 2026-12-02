@@ -207,3 +207,14 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /1,296 elevation points/);
   assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /90 m figure describes the source DEM/);
 });
+
+
+test("each geography evidence panel exposes provider, resolution, date coverage, licence and limitations", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  for (const field of ["dataset.provider", "dataset.resolution", "dataset.temporal_coverage", "dataset.license", "dataset.limitations"]) {
+    assert.ok(script.includes(field), "Missing traceable dataset field: " + field);
+  }
+  assert.match(script, /Evidence, method & limitations/);
+  assert.match(script, /Source attribution/);
+  assert.match(script, /module-source-record/);
+});
