@@ -22,9 +22,11 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map=null, layerRecords=[], activeLayers=new Map();
+  const monitoredTileLayers=new WeakSet();
   const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PREVIEW · MORE DATA NEEDED" : "LIVE MAP LAYER") : item.status==="available" ? "DATASET LINKED" : item.status==="partial" ? "INCOMPLETE · REFERENCE ONLY" : "NOT YET AVAILABLE";
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+  const SERIES_COLORS=["#e2b24d","#62b5d8","#91c77b","#e18a72","#b39be4"];
   const ELEVATION_CACHE_PREFIX = "darvaza-elevation-v2:";
   const ELEVATION_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
   function readElevationCache(key) {
@@ -131,10 +133,41 @@
     if(!isHttps(record.url)||!map)return null;
     const attribution=esc(record.attribution||record.source||"Data provider");
     if(record.type==="tile")return L.tileLayer(record.url,{maxZoom:record.max_zoom||18,attribution});
-    if(record.type==="wms"){const time=/^\d{4}-\d{2}-\d{2}$/.test(record.time||"")?record.time:undefined;return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.3.0",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,crossOrigin:true,attribution});}
+    if(record.type==="wms"){
+      const time=/^\d{4}-\d{2}-\d{2}$/.test(record.time||"")?record.time:undefined;
+      return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.1.1",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,crossOrigin:true,attribution});
+    }
     if(record.type==="geojson"){
-      const layer=L.geoJSON(null,{filter:geometryIntersectsCountry,style:feature=>feature.properties?.style||{color:"#d9a441",weight:1.6,fillOpacity:.08},onEachFeature:(feature,item)=>{const p=feature.properties||{};const name=p.name||p.fault_name||p.id||"Mapped feature";item.bindPopup("<strong>"+esc(name)+"</strong><br>"+esc(p.waterway||p.natural||p.fault_type||p.activity||"Reference feature"));}});
-      loadGeoJsonRecord(record).then(data=>{if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");layer.addData(data);const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');if(row){const note=row.querySelector(".layer-status");if(note)note.textContent=data.metadata?.fallback_source==="OpenStreetMap Overpass"?"LIVE OSM · "+data.features.length:""+data.features.length+" FEATURES";}}).catch(error=>{console.warn("Geographic asset unavailable:",record.id,error);setLayerError(record.id,"DATA LOAD ERROR");});
+      const layer=L.geoJSON(null,{
+        filter:geometryIntersectsCountry,
+        style:feature=>{
+          if(feature.properties?.style)return feature.properties.style;
+          if(record.id==="rivers")return feature.geometry?.type==="Polygon"
+            ?{color:"#46a9d5",weight:1.2,fillColor:"#46a9d5",fillOpacity:.28}
+            :{color:"#46a9d5",weight:2.2,opacity:.95};
+          if(record.id==="geology")return {color:"#e07868",weight:2.4,opacity:.95,dashArray:"7 5"};
+          return {color:"#d9a441",weight:1.6,fillOpacity:.08};
+        },
+        onEachFeature:(feature,item)=>{
+          const p=feature.properties||{};
+          const name=p.name||p.fault_name||p.fault_id||p.id||"Mapped feature";
+          const details=record.id==="rivers"
+            ?[p.waterway||p.natural||p.landuse,p.source||"OpenStreetMap contributors"].filter(Boolean).join(" · ")
+            :[p.fault_type||p.activity||p.slip_type,p.slip_rate?("Slip rate: "+p.slip_rate):"",p.source||"GEM Global Active Faults"].filter(Boolean).join(" · ");
+          item.bindPopup("<strong>"+esc(name)+"</strong><br>"+esc(details||"Reference feature"));
+        }
+      });
+      loadGeoJsonRecord(record).then(data=>{
+        if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");
+        layer.addData(data);
+        const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');
+        if(row){
+          const note=row.querySelector(".layer-status");
+          if(note)note.textContent=(data.metadata?.fallback_source==="OpenStreetMap Overpass"?"LIVE OSM · ":"")+data.features.length+" FEATURES";
+          row.dataset.status=record.status||"partial";
+        }
+        renderActiveLegend();
+      }).catch(error=>{console.warn("Geographic asset unavailable:",record.id,error);setLayerError(record.id,"DATA LOAD ERROR");});
       return layer;
     }
     return null;
@@ -173,6 +206,69 @@
   function setLayerError(id,label){
     const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
     if(row){row.dataset.status="error";const status=row.querySelector(".layer-status");if(status)status.textContent=label;}
+    const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
+    if(card){card.dataset.status="error";const badge=card.querySelector(".country-module-card-top span");if(badge)badge.textContent=label;}
+  }
+  function legendDefinition(record){
+    const id=record.id;
+    if(id==="topography")return {kind:"relief",description:"Hillshade shows terrain shape using light and shadow. It is not an elevation-value map: dark does not automatically mean low.",keys:[["#d7d7d0","Illuminated slope"],["#555b58","Shadowed slope"]],note:"Use the elevation profile or 3D preview for sampled elevation values in metres."};
+    if(id==="rivers")return {kind:"vector",description:"Blue lines are mapped rivers, canals and streams. Blue filled shapes are mapped water bodies or reservoirs. These are not live flow measurements.",keys:[["#46a9d5","River / canal / stream line"],["#46a9d5","Water body / reservoir polygon"]]};
+    if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[["#e07868","Mapped fault trace"]],note:"Select a line to inspect its available attributes."};
+    if(id==="geology-lithology")return {kind:"raster",description:"The coloured map is a compilation of geological map units. Each colour separates a mapped unit; it is not a hazard level or a uniform national rock classification.",keys:[["#b39be4","Geological map-unit colours"]],note:"Source-map scale and unit meaning vary by location. Consult Macrostrat's source references before interpreting a unit."};
+    if(id==="desertification"||id==="change-detection")return {kind:"raster",description:"MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.",keys:[["#6f9f62","Higher positive NDVI: generally greener vegetation"],["#b69a62","Low or near-zero NDVI: often sparse vegetation or bare ground"]],note:"NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation."};
+    if(id==="temperature")return {kind:"raster",description:"MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.",keys:[["#d98b52","Provider-rendered temperature raster"]],note:"Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone."};
+    if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 classifies each 10 m pixel into a land-cover category. The WMS is a rendered RGB map, not an analysis raster.",keys:[["#8aa66a","Land-cover class colours"]],note:"Use the ESA class legend to identify each colour. This is a 2021 reference map, not live land cover."};
+    if(id==="water"||id==="water-groundwater-resources"||id==="caspian-coast")return {kind:"raster",description:id==="water-groundwater-resources"?"WHYMAP polygons show compiled regional groundwater-resource basins, not local well depth, water-table level or salinity.":"DLR SWIM displays satellite-detected surface-water extent. It does not measure groundwater depth or river discharge.",keys:[["#3f9fc7","Source-mapped water / basin overlay"]],note:"The service legend and metadata define the exact class and observation date. A basin boundary is not a water-body outline."};
+    return {kind:"generic",description:record.display_note||record.summary||"Reference map layer.",keys:[],note:"Read the source metadata before interpreting this layer."};
+  }
+  function sourceLegendUrl(record){
+    if(record.type!=="wms"||!record.layers)return null;
+    const url=new URL(record.url);
+    url.searchParams.set("SERVICE","WMS");url.searchParams.set("REQUEST","GetLegendGraphic");
+    url.searchParams.set("VERSION",record.version||"1.1.1");url.searchParams.set("FORMAT","image/png");
+    url.searchParams.set("LAYER",record.layers);
+    return url.href;
+  }
+  function renderActiveLegend(){
+    const root=$("country-active-legend");if(!root)return;
+    const active=layerRecords.filter(record=>{const layer=activeLayers.get(record.id);return layer&&map?.hasLayer(layer);});
+    if(!active.length){root.innerHTML='<div class="active-legend-empty">Select a layer above to see what its lines, shapes and colours mean.</div>';return;}
+    root.innerHTML='<div class="active-legend-heading"><strong>MAP LEGEND · WHAT YOU ARE SEEING</strong><span>'+active.length+' ACTIVE '+(active.length===1?"LAYER":"LAYERS")+'</span></div>'+active.map(record=>{
+      const definition=legendDefinition(record);
+      const symbols=definition.keys.map(([color,label],index)=>{
+        const shape=definition.kind==="vector"?(record.id==="rivers"?(index===0?"water-line":"water-area"):"fault-line"):definition.kind==="relief"?"relief-swatch":"raster-swatch";
+        return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
+      }).join("");
+      const sourceUrl=sourceLegendUrl(record);
+      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+(sourceUrl?'<a class="source-legend-link" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">OPEN PROVIDER LEGEND ↗</a>':"")+'</article>';
+    }).join("");
+  }
+  function monitorTileLayer(id,layer,record){
+    if(monitoredTileLayers.has(layer)||!layer.on)return;
+    monitoredTileLayers.add(layer);
+    let loaded=0,errors=0;
+    layer.on("tileload",()=>{
+      loaded++;
+      const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+      if(row&&row.dataset.status==="error"){
+        row.dataset.status=record.status||"partial";
+        const status=row.querySelector(".layer-status");
+        if(status)status.textContent=errors?"PARTIAL TILE COVERAGE":"LAYER LOADED";
+      }
+    });
+    layer.on("tileerror",()=>{
+      errors++;
+      window.setTimeout(()=>{
+        const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+        if(!row)return;
+        if(loaded===0&&errors>=3)setLayerError(id,"SERVICE ERROR · NO TILES");
+        else if(loaded>0&&errors>=3){
+          row.dataset.status="partial";
+          const status=row.querySelector(".layer-status");
+          if(status)status.textContent="PARTIAL TILE COVERAGE";
+        }
+      },1800);
+    });
   }
   function renderModules(records){
     const list=$("country-layer-list"),cards=$("country-module-grid");
@@ -222,11 +318,11 @@
     if(enabled){
       let layer=activeLayers.get(id);if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
       if(layer){
-        const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
-        if(layer.off){layer.off("tileerror");layer.on("tileerror",()=>setLayerError(id,"SERVICE ERROR"));layer.on("tileload",()=>{if(row&&row.dataset.status==="error"){row.dataset.status=record.status;const status=row.querySelector(".layer-status");if(status)status.textContent=statusLabel(record);}});}
+        if(record.type==="tile"||record.type==="wms")monitorTileLayer(id,layer,record);
         layer.addTo(map);
       }
     }else{const layer=activeLayers.get(id);if(layer&&map.hasLayer(layer))map.removeLayer(layer);}
+    renderActiveLegend();
   }
   function svgLine(values,width=720,height=180,pad=28){
     const nums=values.filter(Number.isFinite);if(nums.length<2)return "";
