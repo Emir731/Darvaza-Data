@@ -184,7 +184,6 @@
     button.disabled=true;root.textContent="Loading published MODIS sample series…";
     const urls=[
       "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/modis-vegetation-samples.json?download=true",
-      "https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/geography/assets/modis-vegetation-samples.json"
     ];
     try{
       let data=null,lastError=null;
