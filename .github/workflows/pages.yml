@@ -3,8 +3,6 @@ name: Deploy Darvaza Watch
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 19 2 12 *"
   workflow_dispatch:
 
 permissions:
