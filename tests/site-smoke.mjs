@@ -394,6 +394,9 @@ try {
       mapLocked: document.querySelector("#crater-satellite")?.dataset.mapLocked === "true",
       globeRoot: !!document.querySelector("#earth-globe"),
       globeLocked: document.querySelector("#earth-globe")?.dataset.controlsLocked === "true",
+      globeFallback: document.querySelector("#earth-globe")?.dataset.globeStatus === "fallback" &&
+        document.querySelector("#earth-globe")?.textContent.includes("3D GLOBE UNAVAILABLE") &&
+        !document.querySelector("#map .globe-tag")?.textContent.includes("LOCKED"),
       globeLat: Number(document.querySelector("#earth-globe")?.dataset.centerLat),
       globeLon: Number(document.querySelector("#earth-globe")?.dataset.centerLon),
       mapTilesLoaded: [...document.querySelectorAll("#crater-satellite img.leaflet-tile")].filter(tile => tile.complete && tile.naturalWidth > 0).length,
@@ -431,7 +434,7 @@ try {
     if (state.mapTilesLoaded < 1) failures.push(`${viewport.name}: no map tiles loaded`);
     if (!state.mapLocked) failures.push(`${viewport.name}: satellite map interaction lock is not active`);
     if (!state.globeRoot || !state.rasterRoot) failures.push(`${viewport.name}: expected observatory components missing`);
-    if (!state.globeLocked) failures.push(`${viewport.name}: 3D globe controls are not locked`);
+    if (!state.globeLocked && !state.globeFallback) failures.push(`${viewport.name}: 3D globe is neither locked and ready nor showing its explicit accessible fallback`);
     if (Math.abs(state.globeLat - 40.25258) > 0.0001 || Math.abs(state.globeLon - 58.43933) > 0.0001) failures.push(`${viewport.name}: globe is not centered on Darvaza`);
     if (state.catalogueCount !== expected.observations) failures.push(`${viewport.name}: expected ${expected.observations} live catalogue observations, found ${state.catalogueCount}`);
     if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed Landsat scenes, found ${state.processedCount}`);
