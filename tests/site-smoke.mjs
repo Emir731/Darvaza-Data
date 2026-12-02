@@ -458,7 +458,7 @@ try {
     if (!state.changePanelText.includes("CO-REGISTERED PRODUCTS") || state.changePanelText.includes("Loading co-registered")) failures.push(`${viewport.name}: surface-change card is not bound to published date-pair products`);
     if (!state.changeCardImageLoaded) failures.push(`${viewport.name}: surface-change comparison thumbnail did not load`);
     if (state.dataStatus !== "live") failures.push(`${viewport.name}: manifest state is ${state.dataStatus}`);
-    if (viewport.name === "mobile" && !state.mobileButtonVisible) failures.push("mobile: navigation toggle is not visible");
+    if (viewport.name.startsWith("mobile") && !state.mobileButtonVisible) failures.push("mobile: navigation toggle is not visible");
     if (pageErrors.length) failures.push(`${viewport.name}: runtime errors: ${pageErrors.join("; ")}`);
     if (state.changeViewerVisible && state.changeImagesLoaded === 3) {
       await page.locator("#change-divider").evaluate(el => { el.value = "35"; el.dispatchEvent(new Event("input", { bubbles: true })); });
@@ -468,7 +468,7 @@ try {
       if (!(await page.locator("#change-delta-panel").isVisible())) failures.push(`${viewport.name}: difference layer did not open`);
     }
 
-    if (viewport.name === "mobile" && state.mobileButtonVisible) {
+    if (viewport.name.startsWith("mobile") && state.mobileButtonVisible) {
       await page.locator("#mobile-menu-toggle").click();
       const opened = await page.locator("body").evaluate(el => el.classList.contains("nav-open"));
       if (!opened) failures.push("mobile: navigation did not open");
