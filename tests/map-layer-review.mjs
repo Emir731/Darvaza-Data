@@ -24,7 +24,7 @@ const layers = [
 ];
 
 const interactiveModules = ["elevation-3d", "climate", "change-detection", "darvaza"];
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, args: ["--use-gl=swiftshader", "--enable-webgl"] });
 const failures = [];
 
 async function reviewLayer(page, persona, pass, spec) {
@@ -178,6 +178,10 @@ async function reviewPersona(persona, pass) {
     }
 
     await page.locator('#country-module-grid [data-module-action="darvaza"]').click();
+    await page.waitForFunction(() => {
+      const rect = document.querySelector("#analysis")?.getBoundingClientRect();
+      return rect && rect.top >= -5 && rect.top < innerHeight;
+    }, null, { timeout: 5000 }).catch(() => {});
     const analysisVisible = await page.locator("#analysis").evaluate(el => {
       const rect = el.getBoundingClientRect();
       return rect.top >= -5 && rect.top < innerHeight;
