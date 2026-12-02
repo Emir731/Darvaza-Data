@@ -383,3 +383,46 @@ test("MODIS vegetation sample UI states the exact MODLAND QA and VI usefulness f
   assert.match(translations, /MODLAND QA gowy \(00\) we VI peýdalylyk derejesi 0–1/);
   assert.doesNotMatch(script, /Only VI quality class 0 pixels are retained/);
 });
+
+
+test("active map legend explains terrain, water, faults and satellite raster semantics", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="country-active-legend"/);
+  assert.match(script, /function legendDefinition/);
+  assert.match(script, /function renderActiveLegend/);
+  assert.match(script, /Hillshade shows terrain shape using light and shadow/);
+  assert.match(script, /Blue lines are mapped rivers, canals and streams/);
+  assert.match(script, /Red dashed lines are fault traces/);
+  assert.match(script, /NDVI ranges from −1 to \+1/);
+  assert.match(script, /Use the provider scale\/legend for numeric values/);
+});
+
+test("tile errors are distinguished from partial tile coverage instead of failing on one tile", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /function monitorTileLayer/);
+  assert.match(script, /loaded===0&&errors>=3/);
+  assert.match(script, /loaded>0&&errors>=3/);
+  assert.match(script, /PARTIAL TILE COVERAGE/);
+  assert.match(script, /SERVICE ERROR · NO TILES/);
+});
+
+test("waterways and faults use distinct, readable vector symbology", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /color:"#46a9d5"/);
+  assert.match(script, /dashArray:"7 5"/);
+  assert.match(script, /fault_type\|\|p\.activity/);
+});
+
+test("five-city climate and vegetation lines have consistent colour-coded legends", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /const SERIES_COLORS=\["#e2b24d","#62b5d8","#91c77b","#e18a72","#b39be4"\]/);
+  assert.match(script, /stroke="'\+SERIES_COLORS\[index%SERIES_COLORS\.length\]\+'/);
+  assert.match(script, /border-top-color:'\+SERIES_COLORS\[index%SERIES_COLORS\.length\]\+'/);
+});
+
+test("ESA WorldCover uses the official documented Terrascope WMS endpoint and layer", () => {
+  const land = catalogue.modules.find(module => module.id === "land-cover");
+  assert.equal(land.url, "https://services.terrascope.be/wms/v2");
+  assert.equal(land.layers, "WORLDCOVER_2021_MAP");
+});
