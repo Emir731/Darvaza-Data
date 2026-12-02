@@ -196,12 +196,34 @@
           "url": "https://github.com/GEMScienceTools/gem-global-active-faults",
           "license": "Per repository license",
           "limitations": "Not a complete inventory of all faults; absence of a mapped fault is not evidence of absence."
+        },
+        {
+          "name": "Macrostrat integrated global geologic map",
+          "provider": "Macrostrat / University of Wisconsin–Madison",
+          "resolution": "Multi-scale integrated map; original source-map scales vary by location",
+          "temporal_coverage": "Original source-map dates vary; this is a compiled reference map",
+          "url": "https://macrostrat.org/docs/data-services",
+          "license": "CC BY 4.0; attribute Macrostrat and original map sources",
+          "limitations": "Global multi-scale compilation, not a uniform-resolution national geological survey. Source-map scale, age, lithology and coverage vary; consult original map references before detailed interpretation."
         }
       ],
       "url": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/master/geojson/gem_active_faults.geojson",
       "type": "geojson",
       "attribution": "GEM Global Active Faults Database · see upstream repository licence",
-      "display_note": "Global active-fault compilation only, not a complete geological-unit or lithology map. Missing faults do not imply absence; inspect upstream metadata and licence before redistribution."
+      "display_note": "GEM active-fault records remain available as a separate layer. The additional Macrostrat map provides global multi-scale geological-unit context; source-map scale, age, lithology and coverage vary by location. Neither layer is a complete national geological survey or a geotechnical hazard assessment.",
+      "additional_layers": [
+        {
+          "id": "geology-lithology",
+          "name": "Macrostrat integrated geology",
+          "source": "Macrostrat · global geologic map · CC BY 4.0",
+          "status": "partial",
+          "url": "https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Macrostrat CC BY 4.0 · original map sources vary",
+          "display_note": "Global multi-scale geological map context. Unit polygons and line features are compiled from many source maps; scale, age, lithology and source coverage vary by location. This is not a uniform-resolution Turkmenistan geological survey or a geotechnical hazard map."
+        }
+      ]
     },
     {
       "id": "elevation-3d",
