@@ -1,0 +1,174 @@
+import { chromium } from "playwright";
+
+const baseUrl = process.env.BASE_URL || "https://emir731.github.io/Darvaza-Data/";
+const personas = [
+  { id: "professor", label: "GEOGRAPHY PROFESSOR", viewport: { width: 1440, height: 1000 } },
+  { id: "teacher", label: "BEGINNER-FRIENDLY TEACHER", viewport: { width: 900, height: 900 } },
+  { id: "student", label: "STUDENT USER", viewport: { width: 390, height: 844 }, hasTouch: true }
+];
+
+const layers = [
+  { id: "topography", kind: "image", match: "World_Hillshade" },
+  { id: "desertification", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "rivers", kind: "geojson", match: "turkmenistan-waterways.geojson" },
+  { id: "water", kind: "image", match: "geoservice.dlr.de" },
+  { id: "land-cover", kind: "image", match: "titiler.terrascope.be" },
+  { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
+  { id: "caspian-coast", kind: "image", match: "geoservice.dlr.de" },
+  { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "temperature", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "water-groundwater-resources", kind: "image", match: "services.bgr.de" },
+  { id: "water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
+  { id: "geology-lithology", kind: "image", match: "tiles.macrostrat.org/carto" },
+  { id: "caspian-water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" }
+];
+
+const interactiveModules = ["elevation-3d", "climate", "darvaza"];
+const browser = await chromium.launch({ headless: true });
+const failures = [];
+
+async function reviewLayer(page, persona, pass, spec) {
+  const toggle = page.locator('#country-layer-list input[data-layer-toggle="' + spec.id + '"]');
+  if (await toggle.count() !== 1 || await toggle.isDisabled()) {
+    failures.push(persona + " pass " + pass + ": " + spec.id + " toggle missing or disabled");
+    return;
+  }
+
+  const responsePromise = page.waitForResponse(response => {
+    const url = response.url();
+    if (!url.includes(spec.match) || !response.ok()) return false;
+    const resource = response.request().resourceType();
+    return spec.kind === "geojson" ? ["fetch", "xhr"].includes(resource) : resource === "image";
+  }, { timeout: 30000 }).catch(() => null);
+
+  await toggle.check();
+  const response = await responsePromise;
+  if (!response) {
+    failures.push(persona + " pass " + pass + ": " + spec.id + " produced no successful source response");
+  } else if (spec.kind === "image") {
+    const type = response.headers()["content-type"] || "";
+    if (!type.startsWith("image/")) failures.push(persona + " pass " + pass + ": " + spec.id + " returned " + type + " instead of an image");
+    await page.waitForFunction(id => {
+      const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+      const status = row?.querySelector(".layer-status");
+      return row?.dataset.status === "error" || (status?.title || "").includes("map tiles loaded");
+    }, spec.id, { timeout: 22000 }).catch(() => {});
+    const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
+      status: row.dataset.status,
+      label: row.querySelector(".layer-status")?.textContent || "",
+      detail: row.querySelector(".layer-status")?.title || ""
+    }));
+    if (state.status === "error" || !state.detail.includes("map tiles loaded")) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " tile display failed (" + JSON.stringify(state) + ")");
+    }
+  } else {
+    await page.waitForFunction(id => {
+      const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+      const label = row?.querySelector(".layer-status")?.textContent || "";
+      return row?.dataset.status === "error" || /FEATURES/.test(label);
+    }, spec.id, { timeout: 45000 }).catch(() => {});
+    const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
+      status: row.dataset.status,
+      label: row.querySelector(".layer-status")?.textContent || ""
+    }));
+    if (state.status === "error" || !/FEATURES/.test(state.label)) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " vector data did not render (" + JSON.stringify(state) + ")");
+    }
+  }
+
+  await toggle.uncheck();
+  if (await toggle.isChecked()) failures.push(persona + " pass " + pass + ": " + spec.id + " did not turn off");
+}
+
+async function reviewPersona(persona, pass) {
+  const page = await browser.newPage({
+    viewport: persona.viewport,
+    hasTouch: Boolean(persona.hasTouch)
+  });
+  page.setDefaultTimeout(12000);
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  try {
+    const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 45000 });
+    if (!response || response.status() !== 200) failures.push(persona.label + " pass " + pass + ": live site did not return HTTP 200");
+    await page.waitForFunction(() =>
+      document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
+      document.querySelectorAll("#country-layer-list [data-layer-id]").length === 16 &&
+      document.documentElement.dataset.dataStatus === "live",
+      null, { timeout: 30000 }
+    ).catch(() => failures.push(persona.label + " pass " + pass + ": the 12 modules and 4 additional layers did not load"));
+
+    const mapRows = await page.locator("#country-layer-list [data-layer-id]").count();
+    if (mapRows !== 16) failures.push(persona.label + " pass " + pass + ": expected 16 map entries, found " + mapRows);
+
+    if (persona.id === "professor") {
+      const evidence = page.locator("#country-module-grid details.module-evidence");
+      if (await evidence.count() !== 12) failures.push(persona.label + " pass " + pass + ": 12 evidence panels are not present");
+      for (let i = 0; i < await evidence.count(); i++) {
+        const panel = evidence.nth(i);
+        await panel.locator("summary").click();
+        const note = (await panel.locator(".module-evidence-note").textContent() || "").trim();
+        const sources = await panel.locator(".module-source-record").count();
+        if (!note || !sources) failures.push(persona.label + " pass " + pass + ": module " + (i + 1) + " lacks scientific notes or source records");
+      }
+    } else if (persona.id === "teacher") {
+      const guide = (await page.locator(".country-module-status-note").textContent() || "");
+      if (!guide.includes("Choose a topic") || !guide.includes("Read the active map legend")) {
+        failures.push(persona.label + " pass " + pass + ": the plain-language instructions are incomplete");
+      }
+      if (await page.locator("#country-module-grid .module-plain-summary").count() !== 12) {
+        failures.push(persona.label + " pass " + pass + ": plain-language module explanations are missing");
+      }
+    } else {
+      const geometry = await page.evaluate(() => ({
+        viewport: innerWidth,
+        document: document.documentElement.scrollWidth,
+        mapWidth: document.querySelector("#country-map")?.getBoundingClientRect().width || 0
+      }));
+      if (geometry.document > geometry.viewport + 1 || geometry.mapWidth <= 0) {
+        failures.push(persona.label + " pass " + pass + ": mobile layout overflows or map is hidden (" + JSON.stringify(geometry) + ")");
+      }
+      if (await page.locator("#mobile-menu-toggle").isVisible().catch(() => false) !== true) {
+        failures.push(persona.label + " pass " + pass + ": mobile navigation button is not visible");
+      }
+    }
+
+    for (const spec of layers) await reviewLayer(page, persona.label, pass, spec);
+
+    for (const id of interactiveModules) {
+      if (await page.locator('#country-module-grid [data-module-action="' + id + '"]').count() !== 1) {
+        failures.push(persona.label + " pass " + pass + ": " + id + " action button is missing");
+      }
+    }
+    if (await page.locator("#load-terrain-mesh").count() !== 1 ||
+        await page.locator("#load-climate-series").count() !== 1 ||
+        await page.locator("#ndvi-before-date").count() !== 1 ||
+        await page.locator("#ndvi-after-date").count() !== 1) {
+      failures.push(persona.label + " pass " + pass + ": an interactive geography tool is incomplete");
+    }
+    if (pageErrors.length) failures.push(persona.label + " pass " + pass + ": browser errors: " + pageErrors.join("; "));
+    console.log("PERSONA PASS | " + persona.label + " | " + pass + "/3 | 16 map entries reviewed");
+  } catch (error) {
+    failures.push(persona.label + " pass " + pass + ": unexpected browser failure: " + error.message);
+  } finally {
+    await page.close();
+  }
+}
+
+try {
+  for (const persona of personas) {
+    for (let pass = 1; pass <= 3; pass++) {
+      console.log("PERSONA START | " + persona.label + " | " + pass + "/3");
+      await reviewPersona(persona, pass);
+    }
+  }
+} finally {
+  await browser.close();
+}
+
+if (failures.length) {
+  console.error("GEOGRAPHY PERSONA REVIEW FAILURES:");
+  for (const failure of failures) console.error(" - " + failure);
+  process.exit(1);
+}
+console.log("PASS: geography professor, beginner-friendly teacher and student reviews all passed three times on live Pages.");
