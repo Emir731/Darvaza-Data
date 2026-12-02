@@ -62,7 +62,7 @@ try {
         body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
       });
     });
-    await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi**", async route => {
+    await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/MODIS_Terra_NDVI_8Day/**", async route => {
       if (ndviAvailabilityXml) {
         await route.fulfill({ status: 200, contentType: "application/xml", body: ndviAvailabilityXml });
         return;
