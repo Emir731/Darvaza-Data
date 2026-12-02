@@ -189,10 +189,10 @@
           "limitations": "Coarse regional classification; not equivalent to 10 m mapping."
         }
       ],
-      "url": "https://services.terrascope.be/wms/v2",
+      "url": "https://titiler.terrascope.be/wms",
       "type": "wms",
-      "layers": "WORLDCOVER_2021_MAP",
-      "version": "1.1.1",
+      "layers": "esa-worldcover-map-10m-2021-v2_map",
+      "version": "1.3.0",
       "attribution": "ESA WorldCover 2021 v200 · Contains modified Copernicus Sentinel data",
       "display_note": "ESA WorldCover 2021 v200 10 m map served through the documented Terrascope WMS endpoint. It is a rendered RGB map, not an editable classification raster. Use the ESA class legend to interpret colours. The 2020 and 2021 products use different algorithm versions and are not a clean land-cover change series."
     },
@@ -388,11 +388,11 @@
       ],
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
-      "layers": "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day",
+      "layers": "MODIS_Terra_Land_Surface_Temp_Day",
       "version": "1.3.0",
       "time": "default",
       "attribution": "NASA EOSDIS GIBS · MODIS Terra daily daytime land-surface temperature · 1 km",
-      "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement. Date selection uses NASA GIBS time dimension where the requested daily tile is available.",
+      "display_note": "NASA GIBS MODIS Terra daytime land-surface temperature (LST), about 1 km, using the documented MODIS_Terra_Land_Surface_Temp_Day layer. The displayed product is temperature in Kelvin at source resolution; it is not air temperature or the temperature of the Darvaza fire.",
       "time_enabled": true
     },
     {
