@@ -288,6 +288,7 @@
       const samples=candidates.filter(point=>isInsideCountry(point.lon,point.lat));
       if(samples.length<2)throw new Error("Fewer than two in-country profile samples were found");
       const values=await fetchElevationSamples(samples,80,"west-east-profile");
+      if(values.length!==samples.length||values.some(value=>!Number.isFinite(value)))throw new Error("Incomplete in-country elevation samples");
       const min=Math.min(...values),max=Math.max(...values),span=max-min||1;
       const minLon=samples[0].lon,maxLon=samples[samples.length-1].lon,lonSpan=maxLon-minLon||1;
       const path=samples.map((point,index)=>{
