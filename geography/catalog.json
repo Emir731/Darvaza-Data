@@ -31,7 +31,7 @@
       "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
       "type": "tile",
       "attribution": "Esri World Hillshade · multi-source elevation visualization",
-      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated in this module. The separate 3D preview uses Copernicus GLO-90 samples on a 36 × 36 grid roughly 24–37 km apart; its coarse sampled slope summary is not a 90 m slope map.",
+      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated in this module. The separate 3D preview uses Copernicus GLO-90 samples on a 36 × 36 grid roughly 24–37 km apart; its coarse sampled slope summary is not a 90 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
