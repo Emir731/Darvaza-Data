@@ -24,7 +24,7 @@
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
   const statusLabel = item => {
-    const hasLiveLayer = item.type && item.url && ["tile","wms","geojson"].includes(item.type) && isHttps(item.url);
+    const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson"].includes(item.type) && isHttps(item.url);
     if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
     if (["terrain","climate","compare"].includes(item.action)) return "INTERACTIVE TOOL";
     if (item.status === "available") return "PUBLISHED DATASET";
@@ -140,6 +140,24 @@
     if(!isHttps(record.url)||!map)return null;
     const attribution=esc(record.attribution||record.source||"Data provider");
     if(record.type==="tile")return L.tileLayer(record.url,{maxZoom:record.max_zoom||18,attribution});
+    if(record.type==="arcgis-export"){
+      const base=record.url.replace(/\/+$/,"");
+      const ArcGISExportLayer=L.TileLayer.extend({
+        getTileUrl(coords){
+          const bounds=this._tileCoordsToBounds(coords);
+          const crs=this._map.options.crs;
+          const southWest=crs.project(bounds.getSouthWest());
+          const northEast=crs.project(bounds.getNorthEast());
+          const params=new URLSearchParams({
+            bbox:[southWest.x,southWest.y,northEast.x,northEast.y].map(value=>value.toFixed(2)).join(","),
+            bboxSR:"3857",imageSR:"3857",size:"256,256",format:"png32",
+            transparent:"true",layers:"show:"+record.layers,f:"image"
+          });
+          return base+"/export?"+params.toString();
+        }
+      });
+      return new ArcGISExportLayer(base,{tileSize:256,maxZoom:18,opacity:Number.isFinite(record.opacity)?record.opacity:.82,attribution});
+    }
     if(record.type==="wms"){
       const time=/^\d{4}-\d{2}-\d{2}$/.test(record.time||"")?record.time:undefined;
       return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.1.1",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,attribution});
@@ -344,7 +362,7 @@
         renderActiveLegend();
         return;
       }
-      if(record.type==="tile"||record.type==="wms")monitorTileLayer(id,layer,record);
+      if(record.type==="tile"||record.type==="wms"||record.type==="arcgis-export")monitorTileLayer(id,layer,record);
       layer.addTo(map);
       if(action)action.textContent="HIDE LAYER";
     }else{
