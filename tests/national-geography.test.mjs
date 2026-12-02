@@ -292,7 +292,7 @@ test("judge-facing geography guide and module actions have Turkmen translations"
     "Data source & limitations",
     "LIVE MAP LAYER"
   ]) assert.ok(translations.includes(phrase), `Missing Turkmen translation source: ${phrase}`);
-  assert.ok(translations.includes("BU KARTANY NÄDIP ULMANMALY"));
+  assert.ok(translations.includes("BU GÖZLEŞDIRIJIDEN NÄDIP PEÝDALANMALY"));
   assert.ok(translations.includes("3D MODELI DÖRET"));
 });
 
