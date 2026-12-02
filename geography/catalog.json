@@ -107,13 +107,13 @@
       "summary": "Surface-water extent and persistence plus coarse regional terrestrial-water-storage indicators.",
       "datasets": [
         {
-          "name": "JRC Global Surface Water v1.4",
-          "provider": "European Commission Joint Research Centre",
+          "name": "JRC Global Surface Water v1.5",
+          "provider": "European Commission Joint Research Centre / Google",
           "resolution": "30 m",
-          "temporal_coverage": "1984–2021",
-          "url": "https://global-surface-water.appspot.com/",
-          "license": "See JRC dataset terms",
-          "limitations": "Surface-water history does not measure groundwater."
+          "temporal_coverage": "1984–2024",
+          "url": "https://global-surface-water.appspot.com/download",
+          "license": "Copernicus Programme free/open use; attribute EC JRC/Google",
+          "limitations": "Historical Landsat-derived surface-water occurrence and change at 30 m through 2024. It is not a daily observation, current water-level measurement or groundwater-depth product."
         },
         {
           "name": "GRACE / GRACE-FO mascon",
@@ -161,6 +161,18 @@
           "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
           "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
           "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
+        },
+        {
+          "id": "water-occurrence-jrc",
+          "name": "JRC long-term surface-water occurrence",
+          "source": "EC JRC / Google · Global Surface Water v1.5",
+          "status": "available",
+          "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+          "license": "Copernicus Programme; cite EC JRC/Google and Pekel et al. (2016)",
+          "display_note": "Global Landsat-derived surface-water occurrence history through 2024 at 30 m. This is a long-term historical frequency layer, not a current water-level measurement, daily observation, or groundwater-depth map. Use it as a stable historical context layer when the DLR SWIM service is unavailable."
         }
       ]
     },
@@ -284,6 +296,15 @@
       "summary": "Shoreline and surface-water boundary changes with acquisition dates and water-index method.",
       "datasets": [
         {
+          "name": "JRC Global Surface Water v1.5",
+          "provider": "European Commission Joint Research Centre / Google",
+          "resolution": "30 m",
+          "temporal_coverage": "1984–2024",
+          "url": "https://global-surface-water.appspot.com/download",
+          "license": "Copernicus Programme free/open use; attribute EC JRC/Google",
+          "limitations": "Historical Landsat-derived water occurrence through 2024 at 30 m. It provides coastal water-history context, not a survey-grade shoreline or a measured annual retreat/advance series."
+        },
+        {
           "name": "Landsat Collection 2 Level-2",
           "provider": "USGS / NASA",
           "resolution": "30 m",
@@ -291,15 +312,6 @@
           "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
           "license": "USGS data policy",
           "limitations": "Season, tide/water level, turbidity, cloud and registration affect shoreline comparisons."
-        },
-        {
-          "name": "JRC Global Surface Water",
-          "provider": "European Commission JRC",
-          "resolution": "30 m",
-          "temporal_coverage": "1984–2021",
-          "url": "https://global-surface-water.appspot.com/",
-          "license": "See JRC dataset terms",
-          "limitations": "Historical water occurrence is not a survey-grade shoreline."
         },
         {
           "name": "Caspian Sea annual water-surface polygons (2016–2025)",
@@ -316,7 +328,21 @@
       "layers": "SWIM_WE",
       "version": "1.3.0",
       "attribution": "DLR EOC · SWIM · CC BY-NC 4.0",
-      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast."
+      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast.",
+      "additional_layers": [
+        {
+          "id": "caspian-water-occurrence-jrc",
+          "name": "Caspian historical water occurrence",
+          "source": "EC JRC / Google · Global Surface Water v1.5",
+          "status": "available",
+          "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+          "license": "Copernicus Programme; cite EC JRC/Google and Pekel et al. (2016)",
+          "display_note": "Historical water-occurrence frequency from Landsat through 2024 at 30 m. Along the Caspian coast, this is a historical water mask, not a dated shoreline survey or a quantified coastline-retreat result."
+        }
+      ]
     },
     {
       "id": "climate",
