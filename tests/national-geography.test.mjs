@@ -240,7 +240,8 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.ok(layer);
   assert.equal(layer.type, "wms");
   assert.equal(layer.layers, "5");
-  assert.ok(layer.url.includes("services.bgr.de/wms/grundwasser/whymap_rgwb/"));
+  assert.equal(layer.type, "arcgis-export");
+  assert.ok(layer.url.includes("services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer"));
   assert.ok(layer.display_note.includes("not local groundwater depth"));
   assert.ok(layer.license.includes("cite WHYMAP"));
 });
@@ -469,4 +470,12 @@ test("WMS image layers do not force anonymous CORS when rendered as ordinary map
   const makeLayer = script.slice(script.indexOf("function makeLayer"), script.indexOf("async function loadGeoJsonRecord"));
   assert.match(makeLayer, /L\.tileLayer\.wms/);
   assert.doesNotMatch(makeLayer, /crossOrigin\s*:\s*true/);
+});
+
+
+test("WHYMAP uses BGR ArcGIS image exports with the documented groundwater layer id", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /record\.type===\"arcgis-export\"/);
+  assert.match(script, /layers:\"show:\"\+record\.layers/);
+  assert.match(script, /bboxSR:\"3857\"/);
 });
