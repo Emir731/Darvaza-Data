@@ -143,6 +143,7 @@ jobs:
           check_tile("Esri satellite basemap", "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/5/11/20")
           check_tile("Esri hillshade layer", "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/5/11/20")
           check_tile("Macrostrat geology tiles", "https://tiles.macrostrat.org/carto/5/20/11.png")
+          check_tile("JRC Global Surface Water occurrence fallback", "https://storage.googleapis.com/water-world/tiles2024/occurrence/5/20/11.png")
 
           def elevation_check():
               params = urllib.parse.urlencode({"latitude": "37.9601,40.2526", "longitude": "58.3261,58.4393"})
