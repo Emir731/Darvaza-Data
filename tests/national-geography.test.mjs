@@ -90,7 +90,7 @@ test("dynamic terrain and climate analysis captions have Turkmen translations", 
   for (const phrase of [
     "1,296 elevation samples",
     "coarse sampled slope: mean",
-    "slope spacing ~24–31 km, not a 90 m slope map",
+    "slope spacing ~24–37 km, not a 90 m slope map",
     "drag to rotate",
     "scroll to zoom",
     "1991–2020 annual mean",
@@ -186,6 +186,7 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /Array\(96\)\.fill\("39\.5"\)/);
   assert.match(script, /96 sampled points/);
   assert.match(script, /slopeSamples=\[\]/);
+  assert.match(script, /Math\.cos\(coords\[index\]\.lat\*Math\.PI\/180\)/);
   assert.match(script, /Math\.atan\(Math\.hypot\(dzdx,dzdy\)\)/);
   assert.match(script, /coarse sampled slope/);
 });
@@ -227,7 +228,7 @@ test("catalogue reports the verified river publication and honest 3D terrain sam
   assert.match(rivers.display_note, /published in the Hugging Face dataset/);
   assert.match(rivers.display_note, /10.98 MB/);
   assert.match(terrain.display_note, /1,296 elevation points/);
-  assert.match(terrain.display_note, /24–31 km apart/);
+  assert.match(terrain.display_note, /24–37 km apart/);
   assert.match(terrain.display_note, /not a 90 m-resolution surface/);
 });
 
