@@ -389,7 +389,7 @@
     "LOAD 1991–2020 CLIMATE NORMALS":"1991–2020 KLIMAT KADALARYNY ÝÜKLE",
     "Climate normals not loaded.":"Klimat kadalary ýüklenmedi.",
     "Loading 1991–2020 ERA5-Land reference climatology…":"1991–2020 ERA5-Land salgy klimatologiýasy ýüklenýär…",
-    "Climate normals unavailable:":"Klimat kadalary elýeterli däl:
+    "Climate normals unavailable:":"Klimat kadalary elýeterli däl:",
     "Requesting elevation samples…":"Beýiklik nusgalary soralýar…",
     "Sampling 100 elevation points…":"100 beýiklik nokady nusgalanýar…",
     "Profile unavailable:":"Profil elýeterli däl:",
