@@ -67,7 +67,8 @@ test("all configured live layers use supported HTTPS service types", () => {
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /country-explorer\.css\?v=20261202-1/);
-  assert.match(html, /country-explorer\.js\?v=20261202-2/);
+  assert.match(html, /country-explorer\.js\?v=20261202-3/);
+  assert.match(html, /app\.js\?v=20261202-2/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
@@ -160,7 +161,7 @@ test("Turkmenistan geographic workspace heading is explicitly rendered in Turkme
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
   assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
-  assert.match(html, /country-explorer\.js\?v=20261202-2/);
+  assert.match(html, /country-explorer\.js\?v=20261202-3/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {

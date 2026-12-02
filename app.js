@@ -27,7 +27,24 @@ function nav(){
     document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n===a));
   }));
 }
-function globe(){
+function showGlobeFallback(earth){
+  earth.dataset.globeStatus="fallback";
+  earth.dataset.controlsLocked="not-applicable";
+  const label=earth.parentElement?.querySelector(".globe-tag");
+  if(label)label.textContent="3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE";
+  earth.innerHTML='<div class="globe-loading" role="status" aria-live="polite">3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE</div>';
+}
+function loadGlobeFallbackLibrary(){
+  return new Promise(resolve=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js";
+    script.async=true;
+    script.onload=()=>resolve(typeof window.Globe==="function");
+    script.onerror=()=>resolve(false);
+    document.head.appendChild(script);
+  });
+}
+async function globe(){
   const root=$("map");
   if(!root)return;
   // Verified crater location (not the nearby village or camera viewpoint).
@@ -95,6 +112,7 @@ function globe(){
     detail.innerHTML='<div class="globe-loading">SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW</div>';
   }
   const earth=$("earth-globe");
+  if(typeof window.Globe!=="function")await loadGlobeFallbackLibrary();
   if(typeof window.Globe==="function"){
     try{
       const g=window.Globe()(earth)
@@ -115,14 +133,15 @@ function globe(){
       earth.dataset.controlsLocked=String(
         !controls.enabled&&!controls.enableZoom&&!controls.enableRotate&&!controls.enablePan
       );
+      earth.dataset.globeStatus="ready";
       earth.dataset.centerLat=String(crater.lat);
       earth.dataset.centerLon=String(crater.lon);
     }catch(e){
       console.warn("3D globe unavailable; satellite view remains active:",e);
-      earth.innerHTML='<div class="globe-loading">3D EARTH UNAVAILABLE · SATELLITE VIEW ACTIVE</div>';
+      showGlobeFallback(earth);
     }
   }else{
-    earth.innerHTML='<div class="globe-loading">3D EARTH UNAVAILABLE · SATELLITE VIEW ACTIVE</div>';
+    showGlobeFallback(earth);
   }
 }
 function metrics(m){const obs=m.observations||[],sources=m.sources||[],runs=m.pipeline_runs||[],processed=obs.filter(x=>x.processed_at&&String(x.processing_version||"").startsWith("landsat-environmental/")),pairs=(m.change_products&&m.change_products.length?m.change_products:m.before_after_pairs)||[],sceneAssets=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="preview"||a.role==="cog").length,0),scenePreviews=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="preview").length,0),sceneCogs=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="cog").length,0),pairAssetValues=pairs.flatMap(p=>Object.values(p.assets||{})).filter(v=>typeof v==="string"&&v.length),pairPreviews=pairAssetValues.filter(v=>v.toLowerCase().endsWith(".png")).length,pairCogs=pairAssetValues.filter(v=>v.toLowerCase().endsWith(".tif")||v.toLowerCase().endsWith(".tiff")).length,previews=scenePreviews+pairPreviews,cogs=sceneCogs+pairCogs,rasterAssets=previews+cogs;$("metric-observations").textContent=fmt(obs.length);$("metric-processed").textContent=fmt(processed.length);$("metric-products").textContent=fmt(rasterAssets);$("metric-sources").textContent=fmt(sources.filter(x=>Number(x.scene_count)>0).length);$("metric-runs").textContent=fmt(runs.filter(x=>x.status==="success").length);$("metric-observations-note").textContent="Catalogue records · "+(m.is_sample?"sample data":"published manifest");const productFoot=document.querySelector("#metric-products")?.parentElement?.querySelector(".metric-foot");if(productFoot)productFoot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" Cloud Optimized GeoTIFFs";$("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase():"UPDATE TIME UNKNOWN"}
@@ -277,5 +296,5 @@ function table(){const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PA
 function sources(items){$("source-grid").innerHTML=items.map(x=>'<article class="source-card"><div class="source-card-top"><strong>'+esc(x.name)+'</strong><i class="ph ph-database"></i></div><p>'+esc(x.provider||"Provider not specified")+' · '+esc(x.instrument||"Sensor details unavailable")+'</p><div class="source-status"><span style="color:var(--green)">'+esc(x.status==="healthy"?"CATALOGUE ONLINE":String(x.status||"unknown").toUpperCase())+'</span> · '+fmt(x.scene_count)+' catalogue scenes · '+esc(x.native_resolution_m??"—")+' m</div></article>').join("");const select=$("source-filter"),old=select.value;select.innerHTML='<option value="all">All sources</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");select.value=items.some(x=>x.id===old)?old:"all"}
 function bind(){ $("scene-search").addEventListener("input",e=>{filters.search=e.target.value;page=1;table()});$("source-filter").addEventListener("change",e=>{filters.source=e.target.value;page=1;table()});$("cloud-filter").addEventListener("change",e=>{filters.cloud=e.target.value;page=1;table()});$("page-prev").addEventListener("click",()=>{page=Math.max(1,page-1);table()});$("page-next").addEventListener("click",()=>{page++;table()})}
 async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{const r=await fetch(DATA_URL,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!r.ok)throw Error("Manifest HTTP "+r.status);const m=await r.json();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live"}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';document.documentElement.dataset.dataStatus="error"}}
-const year=$("year");if(year)year.textContent=new Date().getUTCFullYear();nav();bind();try{globe()}catch(e){console.error("Map initialisation failed; loading data feed anyway:",e)}load();
+const year=$("year");if(year)year.textContent=new Date().getUTCFullYear();nav();bind();globe().catch(e=>{console.error("Map initialisation failed; loading data feed anyway:",e);const earth=$("earth-globe");if(earth)showGlobeFallback(earth)});load();
 })();

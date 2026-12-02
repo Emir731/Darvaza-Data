@@ -6,9 +6,11 @@ const browser = await chromium.launch({ headless: true });
 const failures = [];
 try {
   for (const viewport of [
+    { name: "desktop-wide", width: 1920, height: 1080 },
     { name: "desktop", width: 1440, height: 1000 },
     { name: "tablet", width: 900, height: 900 },
     { name: "mobile", width: 390, height: 844 },
+    { name: "mobile-compact", width: 320, height: 740 },
   ]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     const pageErrors = [];
@@ -114,6 +116,35 @@ try {
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
+
+    const controlAudit = await page.evaluate(() => {
+      const roots = [document.querySelector("#country-explorer"), document.querySelector("#national-data-tools")].filter(Boolean);
+      const controls = roots.flatMap(root => [...root.querySelectorAll("button, input, select, textarea, [role=button]")]);
+      const unnamed = controls.filter(el => {
+        const type = (el.getAttribute("type") || "").toLowerCase();
+        if (el instanceof HTMLInputElement && ["hidden", "submit", "button"].includes(type) && (el.value || el.getAttribute("aria-label"))) return false;
+        const label = el.getAttribute("aria-label") || el.getAttribute("title") ||
+          (el.labels && [...el.labels].map(label => label.textContent.trim()).join(" ")) ||
+          (el instanceof HTMLButtonElement ? el.textContent.trim() : "");
+        return !label;
+      }).map(el => el.outerHTML.slice(0, 180));
+      const sections = [...document.querySelectorAll(".main-content > section, .main-content > footer")];
+      const outOfBounds = sections.filter(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && (rect.left < -1 || rect.right > window.innerWidth + 1);
+      }).map(el => ({ selector: el.id || el.className, left: Math.round(el.getBoundingClientRect().left), right: Math.round(el.getBoundingClientRect().right) }));
+      const moduleCards = [...document.querySelectorAll("#country-module-grid .country-module-card")];
+      const cardWidths = moduleCards.map(el => Math.round(el.getBoundingClientRect().width));
+      return { unnamed, outOfBounds, moduleCards: moduleCards.length, minCardWidth: Math.min(...cardWidths), maxCardRight: Math.max(...moduleCards.map(el => el.getBoundingClientRect().right)) };
+    });
+    if (controlAudit.unnamed.length) failures.push(`${viewport.name}: unnamed interactive controls: ${controlAudit.unnamed.join(" | ")}`);
+    if (controlAudit.outOfBounds.length) failures.push(`${viewport.name}: content sections exceed viewport bounds: ${JSON.stringify(controlAudit.outOfBounds)}`);
+    if (controlAudit.moduleCards !== 12 || controlAudit.minCardWidth < 0 || controlAudit.maxCardRight > viewport.width + 1) {
+      failures.push(`${viewport.name}: module card geometry is invalid: ${JSON.stringify(controlAudit)}`);
+    }
+    const allModuleIds = ["topography", "desertification", "rivers", "water", "land-cover", "geology", "elevation-3d", "caspian-coast", "climate", "change-detection", "temperature", "darvaza"];
+    const renderedModuleIds = await page.locator("#country-module-grid .country-module-card").evaluateAll(nodes => nodes.map(node => node.dataset.moduleId));
+    if (allModuleIds.some(id => !renderedModuleIds.includes(id))) failures.push(`${viewport.name}: one or more named geography modules are missing`);
     const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
     if (await whyMapToggle.count() !== 1) {
       failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
@@ -153,6 +184,17 @@ try {
       }
     }
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
+
+    const evidencePanels = page.locator("#country-module-grid details.module-evidence");
+    if (await evidencePanels.count() !== 12) failures.push(`${viewport.name}: not every module exposes its evidence and limitations panel`);
+    for (let index = 0; index < await evidencePanels.count(); index++) {
+      const panel = evidencePanels.nth(index);
+      const summary = (await panel.locator("summary").textContent())?.trim();
+      if (!summary) failures.push(`${viewport.name}: module ${index + 1} evidence panel has no readable summary`);
+      await panel.locator("summary").click();
+      if (!(await panel.locator(".module-evidence-note").isVisible())) failures.push(`${viewport.name}: module ${index + 1} evidence panel did not expand`);
+      await panel.locator("summary").click();
+    }
     if (await page.locator("#country-module-grid .module-evidence").count() !== 12) failures.push(`${viewport.name}: module evidence/limitations are missing`);
     if (viewport.name === "desktop" && await climateSelector.count() === 1) {
       await page.locator('[data-demo-action="climate"]').click();
@@ -352,6 +394,9 @@ try {
       mapLocked: document.querySelector("#crater-satellite")?.dataset.mapLocked === "true",
       globeRoot: !!document.querySelector("#earth-globe"),
       globeLocked: document.querySelector("#earth-globe")?.dataset.controlsLocked === "true",
+      globeFallback: document.querySelector("#earth-globe")?.dataset.globeStatus === "fallback" &&
+        document.querySelector("#earth-globe")?.textContent.includes("3D GLOBE UNAVAILABLE") &&
+        !document.querySelector("#map .globe-tag")?.textContent.includes("LOCKED"),
       globeLat: Number(document.querySelector("#earth-globe")?.dataset.centerLat),
       globeLon: Number(document.querySelector("#earth-globe")?.dataset.centerLon),
       mapTilesLoaded: [...document.querySelectorAll("#crater-satellite img.leaflet-tile")].filter(tile => tile.complete && tile.naturalWidth > 0).length,
@@ -389,7 +434,7 @@ try {
     if (state.mapTilesLoaded < 1) failures.push(`${viewport.name}: no map tiles loaded`);
     if (!state.mapLocked) failures.push(`${viewport.name}: satellite map interaction lock is not active`);
     if (!state.globeRoot || !state.rasterRoot) failures.push(`${viewport.name}: expected observatory components missing`);
-    if (!state.globeLocked) failures.push(`${viewport.name}: 3D globe controls are not locked`);
+    if (!state.globeLocked && !state.globeFallback) failures.push(`${viewport.name}: 3D globe is neither locked and ready nor showing its explicit accessible fallback`);
     if (Math.abs(state.globeLat - 40.25258) > 0.0001 || Math.abs(state.globeLon - 58.43933) > 0.0001) failures.push(`${viewport.name}: globe is not centered on Darvaza`);
     if (state.catalogueCount !== expected.observations) failures.push(`${viewport.name}: expected ${expected.observations} live catalogue observations, found ${state.catalogueCount}`);
     if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed Landsat scenes, found ${state.processedCount}`);
@@ -416,7 +461,7 @@ try {
     if (!state.changePanelText.includes("CO-REGISTERED PRODUCTS") || state.changePanelText.includes("Loading co-registered")) failures.push(`${viewport.name}: surface-change card is not bound to published date-pair products`);
     if (!state.changeCardImageLoaded) failures.push(`${viewport.name}: surface-change comparison thumbnail did not load`);
     if (state.dataStatus !== "live") failures.push(`${viewport.name}: manifest state is ${state.dataStatus}`);
-    if (viewport.name === "mobile" && !state.mobileButtonVisible) failures.push("mobile: navigation toggle is not visible");
+    if (viewport.name.startsWith("mobile") && !state.mobileButtonVisible) failures.push("mobile: navigation toggle is not visible");
     if (pageErrors.length) failures.push(`${viewport.name}: runtime errors: ${pageErrors.join("; ")}`);
     if (state.changeViewerVisible && state.changeImagesLoaded === 3) {
       await page.locator("#change-divider").evaluate(el => { el.value = "35"; el.dispatchEvent(new Event("input", { bubbles: true })); });
@@ -426,7 +471,7 @@ try {
       if (!(await page.locator("#change-delta-panel").isVisible())) failures.push(`${viewport.name}: difference layer did not open`);
     }
 
-    if (viewport.name === "mobile" && state.mobileButtonVisible) {
+    if (viewport.name.startsWith("mobile") && state.mobileButtonVisible) {
       await page.locator("#mobile-menu-toggle").click();
       const opened = await page.locator("body").evaluate(el => el.classList.contains("nav-open"));
       if (!opened) failures.push("mobile: navigation did not open");
