@@ -285,7 +285,7 @@
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
         }
       ],
-      "display_note": "The interactive ERA5-Land daily series can be loaded for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat), individually or in a shared-scale comparison. A separate 1991–2020 reference climatology tool calculates monthly mean 2 m air temperature and precipitation from daily archive data, requiring at least 20 qualifying years with stated completeness thresholds. These are reanalysis-derived reference normals, not official station normals. The 12-month daily values are reanalysis estimates (~0.1°), not weather-station observations; national gridded exports remain separate work."
+      "display_note": "The interactive ERA5-Land daily series can be loaded for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat), individually or in a shared-scale comparison. A separate 1991–2020 reference climatology tool calculates monthly mean 2 m air temperature and precipitation from daily archive data, requiring at least 20 qualifying years with at least 25 valid temperature days per month and complete daily precipitation totals for precipitation normals and annual totals. These are reanalysis-derived reference normals, not official station normals. The 12-month daily values are reanalysis estimates (~0.1°), not weather-station observations; national gridded exports remain separate work."
     },
     {
       "id": "change-detection",
