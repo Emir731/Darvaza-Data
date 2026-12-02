@@ -24,11 +24,12 @@
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
   const statusLabel = item => {
-    if (item.type && item.url) return item.status === "available" ? "PUBLISHED LAYER" : "REFERENCE LAYER · READY TO TEST";
-    if (["terrain", "climate", "compare"].includes(item.action)) return "INTERACTIVE TOOL";
-    if (item.status === "available") return "DATASET LINKED";
-    if (item.status === "partial") return "REFERENCE ONLY · LIMITED SCOPE";
-    return "IN PREPARATION";
+    const hasLiveLayer = item.type && item.url && ["tile","wms","geojson"].includes(item.type) && isHttps(item.url);
+    if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
+    if (["terrain","climate","compare"].includes(item.action)) return "INTERACTIVE TOOL";
+    if (item.status === "available") return "PUBLISHED DATASET";
+    if (item.status === "partial") return "REFERENCE DATA · INCOMPLETE";
+    return "NOT PUBLISHED";
   };
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
@@ -224,6 +225,7 @@
     if(id==="desertification"||id==="change-detection")return {kind:"raster",description:"MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.",keys:[["#6f9f62","Higher positive NDVI: generally greener vegetation"],["#b69a62","Low or near-zero NDVI: often sparse vegetation or bare ground"]],note:"NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation."};
     if(id==="temperature")return {kind:"raster",description:"MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.",keys:[["#d98b52","Provider-rendered temperature raster"]],note:"Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone."};
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 classifies each 10 m pixel into a land-cover category. The WMS is a rendered RGB map, not an analysis raster.",keys:[["#8aa66a","Land-cover class colours"]],note:"Use the ESA class legend to identify each colour. This is a 2021 reference map, not live land cover."};
+    if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps how often Landsat observations detected surface water during 1984–2024. It is historical occurrence, not a current water level or groundwater map.",keys:[["#e7f1f5","Low or no detected water occurrence"],["#83bfd0","Intermittent water occurrence"],["#176c9b","Frequent water occurrence"]],note:"Cloud, season, sensor coverage and classification affect occurrence. Along the Caspian coast this is historical water context, not a dated shoreline-retreat measurement."};
     if(id==="water"||id==="water-groundwater-resources"||id==="caspian-coast")return {kind:"raster",description:id==="water-groundwater-resources"?"WHYMAP polygons show compiled regional groundwater-resource basins, not local well depth, water-table level or salinity.":"DLR SWIM displays satellite-detected surface-water extent. It does not measure groundwater depth or river discharge.",keys:[["#3f9fc7","Source-mapped water / basin overlay"]],note:"The service legend and metadata define the exact class and observation date. A basin boundary is not a water-body outline."};
     return {kind:"generic",description:record.display_note||record.summary||"Reference map layer.",keys:[],note:"Read the source metadata before interpreting this layer."};
   }
@@ -290,7 +292,7 @@
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
       return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'" aria-label="Toggle '+esc(item.name)+' map layer"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
     }).join("");
-    cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose one of the 12 topics below.</span><span>2. Press its action button to open the map layer or interactive tool.</span><span>3. Read the short explanation and source note. “Preview” means the data is useful for exploration but is not a completed scientific measurement.</span></div>'+merged.map(item=>{
+    cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose a topic or tick its map-layer checkbox.</span><span>2. LIVE MAP means tiles loaded; PARTIAL COVERAGE means some tiles failed; SERVICE ERROR means no map tiles loaded.</span><span>3. INTERACTIVE TOOL opens a separate analysis. REFERENCE DATA is useful context, not a complete national measurement.</span><span>4. Read the active map legend to identify every line, shape and colour.</span></div>'+merged.map(item=>{
       const note=item.display_note||"";
       const sources=(item.datasets||[]).map(dataset=>{
         const fields=[["Provider",dataset.provider],["Spatial resolution",dataset.resolution],["Temporal coverage",dataset.temporal_coverage],["Licence",dataset.license],["Limitations",dataset.limitations]].filter(([,value])=>value);
@@ -323,14 +325,33 @@
     button.textContent=checkbox.checked?"HIDE LAYER":record.actionLabel;
   }
   function toggleLayer(id,enabled){
-    const record=layerRecords.find(item=>item.id===id);if(!record||!map)return;
+    const record=layerRecords.find(item=>item.id===id);
+    const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+    const checkbox=document.querySelector('[data-layer-toggle="'+CSS.escape(id)+'"]');
+    const action=document.querySelector('[data-module-action="'+CSS.escape(id)+'"]');
+    if(!record||!map){if(checkbox)checkbox.checked=false;return;}
     if(enabled){
-      let layer=activeLayers.get(id);if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
-      if(layer){
-        if(record.type==="tile"||record.type==="wms")monitorTileLayer(id,layer,record);
-        layer.addTo(map);
+      let layer=activeLayers.get(id);
+      if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
+      if(!layer){
+        if(checkbox)checkbox.checked=false;
+        setLayerError(id,"LAYER CONFIGURATION ERROR");
+        if(action)action.textContent=record.actionLabel;
+        renderActiveLegend();
+        return;
       }
-    }else{const layer=activeLayers.get(id);if(layer&&map.hasLayer(layer))map.removeLayer(layer);}
+      if(record.type==="tile"||record.type==="wms")monitorTileLayer(id,layer,record);
+      layer.addTo(map);
+      if(action)action.textContent="HIDE LAYER";
+    }else{
+      const layer=activeLayers.get(id);
+      if(layer&&map.hasLayer(layer))map.removeLayer(layer);
+      if(action)action.textContent=record.actionLabel;
+    }
+    if(row&&row.dataset.status!=="error"&&row.dataset.status!=="loading"){
+      const status=row.querySelector(".layer-status");
+      if(status)status.textContent=statusLabel(record);
+    }
     renderActiveLegend();
   }
   function svgLine(values,width=720,height=180,pad=28){
@@ -419,7 +440,7 @@
     if(!before||!after)return;
     before.disabled=true;after.disabled=true;
     if(status)status.textContent="Checking NASA GIBS for dates with published MODIS NDVI imagery…";
-    const params=new URLSearchParams({SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m",TIME:"2016-07-30/2026-12-02"});
+    const params=new URLSearchParams({SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m",TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)});
     try{
       const response=await fetch(NDVI_GIBS_WMTS+"?"+params.toString(),{cache:"no-store"});
       if(!response.ok)throw new Error("NASA GIBS returned HTTP "+response.status);
