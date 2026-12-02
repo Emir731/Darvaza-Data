@@ -23,7 +23,7 @@ const layers = [
   { id: "caspian-water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" }
 ];
 
-const interactiveModules = ["elevation-3d", "climate", "darvaza"];
+const interactiveModules = ["elevation-3d", "climate", "change-detection", "darvaza"];
 const browser = await chromium.launch({ headless: true });
 const failures = [];
 
@@ -142,10 +142,47 @@ async function reviewPersona(persona, pass) {
     }
     if (await page.locator("#load-terrain-mesh").count() !== 1 ||
         await page.locator("#load-climate-series").count() !== 1 ||
+        await page.locator("#load-ndvi-comparison").count() !== 1 ||
         await page.locator("#ndvi-before-date").count() !== 1 ||
         await page.locator("#ndvi-after-date").count() !== 1) {
       failures.push(persona.label + " pass " + pass + ": an interactive geography tool is incomplete");
     }
+
+    await page.locator('#country-module-grid [data-module-action="elevation-3d"]').click();
+    await page.waitForFunction(() => {
+      const output = document.querySelector("#terrain-mesh-result");
+      return output?.querySelector(".terrain-model-caption") ||
+        output?.textContent?.includes("3D terrain unavailable");
+    }, null, { timeout: 90000 }).catch(() => {});
+    if (!await page.locator("#terrain-mesh-result .terrain-model-caption").count()) {
+      failures.push(persona.label + " pass " + pass + ": the 3D terrain mesh did not finish rendering");
+    }
+
+    await page.locator('#country-module-grid [data-module-action="climate"]').click();
+    await page.waitForFunction(() =>
+      document.querySelectorAll("#climate-series-result .climate-city-stat-grid article").length === 5 ||
+      document.querySelector("#climate-series-result")?.textContent?.includes("Climate series unavailable"),
+      null, { timeout: 30000 }
+    ).catch(() => {});
+    const climateCities = await page.locator("#climate-series-result .climate-city-stat-grid article").count();
+    if (climateCities !== 5) failures.push(persona.label + " pass " + pass + ": expected five live climate city results, found " + climateCities);
+
+    await page.locator('#country-module-grid [data-module-action="change-detection"]').click();
+    await page.waitForFunction(() =>
+      document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA NDVI maps loaded successfully") ||
+      document.querySelector("#ndvi-compare-error")?.textContent?.includes("unavailable"),
+      null, { timeout: 40000 }
+    ).catch(() => {});
+    if (!(await page.locator("#ndvi-compare-error").textContent()).includes("Both NASA NDVI maps loaded successfully")) {
+      failures.push(persona.label + " pass " + pass + ": the two-date NASA NDVI comparison did not load");
+    }
+
+    await page.locator('#country-module-grid [data-module-action="darvaza"]').click();
+    const analysisVisible = await page.locator("#analysis").evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= -5 && rect.top < innerHeight;
+    });
+    if (!analysisVisible) failures.push(persona.label + " pass " + pass + ": Darvaza analysis action did not navigate to its section");
     if (pageErrors.length) failures.push(persona.label + " pass " + pass + ": browser errors: " + pageErrors.join("; "));
     console.log("PERSONA PASS | " + persona.label + " | " + pass + "/3 | 16 map entries reviewed");
   } catch (error) {
