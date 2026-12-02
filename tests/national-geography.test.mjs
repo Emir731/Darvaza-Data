@@ -406,7 +406,8 @@ test("tile errors are distinguished from partial tile coverage instead of failin
   assert.match(script, /loaded===0&&errors>=3/);
   assert.match(script, /loaded>0&&errors>0/);
   assert.match(script, /tileloadstart/);
-  assert.match(script, /LIVE · \+loaded\+" TILES LOADED"/);
+  assert.match(script, /LIVE MAP LAYER/);
+  assert.match(script, /noResponseTimer/);
   assert.match(script, /PARTIAL TILE COVERAGE/);
   assert.match(script, /SERVICE ERROR · NO TILES/);
 });
