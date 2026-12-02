@@ -486,9 +486,7 @@
 
     "Interactive 100-point 3D preview and 32-point transect use the Open-Meteo Elevation API backed by Copernicus DEM GLO-90 (90 m). This is not a full-resolution 3D terrain surface; Copernicus GLO-30 processing remains outstanding.":"100 nokatly 3D deslapky görnüş we 32 nokatly kesim Copernicus DEM GLO-90 (90 m) maglumatlaryna esaslanýan Open-Meteo beýiklik API-sini ulanýar. Bu doly çözgütli 3D ýer relýefi däl; Copernicus GLO-30 maglumatlaryny işlemek entek tamamlanmady.",
     "Season-aware side-by-side visual comparison of two NASA MODIS Terra 8-day NDVI dates, with quantitative pixel-wise change products still outstanding.":"NASA MODIS Terra 8 günlük NDVI-niň iki senesini pasyllary göz öňünde tutup gapdalma-gapdal wizual deňeşdirmek. San taýdan piksel boýunça üýtgeşme önümleri entek taýýarlanmady.",
-    "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags.":"250 m çözgütde iki senäniň wizual deňeşdirmesi elýeterli. Bu piksel boýunça tapawut rasteri, näbellilik önümi ýa-da garaşsyz tassyklanan üýtgeşme ölçegi däldir. Pasyllary gabat getiriň we önümiň hil belliklerini barlaň."
-
-
+    "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags.":"250 m çözgütde iki senäniň wizual deňeşdirmesi elýeterli. Bu piksel boýunça tapawut rasteri, näbellilik önümi ýa-da garaşsyz tassyklanan üýtgeşme ölçegi däldir. Pasyllary gabat getiriň we önümiň hil belliklerini barlaň.",
     "Explore Turkmenistan through 12 geography topics.":"Türkmenistanyň geografik aýratynlyklaryny 12 mowzuk boýunça öwreniň.",
     "Tick a box to add that data to the map. Some topics open a separate interactive tool.":"Maglumat gatlagyny karta goşmak üçin degişli gutujygy belläň. Käbir mowzuklar aýratyn interaktiw guraly açýar.",
     "12 MODULES":"12 MOWZUK",
