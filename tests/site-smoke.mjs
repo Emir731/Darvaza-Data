@@ -45,6 +45,14 @@ try {
         await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
       });
     }
+    await page.route("https://gibs.earthdata.nasa.gov/wmts/**", async route => {
+      const xml = '<?xml version="1.0"?><Domains><Dimension><Domain>2019-06-01/2025-06-01/P8D</Domain></Dimension></Domains>';
+      await route.fulfill({ status: 200, contentType: "application/xml", body: xml });
+    });
+    await page.route("https://gibs.earthdata.nasa.gov/wms/**", async route => {
+      const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/3ioAAAAASUVORK5CYII=", "base64");
+      await route.fulfill({ status: 200, contentType: "image/png", body: png });
+    });
     let elevationRequestCount = 0;
     let elevation429Count = 0;
     await page.route("https://api.open-meteo.com/v1/elevation**", async route => {
@@ -89,6 +97,25 @@ try {
     , null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
     });
+    const ndviBefore = page.locator("#ndvi-before-date");
+    const ndviAfter = page.locator("#ndvi-after-date");
+    await page.waitForFunction(() =>
+      document.querySelector("#ndvi-before-date")?.options.length >= 2 &&
+      document.querySelector("#ndvi-after-date")?.options.length >= 2,
+      null, { timeout: 12000 }
+    ).catch(() => failures.push(`${viewport.name}: NASA-confirmed NDVI date selectors did not populate`));
+    if (await ndviBefore.locator('option[value="2019-06-01"]').count() !== 1 ||
+        await ndviAfter.locator('option[value="2025-06-01"]').count() !== 1) {
+      failures.push(`${viewport.name}: NDVI selectors did not use the NASA availability catalogue`);
+    } else {
+      await ndviBefore.selectOption("2019-06-01");
+      await ndviAfter.selectOption("2025-06-01");
+      await page.locator("#load-ndvi-comparison").click();
+      await page.waitForFunction(() =>
+        document.querySelector("#ndvi-compare-error")?.textContent.includes("Both NASA NDVI maps loaded successfully"),
+        null, { timeout: 12000 }
+      ).catch(() => failures.push(`${viewport.name}: both NDVI comparison maps did not reach verified loaded state`));
+    }
     const elevationProfileButton = page.locator("#load-elevation-profile");
     await elevationProfileButton.click();
     await page.waitForFunction(() => !!document.querySelector("#elevation-profile-result svg"), null, { timeout: 12000 }).catch(() => {
