@@ -449,7 +449,7 @@ test("ESA WorldCover uses the current documented Terrascope WMS endpoint", () =>
 test("NASA NDVI date picker uses the documented live DescribeDomains catalogue", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /REQUEST:"DescribeDomains"/);
-  assert.match(script, /TIME:"2016-07-30\/"\+new Date\(\)\.toISOString\(\)\.slice\(0,10\)/);
+  assert.ok(script.includes('TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)'));
   assert.match(script, /loadNdviAvailableDates\(\);/);
   assert.match(script, /LIVE MAP · PARTIAL EVIDENCE/);
 });
