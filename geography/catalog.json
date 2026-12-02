@@ -107,13 +107,13 @@
       "summary": "Surface-water extent and persistence plus coarse regional terrestrial-water-storage indicators.",
       "datasets": [
         {
-          "name": "JRC Global Surface Water v1.4",
+          "name": "JRC Global Surface Water v1.5",
           "provider": "European Commission Joint Research Centre",
           "resolution": "30 m",
-          "temporal_coverage": "1984–2021",
-          "url": "https://global-surface-water.appspot.com/",
-          "license": "See JRC dataset terms",
-          "limitations": "Surface-water history does not measure groundwater."
+          "temporal_coverage": "1984–2024",
+          "url": "https://global-surface-water.appspot.com/download",
+          "license": "Copernicus Programme free/open use; attribute EC JRC/Google",
+          "limitations": "Historical Landsat-derived surface-water occurrence and change at 30 m through 2024. It is not a daily observation, current water-level measurement or groundwater-depth product."
         },
         {
           "name": "GRACE / GRACE-FO mascon",
@@ -161,6 +161,18 @@
           "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
           "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
           "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
+        },
+        {
+          "id": "water-occurrence-jrc",
+          "name": "JRC long-term surface-water occurrence",
+          "source": "EC JRC / Google · Global Surface Water v1.5",
+          "status": "available",
+          "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+          "license": "Copernicus Programme; cite EC JRC/Google and Pekel et al. (2016)",
+          "display_note": "Global Landsat-derived surface-water occurrence history through 2024 at 30 m. This is a long-term historical frequency layer, not a current water-level measurement, daily observation, or groundwater-depth map. Use it as a stable historical context layer when the DLR SWIM service is unavailable."
         }
       ]
     },
@@ -194,7 +206,7 @@
       "layers": "esa-worldcover-map-10m-2021-v2_map",
       "version": "1.3.0",
       "attribution": "ESA WorldCover 2021 v200 · Contains modified Copernicus Sentinel data",
-      "display_note": "ESA WorldCover 2021 v200 10 m map served through the documented Terrascope WMS endpoint. It is a rendered RGB map, not an editable classification raster. Use the ESA class legend to interpret colours. The 2020 and 2021 products use different algorithm versions and are not a clean land-cover change series."
+      "display_note": "ESA WorldCover 2021 v200 10 m map is available as a rendered visual layer. It is not an editable classification raster, and 2020/2021 product versions are not directly comparable for change."
     },
     {
       "id": "geology",
@@ -293,13 +305,13 @@
           "limitations": "Season, tide/water level, turbidity, cloud and registration affect shoreline comparisons."
         },
         {
-          "name": "JRC Global Surface Water",
+          "name": "JRC Global Surface Water v1.5",
           "provider": "European Commission JRC",
           "resolution": "30 m",
-          "temporal_coverage": "1984–2021",
+          "temporal_coverage": "1984–2024",
           "url": "https://global-surface-water.appspot.com/",
           "license": "See JRC dataset terms",
-          "limitations": "Historical water occurrence is not a survey-grade shoreline."
+          "limitations": "Historical Landsat-derived water occurrence is not a survey-grade shoreline or a measured annual retreat/advance series."
         },
         {
           "name": "Caspian Sea annual water-surface polygons (2016–2025)",
@@ -316,7 +328,21 @@
       "layers": "SWIM_WE",
       "version": "1.3.0",
       "attribution": "DLR EOC · SWIM · CC BY-NC 4.0",
-      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast."
+      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast.",
+      "additional_layers": [
+        {
+          "id": "caspian-water-occurrence-jrc",
+          "name": "Caspian historical water occurrence",
+          "source": "EC JRC / Google · Global Surface Water v1.5",
+          "status": "available",
+          "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+          "type": "tile",
+          "max_zoom": 13,
+          "attribution": "Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+          "license": "Copernicus Programme; cite EC JRC/Google and Pekel et al. (2016)",
+          "display_note": "Historical Landsat-derived water-occurrence frequency through 2024 at 30 m. This is a historical water mask, not a dated shoreline survey or a quantified coastline-retreat result."
+        }
+      ]
     },
     {
       "id": "climate",
@@ -388,11 +414,11 @@
       ],
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
-      "layers": "MODIS_Terra_Land_Surface_Temp_Day",
+      "layers": "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day",
       "version": "1.3.0",
       "time": "default",
       "attribution": "NASA EOSDIS GIBS · MODIS Terra daily daytime land-surface temperature · 1 km",
-      "display_note": "NASA GIBS MODIS Terra daytime land-surface temperature (LST), about 1 km, using the documented MODIS_Terra_Land_Surface_Temp_Day layer. The displayed product is temperature in Kelvin at source resolution; it is not air temperature or the temperature of the Darvaza fire.",
+      "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement. Date selection uses NASA GIBS time dimension where the requested daily tile is available.",
       "time_enabled": true
     },
     {
