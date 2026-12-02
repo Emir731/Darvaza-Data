@@ -137,7 +137,9 @@ test("module guide explains preview status in plain language", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /HOW TO USE THIS EXPLORER/);
   assert.match(script, /not a completed scientific measurement/);
-  assert.match(script, /PREVIEW · MORE DATA NEEDED/);
+  assert.match(script, /REFERENCE LAYER · READY TO TEST/);
+  assert.match(script, /INTERACTIVE TOOL/);
+  assert.doesNotMatch(script, /INCOMPLETE · REFERENCE ONLY/);
 });
 
 
@@ -402,7 +404,9 @@ test("tile errors are distinguished from partial tile coverage instead of failin
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /function monitorTileLayer/);
   assert.match(script, /loaded===0&&errors>=3/);
-  assert.match(script, /loaded>0&&errors>=3/);
+  assert.match(script, /loaded>0&&errors>0/);
+  assert.match(script, /tileloadstart/);
+  assert.match(script, /LIVE · \+loaded\+" TILES LOADED"/);
   assert.match(script, /PARTIAL TILE COVERAGE/);
   assert.match(script, /SERVICE ERROR · NO TILES/);
 });
