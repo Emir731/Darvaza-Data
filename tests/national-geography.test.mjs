@@ -165,7 +165,7 @@ test("catalogue reports the verified river publication and honest 3D terrain sam
   const terrain = catalogue.modules.find(module => module.id === "elevation-3d");
   assert.match(rivers.display_note, /published in the Hugging Face dataset/);
   assert.match(rivers.display_note, /10.98 MB/);
-  assert.match(terrain.display_note, /1,296 elevation samples/);
+  assert.match(terrain.display_note, /1,296 elevation points/);
   assert.match(terrain.display_note, /24–31 km apart/);
   assert.match(terrain.display_note, /not a 90 m-resolution surface/);
 });
