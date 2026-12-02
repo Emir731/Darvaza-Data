@@ -244,6 +244,16 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.ok(layer.license.includes("cite WHYMAP"));
 });
 
+test("surface-water explorer provides a JRC historical fallback independent of the DLR SWIM service", () => {
+  const water = catalogue.modules.find(module => module.id === "water");
+  const fallback = water?.additional_layers?.find(layer => layer.id === "water-occurrence-jrc");
+  assert.ok(fallback, "JRC historical surface-water fallback exists");
+  assert.equal(fallback.type, "tile");
+  assert.match(fallback.url, /water-world\/tiles2024\/occurrence\/\{z\}\/\{x\}\/\{y\}\.png$/);
+  assert.match(fallback.display_note, /not a current water-level measurement/);
+  assert.match(fallback.attribution, /EC JRC\/Google/);
+});
+
 test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
