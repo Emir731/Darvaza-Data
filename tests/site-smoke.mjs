@@ -13,6 +13,8 @@ try {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     const pageErrors = [];
     let climateRequestLocations = 0;
+    let climateNormalRequestLocations = 0;
+    let climateNormalPeriod = false;
     page.on("pageerror", error => pageErrors.push(error.message));
     if (viewport.name === "desktop") {
       await page.route("https://archive-api.open-meteo.com/v1/archive**", async route => {
@@ -20,6 +22,10 @@ try {
         const latitudes = (url.searchParams.get("latitude") || "").split(",");
         const longitudes = (url.searchParams.get("longitude") || "").split(",");
         climateRequestLocations = latitudes.length;
+        if (url.searchParams.get("start_date") === "1991-01-01" && url.searchParams.get("end_date") === "2020-12-31") {
+          climateNormalRequestLocations = latitudes.length;
+          climateNormalPeriod = true;
+        }
         const start = new Date(url.searchParams.get("start_date") + "T00:00:00Z");
         const end = new Date(url.searchParams.get("end_date") + "T00:00:00Z");
         const dates = [];
@@ -96,6 +102,17 @@ try {
         if (await climateChart.count() !== 1) failures.push("desktop: shared-scale five-city climate SVG is missing");
         else if (!(await climateChart.getAttribute("aria-label"))) failures.push("desktop: five-city climate chart is missing its accessible description");
       }
+      await page.locator("#load-climate-normals").click();
+      await page.waitForFunction(() =>
+        document.querySelectorAll("#climate-normals-result .climate-rainfall-table tbody tr").length === 5 ||
+        document.querySelector("#climate-normals-result")?.textContent?.includes("Climate normals unavailable"),
+        null,
+        { timeout: 20000 }
+      ).catch(() => failures.push("desktop: 1991–2020 climate normals did not finish within 20 seconds"));
+      const normalRows = await page.locator("#climate-normals-result .climate-rainfall-table tbody tr").count();
+      if (!climateNormalPeriod || climateNormalRequestLocations !== 5) failures.push("desktop: climate normals did not request all five cities for the 1991–2020 reference period");
+      if (normalRows !== 5) failures.push(`desktop: expected five 30-year climate-normal rows, found ${normalRows}; result: ${(await page.locator("#climate-normals-result").textContent())?.slice(0,500)}`);
+      if (normalRows === 5 && await page.locator("#climate-normals-result svg[aria-label]").count() !== 1) failures.push("desktop: climate-normal temperature chart is missing its accessible description");
     }
     await page.locator('[data-module-action="darvaza"]').click();
     if (!(await page.locator("#analysis").isVisible())) failures.push(`${viewport.name}: Darvaza analysis action did not navigate to the analysis section`);
