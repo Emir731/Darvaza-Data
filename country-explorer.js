@@ -23,7 +23,13 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
-  const statusLabel = item => item.type && item.url ? (item.status==="partial" ? "PREVIEW · MORE DATA NEEDED" : "LIVE MAP LAYER") : item.status==="available" ? "DATASET LINKED" : item.status==="partial" ? "INCOMPLETE · REFERENCE ONLY" : "NOT YET AVAILABLE";
+  const statusLabel = item => {
+    if (item.type && item.url) return item.status === "available" ? "PUBLISHED LAYER" : "REFERENCE LAYER · READY TO TEST";
+    if (["terrain", "climate", "compare"].includes(item.action)) return "INTERACTIVE TOOL";
+    if (item.status === "available") return "DATASET LINKED";
+    if (item.status === "partial") return "REFERENCE ONLY · LIMITED SCOPE";
+    return "IN PREPARATION";
+  };
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   const SERIES_COLORS=["#e2b24d","#62b5d8","#91c77b","#e18a72","#b39be4"];
@@ -246,28 +252,31 @@
   function monitorTileLayer(id,layer,record){
     if(monitoredTileLayers.has(layer)||!layer.on)return;
     monitoredTileLayers.add(layer);
-    let loaded=0,errors=0;
+    let loaded=0,errors=0,settled=false;
+    const update=(state,label,detail)=>{
+      const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+      const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
+      if(row){row.dataset.status=state;const status=row.querySelector(".layer-status");if(status){status.textContent=label;if(detail)status.title=detail;}}
+      if(card){card.dataset.status=state;const badge=card.querySelector(".country-module-card-top span");if(badge){badge.textContent=label;if(detail)badge.title=detail;}}
+    };
+    const noResponseTimer=window.setTimeout(()=>{
+      if(loaded===0&&errors===0)update("error","SERVICE ERROR · NO TILES","No tile response within 15 seconds.");
+    },15000);
+    layer.on("tileloadstart",()=>{if(!settled&&loaded===0)update("loading","LOADING MAP TILES…");});
     layer.on("tileload",()=>{
       loaded++;
-      const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
-      if(row&&row.dataset.status==="error"){
-        row.dataset.status=record.status||"partial";
-        const status=row.querySelector(".layer-status");
-        if(status)status.textContent=errors?"PARTIAL TILE COVERAGE":"LAYER LOADED";
-      }
+      settled=true;
+      window.clearTimeout(noResponseTimer);
+      update(errors?"partial":"available",errors
+        ?"PARTIAL TILE COVERAGE"
+        :"LIVE MAP LAYER",loaded+" map tiles loaded");
     });
     layer.on("tileerror",()=>{
       errors++;
       window.setTimeout(()=>{
-        const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
-        if(!row)return;
-        if(loaded===0&&errors>=3)setLayerError(id,"SERVICE ERROR · NO TILES");
-        else if(loaded>0&&errors>=3){
-          row.dataset.status="partial";
-          const status=row.querySelector(".layer-status");
-          if(status)status.textContent="PARTIAL TILE COVERAGE";
-        }
-      },1800);
+        if(loaded===0&&errors>=3){window.clearTimeout(noResponseTimer);update("error","SERVICE ERROR · NO TILES");}
+        else if(loaded>0&&errors>0)update("partial","PARTIAL TILE COVERAGE",loaded+" map tiles loaded; some tile requests failed.");
+      },2500);
     });
   }
   function renderModules(records){
