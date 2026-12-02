@@ -351,7 +351,7 @@ test("desertification module exposes a season-matched MODIS sample asset and hon
   const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
   const desertification = catalog.modules.find(item => item.id === "desertification");
   assert.equal(desertification.analysis_asset_path, "geography/assets/modis-vegetation-samples.json");
-  assert.match(desertification.display_note, /five fixed city-centred windows/);
+  assert.match(desertification.display_note, /five fixed city-centred 4 km × 4 km windows/);
   assert.match(desertification.display_note, /not a national area-weighted trend/);
   assert.match(desertification.display_note, /MODLAND QA-good \(00\) and VI usefulness 0–1/);
   assert.match(desertification.display_note, /five fixed city-centred 4 km × 4 km windows/);
