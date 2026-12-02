@@ -199,7 +199,9 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const side=36/);
   assert.match(script, /Expected 1,296 valid elevation samples/);
-  assert.match(script, /boundaryUrl="\.\/geography\/turkmenistan-boundary\.geojson"/);
+  assert.match(script, /turkmenistan-adm0\.geojson/);
+  assert.match(script, /Natural Earth 1:50m fallback/);
+  assert.match(script, /loadNationalBoundary\(\)/);
   assert.doesNotMatch(script, /geojson-maps\.kyd\.au/);
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
