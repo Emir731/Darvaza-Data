@@ -97,3 +97,19 @@
 .climate-comparison-legend i{display:inline-block;width:20px;border-top:2px solid currentColor}
 @media(max-width:900px){.climate-city-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.climate-city-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.climate-chart-title{align-items:flex-start;flex-direction:column}}
+
+
+/* Traceable source metadata for science-focused reviewers. */
+.module-evidence-note{line-height:1.6}
+.module-service-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.module-service-meta span{padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-size:10px;line-height:1.45;color:var(--muted)}
+.module-service-meta strong{color:var(--text);font-weight:650}
+.module-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.module-source-record{min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.module-source-record h4{margin:0 0 8px;font-size:12px;line-height:1.4}
+.module-source-record h4 a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}
+.module-source-record dl{display:grid;gap:7px;margin:0}
+.module-source-record dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}
+.module-source-record dt{font-size:10px;font-weight:650;color:var(--muted)}
+.module-source-record dd{margin:0;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:520px){.module-source-list{grid-template-columns:1fr}.module-source-record dl>div{grid-template-columns:84px minmax(0,1fr)}}
