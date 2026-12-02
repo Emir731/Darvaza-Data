@@ -4,6 +4,7 @@ const baseUrl = process.env.BASE_URL || "http://127.0.0.1:8000/";
 
 const browser = await chromium.launch({ headless: true });
 const failures = [];
+let ndviAvailabilityXml = null;
 try {
   for (const viewport of [
     { name: "desktop-wide", width: 1920, height: 1080 },
@@ -61,6 +62,16 @@ try {
         body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
       });
     });
+    await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi**", async route => {
+      if (ndviAvailabilityXml) {
+        await route.fulfill({ status: 200, contentType: "application/xml", body: ndviAvailabilityXml });
+        return;
+      }
+      const upstream = await route.fetch({ timeout: 30000 });
+      const body = await upstream.text();
+      if (upstream.ok && body.includes("DimensionDomain")) ndviAvailabilityXml = body;
+      await route.fulfill({ response: upstream, body });
+    });
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { timeout: 10000 });
@@ -114,6 +125,46 @@ try {
     if (await demoActions.count() !== 4) failures.push(`${viewport.name}: the four-stop judge tour is incomplete`);
     const climateSelector = page.locator("#climate-location");
     if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
+    const ndviEarlier = page.locator("#ndvi-before-date");
+    const ndviLater = page.locator("#ndvi-after-date");
+    const ndviCompare = page.locator("#load-ndvi-comparison");
+    await page.waitForFunction(() => {
+      const before = document.querySelector("#ndvi-before-date");
+      const after = document.querySelector("#ndvi-after-date");
+      return before && after && before.options.length > 1 && after.options.length > 1 && !before.disabled && !after.disabled;
+    }, null, { timeout: 35000 }).catch(() => {
+      failures.push(viewport.name + ": NASA GIBS available-date list did not load");
+    });
+    if (await ndviEarlier.count() === 1 && await ndviLater.count() === 1 && await ndviEarlier.locator("option").count() > 1) {
+      const dateAudit = await page.evaluate(() => {
+        const before = document.querySelector("#ndvi-before-date");
+        const after = document.querySelector("#ndvi-after-date");
+        const values = [...before.options].map(option => option.value);
+        const valid = values.every(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z")));
+        return {
+          valid,
+          sorted: values.every((value, index) => index === 0 || values[index - 1] < value),
+          same: values.join("|") === [...after.options].map(option => option.value).join("|"),
+          selectedEarlier: values.includes(before.value),
+          selectedLater: values.includes(after.value),
+          ordered: before.value < after.value,
+          count: values.length
+        };
+      });
+      if (!dateAudit.valid || !dateAudit.sorted || !dateAudit.same || !dateAudit.selectedEarlier || !dateAudit.selectedLater || !dateAudit.ordered) {
+        failures.push(viewport.name + ": NDVI date selectors contain unavailable, unsorted or invalid choices: " + JSON.stringify(dateAudit));
+      }
+      if (await ndviCompare.isDisabled()) failures.push(viewport.name + ": NDVI compare button stayed disabled after NASA confirmed available dates");
+      await ndviCompare.click();
+      await page.waitForFunction(() => document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA GIBS observations loaded successfully"), null, { timeout: 35000 }).catch(async () => {
+        failures.push(viewport.name + ": both available-date NDVI observations did not load: " + (await page.locator("#ndvi-compare-error").textContent()).slice(0, 300));
+      });
+      if (await page.locator("#ndvi-before-map .leaflet-tile").count() === 0 || await page.locator("#ndvi-after-map .leaflet-tile").count() === 0) {
+        failures.push(viewport.name + ": NDVI comparison maps did not create visible tiles");
+      }
+    } else {
+      failures.push(viewport.name + ": NDVI date selectors are missing or have no verified options");
+    }
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
 
