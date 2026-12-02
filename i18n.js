@@ -406,7 +406,7 @@
     "Vegetation sample series unavailable:":"Ösümlik nusgalarynyň hatary elýeterli däl:",
     "Not enough quality-screened samples are available for this location.":"Bu ýer üçin hil barlagyndan geçen nusgalar ýeterlik däl.",
     "valid pixel-observations":"hakyky piksel-gözegçilikleri",
-    "Each point is a 2 km × 2 km city-centred subset summary from the available 16-day composite nearest mid-July. NDVI is a vegetation greenness index, not a direct desertification measurement. Five city windows are not a national area-weighted sample.":"Her nokat iýul ortasyna iň ýakyn 16 günlük birleşdirmeden alnan, şäher merkezindäki 2 km × 2 km meýdanyň jemleýji bahasydyr. NDVI ösümlikleriň ýaşyllyk indeksidir, çölleşmäniň gönüden-göni ölçegi däldir. Bäş şäher nusgasy tutuş ýurt boýunça meýdan bilen agramlandyrylan nusga däldir.",
+    "Each point is a 2 km × 2 km city-centred subset summary from the available 16-day composite nearest mid-July. NDVI is a vegetation greenness index, not a direct desertification measurement. Five city windows are not a national area-weighted sample.":"Her nokat iýul ortasyna iň ýakyn 16 günlük birleşdirmeden alnan, şäher merkezindäki 4 km × 4 km meýdanyň jemleýji bahasydyr. NDVI ösümlikleriň ýaşyllyk indeksidir, çölleşmäniň gönüden-göni ölçegi däldir. Bäş şäher nusgasy tutuş ýurt boýunça meýdan bilen agramlandyrylan nusga däldir.",
     "ORNL DAAC TESViS method and API documentation":"ORNL DAAC TESViS usuly we API resminamalary",
     "geoBoundaries ADM0 administrative reference":"geoBoundaries ADM0 dolandyryş salgylanma araçägi",
     "Natural Earth 1:50m fallback":"Natural Earth 1:50m ätiýaçlyk araçägi",
