@@ -201,7 +201,9 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.ok(script.includes('<option value="all">Compare all five cities</option>'));
   for (const city of ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"]) assert.ok(script.includes('name:"' + city + '"'));
   assert.match(script, /Shared vertical scale/);
-  assert.match(script, /Promise\.all\(targets\.map/);
+  assert.match(script, /Array\.isArray\(payload\)/);
+  assert.match(script, /latitude:coordinates\.map/);
+  assert.match(script, /records\.length!==targets\.length/);
   assert.match(script, /Line patterns distinguish cities/);
   assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
   assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /1,296 elevation points/);
