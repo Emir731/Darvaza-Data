@@ -142,7 +142,7 @@
     if(record.type==="tile")return L.tileLayer(record.url,{maxZoom:record.max_zoom||18,attribution});
     if(record.type==="wms"){
       const time=/^\d{4}-\d{2}-\d{2}$/.test(record.time||"")?record.time:undefined;
-      return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.1.1",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,crossOrigin:true,attribution});
+      return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.1.1",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,attribution});
     }
     if(record.type==="geojson"){
       const layer=L.geoJSON(null,{
