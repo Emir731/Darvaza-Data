@@ -107,13 +107,13 @@
       "summary": "Surface-water extent and persistence plus coarse regional terrestrial-water-storage indicators.",
       "datasets": [
         {
-          "name": "JRC Global Surface Water v1.4",
+          "name": "JRC Global Surface Water v1.5",
           "provider": "European Commission Joint Research Centre",
           "resolution": "30 m",
-          "temporal_coverage": "1984–2021",
-          "url": "https://global-surface-water.appspot.com/",
-          "license": "See JRC dataset terms",
-          "limitations": "Surface-water history does not measure groundwater."
+          "temporal_coverage": "1984–2024",
+          "url": "https://global-surface-water.appspot.com/download",
+          "license": "Copernicus Programme free/open use; attribute EC JRC/Google",
+          "limitations": "Historical Landsat-derived surface-water occurrence and change at 30 m through 2024. It is not a daily observation, current water-level measurement or groundwater-depth product."
         },
         {
           "name": "GRACE / GRACE-FO mascon",
