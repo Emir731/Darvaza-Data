@@ -170,6 +170,18 @@ test("all twelve module cards render even if basemap initialisation fails", () =
   assert.equal((script.match(/id:"(?:topography|desertification|rivers|water|land-cover|geology|elevation-3d|caspian-coast|climate|change-detection|temperature|darvaza)"/g)||[]).length, 12);
 });
 
+test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset with a Natural Earth fallback", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
+  for (const id of ["topography", "elevation-3d"]) {
+    const module = catalog.modules.find(item => item.id === id);
+    assert.equal(module.boundary_asset_path, "geography/assets/turkmenistan-adm0.geojson");
+    assert.match(module.display_note, /geoBoundaries ADM0 administrative reference boundary/);
+  }
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /turkmenistan-adm0\.geojson/);
+  assert.match(script, /Natural Earth 1:50m fallback/);
+});
+
 test("west-east elevation profile excludes samples outside the national boundary", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
