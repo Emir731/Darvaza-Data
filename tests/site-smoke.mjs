@@ -486,13 +486,14 @@ try {
       const closed = await page.locator("body").evaluate(el => !el.classList.contains("nav-open"));
       if (!closed) failures.push("mobile: navigation did not close after selection");
       const touchToggle = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
-      const touchBounds = await touchToggle.boundingBox();
+      const touchTarget = page.locator('#country-layer-list [data-layer-id="topography"] .layer-check-wrap');
+      const touchBounds = await touchTarget.boundingBox();
       if (!touchBounds) {
-        failures.push("mobile: topography checkbox has no touch target");
+        failures.push("mobile: topography checkbox has no visible touch target");
       } else {
         await page.touchscreen.tap(touchBounds.x + touchBounds.width / 2, touchBounds.y + touchBounds.height / 2);
         if (!(await touchToggle.isChecked())) failures.push("mobile: touchscreen tap did not enable the topography layer");
-        const updatedBounds = await touchToggle.boundingBox();
+        const updatedBounds = await touchTarget.boundingBox();
         if (updatedBounds) await page.touchscreen.tap(updatedBounds.x + updatedBounds.width / 2, updatedBounds.y + updatedBounds.height / 2);
         if (await touchToggle.isChecked()) failures.push("mobile: second touchscreen tap did not disable the topography layer");
       }
