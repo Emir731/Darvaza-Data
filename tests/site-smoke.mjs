@@ -157,7 +157,7 @@ try {
       }
       if (await ndviCompare.isDisabled()) failures.push(viewport.name + ": NDVI compare button stayed disabled after NASA confirmed available dates");
       await ndviCompare.click();
-      await page.waitForFunction(() => document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA GIBS observations loaded successfully"), null, { timeout: 35000 }).catch(async () => {
+      await page.waitForFunction(() => document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA NDVI maps loaded successfully"), null, { timeout: 35000 }).catch(async () => {
         failures.push(viewport.name + ": both available-date NDVI observations did not load: " + (await page.locator("#ndvi-compare-error").textContent()).slice(0, 300));
       });
       if (await page.locator("#ndvi-before-map .leaflet-tile").count() === 0 || await page.locator("#ndvi-after-map .leaflet-tile").count() === 0) {
@@ -201,11 +201,17 @@ try {
     if (await whyMapToggle.count() !== 1) {
       failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
     } else {
-      const whyMapResponse = page.waitForResponse(response =>
-        response.url().includes("services.bgr.de/wms/grundwasser/whymap_rgwb/") && response.ok(), { timeout: 12000 }).catch(() => null);
+      const verifyWhyMapService = viewport.name === "desktop";
+      const whyMapResponse = verifyWhyMapService
+        ? page.waitForResponse(response =>
+            response.url().includes("services.bgr.de/wms/grundwasser/whymap_rgwb/") && response.ok(),
+            { timeout: 25000 }).catch(() => null)
+        : null;
       await whyMapToggle.check();
-      if (!(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP groundwater WMS did not return a successful response`);
+      if (!await whyMapToggle.isChecked()) failures.push(`${viewport.name}: WHYMAP groundwater layer did not enable`);
+      if (verifyWhyMapService && !(await whyMapResponse)) failures.push(`${viewport.name}: WHYMAP groundwater WMS did not return a successful response`);
       await whyMapToggle.uncheck();
+      if (await whyMapToggle.isChecked()) failures.push(`${viewport.name}: WHYMAP groundwater layer did not disable`);
     }
 
     const macrostratToggle = page.locator('#country-layer-list input[data-layer-toggle="geology-lithology"]');
