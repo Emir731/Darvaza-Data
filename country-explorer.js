@@ -251,8 +251,15 @@
       const shader=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)||"Terrain shader compilation failed");return sh;};
       const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"Terrain shader link failed");
       const min=Math.min(...values),max=Math.max(...values),span=max-min||1,positions=[],colors=[],normals=[],indices=[];
-       const latSpacingKm=111.32*(7.65/(side-1)),lonSpacingKm=111.32*Math.cos(39*Math.PI/180)*(14.21/(side-1)),slopeSamples=[];
-       for(let r=1;r<side-1;r++)for(let c=1;c<side-1;c++){const index=r*side+c;if(!inside[index]||!inside[index+1]||!inside[index-1]||!inside[index+side]||!inside[index-side])continue;const dzdx=(values[index+1]-values[index-1])/(2*lonSpacingKm*1000),dzdy=(values[index+side]-values[index-side])/(2*latSpacingKm*1000);slopeSamples.push(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);}
+       const latSpacingKm=111.32*(7.65/(side-1)),slopeSamples=[];
+       for(let r=1;r<side-1;r++)for(let c=1;c<side-1;c++){
+         const index=r*side+c;
+         if(!inside[index]||!inside[index+1]||!inside[index-1]||!inside[index+side]||!inside[index-side])continue;
+         const lonSpacingKm=111.32*Math.cos(coords[index].lat*Math.PI/180)*(14.21/(side-1));
+         const dzdx=(values[index+1]-values[index-1])/(2*lonSpacingKm*1000);
+         const dzdy=(values[index+side]-values[index-side])/(2*latSpacingKm*1000);
+         slopeSamples.push(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);
+       }
        if(!slopeSamples.length)throw new Error("No in-country slope samples could be calculated");
        const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=Math.max(...slopeSamples);
       const point=(r,c)=>[c/(side-1)*2-1,((values[r*side+c]-min)/span)*1.12-0.18,r/(side-1)*2-1];
@@ -278,7 +285,7 @@
       canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–31 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised boundary, not legal survey";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: Natural Earth 1:50m, public domain; generalised boundary, not legal survey";output.appendChild(stats);
     }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
