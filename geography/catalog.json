@@ -64,7 +64,7 @@
       "layers": "MODIS_Terra_NDVI_8Day",
       "version": "1.3.0",
       "attribution": "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m",
-      "display_note": "Time-enabled 250 m NDVI visualisation from 2016 onward. Vegetation seasonality, quality masks and multi-year trend analysis are required before diagnosing desertification. A separate season-matched MOD13Q1 reference series samples five fixed city-centred windows (2016–2025, mid-July, MODLAND QA-good (00) and VI usefulness 0–1); it is not a national area-weighted trend or a desertification diagnosis.",
+      "display_note": "Time-enabled 250 m NDVI visualisation from 2016 onward. Vegetation seasonality, quality masks and multi-year trend analysis are required before diagnosing desertification. A separate season-matched MOD13Q1 reference series samples five fixed city-centred 4 km × 4 km windows (2016–2025, mid-July, MODLAND QA-good (00) and VI usefulness 0–1); it is not a national area-weighted trend or a desertification diagnosis.",
       "time": "default",
       "time_enabled": true,
       "analysis_asset_path": "geography/assets/modis-vegetation-samples.json"
