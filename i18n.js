@@ -48,6 +48,8 @@
     "VIEW WATER":"SUW MAGLUMATLARYNY GÖR",
     "SHOW LAND COVER":"ÝER ÖRTÜGNI GÖRKEZ",
     "SHOW FAULTS":"JAÝRYKLARY GÖRKEZ",
+    "Macrostrat integrated geology":"Makrostratyň birleşdirilen geologiýasy",
+    "Macrostrat · global geologic map · CC BY 4.0":"Macrostrat · dünýä geologiýa kartasy · CC BY 4.0",
     "BUILD 3D MODEL":"3D MODELI DÖRET",
     "VIEW CASPIAN COAST":"HAZAR DEŇZINIŇ KENARYNY GÖR",
     "LOAD CITY CLIMATE":"ŞÄHERIŇ HOWA MAGLUMATLARYNY ÝÜKLE",
