@@ -27,7 +27,24 @@ function nav(){
     document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n===a));
   }));
 }
-function globe(){
+function showGlobeFallback(earth){
+  earth.dataset.globeStatus="fallback";
+  earth.dataset.controlsLocked="not-applicable";
+  const label=earth.parentElement?.querySelector(".globe-tag");
+  if(label)label.textContent="3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE";
+  earth.innerHTML='<div class="globe-loading" role="status" aria-live="polite">3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE</div>';
+}
+function loadGlobeFallbackLibrary(){
+  return new Promise(resolve=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js";
+    script.async=true;
+    script.onload=()=>resolve(typeof window.Globe==="function");
+    script.onerror=()=>resolve(false);
+    document.head.appendChild(script);
+  });
+}
+async function globe(){
   const root=$("map");
   if(!root)return;
   // Verified crater location (not the nearby village or camera viewpoint).
@@ -95,6 +112,7 @@ function globe(){
     detail.innerHTML='<div class="globe-loading">SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW</div>';
   }
   const earth=$("earth-globe");
+  if(typeof window.Globe!=="function")await loadGlobeFallbackLibrary();
   if(typeof window.Globe==="function"){
     try{
       const g=window.Globe()(earth)
@@ -115,14 +133,15 @@ function globe(){
       earth.dataset.controlsLocked=String(
         !controls.enabled&&!controls.enableZoom&&!controls.enableRotate&&!controls.enablePan
       );
+      earth.dataset.globeStatus="ready";
       earth.dataset.centerLat=String(crater.lat);
       earth.dataset.centerLon=String(crater.lon);
     }catch(e){
       console.warn("3D globe unavailable; satellite view remains active:",e);
-      earth.innerHTML='<div class="globe-loading">3D EARTH UNAVAILABLE · SATELLITE VIEW ACTIVE</div>';
+      showGlobeFallback(earth);
     }
   }else{
-    earth.innerHTML='<div class="globe-loading">3D EARTH UNAVAILABLE · SATELLITE VIEW ACTIVE</div>';
+    showGlobeFallback(earth);
   }
 }
 function metrics(m){const obs=m.observations||[],sources=m.sources||[],runs=m.pipeline_runs||[],processed=obs.filter(x=>x.processed_at&&String(x.processing_version||"").startsWith("landsat-environmental/")),pairs=(m.change_products&&m.change_products.length?m.change_products:m.before_after_pairs)||[],sceneAssets=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="preview"||a.role==="cog").length,0),scenePreviews=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="preview").length,0),sceneCogs=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="cog").length,0),pairAssetValues=pairs.flatMap(p=>Object.values(p.assets||{})).filter(v=>typeof v==="string"&&v.length),pairPreviews=pairAssetValues.filter(v=>v.toLowerCase().endsWith(".png")).length,pairCogs=pairAssetValues.filter(v=>v.toLowerCase().endsWith(".tif")||v.toLowerCase().endsWith(".tiff")).length,previews=scenePreviews+pairPreviews,cogs=sceneCogs+pairCogs,rasterAssets=previews+cogs;$("metric-observations").textContent=fmt(obs.length);$("metric-processed").textContent=fmt(processed.length);$("metric-products").textContent=fmt(rasterAssets);$("metric-sources").textContent=fmt(sources.filter(x=>Number(x.scene_count)>0).length);$("metric-runs").textContent=fmt(runs.filter(x=>x.status==="success").length);$("metric-observations-note").textContent="Catalogue records · "+(m.is_sample?"sample data":"published manifest");const productFoot=document.querySelector("#metric-products")?.parentElement?.querySelector(".metric-foot");if(productFoot)productFoot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" Cloud Optimized GeoTIFFs";$("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase():"UPDATE TIME UNKNOWN"}
