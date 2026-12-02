@@ -1,6 +1,18 @@
 (() => {
   "use strict";
   const translations = {
+    "MAP LEGEND · WHAT YOU ARE SEEING":"KARTA ŞERTLI BELGILERI · GÖRKEZILÝÄN MAGLUMATLAR",
+    "Select a layer above to see what its lines, shapes and colours mean.":"Çyzyklaryň, şekilleriň we reňkleriň manysyny görmek üçin ýokardaky gatlagy saýlaň.",
+    "Illuminated slope":"Ýagty düşýän eňňit",
+    "Shadowed slope":"Kölegeli eňňit",
+    "River / canal / stream line":"Derýa / kanal / akar çyzygy",
+    "Water body / reservoir polygon":"Suw meýdany / suw howdany poligony",
+    "Mapped fault trace":"Kartalaşdyrylan geologik jaýryk",
+    "OPEN PROVIDER LEGEND ↗":"ÜPJÜN EDIJINIŇ LEGENDASYNY AÇ ↗",
+    "PARTIAL TILE COVERAGE":"KÄBIR KARTA BÖLEKLERI ÝÜKLENMEDI",
+    "LAYER LOADED":"GATLAK ÝÜKLENDI",
+    "SERVICE ERROR · NO TILES":"HYZMAT ÝALŇYŞLYGY · KARTA ÝÜKLENMEDI",
+    "DATA LOAD ERROR":"MAGLUMAT ÝÜKLEME ÝALŇYŞLYGY",
     "Darvaza Watch — Environmental Observatory":"Darwaza Watch — Daşky gurşaw obserwatoriýasy",
     "OBSERVATORY":"OBSERWATORIÝA",
     "NO OBSERVATIONS":"GÖZEGÇILIK ÝOK",
