@@ -178,8 +178,9 @@
     const list=$("country-layer-list"),cards=$("country-module-grid");
     if(!list||!cards)return;
     const merged=MODULES.map(base=>{const remote=records.find(item=>item.id===base.id)||{};return {...base,...remote,plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};});
-    layerRecords=merged;
-    list.innerHTML=merged.map(item=>{
+    const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parent_module_id:module.id,status:layer.status||module.status})));
+    layerRecords=[...merged,...additionalLayers];
+    list.innerHTML=layerRecords.map(item=>{
       const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","geojson"].includes(item.type);
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
       return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
