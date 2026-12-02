@@ -47,6 +47,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Validate geography source and regression tests
+        run: |
+          node --check app.js
+          node --check i18n.js
+          node --check country-explorer.js
+          node --check tests/map-layer-review.mjs
+          node --test tests/national-geography.test.mjs
       - name: Install Playwright package
         timeout-minutes: 8
         run: npm install --no-save playwright@1.56.1
