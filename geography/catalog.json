@@ -226,7 +226,7 @@
           "limitations": "Higher-resolution national terrain processing is not yet integrated into this live 3D mesh; DSM includes vegetation and infrastructure."
         }
       ],
-      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid. Grid spacing is roughly 24–31 km; Open-Meteo serves elevations backed by Copernicus DEM GLO-90 (90 m). The mesh is clipped to a generalised Natural Earth 1:50m boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model."
+      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid. Grid spacing is roughly 24–31 km apart; Open-Meteo serves elevations backed by Copernicus DEM GLO-90 (90 m). The mesh is clipped to a generalised Natural Earth 1:50m boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model."
     },
     {
       "id": "caspian-coast",
