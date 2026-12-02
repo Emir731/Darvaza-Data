@@ -542,6 +542,14 @@
     finally{button.disabled=false;}
   }
   async function loadCatalog(){
+    let localConfig=null;
+    try{
+      const localResponse=await fetch("./geography/catalog.json",{cache:"no-store"});
+      if(localResponse.ok){
+        const candidate=await localResponse.json();
+        if(candidate.schema_version==="1.0.0"&&Array.isArray(candidate.modules))localConfig=candidate;
+      }
+    }catch(error){console.info("Local geography UI metadata unavailable; using published catalogue only.",error);}
     let payload=null,lastError=null;
     for(let attempt=0;attempt<6;attempt++){
       for(const url of CATALOG_URLS){
@@ -550,9 +558,22 @@
       if(payload)break;
       if(attempt<5)await wait(Math.min(1000*Math.pow(2,attempt),12000));
     }
-    if(!payload){console.warn("Geography catalogue unavailable after six attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules([]);return;}
-    if($("country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
-    renderModules(payload.modules);
+    if(!payload){console.warn("Geography catalogue unavailable after six attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules(localConfig?.modules||[]);return;}
+    if($( "country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
+    const localModules=localConfig?.modules||[];
+    const enrichedModules=payload.modules.map(remote=>{
+      const local=localModules.find(item=>item.id===remote.id);
+      if(!local)return remote;
+      const remoteDatasets=remote.datasets||[];
+      const localDatasets=(local.datasets||[]).filter(dataset=>!remoteDatasets.some(item=>item.name===dataset.name));
+      return {
+        ...remote,
+        display_note:local.display_note||remote.display_note,
+        additional_layers:local.additional_layers||remote.additional_layers,
+        datasets:[...remoteDatasets,...localDatasets]
+      };
+    });
+    renderModules(enrichedModules);
   }
   renderModules([]);
   try { initMap(); } catch(error) { console.warn("Country basemap initialisation failed:",error); if($("country-map-status"))$("country-map-status").textContent="MAP SERVICE UNAVAILABLE · MODULES STILL AVAILABLE"; }
