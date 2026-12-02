@@ -354,12 +354,9 @@
     button.disabled=true;before.disabled=true;after.disabled=true;
     status.textContent="Loading the actual MODIS NDVI dates published by NASA GIBS…";
     try{
-      const params=new URLSearchParams({
-        SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",
-        LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m",
-        TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)
-      });
-      const response=await fetch(NDVI_WMTS_ENDPOINT+"?"+params.toString(),{cache:"no-store"});
+      const today=new Date().toISOString().slice(0,10);
+      const describeUrl=NDVI_WMTS_ENDPOINT+"1.0.0/MODIS_Terra_NDVI_8Day/default/250m/all/2016-07-30--"+today+".xml";
+      const response=await fetch(describeUrl,{cache:"no-store"});
       if(!response.ok)throw new Error("NASA GIBS availability request returned HTTP "+response.status);
       const xmlText=await response.text();
       const xml=new DOMParser().parseFromString(xmlText,"application/xml");
