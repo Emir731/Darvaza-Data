@@ -113,3 +113,11 @@
 .module-source-record dt{font-size:10px;font-weight:650;color:var(--muted)}
 .module-source-record dd{margin:0;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:520px){.module-source-list{grid-template-columns:1fr}.module-source-record dl>div{grid-template-columns:84px minmax(0,1fr)}}
+
+/* Climate normal rainfall table: preserve legibility on narrow screens. */
+.climate-rainfall-table-wrap{width:100%;overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:7px}
+.climate-rainfall-table{width:100%;min-width:680px;border-collapse:collapse;font:10px var(--mono);font-variant-numeric:tabular-nums}
+.climate-rainfall-table th,.climate-rainfall-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.climate-rainfall-table thead th{color:var(--muted);background:var(--surface-2)}
+.climate-rainfall-table th:first-child{text-align:left}
+.climate-rainfall-table tbody th{color:var(--text);font-family:var(--sans)}
