@@ -291,7 +291,8 @@ test("desertification module exposes a season-matched MODIS sample asset and hon
   assert.match(desertification.display_note, /not a national area-weighted trend/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /load-vegetation-series/);
-  assert.match(script, /250m_16_days/);
+  assert.match(script, /MOD13Q1 250 m/);
+  assert.match(script, /VI quality class 0/);
   assert.match(script, /not a national area-weighted sample/);
 });
 
