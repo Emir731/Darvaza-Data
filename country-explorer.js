@@ -168,11 +168,54 @@
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
     section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label>EARLIER DATE<input type="date" id="ndvi-before-date" min="2016-07-30" value="2019-06-01"></label><label>LATER DATE<input type="date" id="ndvi-after-date" min="2016-07-30" value="2025-06-01"></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.insertAdjacentHTML("beforeend","<article class=\"national-tool-card\"><div class=\"eyebrow\">SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS</div><h3>Summer vegetation sample series</h3><p>Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only VI quality class 0 pixels are retained; this is not a national desertification trend.</p><label class=\"national-tool-select-label\" for=\"vegetation-site\">REFERENCE LOCATION</label><select id=\"vegetation-site\"><option value=\"all\">Compare all five cities</option><option value=\"Ashgabat\">Ashgabat</option><option value=\"Turkmenbashi\">Turkmenbashi</option><option value=\"Dashoguz\">Dashoguz</option><option value=\"Mary\">Mary</option><option value=\"Turkmenabat\">Turkmenabat</option></select><button type=\"button\" id=\"load-vegetation-series\">LOAD 2016–2025 SAMPLES</button><div id=\"vegetation-series-result\" class=\"national-tool-result\">Vegetation sample series not loaded.</div><small>NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only</small></article>");
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
     $("load-terrain-mesh").addEventListener("click",loadTerrainMesh);
     $("load-climate-series").addEventListener("click",loadClimateSeries);$("load-climate-normals").addEventListener("click",loadClimateNormals);
     $("load-ndvi-comparison").addEventListener("click",loadNdviComparison);
+    $("load-vegetation-series")?.addEventListener("click",loadVegetationSeries);
+    $("vegetation-site")?.addEventListener("change",()=>{if(vegetationData)renderVegetationSeries();});
+  }
+  let vegetationData=null;
+  async function loadVegetationSeries(){
+    const root=$("vegetation-series-result"),button=$("load-vegetation-series");
+    if(!root||!button)return;
+    button.disabled=true;root.textContent="Loading published MODIS sample series…";
+    const urls=[
+      "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/modis-vegetation-samples.json?download=true",
+      "https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/geography/assets/modis-vegetation-samples.json"
+    ];
+    try{
+      let data=null,lastError=null;
+      for(const url of urls){
+        try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}
+        catch(error){lastError=error;}
+      }
+      if(!data||!Array.isArray(data.sites)||data.sites.length!==5)throw lastError||new Error("Published sample asset is incomplete");
+      vegetationData=data;renderVegetationSeries();
+    }catch(error){root.textContent="Vegetation sample series unavailable: "+error.message;}
+    finally{button.disabled=false;}
+  }
+  function renderVegetationSeries(){
+    const root=$("vegetation-series-result");if(!root||!vegetationData)return;
+    const selected=$("vegetation-site")?.value||"all";
+    const sites=selected==="all"?vegetationData.sites:vegetationData.sites.filter(site=>site.name===selected);
+    const series=sites.map(site=>({...site,valid:site.samples.filter(sample=>Number.isFinite(sample.mean_ndvi)&&sample.valid_pixel_count>0)})).filter(site=>site.valid.length>=2);
+    if(!series.length){root.textContent="Not enough quality-screened samples are available for this location.";return;}
+    const values=series.flatMap(site=>site.valid.map(sample=>sample.mean_ndvi));
+    const min=Math.min(0,...values),max=Math.max(1,...values),span=max-min||1;
+    const x=year=>44+((year-2016)/9)*640;
+    const y=value=>210-((value-min)/span)*170;
+    const grid=[0,0.25,0.5,0.75,1].map(v=>'<line x1="44" x2="684" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="currentColor" opacity=".13"/><text x="34" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end">'+v.toFixed(2)+'</text>').join("");
+    const dashes=["","7 4","2 4","10 3 2 3","1 4"];
+    const lines=series.map((site,index)=>{
+      const points=site.valid.map(sample=>x(sample.year).toFixed(1)+","+y(sample.mean_ndvi).toFixed(1)).join(" ");
+      return '<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="'+dashes[index%5]+'" vector-effect="non-scaling-stroke"/>';
+    }).join("");
+    const legend=series.map((site,index)=>'<span><i style="display:inline-block;width:20px;border-top:2px '+(dashes[index%5]?"dashed":"solid")+' currentColor;vertical-align:middle;margin-right:6px"></i>'+esc(site.name)+' · '+site.valid.length+' years</span>').join("");
+    const validPixels=series.reduce((sum,site)=>sum+site.valid.reduce((n,sample)=>n+sample.valid_pixel_count,0),0);
+    root.innerHTML='<div class="tool-stat-row"><strong>'+series.length+' location'+(series.length===1?"":"s")+'</strong><span>'+fmt(validPixels)+' valid pixel-observations</span></div><svg viewBox="0 0 720 250" role="img" aria-label="Season-matched MODIS NDVI samples from 2016 to 2025"><g fill="currentColor" font-size="11">'+grid+'<text x="44" y="236">2016</text><text x="684" y="236" text-anchor="end">2025</text></g>'+lines+'</svg><div class="vegetation-series-legend">'+legend+'</div><p class="analysis-note">Each point is a 2 km × 2 km city-centred subset summary from the available 16-day composite nearest mid-July. NDVI is a vegetation greenness index, not a direct desertification measurement. Five city windows are not a national area-weighted sample.</p><a href="https://modis.ornl.gov/documentation.html" target="_blank" rel="noopener noreferrer">ORNL DAAC TESViS method and API documentation ↗</a>';
   }
   let ndviBeforeMap=null,ndviAfterMap=null;
   function loadNdviComparison(){
