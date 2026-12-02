@@ -29,6 +29,24 @@ test("every module has a source description and a scientifically bounded summary
   }
 });
 
+test("topography metadata identifies the actual Esri hillshade service rather than an unconnected DEM", () => {
+  const topography = catalogue.modules.find(module => module.id === "topography");
+  assert.equal(topography.datasets[0].name, "Esri World Hillshade");
+  assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
+  assert.match(topography.display_note, /not a numeric DEM/);
+  assert.match(topography.display_note, /Copernicus DEM GLO-30 raster processing is not integrated/);
+  assert.match(topography.display_note, /coarse sampled slope summary is not a 90 m slope map/);
+});
+
+test("climate catalogue documents the published 1991–2020 normals tool", () => {
+  const climate = catalogue.modules.find(module => module.id === "climate");
+  assert.match(climate.display_note, /1991–2020 reference climatology/);
+  assert.match(climate.display_note, /not official station normals/);
+  assert.match(climate.display_note, /at least 20 qualifying years/);
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /1991–2020 normals/);
+});
+
 test("GeoJSON country filter retains features whose geometry crosses the country between outside vertices", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const longitudes=coords\.map\(point=>point\[0\]\)/);
@@ -74,8 +92,9 @@ test("climate tool provides a 1991–2020 ERA5-Land reference climatology with c
   assert.match(script, /start_date:"1991-01-01",end_date:"2020-12-31"/);
   assert.match(script, /value\.count>=25/);
   assert.match(script, /value\.count>=330/);
-  assert.match(script, /value\.rainCount>=25/);
-  assert.match(script, /value\.rainCount>=330/);
+  assert.match(script, /value\.rainCount===new Date\(Date\.UTC\(Number\(key\.slice\(0,4\)\),month,0\)\)\.getUTCDate\(\)/);
+  assert.match(script, /value\.rainCount===\(Date\.UTC\(Number\(year\)\+1,0,1\)-Date\.UTC\(Number\(year\),0,1\)\)\/86400000/);
+  assert.match(script, /complete daily precipitation totals/);
   assert.match(script, /Climate normals not loaded/);
   assert.match(translations, /LOAD 1991–2020 CLIMATE NORMALS/);
 });
