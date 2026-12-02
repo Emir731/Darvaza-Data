@@ -423,8 +423,8 @@ test("five-city climate and vegetation lines have consistent colour-coded legend
 
 test("ESA WorldCover uses the official documented Terrascope WMS endpoint and layer", () => {
   const land = catalogue.modules.find(module => module.id === "land-cover");
-  assert.equal(land.url, "https://services.terrascope.be/wms/v2");
-  assert.equal(land.layers, "WORLDCOVER_2021_MAP");
+  assert.equal(land.url, "https://titiler.terrascope.be/wms");
+  assert.equal(land.layers, "esa-worldcover-map-10m-2021-v2_map");
 });
 
 
