@@ -50,6 +50,8 @@ try {
     }
     const demoActions = page.locator(".country-demo-actions [data-demo-action]");
     if (await demoActions.count() !== 4) failures.push(`${viewport.name}: the four-stop judge tour is incomplete`);
+    const climateSelector = page.locator("#climate-location");
+    if (await climateSelector.locator('option[value="all"]').count() !== 1) failures.push(`${viewport.name}: five-city climate comparison option is missing`);
     const moduleActions = page.locator("#country-module-grid [data-module-action]");
     if (await moduleActions.count() !== 12) failures.push(`${viewport.name}: not all twelve modules have a direct action button`);
     if (await page.locator(".country-judge-guide > div").count() !== 3) failures.push(`${viewport.name}: first-time visitor guide is incomplete`);
