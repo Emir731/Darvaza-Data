@@ -198,7 +198,7 @@ test("climate tool supports a five-city shared-scale comparison without implying
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const catalogue = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
-  assert.match(html, /<option value="all">Compare all five cities<\\/option>/);
+  assert.match(script, /<option value="all">Compare all five cities<\\/option>/);
   for (const city of ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"]) assert.ok(script.includes('name:"' + city + '"'));
   assert.match(script, /Shared vertical scale/);
   assert.match(script, /Promise\.all\(targets\.map/);
