@@ -50,6 +50,8 @@
     "SHOW FAULTS":"JAÝRYKLARY GÖRKEZ",
     "Macrostrat integrated geology":"Makrostratyň birleşdirilen geologiýasy",
     "Macrostrat · global geologic map · CC BY 4.0":"Macrostrat · dünýä geologiýa kartasy · CC BY 4.0",
+    "WHYMAP groundwater resources":"WHYMAP ýerasty suw baýlyklary",
+    "BGR / UNESCO · global hydrogeology":"BGR / ÝUNESKO · dünýä gidrogeologiýasy",
     "BUILD 3D MODEL":"3D MODELI DÖRET",
     "VIEW CASPIAN COAST":"HAZAR DEŇZINIŇ KENARYNY GÖR",
     "LOAD CITY CLIMATE":"ŞÄHERIŇ HOWA MAGLUMATLARYNY ÝÜKLE",
