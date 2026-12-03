@@ -482,7 +482,7 @@ test("climate geography is a real national raster layer with units and provenanc
   assert.equal(climate.layers, "IMERG_Precipitation_Rate");
   assert.match(climate.attribution, /NASA EOSDIS GIBS/);
   assert.match(climate.display_note, /mm\/h/);
-  assert.match(climate.display_note, /national geographic coverage/);
+  assert.match(climate.display_note, /national geographic coverage/);\n  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");\n  assert.match(script, /record\\.action===\"climate\"/);\n  assert.match(script, /data-layer-toggle/);
 });
 
 test("Darvaza published dataset map uses the published manifest without claiming national coverage", () => {
