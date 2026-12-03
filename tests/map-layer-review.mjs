@@ -182,7 +182,7 @@ async function reviewPersona(persona, pass) {
     }, null, { timeout: 45000 }).catch(() => {});
     const ndviState = await page.locator("#ndvi-compare-error").textContent() || "";
     if (!ndviState.includes("Both NASA NDVI maps loaded successfully")) {
-      if (ndviState.includes("could not load both maps")) console.warn("NASA NDVI SERVICE DEGRADED | " + ndviState);
+      if (ndviState.includes("could not load both maps") || ndviState.toLowerCase().includes("gibs date catalogue unavailable")) console.warn("NASA NDVI SERVICE DEGRADED | " + ndviState);
       else failures.push(persona.label + " pass " + pass + ": NDVI comparison did not load or report an explicit provider fallback");
     }
 
