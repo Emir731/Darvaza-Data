@@ -486,7 +486,7 @@ test("climate geography is a real national raster layer with units and provenanc
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /record\.action==="climate"/);
   assert.match(script, /data-layer-toggle/);
-
+});
 
 test("Darvaza published dataset map uses the published manifest without claiming national coverage", () => {
   const darvaza = catalogue.modules.find(module => module.id === "darvaza");
