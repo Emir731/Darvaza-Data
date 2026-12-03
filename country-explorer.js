@@ -19,6 +19,12 @@
     {id:"temperature",name:"Temperature Explorer",summary:"View daily daytime land-surface temperature from space.",source:"NASA MODIS Terra LST · about 1 km",plain:"This shows how warm the land surface appears to satellites. It is not air temperature and not the temperature of the Darvaza fire.",action:"layer",actionLabel:"SHOW SURFACE TEMPERATURE"},
     {id:"darvaza",name:"Darvaza Watch",summary:"Explore satellite observations focused on the Darvaza Gas Crater.",source:"Landsat · Sentinel · published project data",plain:"The original project tracks satellite observations around the crater. Some mapped boundaries are experimental and have not yet been independently verified.",action:"analysis",actionLabel:"OPEN DARVAZA ANALYSIS"}
   ];
+  const FALLBACK_ADDITIONAL_LAYERS = [
+    {parent_module_id:"water",id:"water-groundwater-resources",name:"WHYMAP groundwater basins",source:"BGR / UNESCO · global groundwater basins",status:"partial",url:"https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer",layers:"5",type:"arcgis-export",attribution:"WHYMAP · © BGR Hannover & UNESCO Paris",display_note:"Regional groundwater-basin context only; not local well depth or water levels."},
+    {parent_module_id:"water",id:"water-occurrence-jrc",name:"JRC long-term surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence through 2024; not a current water level or groundwater map."},
+    {parent_module_id:"geology",id:"geology-lithology",name:"Macrostrat integrated geology",source:"Macrostrat · global geologic map · CC BY 4.0",status:"partial",url:"https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"Macrostrat CC BY 4.0 · original map sources vary",display_note:"Global multi-scale geological map context; not a uniform-resolution national geological survey."},
+    {parent_module_id:"caspian-coast",id:"caspian-water-occurrence-jrc",name:"JRC Caspian surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence along the Caspian coast; not a dated shoreline-retreat measurement."}
+  ];
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let map=null, layerRecords=[], activeLayers=new Map();
@@ -317,7 +323,13 @@
   function renderModules(records){
     const list=$("country-layer-list"),cards=$("country-module-grid");
     if(!list||!cards)return;
-    const merged=MODULES.map(base=>{const remote=records.find(item=>item.id===base.id)||{};return {...base,...remote,plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};});
+    const merged=MODULES.map(base=>{
+      const remote=records.find(item=>item.id===base.id)||{};
+      const remoteLayers=Array.isArray(remote.additional_layers)?remote.additional_layers:[];
+      const fallbackLayers=FALLBACK_ADDITIONAL_LAYERS.filter(layer=>layer.parent_module_id===base.id);
+      const remoteIds=new Set(remoteLayers.map(layer=>layer.id));
+      return {...base,...remote,additional_layers:[...remoteLayers,...fallbackLayers.filter(layer=>!remoteIds.has(layer.id))],plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};
+    });
     const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parent_module_id:module.id,status:layer.status||module.status})));
     layerRecords=[...merged,...additionalLayers];
     list.innerHTML=layerRecords.map(item=>{
@@ -593,6 +605,13 @@
   async function loadTerrainMesh(){
     const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
     button.disabled=true;output.textContent="Loading the country outline and sampling a 36 × 36 elevation grid…";
+    const terrainFallbackTimer=window.setTimeout(()=>{
+      if(!output.querySelector(".terrain-model-caption")){
+        const note=document.createElement("p");note.className="terrain-model-caption";
+        note.textContent="3D terrain unavailable: elevation sampling did not finish within 45 seconds. The map remains usable; try again later.";
+        output.replaceChildren(note);button.disabled=false;
+      }
+    },45000);
     try{
       const boundaryResult=await loadNationalBoundary();
       const boundaryFeature=boundaryResult.feature;
@@ -657,8 +676,11 @@
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
       const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: "+boundaryResult.label+"; generalised administrative boundary, not legal survey";output.appendChild(stats);
-    }catch(error){output.textContent="3D terrain unavailable: "+error.message;}
-    finally{button.disabled=false;}
+    }catch(error){
+      const note=document.createElement("p");note.className="terrain-model-caption";
+      note.textContent="3D terrain unavailable: "+error.message;
+      output.replaceChildren(note);
+    }finally{window.clearTimeout(terrainFallbackTimer);button.disabled=false;}
   }
   async function loadClimateNormals(){
     const output=$("climate-normals-result"),button=$("load-climate-normals");if(!output||!button)return;
