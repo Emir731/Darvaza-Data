@@ -201,9 +201,9 @@
           "limitations": "Coarse regional classification; not equivalent to 10 m mapping."
         }
       ],
-      "url": "https://mapproxy.terrascope.be/mapproxy/service",
+      "url": "https://services.terrascope.be/wms/v2",
       "type": "wms",
-      "layers": "esa-worldcover-map-10m-2021-v2_map",
+      "layers": "WORLDCOVER_2021_MAP",
       "version": "1.1.1",
       "attribution": "ESA WorldCover 2021 v200 · Contains modified Copernicus Sentinel data",
       "display_note": "ESA WorldCover 2021 v200 10 m map is available as a rendered visual layer. It is not an editable classification raster, and 2020/2021 product versions are not directly comparable for change."
