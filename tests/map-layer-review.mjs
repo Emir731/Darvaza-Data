@@ -79,6 +79,11 @@ async function reviewPersona(persona, pass) {
   page.setDefaultTimeout(12000);
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "warning" && message.text().includes("MAP TILE REQUEST FAILED")) {
+      console.warn(message.text());
+    }
+  });
   try {
     const response = await page.goto(baseUrl, { waitUntil: "commit", timeout: 30000 });
     if (!response || response.status() !== 200) failures.push(persona.label + " pass " + pass + ": live site did not return HTTP 200");
