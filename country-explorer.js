@@ -59,7 +59,7 @@
     let lastError = null;
     for (let attempt = 0; attempt < 5; attempt++) {
       try {
-        const response = await fetch(url, { headers: { Accept: "application/json" } });
+        const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(15000) });
         if (!response.ok) {
           const retryAfter = Number(response.headers.get("Retry-After"));
           const error = new Error("Elevation API HTTP " + response.status);
@@ -464,7 +464,7 @@
     if(status)status.textContent="Checking NASA GIBS for dates with published MODIS NDVI imagery…";
     const params=new URLSearchParams({SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m",TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)});
     try{
-      const response=await fetch(NDVI_GIBS_WMTS+"?"+params.toString(),{cache:"no-store"});
+      const response=await fetch(NDVI_GIBS_WMTS+"?"+params.toString(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error("NASA GIBS returned HTTP "+response.status);
       const xmlText=await response.text();
       const xml=new DOMParser().parseFromString(xmlText,"application/xml");
@@ -670,7 +670,7 @@
         daily:"temperature_2m_mean,precipitation_sum",
         timezone:"Asia/Ashgabat",models:"era5_land"
       });
-      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());
+      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:AbortSignal.timeout(25000)});
       if(!response.ok)throw new Error("Climate normals API HTTP "+response.status);
       const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
       if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
