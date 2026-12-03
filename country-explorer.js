@@ -473,7 +473,7 @@
     if(!before||!after)return;
     before.disabled=true;after.disabled=true;
     if(status)status.textContent="Checking NASA GIBS for dates with published MODIS NDVI imagery…";
-    const params=new URLSearchParams({SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m",TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)});
+    const params=new URLSearchParams({SERVICE:"WMTS",REQUEST:"DescribeDomains",VERSION:"1.0.0",LAYER:"MODIS_Terra_NDVI_8Day",TILEMATRIXSET:"250m"});
     try{
       const response=await fetch(NDVI_GIBS_WMTS+"?"+params.toString(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error("NASA GIBS returned HTTP "+response.status);
@@ -610,7 +610,7 @@
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const side=36,coords=[];
       for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
-      const values=await fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:2,requestTimeout:12000,concurrency:3});
+      const values=await Promise.race([fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:1,requestTimeout:7000,concurrency:2}),wait(65000).then(()=>{throw new Error("Elevation sampling exceeded the 65-second render budget");})]);
       if(values.length!==side*side||values.some(value=>!Number.isFinite(value)))throw new Error("Expected 1,296 valid elevation samples");
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
@@ -773,6 +773,7 @@
     finally{button.disabled=false;}
   }
   async function loadCatalog(){
+    document.documentElement.dataset.geographyCatalogStatus="loading";
     let localConfig=null;
     try{
       const localResponse=await fetch("./geography/catalog.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
@@ -789,7 +790,7 @@
       if(payload)break;
       if(attempt<1)await wait(1000);
     }
-    if(!payload){console.warn("Geography catalogue unavailable after two bounded attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules(localConfig?.modules||[]);return;}
+    if(!payload){console.warn("Geography catalogue unavailable after two bounded attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules(localConfig?.modules||[]);document.documentElement.dataset.geographyCatalogStatus=localConfig?"fallback":"unavailable";return;}
     if($( "country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
     const localModules=localConfig?.modules||[];
     const enrichedModules=payload.modules.map(remote=>{
@@ -808,7 +809,9 @@
       };
     });
     renderModules(enrichedModules);
+    document.documentElement.dataset.geographyCatalogStatus="ready";
   }
+  document.documentElement.dataset.geographyCatalogStatus="loading";
   renderModules([]);
   try { initMap(); } catch(error) { console.warn("Country basemap initialisation failed:",error); if($("country-map-status"))$("country-map-status").textContent="MAP SERVICE UNAVAILABLE · MODULES STILL AVAILABLE"; }
   loadCatalog();
