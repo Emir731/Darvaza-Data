@@ -216,7 +216,8 @@ test("elevation sampling uses ASTER GDEM, caches validated batches and avoids pa
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
   assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
   assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:7000,concurrency:1\}\),wait\(65000\)/);
-  assert.match(profile + terrain, /api\.opentopodata\.org\/v1\/aster30m/);\n  assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
+  assert.match(profile + terrain, /api\.opentopodata\.org\/v1\/aster30m/);
+  assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
