@@ -12,7 +12,7 @@ const layers = [
   { id: "desertification", kind: "image", match: "gibs.earthdata.nasa.gov" },
   { id: "rivers", kind: "geojson", match: ["turkmenistan-waterways.geojson", "overpass-api.de/api/interpreter", "overpass.kumi.systems/api/interpreter"] },
   { id: "water", kind: "image", match: "geoservice.dlr.de" },
-  { id: "land-cover", kind: "image", match: "titiler.terrascope.be" },
+  { id: "land-cover", kind: "image", match: "mapproxy.terrascope.be" },
   { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
   { id: "caspian-coast", kind: "image", match: "geoservice.dlr.de" },
   { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
