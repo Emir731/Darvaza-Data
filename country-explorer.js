@@ -648,7 +648,7 @@
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const side=36,coords=[];
       for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
-      const values=await Promise.race([fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:1,requestTimeout:7000,concurrency:2}),wait(65000).then(()=>{throw new Error("Elevation sampling exceeded the 65-second render budget");})]);
+      const values=await Promise.race([fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:2,requestTimeout:7000,concurrency:1}),wait(65000).then(()=>{throw new Error("Elevation sampling exceeded the 65-second render budget");})]);
       if(values.length!==side*side||values.some(value=>!Number.isFinite(value)))throw new Error("Expected 1,296 valid elevation samples");
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
@@ -697,7 +697,7 @@
       const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: "+boundaryResult.label+"; generalised administrative boundary, not legal survey";output.appendChild(stats);
     }catch(error){
       const note=document.createElement("p");note.className="terrain-model-caption";
-      note.textContent="3D terrain unavailable: "+error.message;
+      note.textContent=error.message.includes("HTTP 429") ? "3D terrain temporarily unavailable: Open-Meteo rate-limited this session (HTTP 429). No cached sample is available, so no terrain is fabricated. Try again shortly." : "3D terrain unavailable: "+error.message;
       output.replaceChildren(note);
     }finally{window.clearTimeout(terrainFallbackTimer);button.disabled=false;}
   }
