@@ -715,18 +715,20 @@
       const selected=$("climate-location")?.value||cities[0].coordinates;
       const targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
       if(!targets.length)throw new Error("Select a supported city or all five cities");
-      const coordinates=targets.map(city=>city.coordinates.split(","));
-      const params=new URLSearchParams({
-        latitude:coordinates.map(point=>point[0]).join(","),
-        longitude:coordinates.map(point=>point[1]).join(","),
-        start_date:"1991-01-01",end_date:"2020-12-31",
-        daily:"temperature_2m_mean,precipitation_sum",
-        timezone:"Asia/Ashgabat",models:"era5_land"
-      });
-      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:AbortSignal.timeout(25000)});
-      if(!response.ok)throw new Error("Climate normals API HTTP "+response.status);
-      const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
-      if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
+      const records=[];
+      for(const city of targets){
+        output.textContent="Loading 1991–2020 ERA5-Land reference climatology · "+city.name+"…";
+        const [latitude,longitude]=city.coordinates.split(",");
+        const params=new URLSearchParams({
+          latitude,longitude,
+          start_date:"1991-01-01",end_date:"2020-12-31",
+          daily:"temperature_2m_mean,precipitation_sum",
+          timezone:"Asia/Ashgabat",models:"era5_land"
+        });
+        const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:AbortSignal.timeout(60000)});
+        if(!response.ok)throw new Error("Climate normals API HTTP "+response.status+" for "+city.name);
+        records.push(await response.json());
+      }
       const series=records.map((data,index)=>{
         const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
         const byYearMonth=new Map(),byYear=new Map();
