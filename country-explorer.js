@@ -312,11 +312,17 @@
         ?"PARTIAL TILE COVERAGE"
         :evidencePartial?"LIVE MAP · PARTIAL EVIDENCE":"LIVE MAP LAYER",loaded+" map tiles loaded");
     });
-    layer.on("tileerror",()=>{
+    layer.on("tileerror",event=>{
       errors++;
+      const failedUrl=event?.tile?.src||"tile URL unavailable";
+      console.warn("MAP TILE REQUEST FAILED | "+id+" | "+failedUrl);
       window.setTimeout(()=>{
-        if(loaded===0&&errors>=3){window.clearTimeout(noResponseTimer);update("error","SERVICE ERROR · NO TILES");}
-        else if(loaded>0&&errors>0)update("partial","PARTIAL TILE COVERAGE",loaded+" map tiles loaded; some tile requests failed.");
+        if(loaded===0&&errors>=3){
+          window.clearTimeout(noResponseTimer);
+          update("error","SERVICE ERROR · NO TILES","No tiles loaded. Failed request: "+failedUrl);
+        } else if(loaded>0&&errors>0) {
+          update("partial","PARTIAL TILE COVERAGE",loaded+" map tiles loaded; some tile requests failed. Latest failed request: "+failedUrl);
+        }
       },2500);
     });
   }
