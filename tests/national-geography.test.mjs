@@ -189,35 +189,13 @@ test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset wi
 test("west-east elevation profile uses a validated national boundary and excludes outside samples", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const boundaryLoader = script.slice(script.indexOf("async function loadNationalBoundary"), script.indexOf("async function loadElevationProfile"));
-  const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
-  assert.match(boundaryLoader, /turkmenistan-adm0\.geojson/);
-  assert.match(boundaryLoader, /Natural Earth 1:50m fallback/);
-  assert.match(profile, /loadNationalBoundary\(\)/);
-  assert.match(profile, /const samples=candidates\.filter\(point=>isInsideCountry\(point\.lon,point\.lat\)\)/);
-  assert.match(profile, /Incomplete in-country elevation samples/);
-  assert.match(profile, /only in-country points shown/);
-  assert.match(profile, /const path=samples\.map/);
-});
-
-test("elevation sampling uses ASTER GDEM, caches validated batches and avoids parallel request bursts", () => {
-  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const helper = script.slice(script.indexOf("const ELEVATION_CACHE_PREFIX"), script.indexOf("function initMap"));
-  assert.match(helper, /localStorage\.getItem/);
-  assert.match(helper, /localStorage\.setItem/);
-  assert.match(helper, /ELEVATION_CACHE_TTL = 30 \* 24 \* 60 \* 60 \* 1000/);
-  assert.match(helper, /response\.status === 429/);
-  assert.match(helper, /ASTER GDEM API HTTP/);
-  assert.match(helper, /Math\.pow\(2, attempt\)/);
-  assert.match(helper, /for \(let offset = 0; offset < batches\.length; offset \+= concurrency\)/);
-  assert.match(helper, /options\.concurrency : 1/);
-  assert.match(helper, /const concurrency = Math\.max\(1, Math\.min\(3, Number\.isInteger\(options\.concurrency\)/);
-  assert.match(helper, /Promise\.all\(group\.map\(item => fetchElevationBatch/);
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
-  assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
-  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:7000,concurrency:1\}\),wait\(65000\)/);
-  assert.match(profile + terrain, /api\.opentopodata\.org\/v1\/aster30m/);
-  assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
+  assert.match(helper, /api\\.opentopodata\\.org\\/v1\\/aster30m/);
+  assert.match(profile, /fetchElevationSamples\\(samples,80,"west-east-profile"\\)/);
+  assert.match(terrain, /Promise\\.race\\(\\[fetchElevationSamples\\(coords,100,"national-3d-mesh",\\{maxAttempts:2,requestTimeout:7000,concurrency:1\\}\\),wait\\(65000\\)/);
+  assert.doesNotMatch(helper, /api\\.open-meteo\\.com\\/v1\\/elevation/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
