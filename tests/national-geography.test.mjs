@@ -206,7 +206,7 @@ test("elevation sampling uses ASTER GDEM, caches validated batches and avoids pa
   assert.match(helper, /localStorage\.setItem/);
   assert.match(helper, /ELEVATION_CACHE_TTL = 30 \* 24 \* 60 \* 60 \* 1000/);
   assert.match(helper, /response\.status === 429/);
-  assert.match(helper, /Retry-After/);
+  assert.match(helper, /ASTER GDEM API HTTP/);
   assert.match(helper, /Math\.pow\(2, attempt\)/);
   assert.match(helper, /for \(let offset = 0; offset < batches\.length; offset \+= concurrency\)/);
   assert.match(helper, /options\.concurrency : 1/);
