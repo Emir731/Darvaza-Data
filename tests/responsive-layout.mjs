@@ -112,7 +112,7 @@ try {
         const target = page.locator('#country-layer-list [data-layer-id="topography"] .layer-check-wrap');
         const checkbox = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
         const bounds = await target.boundingBox();
-        if (!bounds || bounds.width < 28 || bounds.height < 28) {
+        if (!bounds || bounds.width < 40 || bounds.height < 40) {
           failures.push("pass " + pass + " " + viewport.name + ": topography touch target is too small");
         } else {
           const wasChecked = await checkbox.isChecked();
