@@ -538,7 +538,7 @@
     let lastError=null;
     for(const source of sources){
       try{
-        const response=await fetch(source.url,{cache:"force-cache",signal:AbortSignal.timeout(8000)});
+        const response=await fetch(source.url,{cache:"force-cache",signal:AbortSignal.timeout(5000)});
         if(!response.ok)throw new Error("Boundary HTTP "+response.status);
         const feature=await response.json();
         const geometry=feature.type==="Feature"?feature.geometry:feature;
@@ -766,7 +766,7 @@
   async function loadCatalog(){
     let localConfig=null;
     try{
-      const localResponse=await fetch("./geography/catalog.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+      const localResponse=await fetch("./geography/catalog.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
       if(localResponse.ok){
         const candidate=await localResponse.json();
         if(candidate.schema_version==="1.0.0"&&Array.isArray(candidate.modules))localConfig=candidate;
