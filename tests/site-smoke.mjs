@@ -46,7 +46,8 @@ try {
             precipitation_sum: dates.map((date, day) => Math.max(0, 1.5 + 1.2 * Math.cos((Number(date.slice(5, 7)) - 1) * Math.PI / 6) + Math.sin(day / 9)))
           }
         }));
-        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
+        const responseBody = latitudes.length === 1 ? payload[0] : payload;
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(responseBody) });
       });
     }
     let elevationRequestCount = 0;
