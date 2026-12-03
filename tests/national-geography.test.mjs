@@ -57,10 +57,11 @@ test("GeoJSON country filter retains features whose geometry crosses the country
 
 test("all configured live layers use supported HTTPS service types", () => {
   for (const module of catalogue.modules.filter(item => item.type)) {
-    assert.ok(["tile", "wms", "geojson"].includes(module.type), module.id + " unsupported layer type");
+    assert.ok(["tile", "wms", "manifest", "geojson"].includes(module.type), module.id + " unsupported layer type");
     assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
     if (module.type === "wms") assert.ok(module.layers, module.id + " missing WMS layer name");
     if (module.type === "geojson") assert.ok(new URL(module.url).pathname.endsWith(".geojson"), module.id + " missing GeoJSON endpoint");
+    if (module.type === "manifest") assert.match(module.url, /manifest\.json/);
   }
 });
 
@@ -198,7 +199,7 @@ test("west-east elevation profile uses a validated national boundary and exclude
   assert.match(profile, /const path=samples\.map/);
 });
 
-test("elevation sampling retries HTTP 429, caches validated batches and avoids parallel request bursts", () => {
+test("elevation sampling uses ASTER GDEM, caches validated batches and avoids parallel request bursts", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const helper = script.slice(script.indexOf("const ELEVATION_CACHE_PREFIX"), script.indexOf("function initMap"));
   assert.match(helper, /localStorage\.getItem/);
@@ -260,7 +261,7 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
   assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
-  assert.match(script, /Copernicus GLO-90 \(90 m\)/);
+  assert.match(script, /Open Topo Data ASTER GDEM \(90 m\)/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
@@ -493,4 +494,21 @@ test("WHYMAP uses BGR ArcGIS image exports with the documented groundwater layer
   assert.match(script, /record\.type===\"arcgis-export\"/);
   assert.match(script, /layers:\"show:\"\+record\.layers/);
   assert.match(script, /bboxSR:\"3857\"/);
+});
+
+
+test("climate geography is a real national raster layer with units and provenance", () => {
+  const climate = catalogue.modules.find(module => module.id === "climate");
+  assert.equal(climate.type, "wms");
+  assert.equal(climate.layers, "IMERG_Precipitation_Rate");
+  assert.match(climate.attribution, /NASA EOSDIS GIBS/);
+  assert.match(climate.display_note, /mm\/h/);
+  assert.match(climate.display_note, /national geographic coverage/);
+});
+
+test("Darvaza published dataset map uses the published manifest without claiming national coverage", () => {
+  const darvaza = catalogue.modules.find(module => module.id === "darvaza");
+  assert.equal(darvaza.type, "manifest");
+  assert.match(darvaza.url, /manifest\.json/);
+  assert.match(darvaza.display_note, /does not imply national coverage/);
 });
