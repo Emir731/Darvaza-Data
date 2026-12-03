@@ -773,14 +773,14 @@
       }
     }catch(error){console.info("Local geography UI metadata unavailable; using published catalogue only.",error);}
     let payload=null,lastError=null;
-    for(let attempt=0;attempt<6;attempt++){
+    for(let attempt=0;attempt<2;attempt++){
       for(const url of CATALOG_URLS){
-        try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("Catalogue HTTP "+response.status);const candidate=await response.json();if(candidate.schema_version!=="1.0.0"||!Array.isArray(candidate.modules))throw new Error("Unsupported catalogue schema");payload=candidate;break;}catch(error){lastError=error;}
+        try{const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(5000)});if(!response.ok)throw new Error("Catalogue HTTP "+response.status);const candidate=await response.json();if(candidate.schema_version!=="1.0.0"||!Array.isArray(candidate.modules))throw new Error("Unsupported catalogue schema");payload=candidate;break;}catch(error){lastError=error;}
       }
       if(payload)break;
-      if(attempt<5)await wait(Math.min(1000*Math.pow(2,attempt),12000));
+      if(attempt<1)await wait(1000);
     }
-    if(!payload){console.warn("Geography catalogue unavailable after six attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules(localConfig?.modules||[]);return;}
+    if(!payload){console.warn("Geography catalogue unavailable after two bounded attempts:",lastError);if($("country-map-status"))$("country-map-status").textContent="BASEMAP READY · CATALOGUE UNAVAILABLE";renderModules(localConfig?.modules||[]);return;}
     if($( "country-map-status"))$("country-map-status").textContent="DATA CATALOGUE CONNECTED";
     const localModules=localConfig?.modules||[];
     const enrichedModules=payload.modules.map(remote=>{
