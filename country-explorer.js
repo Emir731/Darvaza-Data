@@ -381,7 +381,7 @@
   function runModuleAction(id,button){
     const record=layerRecords.find(item=>item.id===id);if(!record)return;
     if(record.action==="terrain"){ $("load-terrain-mesh")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
-    if(record.action==="climate"){ $("load-climate-series")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
+    if(record.action==="climate"){ const checkbox=document.querySelector('[data-layer-toggle="' + CSS.escape(id) + '"]'); if(checkbox && !checkbox.checked){ checkbox.checked=true; checkbox.dispatchEvent(new Event("change",{bubbles:true})); } $("load-climate-series")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
     if(record.action==="compare"){ $("load-ndvi-comparison")?.click(); $("national-data-tools")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
     if(record.action==="analysis"){ $("analysis")?.scrollIntoView({behavior:"smooth",block:"start"});return; }
     const checkbox=document.querySelector('[data-layer-toggle="'+CSS.escape(id)+'"]');
