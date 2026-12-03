@@ -216,7 +216,7 @@ test("elevation sampling uses ASTER GDEM, caches validated batches and avoids pa
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
   assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
   assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:7000,concurrency:1\}\),wait\(65000\)/);
-  assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
+  assert.match(profile + terrain, /api\.opentopodata\.org\/v1\/aster30m/);\n  assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
@@ -261,7 +261,7 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
   assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
-  assert.match(script, /Open Topo Data ASTER GDEM \(90 m\)/);
+  assert.match(script, /NASA\/METI ASTER GDEM 30 M/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
@@ -353,7 +353,7 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(script, /Line patterns distinguish cities/);
   assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
   assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /1,296 elevation points/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /90 m figure describes the source DEM/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /displayed mesh spacing is tens of kilometres/);
 });
 
 
