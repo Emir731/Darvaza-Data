@@ -14,6 +14,7 @@ on:
       - "country-explorer.css"
       - "tests/site-smoke.mjs"
       - "tests/map-layer-review.mjs"
+      - "tests/responsive-layout.mjs"
   push:
     branches:
       - feature/landsat-products-ui
@@ -51,6 +52,7 @@ jobs:
           node --check i18n.js
           node --check country-explorer.js
           node --check tests/map-layer-review.mjs
+          node --check tests/responsive-layout.mjs
           node --test tests/national-geography.test.mjs
       - name: Install Playwright package
         timeout-minutes: 8
@@ -69,12 +71,10 @@ jobs:
           done
           cat /tmp/darvaza-site.log
           exit 1
-      - name: Run responsive browser checks ten times
-        run: |
-          for pass in 1 2 3 4 5 6 7 8 9 10; do
-            echo "Browser verification pass ${pass}/10"
-            node tests/site-smoke.mjs
-          done
+      - name: Run full functional browser smoke check
+        run: node tests/site-smoke.mjs
+      - name: Run responsive layout checks ten times
+        run: node tests/responsive-layout.mjs
       - name: Verify deployed GitHub Pages ten times
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
@@ -91,10 +91,10 @@ jobs:
             fi
             sleep 10
           done
-          for pass in 1 2 3 4 5 6 7 8 9 10; do
-            echo "Live website verification pass ${pass}/10"
-            node tests/site-smoke.mjs
-          done
+          echo "Full functional smoke check on live GitHub Pages"
+          node tests/site-smoke.mjs
+          echo "Ten responsive layout rounds on live GitHub Pages"
+          node tests/responsive-layout.mjs
       - name: Review all geography layers with three personas, three passes each on live Pages
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
