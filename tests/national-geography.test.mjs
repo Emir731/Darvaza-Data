@@ -240,6 +240,8 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.ok(layer);
   assert.equal(layer.type, "arcgis-export");
   assert.equal(layer.layers, "5");
+  const explorer = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(explorer, /const hasLayer=.*arcgis-export.*includes\(item\.type\)/);
   assert.ok(layer.url.includes("services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer"));
   assert.ok(layer.display_note.includes("not local groundwater depth"));
   assert.ok(layer.license.includes("cite WHYMAP"));
