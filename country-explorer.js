@@ -48,7 +48,9 @@
     try { localStorage.setItem(ELEVATION_CACHE_PREFIX + key, JSON.stringify({ savedAt: Date.now(), values })); }
     catch (_) { /* Private browsing or a full storage quota must not break the map. */ }
   }
-  async function fetchElevationBatch(points, cacheKey) {
+  async function fetchElevationBatch(points, cacheKey, options = {}) {
+    const maxAttempts = Number.isInteger(options.maxAttempts) ? options.maxAttempts : 5;
+    const requestTimeout = Number.isFinite(options.requestTimeout) ? options.requestTimeout : 15000;
     const cached = readElevationCache(cacheKey);
     if (cached && cached.length === points.length) return cached;
     const params = new URLSearchParams({
@@ -57,15 +59,15 @@
     });
     const url = "https://api.open-meteo.com/v1/elevation?" + params.toString();
     let lastError = null;
-    for (let attempt = 0; attempt < 5; attempt++) {
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
       try {
-        const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(15000) });
+        const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(requestTimeout) });
         if (!response.ok) {
           const retryAfter = Number(response.headers.get("Retry-After"));
           const error = new Error("Elevation API HTTP " + response.status);
           if (response.status === 429 || response.status >= 500) {
             lastError = error;
-            if (attempt < 4) {
+            if (attempt < maxAttempts - 1) {
               const delay = Number.isFinite(retryAfter) && retryAfter > 0
                 ? Math.min(retryAfter * 1000, 30000)
                 : Math.min(1500 * Math.pow(2, attempt), 24000);
@@ -84,7 +86,7 @@
         return values;
       } catch (error) {
         lastError = error;
-        if (attempt < 4) await wait(Math.min(1000 * Math.pow(2, attempt), 16000));
+        if (attempt < maxAttempts - 1) await wait(Math.min(1000 * Math.pow(2, attempt), 16000));
       }
     }
     const stale = readElevationCache(cacheKey);
@@ -92,13 +94,13 @@
     throw new Error((lastError?.message || "Elevation service unavailable") +
       ". No cached sample is available yet; try again later.");
   }
-  async function fetchElevationSamples(points, batchSize = 80, cacheScope = "grid") {
+  async function fetchElevationSamples(points, batchSize = 80, cacheScope = "grid", options = {}) {
     const results = [];
     for (let offset = 0; offset < points.length; offset += batchSize) {
       const batch = points.slice(offset, offset + batchSize);
       const key = cacheScope + ":" + batch.map(point => point.lat.toFixed(4) + "," + point.lon.toFixed(4)).join("|");
       // Sequential requests avoid the previous burst of parallel calls that triggered HTTP 429.
-      results.push(...await fetchElevationBatch(batch, key));
+      results.push(...await fetchElevationBatch(batch, key, options));
     }
     return results;
   }
@@ -406,7 +408,7 @@
     try{
       let data=null,lastError=null;
       for(const url of urls){
-        try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}
+        try{const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}
         catch(error){lastError=error;}
       }
       if(!data||!Array.isArray(data.sites)||data.sites.length!==5)throw lastError||new Error("Published sample asset is incomplete");
@@ -500,6 +502,7 @@
   }
   async function loadNdviComparison(){
     const before=$("ndvi-before-date")?.value,after=$("ndvi-after-date")?.value,error=$("ndvi-compare-error"),button=$("load-ndvi-comparison");
+    if(ndviAvailableDates.length<2){if(error&&!error.textContent.toLowerCase().includes("gibs date catalogue unavailable"))error.textContent="NASA GIBS date catalogue unavailable. The comparison is disabled rather than using unconfirmed dates.";return;}
     if(!before||!after||!ndviAvailableDates.includes(before)||!ndviAvailableDates.includes(after)){if(error)error.textContent="Choose dates from the NASA-confirmed availability lists.";return;}
     if(before>=after){if(error)error.textContent="Choose an earlier observation first, then a later observation.";return;}
     if(button)button.disabled=true;
@@ -535,7 +538,7 @@
     let lastError=null;
     for(const source of sources){
       try{
-        const response=await fetch(source.url,{cache:"force-cache"});
+        const response=await fetch(source.url,{cache:"force-cache",signal:AbortSignal.timeout(8000)});
         if(!response.ok)throw new Error("Boundary HTTP "+response.status);
         const feature=await response.json();
         const geometry=feature.type==="Feature"?feature.geometry:feature;
@@ -598,7 +601,7 @@
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const side=36,coords=[];
       for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
-      const values=await fetchElevationSamples(coords,80,"national-3d-mesh");
+      const values=await fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:1,requestTimeout:5000});
       if(values.length!==side*side||values.some(value=>!Number.isFinite(value)))throw new Error("Expected 1,296 valid elevation samples");
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
@@ -763,7 +766,7 @@
   async function loadCatalog(){
     let localConfig=null;
     try{
-      const localResponse=await fetch("./geography/catalog.json",{cache:"no-store"});
+      const localResponse=await fetch("./geography/catalog.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
       if(localResponse.ok){
         const candidate=await localResponse.json();
         if(candidate.schema_version==="1.0.0"&&Array.isArray(candidate.modules))localConfig=candidate;
