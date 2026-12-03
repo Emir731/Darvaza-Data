@@ -52,7 +52,7 @@ try {
     }
     let elevationRequestCount = 0;
     let elevation429Count = 0;
-    await page.route("https://api.open-meteo.com/v1/elevation**", async route => {
+    await page.route("https://api.opentopodata.org/v1/aster30m**", async route => {
       elevationRequestCount++;
       if (elevationRequestCount === 1) {
         elevation429Count++;
@@ -60,11 +60,11 @@ try {
         return;
       }
       const url = new URL(route.request().url());
-      const count = (url.searchParams.get("latitude") || "").split(",").length;
+      const count = (url.searchParams.get("locations") || "").split("|").length;
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
+        body: JSON.stringify({ status: "OK", results: Array.from({ length: count }, (_, index) => ({ elevation: 100 + index * 2, location: { lat: 40, lng: 58 }, dataset: "aster30m" })) })
       });
     });
     await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi**", async route => {

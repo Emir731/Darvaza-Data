@@ -268,13 +268,13 @@
       "summary": "Three-dimensional terrain rendered from the same elevation source as Topographic Explorer.",
       "datasets": [
         {
-          "name": "Open-Meteo Elevation API · Copernicus DEM GLO-90",
-          "provider": "Open-Meteo / Copernicus",
-          "resolution": "90 m global DEM",
-          "temporal_coverage": "Static Copernicus DEM 2021 release",
-          "url": "https://open-meteo.com/en/docs/elevation-api",
-          "license": "CC BY 4.0 attribution; free API tier for non-commercial use",
-          "limitations": "The live mesh contains 1,296 samples on a 36 × 36 grid, roughly 24–37 km apart. The 90 m figure describes the source DEM, not the rendered mesh resolution. The boundary is a generalised Natural Earth 1:50m reference outline, not a legal survey."
+          "name": "NASA/METI ASTER GDEM v3 via Open Topo Data",
+          "provider": "NASA / METI · Open Topo Data public API",
+          "resolution": "Approximately 30 m at the equator; global coverage to 83° latitude",
+          "temporal_coverage": "Static ASTER GDEM v3",
+          "url": "https://www.opentopodata.org/datasets/aster/",
+          "license": "ASTER GDEM data terms; Open Topo Data public API terms",
+          "limitations": "ASTER is a global surface model with known artefacts and void-filling limitations; the application samples a 36 × 36 grid, so displayed mesh spacing is tens of kilometres and is not 30 m terrain."
         },
         {
           "name": "Copernicus DEM GLO-30",
@@ -286,7 +286,7 @@
           "limitations": "Higher-resolution national terrain processing is not yet integrated into this live 3D mesh; DSM includes vegetation and infrastructure."
         }
       ],
-      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid. Grid spacing is roughly 24–37 km apart; Open-Meteo serves elevations backed by Copernicus DEM GLO-90 (90 m). The mesh is clipped to a generalised geoBoundaries ADM0 administrative reference boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model.",
+      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid. Grid spacing is roughly 24–37 km apart; Open Topo Data serves NASA/METI ASTER GDEM v3 elevations. The mesh is clipped to a generalised geoBoundaries ADM0 administrative reference boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
@@ -360,7 +360,13 @@
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
         }
       ],
-      "display_note": "The interactive ERA5-Land daily series can be loaded for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat), individually or in a shared-scale comparison. A separate 1991–2020 reference climatology tool calculates monthly mean 2 m air temperature and precipitation from daily archive data, requiring at least 20 qualifying years with at least 25 valid temperature days per month and complete daily precipitation totals for precipitation normals and annual totals. These are reanalysis-derived reference normals, not official station normals. The 12-month daily values are reanalysis estimates (~0.1°), not weather-station observations; national gridded exports remain separate work."
+      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan. It provides national geographic coverage at approximately 0.1° (~11 km at the equator), with a dated daily raster and units of mm/h. It is an observed satellite/reanalysis-supported precipitation product, not a 1991–2020 climate normal or station measurement. The interactive ERA5-Land city series and normals remain separate reference tools. The interactive ERA5-Land series and normals cover five cities. The interactive ERA5-Land five-city series and 1991–2020 reference climatology remain available as separate tools; these are not official station normals and the normals require at least 20 qualifying years with at least 25 valid temperature days per month.",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
+      "type": "wms",
+      "layers": "IMERG_Precipitation_Rate",
+      "version": "1.3.0",
+      "time": "default",
+      "attribution": "NASA EOSDIS GIBS · GPM IMERG Final precipitation rate · mm/h · ~0.1°"
     },
     {
       "id": "change-detection",
@@ -437,7 +443,10 @@
           "limitations": "Segmentation outputs remain candidates until independent reference validation is complete."
         }
       ],
-      "display_note": "Existing crater-centred catalogue and exploratory raster products. Segmentation boundaries remain unvalidated candidates."
+      "display_note": "Plots only observation points or bounding boxes that are present in the published manifest metadata, with scene identifiers and acquisition dates. It is crater-centred coverage and does not imply national coverage; observations without geographic metadata remain unmapped.",
+      "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261203-1",
+      "type": "manifest",
+      "attribution": "Darvaza Watch published manifest · Hugging Face dataset"
     }
   ]
 }
