@@ -176,8 +176,21 @@
       return new ArcGISExportLayer(base,{tileSize:256,maxZoom:18,opacity:Number.isFinite(record.opacity)?record.opacity:.82,attribution});
     }
     if(record.type==="wms"){
-      const time=/^\d{4}-\d{2}-\d{2}$/.test(record.time||"")?record.time:undefined;
-      return L.tileLayer.wms(record.url,{layers:record.layers,format:"image/png",transparent:true,version:record.version||"1.1.1",time,opacity:Number.isFinite(record.opacity)?record.opacity:.82,attribution});
+      const wmsOptions={
+        layers:record.layers,
+        format:"image/png",
+        transparent:true,
+        version:record.version||"1.1.1",
+        opacity:Number.isFinite(record.opacity)?record.opacity:.82,
+        attribution
+      };
+      // Never serialize an undefined TIME dimension (which becomes the literal
+      // time=undefined and causes otherwise valid WMS requests to fail).
+      // NASA GIBS explicitly supports TIME=default; other WMS services should
+      // omit TIME unless the catalogue supplies a real ISO date.
+      if(/^\d{4}-\d{2}-\d{2}$/.test(record.time||""))wmsOptions.time=record.time;
+      else if(record.time==="default"&&/gibs\.earthdata\.nasa\.gov/i.test(record.url))wmsOptions.time="default";
+      return L.tileLayer.wms(record.url,wmsOptions);
     }
     if(record.type==="geojson"){
       const layer=L.geoJSON(null,{
