@@ -416,25 +416,45 @@
       const response = await fetch(record.url, {cache:"no-store", signal:AbortSignal.timeout(12000)});
       if (!response.ok) throw new Error("Published manifest HTTP " + response.status);
       const manifest = await response.json();
+      if (manifest.schema_version !== "1.0.0") throw new Error("Unsupported published manifest schema");
       const observations = Array.isArray(manifest.observations) ? manifest.observations : [];
-      let mapped = 0;
+      const aoi = manifest.aoi || {};
+      const aoiBbox = Array.isArray(aoi.bbox) && aoi.bbox.length === 4 && aoi.bbox.every(value => Number.isFinite(Number(value)))
+        ? aoi.bbox.map(Number) : null;
+      if (!aoiBbox || aoiBbox[0] >= aoiBbox[2] || aoiBbox[1] >= aoiBbox[3]) {
+        throw new Error("Published manifest has no valid EPSG:4326 AOI bounding box");
+      }
+      const [west,south,east,north] = aoiBbox;
+      const aoiName = String(aoi.name || "Published dataset AOI");
+      L.rectangle([[south,west],[north,east]], {color:"#d9a441", weight:2, fill:false})
+        .bindPopup("<strong>"+esc(aoiName)+"</strong><br>"+esc(String(manifest.schema_version))+" manifest AOI · EPSG:4326<br>"+observations.length+" indexed observations; scene footprints are only shown when supplied by the manifest")
+        .addTo(layer);
+      const aoiCenter = aoi.center && Number.isFinite(Number(aoi.center.lat)) && Number.isFinite(Number(aoi.center.lon))
+        ? [Number(aoi.center.lat),Number(aoi.center.lon)] : [(south+north)/2,(west+east)/2];
+      L.circleMarker(aoiCenter, {radius:5, color:"#172019", weight:1.5, fillColor:"#f0c66b", fillOpacity:.95})
+        .bindPopup("<strong>"+esc(aoiName)+"</strong><br>Published manifest centre · "+esc(String(aoi.crs || "EPSG:4326")))
+        .addTo(layer);
+      let mappedObservations = 0;
       observations.forEach(observation => {
         const point = observationPoint(observation);
         const bounds = observationBounds(observation);
         const label = String(observation.scene_id || observation.id || "Published observation");
         const date = String(observation.acquired_at || observation.date || "Date not supplied");
         if (bounds) {
-          L.rectangle(bounds, {color:"#d9a441", weight:1.5, fill:false}).bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published dataset footprint").addTo(layer);
-          mapped++;
+          L.rectangle(bounds, {color:"#d9a441", weight:1.2, fill:false})
+            .bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published observation footprint")
+            .addTo(layer);
+          mappedObservations++;
         } else if (point && point.every(Number.isFinite)) {
-          L.circleMarker(point, {radius:4, color:"#d9a441", weight:1.5, fillColor:"#f0c66b", fillOpacity:.85}).bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published dataset observation").addTo(layer);
-          mapped++;
+          L.circleMarker(point, {radius:4, color:"#d9a441", weight:1.5, fillColor:"#f0c66b", fillOpacity:.85})
+            .bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published observation location")
+            .addTo(layer);
+          mappedObservations++;
         }
       });
-      if (!mapped) throw new Error("Published observations contain no geographic point or bounding-box metadata");
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
-      const detail=mapped+" published observation footprints plotted from manifest metadata";
+      const detail=observations.length+" indexed observations · "+mappedObservations+" with per-observation geometry · published crater AOI shown; unmapped observations are not assigned invented locations";
       [row,card].forEach(root=>{
         if(!root)return;
         root.dataset.status="available";
