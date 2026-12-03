@@ -360,7 +360,7 @@
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
         }
       ],
-      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan. It provides national geographic coverage at approximately 0.1° (~11 km at the equator), with a dated daily raster and units of mm/h. It is an observed satellite/reanalysis-supported precipitation product, not a 1991–2020 climate normal or station measurement. The interactive ERA5-Land city series and normals remain separate reference tools. The interactive ERA5-Land series and normals cover five cities.",
+      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan. It provides national geographic coverage at approximately 0.1° (~11 km at the equator), with a dated daily raster and units of mm/h. It is an observed satellite/reanalysis-supported precipitation product, not a 1991–2020 climate normal or station measurement. The interactive ERA5-Land city series and normals remain separate reference tools. The interactive ERA5-Land series and normals cover five cities. The interactive ERA5-Land five-city series and 1991–2020 reference climatology remain available as separate tools; these are not official station normals and the normals require at least 20 qualifying years with at least 25 valid temperature days per month.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
