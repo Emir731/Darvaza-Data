@@ -95,12 +95,21 @@
       ". No cached sample is available yet; try again later.");
   }
   async function fetchElevationSamples(points, batchSize = 80, cacheScope = "grid", options = {}) {
-    const results = [];
+    const batches = [];
     for (let offset = 0; offset < points.length; offset += batchSize) {
       const batch = points.slice(offset, offset + batchSize);
       const key = cacheScope + ":" + batch.map(point => point.lat.toFixed(4) + "," + point.lon.toFixed(4)).join("|");
-      // Sequential requests avoid the previous burst of parallel calls that triggered HTTP 429.
-      results.push(...await fetchElevationBatch(batch, key, options));
+      batches.push({ batch, key });
+    }
+    const results = new Array(points.length);
+    const concurrency = Math.max(1, Math.min(3, Number.isInteger(options.concurrency) ? options.concurrency : 1));
+    for (let offset = 0; offset < batches.length; offset += concurrency) {
+      const group = batches.slice(offset, offset + concurrency);
+      const values = await Promise.all(group.map(item => fetchElevationBatch(item.batch, item.key, options)));
+      values.forEach((batchValues, index) => {
+        const resultOffset = (offset + index) * batchSize;
+        batchValues.forEach((value, valueIndex) => { results[resultOffset + valueIndex] = value; });
+      });
     }
     return results;
   }
@@ -437,7 +446,7 @@
     root.innerHTML='<div class="tool-stat-row"><strong>'+series.length+' location'+(series.length===1?"":"s")+'</strong><span>'+fmt(validPixels)+' valid pixel-observations</span></div><svg viewBox="0 0 720 250" role="img" aria-label="Season-matched MODIS NDVI samples from 2016 to 2025"><g fill="currentColor" font-size="11">'+grid+'<text x="44" y="236">2016</text><text x="684" y="236" text-anchor="end">2025</text></g>'+lines+'</svg><div class="vegetation-series-legend">'+legend+'</div><p class="analysis-note">Each point is a 4 km × 4 km city-centred subset summary from the available 16-day composite nearest mid-July. NDVI is a vegetation greenness index, not a direct desertification measurement. Five city windows are not a national area-weighted sample.</p><a href="https://modis.ornl.gov/documentation.html" target="_blank" rel="noopener noreferrer">ORNL DAAC TESViS method and API documentation ↗</a>';
   }
   let ndviBeforeMap=null,ndviAfterMap=null,ndviAvailableDates=[];
-  const NDVI_GIBS_WMTS="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi";
+  const NDVI_GIBS_WMTS="https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi";
   function expandGibsTimeDomain(domain){
     const dates=[];
     for(const part of String(domain||"").split(",")){
@@ -601,7 +610,7 @@
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const side=36,coords=[];
       for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
-      const values=await fetchElevationSamples(coords,80,"national-3d-mesh",{maxAttempts:1,requestTimeout:4000});
+      const values=await fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:2,requestTimeout:12000,concurrency:3});
       if(values.length!==side*side||values.some(value=>!Number.isFinite(value)))throw new Error("Expected 1,296 valid elevation samples");
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
@@ -788,10 +797,13 @@
       if(!local)return remote;
       const remoteDatasets=remote.datasets||[];
       const localDatasets=(local.datasets||[]).filter(dataset=>!remoteDatasets.some(item=>item.name===dataset.name));
+      const remoteLayers=Array.isArray(remote.additional_layers)?remote.additional_layers:[];
+      const localLayers=Array.isArray(local.additional_layers)?local.additional_layers:[];
+      const remoteLayerIds=new Set(remoteLayers.map(layer=>layer.id));
       return {
         ...remote,
         display_note:local.display_note||remote.display_note,
-        additional_layers:local.additional_layers||remote.additional_layers,
+        additional_layers:[...remoteLayers,...localLayers.filter(layer=>!remoteLayerIds.has(layer.id))],
         datasets:[...remoteDatasets,...localDatasets]
       };
     });
