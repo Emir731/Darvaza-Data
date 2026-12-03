@@ -17,6 +17,8 @@ try {
     const pageErrors = [];
     let climateRequestLocations = 0;
     let climateNormalRequestLocations = 0;
+    let climateNormalRequestCount = 0;
+    const climateNormalRequestLocationCounts = [];
     let climateNormalPeriod = false;
     page.on("pageerror", error => pageErrors.push(error.message));
     if (viewport.name === "desktop") {
@@ -27,6 +29,8 @@ try {
         climateRequestLocations = latitudes.length;
         if (url.searchParams.get("start_date") === "1991-01-01" && url.searchParams.get("end_date") === "2020-12-31") {
           climateNormalRequestLocations = latitudes.length;
+          climateNormalRequestCount++;
+          climateNormalRequestLocationCounts.push(latitudes.length);
           climateNormalPeriod = true;
         }
         const start = new Date(url.searchParams.get("start_date") + "T00:00:00Z");
@@ -42,7 +46,8 @@ try {
             precipitation_sum: dates.map((date, day) => Math.max(0, 1.5 + 1.2 * Math.cos((Number(date.slice(5, 7)) - 1) * Math.PI / 6) + Math.sin(day / 9)))
           }
         }));
-        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
+        const responseBody = latitudes.length === 1 ? payload[0] : payload;
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(responseBody) });
       });
     }
     let elevationRequestCount = 0;
@@ -279,7 +284,7 @@ try {
         { timeout: 20000 }
       ).catch(() => failures.push("desktop: 1991–2020 climate normals did not finish within 20 seconds"));
       const normalRows = await page.locator("#climate-normals-result .climate-rainfall-table tbody tr").count();
-      if (!climateNormalPeriod || climateNormalRequestLocations !== 5) failures.push("desktop: climate normals did not request all five cities for the 1991–2020 reference period");
+      if (!climateNormalPeriod || climateNormalRequestCount !== 5 || climateNormalRequestLocationCounts.some(count => count !== 1)) failures.push(`desktop: climate normals should request five one-city 1991–2020 records; got ${climateNormalRequestCount} requests with location counts ${climateNormalRequestLocationCounts.join(",")}`);
       if (normalRows !== 5) failures.push(`desktop: expected five 30-year climate-normal rows, found ${normalRows}; result: ${(await page.locator("#climate-normals-result").textContent())?.slice(0,500)}`);
       if (normalRows === 5 && await page.locator("#climate-normals-result svg[aria-label]").count() !== 1) failures.push("desktop: climate-normal temperature chart is missing its accessible description");
       await page.locator('#language-switch [data-language="en"]').click();
