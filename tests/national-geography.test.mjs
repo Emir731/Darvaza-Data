@@ -207,13 +207,14 @@ test("elevation sampling retries HTTP 429, caches validated batches and avoids p
   assert.match(helper, /response\.status === 429/);
   assert.match(helper, /Retry-After/);
   assert.match(helper, /Math\.pow\(2, attempt\)/);
-  assert.match(helper, /for \(let offset = 0; offset < points\.length; offset \+= batchSize\)/);
+  assert.match(helper, /for \(let offset = 0; offset < batches\.length; offset \+= concurrency\)/);
+  assert.match(helper, /options\.concurrency : 1/);
   assert.match(helper, /const concurrency = Math\.max\(1, Math\.min\(3, Number\.isInteger\(options\.concurrency\)/);
   assert.match(helper, /Promise\.all\(group\.map\(item => fetchElevationBatch/);
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
   assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
-  assert.match(terrain, /fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:12000,concurrency:3\}\)/);
+  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:1,requestTimeout:7000,concurrency:2\}\),wait\(65000\)/);
   assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
 });
 
