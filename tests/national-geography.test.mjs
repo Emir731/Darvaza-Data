@@ -192,10 +192,10 @@ test("west-east elevation profile uses a validated national boundary and exclude
   const helper = script.slice(script.indexOf("const ELEVATION_CACHE_PREFIX"), script.indexOf("function initMap"));
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
-  assert.match(helper, /api\\.opentopodata\\.org\\/v1\\/aster30m/);
-  assert.match(profile, /fetchElevationSamples\\(samples,80,"west-east-profile"\\)/);
-  assert.match(terrain, /Promise\\.race\\(\\[fetchElevationSamples\\(coords,100,"national-3d-mesh",\\{maxAttempts:2,requestTimeout:7000,concurrency:1\\}\\),wait\\(65000\\)/);
-  assert.doesNotMatch(helper, /api\\.open-meteo\\.com\\/v1\\/elevation/);
+  assert.match(helper, /api\.opentopodata\.org\/v1\/aster30m/);
+  assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
+  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:7000,concurrency:1\}\),wait\(65000\)/);
+  assert.doesNotMatch(helper, /api\.open-meteo\.com\/v1\/elevation/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
