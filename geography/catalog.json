@@ -277,15 +277,6 @@
           "limitations": "ASTER is a global surface model with known artefacts and void-filling limitations; the application samples a 36 × 36 grid, so displayed mesh spacing is tens of kilometres and is not 30 m terrain."
         },
         {
-          "name": "Open-Meteo Elevation API · Copernicus DEM GLO-90",
-          "provider": "Open-Meteo / Copernicus",
-          "resolution": "90 m global DEM",
-          "temporal_coverage": "Static Copernicus DEM 2021 release",
-          "url": "https://open-meteo.com/en/docs/elevation-api",
-          "license": "CC BY 4.0 attribution; free API tier for non-commercial use",
-          "limitations": "The live mesh contains 1,296 samples on a 36 × 36 grid, roughly 24–37 km apart. The 90 m figure describes the source DEM, not the rendered mesh resolution. The boundary is a generalised Natural Earth 1:50m reference outline, not a legal survey."
-        },
-        {
           "name": "Copernicus DEM GLO-30",
           "provider": "Copernicus Data Space Ecosystem",
           "resolution": "30 m DSM where public coverage is available",
@@ -369,7 +360,7 @@
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
         }
       ],
-      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan. It provides national geographic coverage at approximately 0.1° (~11 km at the equator), with a dated daily raster and units of mm/h. It is an observed satellite/reanalysis-supported precipitation product, not a 1991–2020 climate normal or station measurement. The interactive ERA5-Land city series and normals remain separate reference tools.",
+      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan. It provides national geographic coverage at approximately 0.1° (~11 km at the equator), with a dated daily raster and units of mm/h. It is an observed satellite/reanalysis-supported precipitation product, not a 1991–2020 climate normal or station measurement. The interactive ERA5-Land city series and normals remain separate reference tools. The interactive ERA5-Land series and normals cover five cities.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
