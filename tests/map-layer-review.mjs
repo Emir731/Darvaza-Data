@@ -26,6 +26,7 @@ const layers = [
 const interactiveModules = ["elevation-3d", "climate", "change-detection", "darvaza"];
 const browser = await chromium.launch({ headless: true, args: ["--use-gl=swiftshader", "--enable-webgl"] });
 const failures = [];
+const context = await browser.newContext({ hasTouch: true });
 
 async function reviewLayer(page, persona, pass, spec) {
   const toggle = page.locator('#country-layer-list input[data-layer-toggle="' + spec.id + '"]');
@@ -73,15 +74,13 @@ async function reviewLayer(page, persona, pass, spec) {
 }
 
 async function reviewPersona(persona, pass) {
-  const page = await browser.newPage({
-    viewport: persona.viewport,
-    hasTouch: Boolean(persona.hasTouch)
-  });
+  const page = await context.newPage();
+  await page.setViewportSize(persona.viewport);
   page.setDefaultTimeout(12000);
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   try {
-    const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 45000 });
+    const response = await page.goto(baseUrl, { waitUntil: "commit", timeout: 30000 });
     if (!response || response.status() !== 200) failures.push(persona.label + " pass " + pass + ": live site did not return HTTP 200");
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
@@ -166,12 +165,21 @@ async function reviewPersona(persona, pass) {
       else failures.push(persona.label + " pass " + pass + ": expected five live climate city results or an explicit API fallback, found " + climateCities);
     }
 
+    await page.waitForFunction(() => {
+      const before = document.querySelector("#ndvi-before-date");
+      const after = document.querySelector("#ndvi-after-date");
+      const status = document.querySelector("#ndvi-compare-error")?.textContent || "";
+      return (before && after && !before.disabled && !after.disabled && before.options.length > 1) ||
+        status.toLowerCase().includes("gibs date catalogue unavailable");
+    }, null, { timeout: 25000 }).catch(() => {});
     await page.locator('#country-module-grid [data-module-action="change-detection"]').click();
-    await page.waitForFunction(() =>
-      document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA NDVI maps loaded successfully") ||
-      document.querySelector("#ndvi-compare-error")?.textContent?.includes("unavailable"),
-      null, { timeout: 40000 }
-    ).catch(() => {});
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#ndvi-compare-error")?.textContent || "";
+      return status.includes("Both NASA NDVI maps loaded successfully") ||
+        status.toLowerCase().includes("unavailable") ||
+        status.includes("could not load both maps") ||
+        status.includes("Choose dates from the NASA-confirmed availability lists");
+    }, null, { timeout: 45000 }).catch(() => {});
     const ndviState = await page.locator("#ndvi-compare-error").textContent() || "";
     if (!ndviState.includes("Both NASA NDVI maps loaded successfully")) {
       if (ndviState.includes("could not load both maps")) console.warn("NASA NDVI SERVICE DEGRADED | " + ndviState);
@@ -205,6 +213,7 @@ try {
     }
   }
 } finally {
+  await context.close();
   await browser.close();
 }
 
