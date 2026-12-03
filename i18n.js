@@ -719,6 +719,7 @@
       ? "Darwaza gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi."
       : "Darvaza Watch — satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan.";
     walk(document.body);
+    // Dynamic analysis panels can finish rendering in the same task as a language click.\n    // Repeat the translation walk after the DOM mutation queue settles so generated tables\n    // (including climate normals) switch language immediately and deterministically.\n    queueMicrotask(() => walk(document.body));
     document.querySelectorAll("[data-language]").forEach(button => {
       const active = button.dataset.language === language;
       button.classList.toggle("is-active",active);
