@@ -214,7 +214,7 @@ test("elevation sampling retries HTTP 429, caches validated batches and avoids p
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
   assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
-  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:1,requestTimeout:7000,concurrency:2\}\),wait\(65000\)/);
+  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:7000,concurrency:1\}\),wait\(65000\)/);
   assert.doesNotMatch(profile + terrain, /api\.open-meteo\.com\/v1\/elevation/);
 });
 
