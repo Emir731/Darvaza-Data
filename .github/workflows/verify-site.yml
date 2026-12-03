@@ -82,7 +82,7 @@ jobs:
         run: |
           for attempt in $(seq 1 72); do
             html="$(curl --fail --silent "$BASE_URL" || true)"
-            if printf '%s' "$html" | grep -Fq 'country-explorer.js?v=20261202-8'; then
+            if printf '%s' "$html" | grep -Fq 'country-explorer.js?v=20261203-1'; then
               break
             fi
             if [ "$attempt" -eq 72 ]; then
