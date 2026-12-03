@@ -48,9 +48,9 @@ async function reviewLayer(page, persona, pass, spec) {
       detail: row.querySelector(".layer-status")?.title || ""
     }));
     if (state.status === "error") {
-      console.warn("UPSTREAM LAYER UNAVAILABLE | " + spec.id + " | " + state.label);
-    } else if (!state.detail.includes("map tiles loaded")) {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " did not reach a loaded or explicit error state (" + JSON.stringify(state) + ")");
+      failures.push(persona + " pass " + pass + ": " + spec.id + " failed to load any map tiles (" + state.label + ")");
+    } else if (!state.detail.includes("map tiles loaded") || state.detail.includes("some tile requests failed")) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " has missing or failed map tiles (" + JSON.stringify(state) + ")");
     }
   } else {
     await page.waitForFunction(id => {
