@@ -272,10 +272,12 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /coarse sampled slope/);
 });
 
-test("WMS layers do not send the invalid literal default as a TIME parameter", () => {
+test("WMS layers omit undefined TIME and only send documented dates or NASA default", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.ok(script.includes("const time=/^\\d{4}-\\d{2}-\\d{2}$/"));
-  assert.match(script, /time,opacity:/);
+  assert.match(script, /const wmsOptions=\{/);
+  assert.match(script, /if\(\/^\\\\d\{4\}-\\\\d\{2\}-\\\\d\{2\}\$\/\.test\(record\.time\|\|""\)\)wmsOptions\.time=record\.time/);
+  assert.match(script, /record\.time==="default"&&\/gibs\\\\\.earthdata\\\\\.nasa\\\\\.gov\/i\.test\(record\.url\)/);
+  assert.doesNotMatch(script, /time,opacity:/);
 });
 
 test("judge-friendly explorer explains the three steps and exposes twelve direct module actions", () => {
