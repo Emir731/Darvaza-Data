@@ -452,9 +452,17 @@ test("ESA WorldCover uses the current documented Terrascope WMS endpoint", () =>
 test("NASA NDVI date picker uses the documented live DescribeDomains catalogue", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /REQUEST:"DescribeDomains"/);
-  assert.ok(script.includes('TIME:"2016-07-30/"+new Date().toISOString().slice(0,10)'));
+  assert.ok(script.includes('https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi'));
+  assert.doesNotMatch(script, /TILEMATRIXSET:"250m",TIME:/);
   assert.match(script, /loadNdviAvailableDates\(\);/);
   assert.match(script, /LIVE MAP · PARTIAL EVIDENCE/);
+});
+
+test("geography catalogue exposes a readiness state after all 16 map entries render", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /geographyCatalogStatus="loading"/);
+  assert.match(script, /geographyCatalogStatus="ready"/);
+  assert.match(script, /geographyCatalogStatus=localConfig\?"fallback":"unavailable"/);
 });
 
 test("NASA MODIS LST and JRC surface-water fallbacks use published layer records", () => {
