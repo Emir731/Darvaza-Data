@@ -5,6 +5,7 @@
     "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/catalog.json?download=true"
   ];
   const COUNTRY_BOUNDS = [[35.0,52.0],[43.0,67.5]];
+  const DARVAZA_MANIFEST_URL = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261203-1";
   const MODULES = [
     {id:"topography",name:"Topographic Explorer",summary:"See where the land is high, low, flat or mountainous.",source:"Esri World Hillshade · multi-source",plain:"A shaded relief map helps you recognise mountains, plateaus and plains across Turkmenistan.",action:"layer",actionLabel:"SHOW TERRAIN"},
     {id:"desertification",name:"Desertification Mapping",summary:"Compare vegetation conditions using satellite observations.",source:"NASA MODIS Terra · 250 m",plain:"This map shows how green or sparse vegetation appears from space. A single image does not prove that land is becoming desert.",action:"layer",actionLabel:"VIEW VEGETATION"},
@@ -12,7 +13,7 @@
     {id:"water",name:"Groundwater & Surface Water",summary:"View satellite-observed surface water and regional water-storage context.",source:"DLR SWIM · JRC · NASA GRACE",plain:"See where surface water has been observed. The satellite data shown here cannot directly measure the depth of local groundwater wells.",action:"layer",actionLabel:"VIEW WATER"},
     {id:"land-cover",name:"Land Cover Map",summary:"Explore the main types of land seen from satellites.",source:"ESA WorldCover · 10 m · 2021",plain:"The map classifies land such as cropland, built-up areas, water and bare ground. It is a 2021 reference map, not a live land survey.",action:"layer",actionLabel:"SHOW LAND COVER"},
     {id:"geology",name:"Geological Explorer",summary:"Inspect the locations of faults included in a global reference database.",source:"GEM Global Active Faults",plain:"This layer highlights faults recorded in a global database. It is not a complete geological map and does not show every rock type.",action:"layer",actionLabel:"SHOW FAULTS"},
-    {id:"elevation-3d",name:"Elevation 3D Map",summary:"Rotate a three-dimensional model of the country's terrain.",source:"Open-Meteo Elevation · Copernicus GLO-90",plain:"Explore a sampled 3D view of the country's high and low areas. It is a national overview, not a detailed engineering model.",action:"terrain",actionLabel:"BUILD 3D MODEL"},
+    {id:"elevation-3d",name:"Elevation 3D Map",summary:"Rotate a three-dimensional model of the country's terrain.",source:"Open-Meteo Elevation · NASA/METI ASTER GDEM 30 m",plain:"Explore a sampled 3D view of the country's high and low areas. It is a national overview, not a detailed engineering model.",action:"terrain",actionLabel:"BUILD 3D MODEL"},
     {id:"caspian-coast",name:"Caspian Coastal Geography",summary:"Inspect satellite-observed surface water along the Caspian coast.",source:"DLR SWIM · Landsat references",plain:"Explore water along Turkmenistan's Caspian coast. A measured shoreline-retreat result has not yet been published.",action:"layer",actionLabel:"VIEW CASPIAN COAST"},
     {id:"climate",name:"Climate Geography",summary:"Explore recent temperature and rainfall patterns for five cities.",source:"ERA5-Land · 1991–2020 normals · Open-Meteo",plain:"Compare recent daily conditions and 1991–2020 reference climate normals for five cities. These are reanalysis estimates, not readings from local weather stations.",action:"climate",actionLabel:"LOAD CITY CLIMATE"},
     {id:"change-detection",name:"Geographic Change Detection",summary:"Compare satellite vegetation maps from two different dates.",source:"NASA MODIS Terra NDVI · 250 m",plain:"Look at two satellite dates side by side. This helps you spot visual differences but does not calculate a verified amount of environmental change.",action:"compare",actionLabel:"COMPARE TWO DATES"},
@@ -30,7 +31,7 @@
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
   const statusLabel = item => {
-    const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson"].includes(item.type) && isHttps(item.url);
+    const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson","manifest"].includes(item.type) && isHttps(item.url);
     if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
     if (["terrain","climate","compare"].includes(item.action)) return "INTERACTIVE TOOL";
     if (item.status === "available") return "PUBLISHED DATASET";
@@ -40,7 +41,7 @@
   const isHttps = value => { try { return new URL(value).protocol==="https:"; } catch (_) { return false; } };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   const SERIES_COLORS=["#e2b24d","#62b5d8","#91c77b","#e18a72","#b39be4"];
-  const ELEVATION_CACHE_PREFIX = "darvaza-elevation-v2:";
+  const ELEVATION_CACHE_PREFIX = "darvaza-elevation-v3:";
   const ELEVATION_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
   function readElevationCache(key) {
     try {
@@ -55,50 +56,47 @@
     catch (_) { /* Private browsing or a full storage quota must not break the map. */ }
   }
   async function fetchElevationBatch(points, cacheKey, options = {}) {
-    const maxAttempts = Number.isInteger(options.maxAttempts) ? options.maxAttempts : 5;
+    const maxAttempts = Number.isInteger(options.maxAttempts) ? options.maxAttempts : 4;
     const requestTimeout = Number.isFinite(options.requestTimeout) ? options.requestTimeout : 15000;
     const cached = readElevationCache(cacheKey);
     if (cached && cached.length === points.length) return cached;
     const params = new URLSearchParams({
-      latitude: points.map(point => point.lat.toFixed(4)).join(","),
-      longitude: points.map(point => point.lon.toFixed(4)).join(",")
+      locations: points.map(point => point.lat.toFixed(5) + "," + point.lon.toFixed(5)).join("|")
     });
-    const url = "https://api.open-meteo.com/v1/elevation?" + params.toString();
+    const url = "https://api.opentopodata.org/v1/aster30m?" + params.toString();
     let lastError = null;
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       try {
         const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(requestTimeout) });
         if (!response.ok) {
-          const retryAfter = Number(response.headers.get("Retry-After"));
-          const error = new Error("Elevation API HTTP " + response.status);
+          const error = new Error("ASTER GDEM API HTTP " + response.status);
+          lastError = error;
           if (response.status === 429 || response.status >= 500) {
-            lastError = error;
             if (attempt < maxAttempts - 1) {
-              const delay = Number.isFinite(retryAfter) && retryAfter > 0
-                ? Math.min(retryAfter * 1000, 30000)
-                : Math.min(1500 * Math.pow(2, attempt), 24000);
-              await wait(delay);
+              await wait(Math.min(1000 * Math.pow(2, attempt), 12000));
               continue;
             }
           }
           throw error;
         }
         const payload = await response.json();
-        const values = Array.isArray(payload.elevation) ? payload.elevation : [payload.elevation];
-        if (values.length !== points.length || values.some(value => !Number.isFinite(value))) {
-          throw new Error("Elevation API returned an incomplete or invalid sample batch");
-        }
+        if (payload.status !== "OK" || !Array.isArray(payload.results)) throw new Error("ASTER GDEM API returned an invalid response");
+        const values = payload.results.map(result => Number(result.elevation));
+        if (values.length !== points.length || values.some(value => !Number.isFinite(value))) throw new Error("ASTER GDEM API returned incomplete samples");
         writeElevationCache(cacheKey, values);
         return values;
       } catch (error) {
         lastError = error;
-        if (attempt < maxAttempts - 1) await wait(Math.min(1000 * Math.pow(2, attempt), 16000));
+        if (attempt < maxAttempts - 1 && /timeout|network|fetch|HTTP 429|HTTP 5/.test(error.message)) {
+          await wait(Math.min(1000 * Math.pow(2, attempt), 12000));
+          continue;
+        }
+        break;
       }
     }
     const stale = readElevationCache(cacheKey);
     if (stale && stale.length === points.length) return stale;
-    throw new Error((lastError?.message || "Elevation service unavailable") +
-      ". No cached sample is available yet; try again later.");
+    throw new Error((lastError?.message || "ASTER GDEM elevation service unavailable") + ". No cached sample is available yet; try again later.");
   }
   async function fetchElevationSamples(points, batchSize = 80, cacheScope = "grid", options = {}) {
     const batches = [];
@@ -274,6 +272,8 @@
     if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[["#e07868","Mapped fault trace"]],note:"Select a line to inspect its available attributes."};
     if(id==="geology-lithology")return {kind:"raster",description:"The coloured map is a compilation of geological map units. Each colour separates a mapped unit; it is not a hazard level or a uniform national rock classification.",keys:[["#b39be4","Geological map-unit colours"]],note:"Source-map scale and unit meaning vary by location. Consult Macrostrat's source references before interpreting a unit."};
     if(id==="desertification"||id==="change-detection")return {kind:"raster",description:"MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.",keys:[["#6f9f62","Higher positive NDVI: generally greener vegetation"],["#b69a62","Low or near-zero NDVI: often sparse vegetation or bare ground"]],note:"NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation."};
+    if(id==="climate")return {kind:"raster",description:"NASA GIBS IMERG daily precipitation-rate visualization across Turkmenistan. Values are millimetres per hour (mm/h) at roughly 0.1°; this is a dated satellite precipitation product, not a long-term climate normal.",keys:[["#4d9ac8","NASA IMERG precipitation-rate raster"]],note:"Use the selected date and provider scale. The map is a national geographic climate context layer; it does not replace station normals or ERA5-Land climatology."};
+    if(id==="darvaza")return {kind:"vector",description:"Published Darvaza manifest observation footprints and points plotted only where geographic metadata is supplied by the source dataset.",keys:[["#d9a441","Published observation footprint / point"]],note:"Missing coordinates remain unmapped; this layer does not imply nationwide coverage."};
     if(id==="temperature")return {kind:"raster",description:"MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.",keys:[["#d98b52","Provider-rendered temperature raster"]],note:"Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone."};
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 classifies each 10 m pixel into a land-cover category. The WMS is a rendered RGB map, not an analysis raster.",keys:[["#8aa66a","Land-cover class colours"]],note:"Use the ESA class legend to identify each colour. This is a 2021 reference map, not live land cover."};
     if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps historical Landsat-derived surface-water occurrence during 1984–2024. It is not a current water level or groundwater map.",keys:[["#3f9fc7","JRC provider-rendered historical occurrence layer"]],note:"The tile service renders its own occurrence classes; do not infer exact percentages from screen colour. Cloud, season, sensor coverage and classification affect the result. Along the Caspian coast this is historical water context, not a dated shoreline-retreat measurement."};
@@ -388,6 +388,64 @@
     checkbox.checked=!checkbox.checked;checkbox.dispatchEvent(new Event("change",{bubbles:true}));
     button.textContent=checkbox.checked?"HIDE LAYER":record.actionLabel;
   }
+  function observationPoint(observation) {
+    const location = observation.location || observation.center || observation.coordinates;
+    if (location && Number.isFinite(Number(location.lat)) && Number.isFinite(Number(location.lon ?? location.lng))) {
+      return [Number(location.lat), Number(location.lon ?? location.lng)];
+    }
+    if (Number.isFinite(Number(observation.latitude)) && Number.isFinite(Number(observation.longitude ?? observation.lon))) {
+      return [Number(observation.latitude), Number(observation.longitude ?? observation.lon)];
+    }
+    const geometry = observation.geometry;
+    if (geometry?.type === "Point" && Array.isArray(geometry.coordinates)) {
+      return [Number(geometry.coordinates[1]), Number(geometry.coordinates[0])];
+    }
+    return null;
+  }
+  function observationBounds(observation) {
+    const bbox = observation.bbox || observation.bounds || observation.extent;
+    if (Array.isArray(bbox) && bbox.length === 4 && bbox.every(value => Number.isFinite(Number(value)))) {
+      const [west,south,east,north] = bbox.map(Number);
+      return [[south,west],[north,east]];
+    }
+    return null;
+  }
+  async function hydrateManifestLayer(id, layer, record) {
+    try {
+      const response = await fetch(record.url, {cache:"no-store", signal:AbortSignal.timeout(12000)});
+      if (!response.ok) throw new Error("Published manifest HTTP " + response.status);
+      const manifest = await response.json();
+      const observations = Array.isArray(manifest.observations) ? manifest.observations : [];
+      let mapped = 0;
+      observations.forEach(observation => {
+        const point = observationPoint(observation);
+        const bounds = observationBounds(observation);
+        const label = String(observation.scene_id || observation.id || "Published observation");
+        const date = String(observation.acquired_at || observation.date || "Date not supplied");
+        if (bounds) {
+          L.rectangle(bounds, {color:"#d9a441", weight:1.5, fill:false}).bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published dataset footprint").addTo(layer);
+          mapped++;
+        } else if (point && point.every(Number.isFinite)) {
+          L.circleMarker(point, {radius:4, color:"#d9a441", weight:1.5, fillColor:"#f0c66b", fillOpacity:.85}).bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published dataset observation").addTo(layer);
+          mapped++;
+        }
+      });
+      if (!mapped) throw new Error("Published observations contain no geographic point or bounding-box metadata");
+      const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+      const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
+      const detail=mapped+" published observation footprints plotted from manifest metadata";
+      [row,card].forEach(root=>{
+        if(!root)return;
+        root.dataset.status="available";
+        const status=root.querySelector(".layer-status")||root.querySelector(".country-module-card-top span");
+        if(status){status.textContent="PUBLISHED DATASET";status.title=detail;}
+      });
+      renderActiveLegend();
+    } catch (error) {
+      console.warn("PUBLISHED MANIFEST MAP FAILED | "+id+" | "+error.message);
+      setLayerError(id,"DATA ERROR · NO GEOMETRY");
+    }
+  }
   function toggleLayer(id,enabled){
     const record=layerRecords.find(item=>item.id===id);
     const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
@@ -405,6 +463,7 @@
         return;
       }
       if(record.type==="tile"||record.type==="wms"||record.type==="arcgis-export")monitorTileLayer(id,layer,record);
+      if(record.type==="manifest")hydrateManifestLayer(id,layer,record);
       layer.addTo(map);
       if(action)action.textContent="HIDE LAYER";
     }else{
@@ -426,7 +485,7 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label for="ndvi-before-date">EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label for="ndvi-after-date">LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · OPEN-METEO</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from NASA/METI ASTER GDEM 30 m. Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label for="ndvi-before-date">EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label for="ndvi-after-date">LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     section.insertAdjacentHTML("beforeend","<article class=\"national-tool-card\"><div class=\"eyebrow\">SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS</div><h3>Summer vegetation sample series</h3><p>Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.</p><label class=\"national-tool-select-label\" for=\"vegetation-site\">REFERENCE LOCATION</label><select id=\"vegetation-site\"><option value=\"all\">Compare all five cities</option><option value=\"Ashgabat\">Ashgabat</option><option value=\"Turkmenbashi\">Turkmenbashi</option><option value=\"Dashoguz\">Dashoguz</option><option value=\"Mary\">Mary</option><option value=\"Turkmenabat\">Turkmenabat</option></select><button type=\"button\" id=\"load-vegetation-series\">LOAD 2016–2025 SAMPLES</button><div id=\"vegetation-series-result\" class=\"national-tool-result\">Vegetation sample series not loaded.</div><small>NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only</small></article>");
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
@@ -617,7 +676,7 @@
         const x=28+((point.lon-minLon)/lonSpan)*664,y=136-((values[index]-min)/span)*104;
         return (index===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);
       }).join(" ");
-      output.innerHTML='<div class="tool-stat-row"><strong>'+min.toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+max.toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+minLon.toFixed(2)+'° E</text><text x="650" y="168">'+maxLon.toFixed(2)+'° E</text></svg><small>'+samples.length+' of 96 candidate positions; only in-country points shown · 39.5° N · Open-Meteo elevation service · source DEM varies by location</small>';
+      output.innerHTML='<div class="tool-stat-row"><strong>'+min.toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+max.toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+minLon.toFixed(2)+'° E</text><text x="650" y="168">'+maxLon.toFixed(2)+'° E</text></svg><small>'+samples.length+' of 96 candidate positions; only in-country points shown · 39.5° N · Open Topo Data · NASA/METI ASTER GDEM 30 m</small>';
     }catch(error){output.textContent="Profile unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
@@ -653,7 +712,7 @@
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
       if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
       const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
-      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · '+esc(boundaryResult.label.toUpperCase())+' · COPERNICUS GLO-90</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
+      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · '+esc(boundaryResult.label.toUpperCase())+' · NASA/METI ASTER GDEM 30 M</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
       const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
       const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
       const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
@@ -694,7 +753,7 @@
       canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / Copernicus GLO-90 · outline: "+boundaryResult.label+"; generalised administrative boundary, not legal survey";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · slope spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · Open-Meteo / NASA/METI ASTER GDEM 30 m · outline: "+boundaryResult.label+"; generalised administrative boundary, not legal survey";output.appendChild(stats);
     }catch(error){
       const note=document.createElement("p");note.className="terrain-model-caption";
       note.textContent=error.message.includes("HTTP 429") ? "3D terrain temporarily unavailable: Open-Meteo rate-limited this session (HTTP 429). No cached sample is available, so no terrain is fabricated. Try again shortly." : "3D terrain unavailable: "+error.message;
