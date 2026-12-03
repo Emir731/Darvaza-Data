@@ -213,7 +213,7 @@
       const query='[out:json][timeout:120];(way["waterway"~"^(river|canal|stream|ditch|drain|riverbank)$"]('+south+','+west+','+north+','+east+');way["natural"="water"]('+south+','+west+','+north+','+east+');way["landuse"="reservoir"]('+south+','+west+','+north+','+east+'););out geom;';
       const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
       let lastError=primaryError;
-      for(let attempt=0;attempt<6;attempt++){
+      for(let attempt=0;attempt<2;attempt++){
         try{
           const endpoint=endpoints[attempt%endpoints.length];
           const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(query)});
@@ -228,7 +228,7 @@
           });
           if(!features.length)throw new Error("Overpass returned no usable waterway features");
           return {type:"FeatureCollection",metadata:{fallback_source:"OpenStreetMap Overpass",retrieved_at:new Date().toISOString(),feature_count:features.length,license:"ODbL"},features};
-        }catch(error){lastError=error;console.info("OSM fallback attempt "+(attempt+1)+"/6 failed:",error);if(attempt<5)await wait(Math.min(1000*Math.pow(2,attempt),12000));}
+        }catch(error){lastError=error;console.info("OSM fallback attempt "+(attempt+1)+"/6 failed:",error);if(attempt<1)await wait(1000);}
       }
       throw lastError;
     }
@@ -408,7 +408,7 @@
     try{
       let data=null,lastError=null;
       for(const url of urls){
-        try{const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}
+        try{const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(5000)});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}
         catch(error){lastError=error;}
       }
       if(!data||!Array.isArray(data.sites)||data.sites.length!==5)throw lastError||new Error("Published sample asset is incomplete");
