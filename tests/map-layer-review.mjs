@@ -82,12 +82,13 @@ async function reviewPersona(persona, pass) {
   try {
     const response = await page.goto(baseUrl, { waitUntil: "commit", timeout: 30000 });
     if (!response || response.status() !== 200) failures.push(persona.label + " pass " + pass + ": live site did not return HTTP 200");
-    await page.waitForFunction(() =>
-      document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
-      document.querySelectorAll("#country-layer-list [data-layer-id]").length === 16 &&
-      document.documentElement.dataset.dataStatus === "live",
-      null, { timeout: 30000 }
-    ).catch(() => failures.push(persona.label + " pass " + pass + ": the 12 modules and 4 additional layers did not load"));
+    await page.waitForFunction(() => {
+      const catalogue = document.documentElement.dataset.geographyCatalogStatus;
+      return (catalogue === "ready" || catalogue === "fallback") &&
+        document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
+        document.querySelectorAll("#country-layer-list [data-layer-id]").length === 16 &&
+        document.documentElement.dataset.dataStatus === "live";
+    }, null, { timeout: 30000 }).catch(() => failures.push(persona.label + " pass " + pass + ": the 12 modules and 4 additional layers did not load after catalogue rendering completed"));
 
     const mapRows = await page.locator("#country-layer-list [data-layer-id]").count();
     if (mapRows !== 16) failures.push(persona.label + " pass " + pass + ": expected 16 map entries, found " + mapRows);
