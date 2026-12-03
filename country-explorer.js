@@ -190,6 +190,7 @@
       else if(record.time==="default"&&/gibs\.earthdata\.nasa\.gov/i.test(record.url))wmsOptions.time="default";
       return L.tileLayer.wms(record.url,wmsOptions);
     }
+    if(record.type==="manifest")return L.layerGroup();
     if(record.type==="geojson"){
       const layer=L.geoJSON(null,{
         filter:geometryIntersectsCountry,
