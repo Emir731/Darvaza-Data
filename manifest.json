@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T15:38:28.355861Z",
+  "generated_at": "2026-12-03T05:06:03.931537Z",
   "is_sample": false,
   "aoi": {
     "id": "darvaza-crater",
@@ -31,7 +31,7 @@
       "auth_method": "Public STAC catalogue; scene downloads may require provider access",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-12-02T15:38:11.582538Z",
+      "last_checked": "2026-12-03T05:05:41.287751Z",
       "last_successful_acquisition": "2026-11-26T06:48:29.270075Z",
       "scene_count": 41,
       "native_resolution_m": 30
@@ -47,9 +47,9 @@
       "auth_method": "Copernicus Data Space STAC catalogue; product download may require OAuth2",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-12-02T15:38:12.772544Z",
-      "last_successful_acquisition": "2026-11-26T02:10:44.548326Z",
-      "scene_count": 29,
+      "last_checked": "2026-12-03T05:05:42.662885Z",
+      "last_successful_acquisition": "2026-12-02T14:03:31.531465Z",
+      "scene_count": 30,
       "native_resolution_m": 10
     },
     {
@@ -63,7 +63,7 @@
       "auth_method": "Public Planetary Computer STAC with signed asset URLs",
       "repository_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
       "status": "healthy",
-      "last_checked": "2026-12-02T15:38:13.967549Z",
+      "last_checked": "2026-12-03T05:05:43.984457Z",
       "last_successful_acquisition": "2026-11-20T14:03:44.716849Z",
       "scene_count": 28,
       "native_resolution_m": 10,
@@ -80,7 +80,7 @@
       "auth_method": "Copernicus Data Space STAC catalogue; product download may require OAuth2",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-12-02T15:38:14.321891Z",
+      "last_checked": "2026-12-03T05:05:44.351519Z",
       "last_successful_acquisition": "2026-12-01T07:02:49.024000Z",
       "scene_count": 81,
       "native_resolution_m": 10
@@ -96,7 +96,7 @@
       "auth_method": "NASA FIRMS MAP_KEY (optional hotspot feed)",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-12-02T15:38:17.013018Z",
+      "last_checked": "2026-12-03T05:05:46.787776Z",
       "last_successful_acquisition": "2026-11-29T00:00:00Z",
       "scene_count": 1,
       "native_resolution_m": 375,
@@ -113,7 +113,7 @@
       "auth_method": "NASA FIRMS MAP_KEY (optional hotspot feed)",
       "repository_url": null,
       "status": "healthy",
-      "last_checked": "2026-12-02T15:38:17.013018Z",
+      "last_checked": "2026-12-03T05:05:46.787776Z",
       "last_successful_acquisition": null,
       "scene_count": 0,
       "native_resolution_m": 1000,
@@ -121,6 +121,50 @@
     }
   ],
   "observations": [
+    {
+      "id": "sentinel-1-grd:S1D_IW_GRDH_1SDV_20261202T140331_20261202T140356_005727_00B028_8E5A_COG",
+      "source_id": "sentinel-1-grd",
+      "scene_id": "S1D_IW_GRDH_1SDV_20261202T140331_20261202T140356_005727_00B028_8E5A_COG",
+      "acquired_at": "2026-12-02T14:03:31.531465Z",
+      "processed_at": null,
+      "processing_version": "catalogue-discovery/0.1",
+      "cloud_cover_pct": null,
+      "valid_pixel_pct": null,
+      "crs": "EPSG:4326",
+      "resolution_m": 10,
+      "quality_flags": [
+        {
+          "code": "DISCOVERY_ONLY",
+          "severity": "info",
+          "message": "Catalogue metadata only; no local download, quality mask, or raster processing has been completed."
+        }
+      ],
+      "assets": [
+        {
+          "id": "S1D_IW_GRDH_1SDV_20261202T140331_20261202T140356_005727_00B028_8E5A_COG-thumbnail",
+          "role": "thumbnail",
+          "href": "https://datahub.creodias.eu/odata/v1/Assets(02fe9cf7-fd46-40ab-8f66-ba78676a7c01)/$value",
+          "media_type": "image/png",
+          "title": "Catalogue thumbnail (thumbnail)"
+        }
+      ],
+      "provenance": {
+        "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
+        "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
+        "run_id": "47039986532",
+        "processing_version": "catalogue-discovery/0.1",
+        "input_scene_ids": [
+          "S1D_IW_GRDH_1SDV_20261202T140331_20261202T140356_005727_00B028_8E5A_COG"
+        ],
+        "software": [
+          {
+            "name": "requests",
+            "version": "2.34.2"
+          }
+        ],
+        "published_at": null
+      }
+    },
     {
       "id": "sentinel-2-l2a:S2B_MSIL2A_20261201T070249_N0513_R063_T40TFK_20261201T092351",
       "source_id": "sentinel-2-l2a",
@@ -151,7 +195,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261201T070249_N0513_R063_T40TFK_20261201T092351"
@@ -195,7 +239,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "firms-discovery/0.1",
         "input_scene_ids": [
           "VIIRS_NOAA21_NRT-2026-11-29"
@@ -239,7 +283,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261128T070311_N0513_R063_T40TFK_20261128T102748"
@@ -283,7 +327,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261128T065229_N0513_R020_T40TFK_20261128T091230"
@@ -327,7 +371,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261126T070221_N0513_R063_T40TFK_20261126T102556"
@@ -363,7 +407,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20261126_02_T1"
@@ -407,7 +451,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261126T021044_20261126T021109_005632_00ACDD_8CCA_COG"
@@ -451,7 +495,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261121T070209_N0513_R063_T40TFK_20261121T102400"
@@ -535,7 +579,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_rtc"
@@ -579,7 +623,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261120T140332_20261120T140357_005552_00AA09_AE3A_COG"
@@ -692,7 +736,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261119_02_T1"
@@ -750,7 +794,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261118T065149_N0513_R020_T40TFK_20261118T091248"
@@ -794,7 +838,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261116T070141_N0513_R063_T40TFK_20261116T102454"
@@ -838,7 +882,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261115T065311_N0513_R020_T40TFK_20261115T101305"
@@ -922,7 +966,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_rtc"
@@ -966,7 +1010,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261114T021044_20261114T021109_005457_00A6BC_904C_COG"
@@ -1010,7 +1054,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261113T065121_N0513_R020_T40TFK_20261113T101603"
@@ -1054,7 +1098,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261111T070119_N0513_R063_T40TFK_20261111T105612"
@@ -1090,7 +1134,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20261111_02_T1"
@@ -1174,7 +1218,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_rtc"
@@ -1218,7 +1262,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261108T140332_20261108T140357_005377_00A406_3D1F_COG"
@@ -1254,7 +1298,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261103_02_T1"
@@ -1290,7 +1334,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20261102_02_T1"
@@ -1326,7 +1370,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261102T021045_20261102T021110_005282_00A0C3_rtc"
@@ -1370,7 +1414,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261102T021045_20261102T021110_005282_00A0C3_7720_COG"
@@ -1414,7 +1458,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261101T070029_N0513_R063_T40TFK_20261101T235140"
@@ -1458,7 +1502,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261029T065009_N0513_R020_T40TFK_20261029T122802"
@@ -1502,7 +1546,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261026T065311_N0513_R020_T40TFK_20261026T101103"
@@ -1615,7 +1659,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC08_L2SP_160032_20261026_02_T1"
@@ -1665,7 +1709,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20261025_02_T1"
@@ -1709,7 +1753,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261024T064931_N0513_R020_T40TFK_20261024T101157"
@@ -1793,7 +1837,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_rtc"
@@ -1837,7 +1881,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261021T021045_20261021T021110_005107_009ABD_8D29_COG"
@@ -1881,7 +1925,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261019T070311_N0513_R063_T40TFK_20261019T103003"
@@ -1925,7 +1969,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261019T064909_N0513_R020_T40TFK_20261019T091334"
@@ -1961,7 +2005,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261018_02_T1"
@@ -2005,7 +2049,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261017T065901_N0513_R063_T40TFK_20261017T102507"
@@ -2041,7 +2085,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20261017_02_T1"
@@ -2132,7 +2176,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_rtc"
@@ -2176,7 +2220,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261015T140332_20261015T140357_005027_009803_C288_COG"
@@ -2220,7 +2264,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261014T064831_N0513_R020_T40TFK_20261014T103303"
@@ -2264,7 +2308,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261012T065819_N0513_R063_T40TFK_20261012T110756"
@@ -2300,7 +2344,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20261010_02_T1"
@@ -2336,7 +2380,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20261009_02_T1"
@@ -2380,7 +2424,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261009T064759_N0513_R020_T40TFK_20261009T104607"
@@ -2424,7 +2468,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_rtc"
@@ -2468,7 +2512,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261009T021045_20261009T021110_004932_0094B6_B90B_COG"
@@ -2512,7 +2556,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20261006T065321_N0513_R020_T40TFK_20261006T101404"
@@ -2556,7 +2600,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20261004T064721_N0513_R020_T40TFK_20261004T111111"
@@ -2600,7 +2644,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_rtc"
@@ -2644,7 +2688,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20261003T140332_20261003T140357_004852_0091E7_9270_COG"
@@ -2688,7 +2732,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20261002T065719_N0513_R063_T40TFK_20261002T111547"
@@ -2732,7 +2776,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20261002_02_T1"
@@ -2768,7 +2812,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20261001_02_T1"
@@ -2812,7 +2856,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260929T070321_N0513_R063_T40TFK_20260929T103026"
@@ -2856,7 +2900,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260929T064629_N0513_R020_T40TFK_20260929T104806"
@@ -2900,7 +2944,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260927T065641_N0513_R063_T40TFK_20260927T121710"
@@ -2991,7 +3035,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_rtc"
@@ -3035,7 +3079,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260927T021045_20260927T021110_004757_008E90_B672_COG"
@@ -3079,7 +3123,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260924T064621_N0513_R020_T40TFK_20260924T111508"
@@ -3199,7 +3243,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260924_02_T1"
@@ -3257,7 +3301,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260923_02_T1"
@@ -3301,7 +3345,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260922T065619_N0513_R063_T40TFK_20260922T110351"
@@ -3385,7 +3429,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_rtc"
@@ -3429,7 +3473,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260921T140332_20260921T140357_004677_008BCE_0704_COG"
@@ -3473,7 +3517,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260919T064619_N0512_R020_T40TFK_20260919T104621"
@@ -3517,7 +3561,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260917T065621_N0512_R063_T40TFK_20260917T121802"
@@ -3561,7 +3605,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260916T065321_N0512_R020_T40TFK_20260916T102207"
@@ -3605,7 +3649,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260916_02_T1"
@@ -3649,7 +3693,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260915_02_T1"
@@ -3685,7 +3729,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260915T021045_20260915T021110_004582_008887_rtc"
@@ -3729,7 +3773,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260915T021045_20260915T021110_004582_008887_5D5C_COG"
@@ -3773,7 +3817,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260914T064621_N0512_R020_T40TFK_20260914T111315"
@@ -3817,7 +3861,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260912T065619_N0512_R063_T40TFK_20260912T105456"
@@ -3861,7 +3905,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_rtc"
@@ -3905,7 +3949,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260909T140332_20260909T140357_004502_0085CE_7246_COG"
@@ -3949,7 +3993,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260909T070321_N0512_R063_T40TFK_20260909T102513"
@@ -3993,7 +4037,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260909T064619_N0512_R020_T40TFK_20260909T091307"
@@ -4037,7 +4081,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260908_02_T1"
@@ -4081,7 +4125,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260907T065621_N0512_R063_T40TFK_20260907T121721"
@@ -4125,7 +4169,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260907_02_T1"
@@ -4169,7 +4213,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260904T064621_N0512_R020_T40TFK_20260904T115810"
@@ -4205,7 +4249,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260903T021044_20260903T021109_004407_00827C_rtc"
@@ -4249,7 +4293,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260903T021044_20260903T021109_004407_00827C_F1DC_COG"
@@ -4293,7 +4337,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260902T065619_N0512_R063_T40TFK_20260902T110715"
@@ -4337,7 +4381,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260831_02_T1"
@@ -4381,7 +4425,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260830_02_T1"
@@ -4425,7 +4469,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260830T064619_N0512_R020_T40TFK_20260830T101828"
@@ -4516,7 +4560,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_rtc"
@@ -4560,7 +4604,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260828T140332_20260828T140357_004327_007FAD_ADAB_COG"
@@ -4604,7 +4648,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260828T065621_N0512_R063_T40TFK_20260828T121314"
@@ -4648,7 +4692,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260827T065321_N0512_R020_T40TFK_20260827T120805"
@@ -4692,7 +4736,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260825T064621_N0512_R020_T40TFK_20260825T115811"
@@ -4736,7 +4780,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260823T065619_N0512_R063_T40TFK_20260823T105748"
@@ -4780,7 +4824,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260823_02_T1"
@@ -4824,7 +4868,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260822_02_T1"
@@ -4908,7 +4952,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_rtc"
@@ -4952,7 +4996,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260822T021044_20260822T021109_004232_007C58_5192_COG"
@@ -4996,7 +5040,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260820T070321_N0512_R063_T40TFK_20260820T122211"
@@ -5040,7 +5084,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260820T064619_N0512_R020_T40TFK_20260820T103927"
@@ -5084,7 +5128,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260818T065621_N0512_R063_T40TFK_20260818T120810"
@@ -5120,7 +5164,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260816T140331_20260816T140356_004152_007989_rtc"
@@ -5164,7 +5208,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260816T140331_20260816T140356_004152_007989_3F07_COG"
@@ -5208,7 +5252,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260815T064621_N0512_R020_T40TFK_20260815T111308"
@@ -5252,7 +5296,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260815_02_T1"
@@ -5296,7 +5340,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260814_02_T1"
@@ -5340,7 +5384,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260813T065619_N0512_R063_T40TFK_20260813T105532"
@@ -5384,7 +5428,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260810T064619_N0512_R020_T40TFK_20260810T101826"
@@ -5420,7 +5464,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260810T021044_20260810T021109_004057_00763F_rtc"
@@ -5464,7 +5508,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260810T021044_20260810T021109_004057_00763F_0B0C_COG"
@@ -5508,7 +5552,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260808T065621_N0512_R063_T40TFK_20260808T121319"
@@ -5552,7 +5596,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260807T065321_N0512_R020_T40TFK_20260807T120617"
@@ -5588,7 +5632,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260807_02_T1"
@@ -5632,7 +5676,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260806_02_T1"
@@ -5676,7 +5720,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260805T064621_N0512_R020_T40TFK_20260805T115315"
@@ -5712,7 +5756,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260804T140331_20260804T140356_003977_007383_rtc"
@@ -5756,7 +5800,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260804T140331_20260804T140356_003977_007383_5C37_COG"
@@ -5800,7 +5844,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260803T065619_N0512_R063_T40TFK_20260803T105654"
@@ -5844,7 +5888,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260731T070321_N0512_R063_T40TFK_20260731T121810"
@@ -5888,7 +5932,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260731T064629_N0512_R020_T40TFK_20260731T104009"
@@ -6008,7 +6052,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260730_02_T1"
@@ -6066,7 +6110,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260729T065621_N0512_R063_T40TFK_20260729T123254"
@@ -6102,7 +6146,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260729_02_T1"
@@ -6193,7 +6237,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_rtc"
@@ -6237,7 +6281,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260729T021043_20260729T021108_003882_007024_27A4_COG"
@@ -6281,7 +6325,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260726T064631_N0512_R020_T40TFK_20260726T115609"
@@ -6325,7 +6369,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260724T065619_N0512_R063_T40TFK_20260724T102301"
@@ -6409,7 +6453,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_rtc"
@@ -6453,7 +6497,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260723T140330_20260723T140355_003802_006D66_3BCD_COG"
@@ -6489,7 +6533,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260722_02_T1"
@@ -6533,7 +6577,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260721_02_T1"
@@ -6577,7 +6621,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260719T065621_N0512_R063_T40TFK_20260719T121212"
@@ -6621,7 +6665,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260718T065321_N0512_R020_T40TFK_20260718T101758"
@@ -6665,7 +6709,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_rtc"
@@ -6709,7 +6753,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260717T021042_20260717T021107_003707_006A28_5543_COG"
@@ -6753,7 +6797,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260716T064621_N0512_R020_T40TFK_20260716T115112"
@@ -6797,7 +6841,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260714T065619_N0512_R063_T40TFK_20260714T102330"
@@ -6841,7 +6885,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260714_02_T1"
@@ -6885,7 +6929,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260713_02_T1"
@@ -6921,7 +6965,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260711T140329_20260711T140354_003627_006763_rtc"
@@ -6965,7 +7009,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260711T140329_20260711T140354_003627_006763_090E_COG"
@@ -7009,7 +7053,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260711T064619_N0512_R020_T40TFK_20260711T104126"
@@ -7053,7 +7097,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260709T065621_N0512_R063_T40TFK_20260709T121514"
@@ -7097,7 +7141,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260708T065321_N0512_R020_T40TFK_20260708T101104"
@@ -7141,7 +7185,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260706T064621_N0512_R020_T40TFK_20260706T115722"
@@ -7185,7 +7229,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260706_02_T1"
@@ -7221,7 +7265,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260705_02_T1"
@@ -7265,7 +7309,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_rtc"
@@ -7309,7 +7353,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260705T021041_20260705T021106_003532_006437_9F40_COG"
@@ -7353,7 +7397,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260704T065619_N0512_R063_T40TFK_20260704T105318"
@@ -7397,7 +7441,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260701T070321_N0512_R063_T40TFK_20260701T102716"
@@ -7441,7 +7485,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260701T064619_N0512_R020_T40TFK_20260701T104133"
@@ -7525,7 +7569,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_rtc"
@@ -7569,7 +7613,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1D_IW_GRDH_1SDV_20260629T140329_20260629T140354_003452_00617D_6A12_COG"
@@ -7613,7 +7657,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260629T065621_N0512_R063_T40TFK_20260629T120609"
@@ -7657,7 +7701,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260628_02_T1"
@@ -7741,7 +7785,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "darvaza-s1-rtc/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc"
@@ -7785,7 +7829,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_D043_COG"
@@ -7898,7 +7942,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "landsat-environmental/0.2",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260627_02_T1"
@@ -7956,7 +8000,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260626T064621_N0512_R020_T40TFK_20260626T112015"
@@ -8000,7 +8044,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260624T065619_N0512_R063_T40TFK_20260624T105220"
@@ -8036,7 +8080,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260622T140409_20260622T140434_065083_083414_rtc"
@@ -8080,7 +8124,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260622T140409_20260622T140434_065083_083414_A5ED_COG"
@@ -8124,7 +8168,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260621T064619_N0512_R020_T40TFK_20260621T104118"
@@ -8168,7 +8212,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_160032_20260620_02_T1"
@@ -8212,7 +8256,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260619T065621_N0512_R063_T40TFK_20260619T121510"
@@ -8256,7 +8300,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_161032_20260619_02_T1"
@@ -8300,7 +8344,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260618T065321_N0512_R020_T40TFK_20260618T121104"
@@ -8344,7 +8388,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260616T064621_N0512_R020_T40TFK_20260616T111116"
@@ -8380,7 +8424,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260616T021122_20260616T021147_064988_0830B7_rtc"
@@ -8424,7 +8468,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260616T021122_20260616T021147_064988_0830B7_A6D7_COG"
@@ -8468,7 +8512,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260614T065619_N0512_R063_T40TFK_20260614T105546"
@@ -8504,7 +8548,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC09_L2SP_160032_20260612_02_T1"
@@ -8548,7 +8592,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2A_MSIL2A_20260611T070321_N0512_R063_T40TFK_20260611T103619"
@@ -8592,7 +8636,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "LC08_L2SP_161032_20260611_02_T1"
@@ -8636,7 +8680,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2B_MSIL2A_20260611T064619_N0512_R020_T40TFK_20260611T104324"
@@ -8672,7 +8716,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260610T140409_20260610T140434_064908_082DED_rtc"
@@ -8716,7 +8760,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S1A_IW_GRDH_1SDV_20260610T140409_20260610T140434_064908_082DED_2916_COG"
@@ -8760,7 +8804,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260609T065621_N0512_R063_T40TFK_20260609T145128"
@@ -8804,7 +8848,7 @@
       "provenance": {
         "pipeline_repository": "https://github.com/Emir731/Darvaza-Pipeline",
         "commit_sha": "fbbcd053492c038a03afa42139399821020e8ce4",
-        "run_id": "46916896135",
+        "run_id": "47039986532",
         "processing_version": "catalogue-discovery/0.1",
         "input_scene_ids": [
           "S2C_MSIL2A_20260606T064621_N0512_R020_T40TFK_20260606T115910"
@@ -11711,10 +11755,10 @@
   ],
   "pipeline_runs": [
     {
-      "id": "landsat-c2-l2-20261202T153811Z",
+      "id": "landsat-c2-l2-20261203T050541Z",
       "source_id": "landsat-c2-l2",
-      "started_at": "2026-12-02T15:38:11.582538Z",
-      "finished_at": "2026-12-02T15:38:12.772524Z",
+      "started_at": "2026-12-03T05:05:41.287751Z",
+      "finished_at": "2026-12-03T05:05:42.662852Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 41,
@@ -11723,22 +11767,22 @@
       "errors": []
     },
     {
-      "id": "sentinel-1-grd-20261202T153812Z",
+      "id": "sentinel-1-grd-20261203T050542Z",
       "source_id": "sentinel-1-grd",
-      "started_at": "2026-12-02T15:38:12.772544Z",
-      "finished_at": "2026-12-02T15:38:13.967536Z",
+      "started_at": "2026-12-03T05:05:42.662885Z",
+      "finished_at": "2026-12-03T05:05:43.984445Z",
       "status": "success",
       "stage_reached": "discovery",
-      "scenes_discovered": 29,
+      "scenes_discovered": 30,
       "scenes_published": 0,
       "processing_version": "catalogue-discovery/0.1",
       "errors": []
     },
     {
-      "id": "sentinel-1-rtc-20261202T153813Z",
+      "id": "sentinel-1-rtc-20261203T050543Z",
       "source_id": "sentinel-1-rtc",
-      "started_at": "2026-12-02T15:38:13.967549Z",
-      "finished_at": "2026-12-02T15:38:14.321878Z",
+      "started_at": "2026-12-03T05:05:43.984457Z",
+      "finished_at": "2026-12-03T05:05:44.351508Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 28,
@@ -11747,10 +11791,10 @@
       "errors": []
     },
     {
-      "id": "sentinel-2-l2a-20261202T153814Z",
+      "id": "sentinel-2-l2a-20261203T050544Z",
       "source_id": "sentinel-2-l2a",
-      "started_at": "2026-12-02T15:38:14.321891Z",
-      "finished_at": "2026-12-02T15:38:17.013001Z",
+      "started_at": "2026-12-03T05:05:44.351519Z",
+      "finished_at": "2026-12-03T05:05:46.787760Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 81,
@@ -11759,10 +11803,10 @@
       "errors": []
     },
     {
-      "id": "viirs-375m-firms-20261202T153817Z",
+      "id": "viirs-375m-firms-20261203T050546Z",
       "source_id": "viirs-375m",
-      "started_at": "2026-12-02T15:38:17.013018Z",
-      "finished_at": "2026-12-02T15:38:28.355777Z",
+      "started_at": "2026-12-03T05:05:46.787776Z",
+      "finished_at": "2026-12-03T05:06:03.931448Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 1,
@@ -11771,10 +11815,10 @@
       "errors": []
     },
     {
-      "id": "modis-thermal-firms-20261202T153817Z",
+      "id": "modis-thermal-firms-20261203T050546Z",
       "source_id": "modis-thermal",
-      "started_at": "2026-12-02T15:38:17.013018Z",
-      "finished_at": "2026-12-02T15:38:28.355801Z",
+      "started_at": "2026-12-03T05:05:46.787776Z",
+      "finished_at": "2026-12-03T05:06:03.931473Z",
       "status": "success",
       "stage_reached": "discovery",
       "scenes_discovered": 0,
@@ -12226,7 +12270,7 @@
     "crater_footprint": null,
     "surface_change": null,
     "scientific_validation": {
-      "generated_at": "2026-12-02T15:38:28.466434Z",
+      "generated_at": "2026-12-03T05:06:04.061219Z",
       "overall_status": "independent_validation_pending",
       "automated_qa_is_independent_validation": false,
       "products": [
