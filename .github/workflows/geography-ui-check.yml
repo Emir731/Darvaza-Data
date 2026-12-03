@@ -72,7 +72,7 @@ jobs:
           ids = [module["id"] for module in catalog["modules"]]
           assert len(ids) == len(set(ids)), "Duplicate module IDs"
           land = next(module for module in catalog["modules"] if module["id"] == "land-cover")
-          assert land.get("type") == "wms" and land.get("layers") == "esa-worldcover-map-10m-2021-v2_map"
+          assert land.get("type") == "wms" and land.get("layers") == "WORLDCOVER_2021_MAP"
           desert = next(module for module in catalog["modules"] if module["id"] == "desertification")
           temperature = next(module for module in catalog["modules"] if module["id"] == "temperature")
           rivers = next(module for module in catalog["modules"] if module["id"] == "rivers")
@@ -95,8 +95,8 @@ jobs:
           import xml.etree.ElementTree as ET
 
           services = [
-              ("https://titiler.terrascope.be/wms", {
-                  "esa-worldcover-map-10m-2021-v2_map",
+              ("https://services.terrascope.be/wms/v2", {
+                  "WORLDCOVER_2021_MAP",
               }),
               ("https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi", {
                   "MODIS_Terra_NDVI_8Day",
