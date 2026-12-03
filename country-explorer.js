@@ -20,10 +20,10 @@
     {id:"darvaza",name:"Darvaza Watch",summary:"Explore satellite observations focused on the Darvaza Gas Crater.",source:"Landsat · Sentinel · published project data",plain:"The original project tracks satellite observations around the crater. Some mapped boundaries are experimental and have not yet been independently verified.",action:"analysis",actionLabel:"OPEN DARVAZA ANALYSIS"}
   ];
   const FALLBACK_ADDITIONAL_LAYERS = [
-    {parent_module_id:"water",id:"water-groundwater-resources",name:"WHYMAP groundwater basins",source:"BGR / UNESCO · global groundwater basins",status:"partial",url:"https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer",layers:"5",type:"arcgis-export",attribution:"WHYMAP · © BGR Hannover & UNESCO Paris",display_note:"Regional groundwater-basin context only; not local well depth or water levels."},
-    {parent_module_id:"water",id:"water-occurrence-jrc",name:"JRC long-term surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence through 2024; not a current water level or groundwater map."},
-    {parent_module_id:"geology",id:"geology-lithology",name:"Macrostrat integrated geology",source:"Macrostrat · global geologic map · CC BY 4.0",status:"partial",url:"https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"Macrostrat CC BY 4.0 · original map sources vary",display_note:"Global multi-scale geological map context; not a uniform-resolution national geological survey."},
-    {parent_module_id:"caspian-coast",id:"caspian-water-occurrence-jrc",name:"JRC Caspian surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence along the Caspian coast; not a dated shoreline-retreat measurement."}
+    {parentModuleId:"water",id:"water-groundwater-resources",name:"WHYMAP groundwater basins",source:"BGR / UNESCO · global groundwater basins",status:"partial",url:"https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer",layers:"5",type:"arcgis-export",attribution:"WHYMAP · © BGR Hannover & UNESCO Paris",display_note:"Regional groundwater-basin context only; not local well depth or water levels."},
+    {parentModuleId:"water",id:"water-occurrence-jrc",name:"JRC long-term surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence through 2024; not a current water level or groundwater map."},
+    {parentModuleId:"geology",id:"geology-lithology",name:"Macrostrat integrated geology",source:"Macrostrat · global geologic map · CC BY 4.0",status:"partial",url:"https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"Macrostrat CC BY 4.0 · original map sources vary",display_note:"Global multi-scale geological map context; not a uniform-resolution national geological survey."},
+    {parentModuleId:"caspian-coast",id:"caspian-water-occurrence-jrc",name:"JRC Caspian surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence along the Caspian coast; not a dated shoreline-retreat measurement."}
   ];
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -326,11 +326,11 @@
     const merged=MODULES.map(base=>{
       const remote=records.find(item=>item.id===base.id)||{};
       const remoteLayers=Array.isArray(remote.additional_layers)?remote.additional_layers:[];
-      const fallbackLayers=FALLBACK_ADDITIONAL_LAYERS.filter(layer=>layer.parent_module_id===base.id);
+      const fallbackLayers=FALLBACK_ADDITIONAL_LAYERS.filter(layer=>layer.parentModuleId===base.id);
       const remoteIds=new Set(remoteLayers.map(layer=>layer.id));
       return {...base,...remote,additional_layers:[...remoteLayers,...fallbackLayers.filter(layer=>!remoteIds.has(layer.id))],plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};
     });
-    const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parent_module_id:module.id,status:layer.status||module.status})));
+    const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parentModuleId:module.id,status:layer.status||module.status})));
     layerRecords=[...merged,...additionalLayers];
     list.innerHTML=layerRecords.map(item=>{
       const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","arcgis-export","geojson"].includes(item.type);
