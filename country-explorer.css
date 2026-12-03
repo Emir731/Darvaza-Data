@@ -146,3 +146,6 @@
 .source-legend-link:hover{text-decoration:underline}
 .country-layer-row[data-status=error] .layer-status{color:#e07868}
 @media(max-width:640px){.active-legend-heading{align-items:flex-start;flex-direction:column}.country-active-legend{padding:12px}}
+
+/* Keep layer toggles comfortably tappable on narrow touch screens. */
+@media(max-width:640px){.country-layer-row{grid-template-columns:44px minmax(0,1fr) auto}.country-layer-row .layer-check-wrap{width:44px;min-height:44px}}
