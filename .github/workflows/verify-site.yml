@@ -81,7 +81,7 @@ jobs:
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
         run: |
-          expected_script="$(grep -oE 'country-explorer\\.js\\?v=[^"]+' index.html | head -n 1)"
+          expected_script="$(grep -oE 'country-explorer\.js\?v=[^"]+' index.html | head -n 1)"
           if [ -z "$expected_script" ]; then
             echo "Could not determine the expected geography explorer asset from index.html."
             exit 1
