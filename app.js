@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-1",PAGE_SIZE=15;
+const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-2",PAGE_SIZE=15;
 let all=[],page=1,filters={search:"",source:"all",cloud:"all"};
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -155,7 +155,7 @@ function metrics(m){
  const candidatePreviews=candidateAssets.filter(a=>String(a.href||"").toLowerCase().endsWith(".png")).length;
  const candidateFiles=candidateAssets.length-candidatePreviews;
  const previews=assets.filter(a=>a.role==="preview").length+pairAssets.filter(v=>v.toLowerCase().endsWith(".png")).length+candidatePreviews;
- const cogs=assets.filter(a=>a.role==="cog").length+pairAssets.filter(v=>/\\.tiff?$/i.test(v)).length;
+ const cogs=assets.filter(a=>a.role==="cog").length+pairAssets.filter(v=>/\.tiff?$/i.test(v)).length;
  const productCount=previews+cogs+candidateFiles;
  $("metric-observations").textContent=fmt(obs.length);
  $("metric-processed").textContent=fmt(processed.length+candidateScenes.length);
@@ -337,6 +337,22 @@ function sources(items){
  select.value=items.some(x=>x.id===old)?old:"all";
 }
 function bind(){ $("scene-search").addEventListener("input",e=>{filters.search=e.target.value;page=1;table()});$("source-filter").addEventListener("change",e=>{filters.source=e.target.value;page=1;table()});$("cloud-filter").addEventListener("change",e=>{filters.cloud=e.target.value;page=1;table()});$("page-prev").addEventListener("click",()=>{page=Math.max(1,page-1);table()});$("page-next").addEventListener("click",()=>{page++;table()})}
-async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{const r=await fetch(DATA_URL,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!r.ok)throw Error("Manifest HTTP "+r.status);const m=await r.json();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live"}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';document.documentElement.dataset.dataStatus="error"}}
+async function fetchManifestWithRetry(){
+ let lastError;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const response=await fetch(DATA_URL,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+   if(!response.ok)throw new Error("Manifest HTTP "+response.status);
+   const body=await response.text();
+   if(!body.trim().startsWith("{"))throw new Error("Manifest endpoint returned a non-JSON response");
+   return JSON.parse(body);
+  }catch(error){
+   lastError=error;
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,800*(attempt+1)));
+  }
+ }
+ throw lastError||new Error("Manifest request failed");
+}
+async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{const m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live"}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';document.documentElement.dataset.dataStatus="error"}}
 const year=$("year");if(year)year.textContent=new Date().getUTCFullYear();nav();bind();globe().catch(e=>{console.error("Map initialisation failed; loading data feed anyway:",e);const earth=$("earth-globe");if(earth)showGlobeFallback(earth)});load();
 })();

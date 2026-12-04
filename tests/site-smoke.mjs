@@ -420,8 +420,21 @@ try {
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
-      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261201-1";
-      const m = await (await fetch(manifestUrl, { cache: "no-store" })).json();
+      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-2";
+      let m = null, manifestError = null;
+      for (let attempt = 0; attempt < 4 && !m; attempt++) {
+        try {
+          const response = await fetch(manifestUrl, { cache: "no-store" });
+          if (!response.ok) throw new Error("Manifest HTTP " + response.status);
+          const body = await response.text();
+          if (!body.trim().startsWith("{")) throw new Error("Manifest endpoint returned non-JSON content");
+          m = JSON.parse(body);
+        } catch (error) {
+          manifestError = error;
+          if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+        }
+      }
+      if (!m) throw manifestError || new Error("Manifest unavailable after retries");
       const processed = (m.observations || []).filter(x => x.processed_at && String(x.processing_version || "").startsWith("landsat-environmental/"));
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
@@ -435,8 +448,10 @@ try {
         throw new Error("Hugging Face COG byte-range check failed: HTTP " + range.status + " · Content-Range " + contentRange);
       }
       // Also verify byte-range CORS on a large Git-LFS-backed Sentinel-1 RTC COG.
-      const rtcCogPath = "assets/sentinel1-rtc/S1A_IW_GRDH_1SDV_20260628T021121_20260628T021146_065163_0836E0_rtc/vv_db.tif";
-      const rtcRange = await fetch(new URL(rtcCogPath, manifestUrl).href, {
+      const rtcCog = (m.observations || []).filter(x => x.source_id === "sentinel-1-rtc")
+        .flatMap(x => x.assets || []).find(a => a.role === "cog" && typeof a.href === "string");
+      if (!rtcCog) throw new Error("No published Sentinel-1 RTC COG asset found in Hugging Face manifest");
+      const rtcRange = await fetch(new URL(rtcCog.href, manifestUrl).href, {
         headers: { Range: "bytes=0-16383" }, cache: "no-store"
       });
       const rtcContentRange = rtcRange.headers.get("content-range");
