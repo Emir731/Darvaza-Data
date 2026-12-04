@@ -15,6 +15,7 @@ on:
       - "tests/site-smoke.mjs"
       - "tests/map-layer-review.mjs"
       - "tests/responsive-layout.mjs"
+      - ".github/workflows/verify-site.yml"
   push:
     branches:
       - feature/landsat-products-ui
@@ -80,13 +81,19 @@ jobs:
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
         run: |
+          expected_script="$(grep -oE 'country-explorer\.js\?v=[^"]+' index.html | head -n 1)"
+          if [ -z "$expected_script" ]; then
+            echo "Could not determine the expected geography explorer asset from index.html."
+            exit 1
+          fi
+          echo "Waiting for GitHub Pages to publish $expected_script"
           for attempt in $(seq 1 72); do
             html="$(curl --fail --silent "$BASE_URL" || true)"
-            if printf '%s' "$html" | grep -Fq 'country-explorer.js?v=20261203-2'; then
+            if printf '%s' "$html" | grep -Fq "$expected_script"; then
               break
             fi
             if [ "$attempt" -eq 72 ]; then
-              echo "GitHub Pages did not publish the expected geography explorer version."
+              echo "GitHub Pages did not publish the expected geography explorer asset: $expected_script"
               exit 1
             fi
             sleep 10
