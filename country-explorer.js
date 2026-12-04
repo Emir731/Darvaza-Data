@@ -306,7 +306,7 @@
   function monitorTileLayer(id,layer,record){
     if(monitoredTileLayers.has(layer)||!layer.on)return;
     monitoredTileLayers.add(layer);
-    let loaded=0,errors=0,settled=false;
+    let loaded=0,errors=0,settled=false,fallbackApplied=false;
     const update=(state,label,detail)=>{
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
@@ -333,6 +333,19 @@
       window.setTimeout(()=>{
         if(loaded===0&&errors>=3){
           window.clearTimeout(noResponseTimer);
+          const fallbackId=id==="water"?"water-occurrence-jrc":id==="caspian-coast"?"caspian-water-occurrence-jrc":null;
+          const fallbackRecord=fallbackId&&layerRecords.find(item=>item.id===fallbackId);
+          const fallbackLayer=!fallbackApplied&&fallbackRecord&&makeLayer(fallbackRecord);
+          if(fallbackLayer){
+            fallbackApplied=true;
+            if(map.hasLayer(layer))map.removeLayer(layer);
+            activeLayers.set(id,fallbackLayer);
+            update("loading","JRC HISTORICAL WATER FALLBACK","DLR SWIM did not return map tiles; showing JRC Global Surface Water occurrence (1984–2024). This is historical water frequency, not a current water level or shoreline survey.");
+            monitorTileLayer(id,fallbackLayer,fallbackRecord);
+            fallbackLayer.addTo(map);
+            renderActiveLegend();
+            return;
+          }
           update("error","SERVICE ERROR · NO TILES","No tiles loaded. Failed request: "+failedUrl);
         } else if(loaded>0&&errors>0) {
           update("partial","PARTIAL TILE COVERAGE",loaded+" map tiles loaded; some tile requests failed. Latest failed request: "+failedUrl);
