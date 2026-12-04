@@ -14,7 +14,7 @@ const layers = [
   { id: "water", kind: "image", match: "geoservice.dlr.de" },
   { id: "land-cover", kind: "image", match: "mapproxy.terrascope.be" },
   { id: "climate", kind: "image", match: "gibs.earthdata.nasa.gov" },
-  { id: "darvaza", kind: "vector", match: "manifest.json" },
+  { id: "darvaza", kind: "manifest", match: "manifest.json" },
   { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
   { id: "caspian-coast", kind: "image", match: "geoservice.dlr.de" },
   { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
@@ -53,6 +53,26 @@ async function reviewLayer(page, persona, pass, spec) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " failed to load any map tiles (" + state.label + ")");
     } else if (!state.detail.includes("map tiles loaded") || state.detail.includes("some tile requests failed")) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " has missing or failed map tiles (" + JSON.stringify(state) + ")");
+    }
+  } else if (spec.kind === "manifest") {
+    await page.waitForFunction(id => {
+      const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+      const status = row?.querySelector(".layer-status");
+      return row?.dataset.status === "error" ||
+        ((status?.textContent || "").includes("PUBLISHED DATASET") &&
+         (status?.title || "").includes("indexed observations"));
+    }, spec.id, { timeout: 20000 }).catch(() => {});
+    const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
+      status: row.dataset.status,
+      label: row.querySelector(".layer-status")?.textContent || "",
+      detail: row.querySelector(".layer-status")?.title || ""
+    }));
+    if (state.status === "error") {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " manifest failed (" + state.label + ")");
+    } else if (!state.label.includes("PUBLISHED DATASET") ||
+               !state.detail.includes("indexed observations") ||
+               !state.detail.includes("published crater AOI shown")) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " did not confirm manifest AOI and observation metadata (" + JSON.stringify(state) + ")");
     }
   } else {
     await page.waitForFunction(id => {
