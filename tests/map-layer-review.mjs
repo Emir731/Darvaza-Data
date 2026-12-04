@@ -68,6 +68,22 @@ async function reviewLayer(page, persona, pass, spec) {
     if (state.status === "error") {
       failures.push(persona + " pass " + pass + ": " + spec.id + " manifest failed (" + state.label + ")");
     } else {
+      // The manifest fetch can resolve before the layer's explanatory title is populated.
+      // Wait for the complete, truthful coverage note rather than sampling an empty title.
+      await page.waitForFunction(id => {
+        const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+        const detail = row?.querySelector(".layer-status")?.title?.toLowerCase() || "";
+        return detail.includes("per-observation geometry") &&
+          detail.includes("published crater aoi shown") &&
+          detail.includes("not assigned");
+      }, spec.id, { timeout: 20000 }).catch(() => {});
+      const refreshed = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
+        status: row.dataset.status,
+        label: row.querySelector(".layer-status")?.textContent || "",
+        detail: row.querySelector(".layer-status")?.title || ""
+      }));
+      state.detail = refreshed.detail;
+      state.label = refreshed.label;
       const observationCount = Number((state.detail.match(/[0-9,]+/) || [])[1]?.replace(/,/g, "") || 0);
       const detail = state.detail.toLowerCase();
       if (state.status !== "available" || !observationCount ||
