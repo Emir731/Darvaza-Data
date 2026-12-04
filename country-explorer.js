@@ -5,7 +5,7 @@
     "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/catalog.json?download=true"
   ];
   const COUNTRY_BOUNDS = [[35.0,52.0],[43.0,67.5]];
-  const DARVAZA_MANIFEST_URL = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261203-1";
+  const DARVAZA_MANIFEST_URL = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-2";
   const MODULES = [
     {id:"topography",name:"Topographic Explorer",summary:"See where the land is high, low, flat or mountainous.",source:"Esri World Hillshade · multi-source",plain:"A shaded relief map helps you recognise mountains, plateaus and plains across Turkmenistan.",action:"layer",actionLabel:"SHOW TERRAIN"},
     {id:"desertification",name:"Desertification Mapping",summary:"Compare vegetation conditions using satellite observations.",source:"NASA MODIS Terra · 250 m",plain:"This map shows how green or sparse vegetation appears from space. A single image does not prove that land is becoming desert.",action:"layer",actionLabel:"VIEW VEGETATION"},
