@@ -349,7 +349,7 @@ try {
     );
     if (!nationalMessagePlacement) failures.push(`${viewport.name}: national message is no longer immediately above the footer`);
     // Force the three analysis-panel thumbnails to load even when below the fold.
-    await page.evaluate(() => { for (const img of document.querySelectorAll("#thermal-panel img, #surface-change-panel img")) img.loading = "eager"; });
+    await page.evaluate(() => { for (const img of document.querySelectorAll("#thermal-panel img, #surface-change-panel img, .raster-scene-card .raster-preview-link img")) img.loading = "eager"; });
     await page.waitForFunction(() => {
       const thermal = [...document.querySelectorAll("#thermal-panel img")];
       const change = document.querySelector("#surface-change-panel img");
@@ -416,7 +416,7 @@ try {
       await page.waitForFunction(() => {
         const images = [...document.querySelectorAll(".raster-scene-card .raster-preview-link img")];
         return images.length >= 20 && images.every(img => img.complete && img.naturalWidth > 0);
-      }, null, { timeout: 10000 }).catch(() => {});
+      }, null, { timeout: 30000 }).catch(() => {});
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
@@ -443,7 +443,7 @@ try {
       const candidatePreviews = candidateAssets.filter(a => String(a.href || "").toLowerCase().endsWith(".png")).length;
       const candidateFiles = candidateAssets.length - candidatePreviews;
       const previews = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview").length, 0) + pairAssets.filter(v => v.toLowerCase().endsWith(".png")).length + candidatePreviews;
-      const cogs = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "cog").length, 0) + pairAssets.filter(v => /\\.tiff?$/i.test(v)).length;
+      const cogs = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "cog").length, 0) + pairAssets.filter(v => /\.tiff?$/i.test(v)).length;
       const rasterAssets = previews + cogs + candidateFiles;
       const sceneCards = [
         ...processed.map(x => ({ acquired_at: x.acquired_at, previews: (x.assets || []).filter(a => a.role === "preview") })),
@@ -469,7 +469,6 @@ try {
       if (rtcRange.status !== 206 || !rtcContentRange || !rtcContentRange.startsWith("bytes 0-")) {
         throw new Error("Hugging Face LFS RTC byte-range check failed: HTTP " + rtcRange.status + " · Content-Range " + rtcContentRange);
       }
-      const scenePreviewCount = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview").length, 0);
       return { observations: (m.observations || []).length, processed: processed.length + candidateScenes.length, rasterSceneCount: sceneCards.length, scenePreviewCount, rasterAssets, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
     const state = await page.evaluate(() => ({
