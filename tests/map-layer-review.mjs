@@ -54,11 +54,31 @@ async function reviewLayer(page, persona, pass, spec) {
     } else if (!state.detail.includes("map tiles loaded") || state.detail.includes("some tile requests failed")) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " has missing or failed map tiles (" + JSON.stringify(state) + ")");
     }
+  } else if (spec.kind === "manifest") {
+    await page.waitForFunction(id => {
+      const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+      const status = row?.querySelector(".layer-status");
+      return row?.dataset.status === "error" ||
+        ((status?.textContent || "").includes("PUBLISHED DATASET") &&
+         (status?.title || "").includes("indexed observations"));
+    }, spec.id, { timeout: 20000 }).catch(() => {});
+    const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
+      status: row.dataset.status,
+      label: row.querySelector(".layer-status")?.textContent || "",
+      detail: row.querySelector(".layer-status")?.title || ""
+    }));
+    if (state.status === "error") {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " manifest failed (" + state.label + ")");
+    } else if (!state.label.includes("PUBLISHED DATASET") ||
+               !state.detail.includes("indexed observations") ||
+               !state.detail.includes("published crater AOI shown")) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " did not confirm manifest AOI and observation metadata (" + JSON.stringify(state) + ")");
+    }
   } else {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
       const label = row?.querySelector(".layer-status")?.textContent || "";
-      return row?.dataset.status === "error" || /[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER)/i.test(label);
+      return row?.dataset.status === "error" || /[0-9][0-9.,]*\\s*(FEATURES|OBÝEKTLER)/i.test(label);
     }, spec.id, { timeout: 45000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
@@ -66,7 +86,7 @@ async function reviewLayer(page, persona, pass, spec) {
     }));
     if (state.status === "error") {
       console.warn("UPSTREAM VECTOR UNAVAILABLE | " + spec.id + " | " + state.label);
-    } else if (!/[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER)/i.test(state.label)) {
+    } else if (!/[0-9][0-9.,]*\\s*(FEATURES|OBÝEKTLER)/i.test(state.label)) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " did not report a feature count (" + JSON.stringify(state) + ")");
     }
   }
