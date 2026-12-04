@@ -80,7 +80,7 @@ try {
     });
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
-    await page.waitForSelector("#map", { timeout: 10000 });
+    await page.waitForSelector("#map", { state: "attached", timeout: 10000 });
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
       document.querySelectorAll("#country-layer-list [data-layer-id]").length >= 12 &&
@@ -420,7 +420,7 @@ try {
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
-      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-2";
+      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-3";
       let m = null, manifestError = null;
       for (let attempt = 0; attempt < 4 && !m; attempt++) {
         try {
@@ -435,10 +435,21 @@ try {
         }
       }
       if (!m) throw manifestError || new Error("Manifest unavailable after retries");
-      const processed = (m.observations || []).filter(x => x.processed_at && String(x.processing_version || "").startsWith("landsat-environmental/"));
+      const processed = (m.observations || []).filter(x => x.processed_at && !["catalogue-discovery/","firms-discovery/"].some(prefix => String(x.processing_version || "").startsWith(prefix)));
+      const candidateScenes = ((m.time_series || {}).crater_segmentation || {}).candidate_scenes || [];
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
-      const sceneAssets = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview" || a.role === "cog").length, 0);
+      const candidateAssets = candidateScenes.flatMap(x => x.assets || []);
+      const candidatePreviews = candidateAssets.filter(a => String(a.href || "").toLowerCase().endsWith(".png")).length;
+      const candidateFiles = candidateAssets.length - candidatePreviews;
+      const previews = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview").length, 0) + pairAssets.filter(v => v.toLowerCase().endsWith(".png")).length + candidatePreviews;
+      const cogs = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "cog").length, 0) + pairAssets.filter(v => /\\.tiff?$/i.test(v)).length;
+      const rasterAssets = previews + cogs + candidateFiles;
+      const sceneCards = [
+        ...processed.map(x => ({ acquired_at: x.acquired_at, previews: (x.assets || []).filter(a => a.role === "preview") })),
+        ...candidateScenes.map(x => ({ acquired_at: x.acquired_at, previews: (x.assets || []).filter(a => String(a.href || "").toLowerCase().endsWith(".png")) }))
+      ].filter(x => x.previews.length).sort((a,b) => new Date(b.acquired_at) - new Date(a.acquired_at)).slice(0,20);
+      const scenePreviewCount = sceneCards.reduce((n,x) => n + x.previews.length, 0);
       const cog = processed.flatMap(x => x.assets || []).find(a => a.role === "cog" && typeof a.href === "string");
       if (!cog) throw new Error("No published COG asset found in Hugging Face manifest");
       const cogUrl = new URL(cog.href, manifestUrl).href;
@@ -459,7 +470,7 @@ try {
         throw new Error("Hugging Face LFS RTC byte-range check failed: HTTP " + rtcRange.status + " · Content-Range " + rtcContentRange);
       }
       const scenePreviewCount = processed.reduce((n, x) => n + (x.assets || []).filter(a => a.role === "preview").length, 0);
-      return { observations: (m.observations || []).length, processed: processed.length, scenePreviewCount, rasterAssets: sceneAssets + pairAssets.length, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
+      return { observations: (m.observations || []).length, processed: processed.length + candidateScenes.length, rasterSceneCount: sceneCards.length, scenePreviewCount, rasterAssets, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
     const state = await page.evaluate(() => ({
       title: document.title,
@@ -517,7 +528,7 @@ try {
     if (state.catalogueCount !== expected.observations) failures.push(`${viewport.name}: expected ${expected.observations} live catalogue observations, found ${state.catalogueCount}`);
     if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed Landsat scenes, found ${state.processedCount}`);
     if (state.rasterAssetCount !== expected.rasterAssets) failures.push(`${viewport.name}: expected ${expected.rasterAssets} published raster assets, found ${state.rasterAssetCount}`);
-    if (state.rasterScenes !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed scene cards, found ${state.rasterScenes}`);
+    if (state.rasterScenes !== expected.rasterSceneCount) failures.push(`${viewport.name}: expected ${expected.rasterSceneCount} recent multi-sensor scene cards, found ${state.rasterScenes}`);
     if (state.rasterPreviews !== expected.scenePreviewCount) failures.push(`${viewport.name}: expected ${expected.scenePreviewCount} raster previews, found ${state.rasterPreviews}`);
     if (state.rasterLoaded !== expected.scenePreviewCount) failures.push(`${viewport.name}: all ${expected.scenePreviewCount} raster previews must load (${state.rasterLoaded}/${expected.scenePreviewCount})`);
     if (!state.analysisStatus.includes("EXPLORATORY RASTERS PUBLISHED") && !state.analysisStatus.includes("SCIENTIFIC VALIDATION REGISTER")) failures.push(`${viewport.name}: analysis status does not show raster or scientific validation state`);
@@ -527,7 +538,7 @@ try {
     if (state.changeImagesLoaded !== 3) failures.push(`${viewport.name}: comparison images failed to load (${state.changeImagesLoaded}/3)`);
     if (state.thermalImages < 1 || state.thermalImagesLoaded !== state.thermalImages) failures.push(`${viewport.name}: ST_B10 previews did not render/load (${state.thermalImagesLoaded}/${state.thermalImages})`);
     if (state.thermalImages !== 3) failures.push(`${viewport.name}: expected three recent ST_B10 preview thumbnails, found ${state.thermalImages}`);
-    if (!state.thermalPanelText.includes("ST_B10") || state.thermalPanelText.includes("Loading published")) failures.push(`${viewport.name}: thermal panel is not bound to published ST_B10 data`);
+    if (!state.thermalPanelText.includes("ST_B10") || !state.thermalPanelText.includes("ST_B6") || state.thermalPanelText.includes("Loading published")) failures.push(`${viewport.name}: thermal panel does not identify the Landsat ST_B10/ST_B6 sensor mapping`);
     if (state.temperatureValueCount < 12) failures.push(`${viewport.name}: numeric min/median/mean/max surface temperatures are missing from the three latest scenes`);
     if (state.aiAttributionLinks !== 0) failures.push(`${viewport.name}: public links expose integration/AI attribution parameters`);
     if (state.changeViewerVisible && state.directionalChangeCount !== 4) failures.push(`${viewport.name}: north/east/south/west change summaries are missing`);

@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-2",PAGE_SIZE=15;
+const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-3",PAGE_SIZE=15;
 let all=[],page=1,filters={search:"",source:"all",cloud:"all"};
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -186,13 +186,14 @@ function renderRasterProducts(m){
   }))
   .filter(x=>x.previews.length);
  const scenes=[...observations,...candidateScenes].sort((a,b)=>new Date(b.observation.acquired_at)-new Date(a.observation.acquired_at));
+ const displayedScenes=scenes.slice(0,20);
  if(!scenes.length){
   root.innerHTML='<div class="raster-empty"><i class="ph ph-image"></i><div><strong>No processed raster products published</strong><p>Catalogue records are available, but no processed raster previews are currently linked to the public manifest.</p></div></div>';
   if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>CATALOGUE AVAILABLE · RASTER PRODUCTS PENDING</strong><p>Only observations with published preview assets are shown here.</p></div>';
   return;
  }
  if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>EXPLORATORY RASTERS PUBLISHED · VALIDATION PENDING</strong><p>'+fmt(scenes.length)+' processed scenes have raster previews. Products are exploratory and are not independently validated crater measurements.</p></div>';
- root.innerHTML='<div class="raster-products-heading"><span>'+fmt(scenes.length)+' PROCESSED SCENES</span><span>MULTI-SENSOR · EXPLORATORY PRODUCTS</span></div><div class="raster-scene-grid">'+scenes.map(({observation,previews,cogs})=>{
+ root.innerHTML='<div class="raster-products-heading"><span>SHOWING '+fmt(displayedScenes.length)+' OF '+fmt(scenes.length)+' PROCESSED SCENES</span><span>MULTI-SENSOR · EXPLORATORY PRODUCTS</span></div><div class="raster-scene-grid">'+displayedScenes.map(({observation,previews,cogs})=>{
   const valid=observation.optical_valid_pixel_pct??observation.valid_pixel_pct;
   const thermal=observation.thermal_valid_pixel_pct;
   const metric=[valid==null?null:'VALID PIXELS: '+Number(valid).toFixed(1)+'%',thermal==null?null:'THERMAL VALID: '+Number(thermal).toFixed(1)+'%'].filter(Boolean).join(' · ')||'PROCESSING METADATA PUBLISHED';

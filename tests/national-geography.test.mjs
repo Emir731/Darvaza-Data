@@ -69,7 +69,7 @@ test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /country-explorer\.css\?v=20261202-2/);
   assert.match(html, /country-explorer\.js\?v=20\d{6}-\d+/);
-  assert.match(html, /app\.js\?v=20261204-3/);
+  assert.match(html, /app\.js\?v=20261204-4/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
