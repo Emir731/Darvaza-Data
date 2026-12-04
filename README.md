@@ -1,45 +1,68 @@
 # Darvaza Watch
 
-A static, GitHub Pages-hosted observatory dashboard for satellite catalogue observations around the Darvaza gas crater, Turkmenistan.
+A static, GitHub Pages-hosted environmental observatory for the Darvaza gas crater and a national geography explorer for Turkmenistan.
 
-## Website
+## Live website
 
-The site is plain HTML, CSS and JavaScript. It does not require a paid builder, Node.js build step, backend server, or client-side API keys.
+**https://emir731.github.io/Darvaza-Data/**
 
-- `index.html`: dashboard structure
-- `styles.css`: responsive design system
-- `app.js`: map, manifest loading and data rendering
-- `manifest.json`: published automatically by Darvaza-Pipeline
+The frontend is plain HTML, CSS and JavaScript; no backend server or client-side provider credentials are required.
 
-The dashboard reads `manifest.json` from this repository. Until the first manifest is published, it displays an explicit empty state rather than invented measurements.
+- `index.html` — dashboard structure and versioned static assets
+- `app.js` — observatory map, live manifest loading, observation table and raster-product viewer
+- `country-explorer.js` — national geography map, layer controls and published-data overlays
+- `geography/catalog.json` — machine-readable geography module catalogue
+- `manifest.json` — retained legacy/reference snapshot; the active observatory feed is the public Hugging Face dataset manifest
 
-## Enable GitHub Pages
+The live observatory reads its canonical manifest and raster assets from:
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The `Deploy Darvaza Watch` workflow deploys on pushes to `main`.
+`https://huggingface.co/datasets/drake31/darvaza-watch-data`
 
-After the first successful deployment, the site is available at:
+The national geography explorer reads the published catalogue and its documented data assets. If a live source is unavailable, the interface reports that state rather than inventing measurements or silently presenting stale values as current.
 
-`https://emir731.github.io/Darvaza-Data/`
+## Automated data architecture
 
-## Connect the automated data pipeline
+The companion private repository, `Emir731/Darvaza-Pipeline`, owns acquisition, processing, validation and publication. GitHub Actions runs the daily discovery workflow and supports full historical catalogue backfills. Processing stages scan the historical archive, skip scenes already processed, and publish new products incrementally so a failed or bounded run can continue on a later run.
 
-In the private `Emir731/Darvaza-Pipeline` repository, open **Settings → Secrets and variables → Actions** and add:
+Current pipeline capabilities:
 
-- Repository variable: `DATA_REPOSITORY` = `Emir731/Darvaza-Data`
-- Repository secret: `DATA_REPO_TOKEN` = a fine-grained token scoped only to this repository, with **Contents: Read and write**.
+| Source | What is actually published | Important limitation |
+|---|---|---|
+| Landsat Collection 2 Level-2 | AOI-clipped NDVI, NDMI and MNDWI previews/COGs; land-surface-temperature products when the source scene includes the required ST assets; screening/change products where available | Land-surface temperature is not flame or crater-core temperature. Older scenes may not include a usable surface-temperature product. |
+| Sentinel-1 RTC | AOI-clipped VV/VH backscatter and VH–VV ratio previews/COGs from upstream radiometric terrain-corrected products | These are exploratory backscatter products, not raw-GRD calibration or an independently validated geological interpretation. |
+| Sentinel-2 L2A | Candidate masks/previews and supporting validation records | Candidate masks are not confirmed crater boundaries. |
+| Sentinel-1 GRD | Catalogue observations and metadata | Raw GRD calibration and terrain correction are not performed by this pipeline yet. |
+| VIIRS / MODIS FIRMS | Active-fire/hotspot detection CSV records when the optional NASA FIRMS key is configured | Point detections are not calibrated thermal imagery or crater-temperature measurements. |
 
-Keep the token in GitHub Secrets. Never paste it into source files, issues, or chat.
+Products carry source identifiers, acquisition dates, processing versions, quality flags and provenance. Exploratory products are clearly distinguished from independently validated results. Missing data is not interpolated or described as measured.
 
-The pipeline also uses the optional `FIRMS_MAP_KEY` secret for NASA FIRMS hotspot detections.
+## Hugging Face publication
 
-## Current scientific scope
+The dataset repository is public and is the canonical source for the live manifest and generated raster assets:
 
-The pipeline currently discovers catalogue metadata for Landsat 8/9, Sentinel-1 and Sentinel-2, and optionally retrieves FIRMS point detections. The dashboard labels catalogue-only observations as **DISCOVERY ONLY**.
+- Dataset: `drake31/darvaza-watch-data`
+- Pipeline secret: `HF_TOKEN` with write access to that dataset
+- Optional pipeline secret: `FIRMS_MAP_KEY` for NASA FIRMS active-fire detections
 
-No calibrated raster processing, co-registration, cloud/shadow masking, validated change products, or time series are claimed yet. FIRMS detections are not crater-temperature measurements. The dashboard will show processed-scene and change-product counts as zero until those products are actually generated and validated.
+Tokens must remain in GitHub Actions Secrets. They must never be placed in frontend code, manifests, commits or issue text.
 
-## Design
+## National geography explorer
 
-The interface uses a restrained dark observatory palette, one amber accent, consistent corner radius, no gradients, no drop shadows, no hover-dependent behavior, no scroll-triggered animations, and responsive layouts. Satellite thumbnails are only shown when real preview assets are present in the manifest.
+The integrated geography workspace contains 12 modules spanning terrain, desertification, rivers, water, land cover, geology, elevation, the Caspian coast, climate, geographic change, temperature and Darvaza Watch. The interface exposes 16 map/layer entries across these modules.
+
+The catalogue records providers, spatial resolution, temporal coverage, licensing and limitations. A module is only described as available or partial according to its actual published source; catalogue metadata alone is not proof that a raster has been independently validated.
+
+## Verification and deployment
+
+GitHub Actions validates JavaScript syntax, geography catalogue contracts and regression tests. The website verification workflow also runs browser smoke checks, repeated responsive-layout checks, repeated live GitHub Pages checks, and multi-persona geography-layer reviews. The Pages deployment workflow publishes the static site from `main`.
+
+## Scientific safeguards
+
+- Landsat and MODIS land-surface temperature are not flame temperature.
+- Sentinel-2 MSI has no thermal infrared band.
+- FIRMS active-fire detections are point detections, not thermal rasters.
+- Sentinel-1 backscatter is not a temperature measurement.
+- Candidate segmentation masks are not verified crater outlines.
+- A single-scene index or raster does not establish long-term environmental change.
+- Sensor resolution, acquisition time, clouds, shadows, mixed pixels, georegistration and source coverage affect interpretation.
+- Every comparison must disclose its dates, source, processing method and validation status.
