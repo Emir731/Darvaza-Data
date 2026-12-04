@@ -353,7 +353,7 @@
     const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parentModuleId:module.id,status:layer.status||module.status})));
     layerRecords=[...merged,...additionalLayers];
     list.innerHTML=layerRecords.map(item=>{
-      const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","arcgis-export","geojson"].includes(item.type);
+      const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","arcgis-export","geojson","manifest"].includes(item.type);
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
       return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'" aria-label="Toggle '+esc(item.name)+' map layer"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source)+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
     }).join("");
