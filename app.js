@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261201-1",PAGE_SIZE=15;
+const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-1",PAGE_SIZE=15;
 let all=[],page=1,filters={search:"",source:"all",cloud:"all"};
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -144,12 +144,29 @@ async function globe(){
     showGlobeFallback(earth);
   }
 }
-function metrics(m){const obs=m.observations||[],sources=m.sources||[],runs=m.pipeline_runs||[],processed=obs.filter(x=>x.processed_at&&String(x.processing_version||"").startsWith("landsat-environmental/")),pairs=(m.change_products&&m.change_products.length?m.change_products:m.before_after_pairs)||[],sceneAssets=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="preview"||a.role==="cog").length,0),scenePreviews=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="preview").length,0),sceneCogs=processed.reduce((n,x)=>n+(x.assets||[]).filter(a=>a.role==="cog").length,0),pairAssetValues=pairs.flatMap(p=>Object.values(p.assets||{})).filter(v=>typeof v==="string"&&v.length),pairPreviews=pairAssetValues.filter(v=>v.toLowerCase().endsWith(".png")).length,pairCogs=pairAssetValues.filter(v=>v.toLowerCase().endsWith(".tif")||v.toLowerCase().endsWith(".tiff")).length,previews=scenePreviews+pairPreviews,cogs=sceneCogs+pairCogs,rasterAssets=previews+cogs;$("metric-observations").textContent=fmt(obs.length);$("metric-processed").textContent=fmt(processed.length);$("metric-products").textContent=fmt(rasterAssets);$("metric-sources").textContent=fmt(sources.filter(x=>Number(x.scene_count)>0).length);$("metric-runs").textContent=fmt(runs.filter(x=>x.status==="success").length);$("metric-observations-note").textContent="Catalogue records · "+(m.is_sample?"sample data":"published manifest");const productFoot=document.querySelector("#metric-products")?.parentElement?.querySelector(".metric-foot");if(productFoot)productFoot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" Cloud Optimized GeoTIFFs";$("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase():"UPDATE TIME UNKNOWN"}
+function metrics(m){
+ const obs=m.observations||[],sources=m.sources||[],runs=m.pipeline_runs||[];
+ const processed=obs.filter(x=>x.processed_at&&!["catalogue-discovery/","firms-discovery/"].some(prefix=>String(x.processing_version||"").startsWith(prefix)));
+ const pairs=(m.change_products&&m.change_products.length?m.change_products:m.before_after_pairs)||[];
+ const assets=processed.flatMap(x=>x.assets||[]);
+ const pairAssets=pairs.flatMap(p=>Object.values(p.assets||{})).filter(v=>typeof v==="string"&&v.length);
+ const previews=assets.filter(a=>a.role==="preview").length+pairAssets.filter(v=>v.toLowerCase().endsWith(".png")).length;
+ const cogs=assets.filter(a=>a.role==="cog").length+pairAssets.filter(v=>/\\.tiff?$/i.test(v)).length;
+ $("metric-observations").textContent=fmt(obs.length);
+ $("metric-processed").textContent=fmt(processed.length);
+ $("metric-products").textContent=fmt(previews+cogs);
+ $("metric-sources").textContent=fmt(sources.filter(x=>Number(x.scene_count)>0).length);
+ $("metric-runs").textContent=fmt(runs.filter(x=>x.status==="success").length);
+ $("metric-observations-note").textContent="Catalogue records · "+(m.is_sample?"sample data":"published manifest");
+ const foot=document.querySelector("#metric-products")?.parentElement?.querySelector(".metric-foot");
+ if(foot)foot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" Cloud Optimized GeoTIFFs";
+ $("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase():"UPDATE TIME UNKNOWN";
+}
 function renderRasterProducts(m){
  const root=$("raster-products"),status=$("analysis-status");
  if(!root)return;
  const scenes=(m.observations||[])
-  .filter(x=>x.processed_at&&String(x.processing_version||"").startsWith("landsat-environmental/"))
+  .filter(x=>x.processed_at&&!["catalogue-discovery/","firms-discovery/"].some(prefix=>String(x.processing_version||"").startsWith(prefix)))
   .map(observation=>({
    observation,
    previews:(observation.assets||[]).filter(a=>a.role==="preview"&&assetUrl(a.href)),
@@ -158,15 +175,15 @@ function renderRasterProducts(m){
   .filter(x=>x.previews.length)
   .sort((a,b)=>new Date(b.observation.acquired_at)-new Date(a.observation.acquired_at));
  if(!scenes.length){
-  root.innerHTML='<div class="raster-empty"><i class="ph ph-image"></i><div><strong>No processed raster products published</strong><p>Catalogue records are available, but no matching optical-index or land-surface-temperature rasters are linked to the public manifest yet.</p></div></div>';
-  if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>CATALOGUE AVAILABLE · NO RASTER PRODUCTS PUBLISHED</strong><p>Scene metadata is available. No published raster products are currently linked to this website.</p></div>';
+  root.innerHTML='<div class="raster-empty"><i class="ph ph-image"></i><div><strong>No processed raster products published</strong><p>Catalogue records are available, but no processed raster previews are currently linked to the public manifest.</p></div></div>';
+  if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>CATALOGUE AVAILABLE · RASTER PRODUCTS PENDING</strong><p>Only observations with published preview assets are shown here.</p></div>';
   return;
  }
- if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>EXPLORATORY RASTERS PUBLISHED · VALIDATION PENDING</strong><p>'+fmt(scenes.length)+' Landsat scenes have optical-index and/or land-surface-temperature products. They are exploratory and not validated crater measurements.</p></div>';
- root.innerHTML='<div class="raster-products-heading"><span>'+fmt(scenes.length)+' PROCESSED SCENES</span><span>LANDSAT C2 L2 · OPTICAL + THERMAL</span></div><div class="raster-scene-grid">'+scenes.map(({observation,previews,cogs})=>{
-  const optical=observation.optical_valid_pixel_pct??observation.valid_pixel_pct;
+ if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>EXPLORATORY RASTERS PUBLISHED · VALIDATION PENDING</strong><p>'+fmt(scenes.length)+' processed scenes have raster previews. Products are exploratory and are not independently validated crater measurements.</p></div>';
+ root.innerHTML='<div class="raster-products-heading"><span>'+fmt(scenes.length)+' PROCESSED SCENES</span><span>MULTI-SENSOR · EXPLORATORY PRODUCTS</span></div><div class="raster-scene-grid">'+scenes.map(({observation,previews,cogs})=>{
+  const valid=observation.optical_valid_pixel_pct??observation.valid_pixel_pct;
   const thermal=observation.thermal_valid_pixel_pct;
-  const metric='OPTICAL VALID: '+(optical==null?'—':Number(optical).toFixed(1)+'%')+' · THERMAL VALID: '+(thermal==null?'—':Number(thermal).toFixed(1)+'%');
+  const metric=[valid==null?null:'VALID PIXELS: '+Number(valid).toFixed(1)+'%',thermal==null?null:'THERMAL VALID: '+Number(thermal).toFixed(1)+'%'].filter(Boolean).join(' · ')||'PROCESSING METADATA PUBLISHED';
   const previewCards=previews.map(preview=>{
    const cogId=preview.id.replace(/-preview$/,'-cog');
    const cog=cogs.find(a=>a.id===cogId);
@@ -174,8 +191,9 @@ function renderRasterProducts(m){
    const label=String(preview.title||preview.id).replace(/ preview.*$/i,'');
    return '<article class="raster-product-card"><a class="raster-preview-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(href)+'" loading="lazy" alt="'+esc(label)+' preview for '+esc(observation.scene_id)+'"></a><div class="raster-product-info"><strong>'+esc(label)+'</strong>'+(cogHref?'<a class="raster-cog-link" href="'+esc(cogHref)+'" target="_blank" rel="noopener noreferrer">OPEN COG <i class="ph ph-arrow-up-right"></i></a>':'')+'</div></article>';
   }).join("");
-  return '<article class="raster-scene-card"><div class="raster-scene-heading"><div><div class="raster-product-date">'+esc(date(observation.acquired_at))+' · '+esc(metric)+'</div><strong>'+esc(observation.scene_id)+'</strong></div><span>EXPLORATORY</span></div><div class="raster-product-grid">'+previewCards+'</div></article>';
- }).join("")+'</div><p class="raster-disclaimer">NDVI and NDMI describe spectral vegetation/moisture context; MNDWI is a water index. Landsat ST_B10 is land-surface temperature, not flame or crater-core temperature. None of these products alone establishes crater-boundary change.</p>';
+  const sensor=String(observation.source_id||"satellite").replaceAll("-"," ").toUpperCase();
+  return '<article class="raster-scene-card"><div class="raster-scene-heading"><div><div class="raster-product-date">'+esc(sensor)+' · '+esc(date(observation.acquired_at))+' · '+esc(metric)+'</div><strong>'+esc(observation.scene_id)+'</strong></div><span>EXPLORATORY</span></div><div class="raster-product-grid">'+previewCards+'</div></article>';
+ }).join("")+'</div><p class="raster-disclaimer">Products are sensor-specific. Landsat surface temperature is land-surface temperature, not flame or crater-core temperature; Sentinel-1 backscatter is not a temperature measurement; Sentinel-2 candidate masks are not independently verified crater boundaries. Products alone do not establish crater-boundary change.</p>';
 }
 function renderChangePairs(m){
  const root=$("change-viewer"),empty=$("change-empty"),select=$("change-pair-select");
