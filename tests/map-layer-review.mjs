@@ -58,9 +58,7 @@ async function reviewLayer(page, persona, pass, spec) {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
       const status = row?.querySelector(".layer-status");
-      return row?.dataset.status === "error" ||
-        ((status?.textContent || "").includes("PUBLISHED DATASET") &&
-         (status?.title || "").includes("indexed observations"));
+      return row?.dataset.status === "error" || row?.dataset.status === "available";
     }, spec.id, { timeout: 20000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
@@ -69,10 +67,15 @@ async function reviewLayer(page, persona, pass, spec) {
     }));
     if (state.status === "error") {
       failures.push(persona + " pass " + pass + ": " + spec.id + " manifest failed (" + state.label + ")");
-    } else if (!state.label.includes("PUBLISHED DATASET") ||
-               !state.detail.includes("indexed observations") ||
-               !state.detail.includes("published crater AOI shown")) {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " did not confirm manifest AOI and observation metadata (" + JSON.stringify(state) + ")");
+    } else {
+      const observationCount = Number((state.detail.match(/([\\d,]+)\\s+indexed/i) || [])[1]?.replace(/,/g, "") || 0);
+      const detail = state.detail.toLowerCase();
+      if (state.status !== "available" || !observationCount ||
+          !detail.includes("per-observation geometry") ||
+          !detail.includes("published crater aoi shown") ||
+          !detail.includes("not assigned")) {
+        failures.push(persona + " pass " + pass + ": " + spec.id + " did not confirm manifest AOI and observation metadata (" + JSON.stringify(state) + ")");
+      }
     }
   } else {
     await page.waitForFunction(id => {
