@@ -84,7 +84,7 @@ async function reviewLayer(page, persona, pass, spec) {
       }));
       state.detail = refreshed.detail;
       state.label = refreshed.label;
-      const observationCount = Number((state.detail.match(/[0-9,]+/) || [])[1]?.replace(/,/g, "") || 0);
+      const observationCount = Number((state.detail.match(/[0-9,]+/) || ["0"])[0].replace(/,/g, ""));
       const detail = state.detail.toLowerCase();
       if (state.status !== "available" || !observationCount ||
           !detail.includes("per-observation geometry") ||
