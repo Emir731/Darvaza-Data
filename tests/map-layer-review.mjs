@@ -68,7 +68,7 @@ async function reviewLayer(page, persona, pass, spec) {
     if (state.status === "error") {
       failures.push(persona + " pass " + pass + ": " + spec.id + " manifest failed (" + state.label + ")");
     } else {
-      const observationCount = Number((state.detail.match(/([\\d,]+)\\s+indexed/i) || [])[1]?.replace(/,/g, "") || 0);
+      const observationCount = Number((state.detail.match(/[0-9,]+/) || [])[1]?.replace(/,/g, "") || 0);
       const detail = state.detail.toLowerCase();
       if (state.status !== "available" || !observationCount ||
           !detail.includes("per-observation geometry") ||
