@@ -14,7 +14,7 @@ const layers = [
   { id: "water", kind: "image", match: "geoservice.dlr.de" },
   { id: "land-cover", kind: "image", match: "mapproxy.terrascope.be" },
   { id: "climate", kind: "image", match: "gibs.earthdata.nasa.gov" },
-  { id: "darvaza", kind: "vector", match: "manifest.json" },
+  { id: "darvaza", kind: "manifest", match: "manifest.json" },
   { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
   { id: "caspian-coast", kind: "image", match: "geoservice.dlr.de" },
   { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
