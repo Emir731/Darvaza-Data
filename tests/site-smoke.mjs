@@ -471,7 +471,9 @@ try {
       }
       return { observations: (m.observations || []).length, processed: processed.length + candidateScenes.length, rasterSceneCount: sceneCards.length, scenePreviewCount, rasterAssets, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
-    const state = await page.evaluate(() => ({
+    const state = await page.evaluate(() => {
+      const count = selector => Number((document.querySelector(selector)?.textContent || "").replace(/[^0-9]/g, "")) || 0;
+      return ({
       title: document.title,
       h1: document.querySelector("h1")?.textContent?.trim() || "",
       mapWidth: document.querySelector("#map")?.getBoundingClientRect().width || 0,
@@ -489,9 +491,9 @@ try {
       globeLon: Number(document.querySelector("#earth-globe")?.dataset.centerLon),
       mapTilesLoaded: [...document.querySelectorAll("#crater-satellite img.leaflet-tile")].filter(tile => tile.complete && tile.naturalWidth > 0).length,
       rasterRoot: !!document.querySelector("#raster-products"),
-      catalogueCount: Number(document.querySelector("#metric-observations")?.textContent),
-      processedCount: Number(document.querySelector("#metric-processed")?.textContent),
-      rasterAssetCount: Number(document.querySelector("#metric-products")?.textContent),
+      catalogueCount: count("#metric-observations"),
+      processedCount: count("#metric-processed"),
+      rasterAssetCount: count("#metric-products"),
       analysisStatus: document.querySelector("#analysis-status")?.textContent || "",
       rasterScenes: document.querySelectorAll(".raster-scene-card").length,
       rasterPreviews: document.querySelectorAll(".raster-scene-card .raster-preview-link img").length,
@@ -513,7 +515,8 @@ try {
       footprintPanelText: document.querySelector("#footprint-panel")?.textContent || "",
       changePanelText: document.querySelector("#surface-change-panel")?.textContent || "",
       changeCardImageLoaded: !!document.querySelector("#surface-change-panel img")?.complete && (document.querySelector("#surface-change-panel img")?.naturalWidth || 0) > 0,
-    }));
+    });
+    });
     if (!state.title.includes("Darvaza Watch")) failures.push(`${viewport.name}: unexpected document title`);
     if (!state.h1) failures.push(`${viewport.name}: main heading missing`);
     if (state.mapWidth < 250 || state.mapHeight < 100) failures.push(`${viewport.name}: map container has invalid dimensions`);
@@ -525,7 +528,7 @@ try {
     if (!state.globeLocked && !state.globeFallback) failures.push(`${viewport.name}: 3D globe is neither locked and ready nor showing its explicit accessible fallback`);
     if (Math.abs(state.globeLat - 40.25258) > 0.0001 || Math.abs(state.globeLon - 58.43933) > 0.0001) failures.push(`${viewport.name}: globe is not centered on Darvaza`);
     if (state.catalogueCount !== expected.observations) failures.push(`${viewport.name}: expected ${expected.observations} live catalogue observations, found ${state.catalogueCount}`);
-    if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed Landsat scenes, found ${state.processedCount}`);
+    if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed satellite scenes, found ${state.processedCount}`);
     if (state.rasterAssetCount !== expected.rasterAssets) failures.push(`${viewport.name}: expected ${expected.rasterAssets} published raster assets, found ${state.rasterAssetCount}`);
     if (state.rasterScenes !== expected.rasterSceneCount) failures.push(`${viewport.name}: expected ${expected.rasterSceneCount} recent multi-sensor scene cards, found ${state.rasterScenes}`);
     if (state.rasterPreviews !== expected.scenePreviewCount) failures.push(`${viewport.name}: expected ${expected.scenePreviewCount} raster previews, found ${state.rasterPreviews}`);
