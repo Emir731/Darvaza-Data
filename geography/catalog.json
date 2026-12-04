@@ -360,7 +360,7 @@
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
         }
       ],
-      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan at approximately 0.1° (~11 km at the equator), with dated daily rasters and units of mm/h. The interactive ERA5-Land five-city series covers Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat. Its 1991–2020 reference climatology is not official station normals, requires at least 20 qualifying years and complete daily precipitation totals. The reference tools remain separate from the GPM map layer.",
+      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan and provides national geographic coverage at approximately 0.1° (~11 km at the equator), with dated daily rasters and units of mm/h. The interactive ERA5-Land series covers five cities: Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat. Its 1991–2020 reference climatology is not official station normals, requires at least 20 qualifying years and complete daily precipitation totals. The reference tools remain separate from the GPM map layer.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
