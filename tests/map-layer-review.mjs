@@ -78,7 +78,7 @@ async function reviewLayer(page, persona, pass, spec) {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
       const label = row?.querySelector(".layer-status")?.textContent || "";
-      return row?.dataset.status === "error" || /[0-9][0-9.,]*\\s*(FEATURES|OBÝEKTLER)/i.test(label);
+      return row?.dataset.status === "error" || /[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER)/i.test(label);
     }, spec.id, { timeout: 45000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
@@ -86,7 +86,7 @@ async function reviewLayer(page, persona, pass, spec) {
     }));
     if (state.status === "error") {
       console.warn("UPSTREAM VECTOR UNAVAILABLE | " + spec.id + " | " + state.label);
-    } else if (!/[0-9][0-9.,]*\\s*(FEATURES|OBÝEKTLER)/i.test(state.label)) {
+    } else if (!/[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER)/i.test(state.label)) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " did not report a feature count (" + JSON.stringify(state) + ")");
     }
   }
