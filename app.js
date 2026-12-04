@@ -147,33 +147,45 @@ async function globe(){
 function metrics(m){
  const obs=m.observations||[],sources=m.sources||[],runs=m.pipeline_runs||[];
  const processed=obs.filter(x=>x.processed_at&&!["catalogue-discovery/","firms-discovery/"].some(prefix=>String(x.processing_version||"").startsWith(prefix)));
+ const candidateScenes=(m.time_series||{}).crater_segmentation?.candidate_scenes||[];
  const pairs=(m.change_products&&m.change_products.length?m.change_products:m.before_after_pairs)||[];
  const assets=processed.flatMap(x=>x.assets||[]);
+ const candidateAssets=candidateScenes.flatMap(x=>x.assets||[]);
  const pairAssets=pairs.flatMap(p=>Object.values(p.assets||{})).filter(v=>typeof v==="string"&&v.length);
- const previews=assets.filter(a=>a.role==="preview").length+pairAssets.filter(v=>v.toLowerCase().endsWith(".png")).length;
+ const candidatePreviews=candidateAssets.filter(a=>String(a.href||"").toLowerCase().endsWith(".png")).length;
+ const candidateFiles=candidateAssets.length-candidatePreviews;
+ const previews=assets.filter(a=>a.role==="preview").length+pairAssets.filter(v=>v.toLowerCase().endsWith(".png")).length+candidatePreviews;
  const cogs=assets.filter(a=>a.role==="cog").length+pairAssets.filter(v=>/\\.tiff?$/i.test(v)).length;
+ const productCount=previews+cogs+candidateFiles;
  $("metric-observations").textContent=fmt(obs.length);
- $("metric-processed").textContent=fmt(processed.length);
- $("metric-products").textContent=fmt(previews+cogs);
+ $("metric-processed").textContent=fmt(processed.length+candidateScenes.length);
+ $("metric-products").textContent=fmt(productCount);
  $("metric-sources").textContent=fmt(sources.filter(x=>Number(x.scene_count)>0).length);
  $("metric-runs").textContent=fmt(runs.filter(x=>x.status==="success").length);
  $("metric-observations-note").textContent="Catalogue records · "+(m.is_sample?"sample data":"published manifest");
  const foot=document.querySelector("#metric-products")?.parentElement?.querySelector(".metric-foot");
- if(foot)foot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" Cloud Optimized GeoTIFFs";
+ if(foot)foot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" COGs · "+fmt(candidateFiles)+" candidate files";
  $("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase():"UPDATE TIME UNKNOWN";
 }
 function renderRasterProducts(m){
  const root=$("raster-products"),status=$("analysis-status");
  if(!root)return;
- const scenes=(m.observations||[])
+ const observations=(m.observations||[])
   .filter(x=>x.processed_at&&!["catalogue-discovery/","firms-discovery/"].some(prefix=>String(x.processing_version||"").startsWith(prefix)))
   .map(observation=>({
    observation,
    previews:(observation.assets||[]).filter(a=>a.role==="preview"&&assetUrl(a.href)),
    cogs:(observation.assets||[]).filter(a=>a.role==="cog"&&assetUrl(a.href))
   }))
-  .filter(x=>x.previews.length)
-  .sort((a,b)=>new Date(b.observation.acquired_at)-new Date(a.observation.acquired_at));
+  .filter(x=>x.previews.length);
+ const candidateScenes=((m.time_series||{}).crater_segmentation?.candidate_scenes||[])
+  .map(scene=>({
+   observation:{source_id:"sentinel-2-l2a",scene_id:scene.scene_id,acquired_at:scene.acquired_at,valid_pixel_pct:scene.valid_pixel_pct},
+   previews:(scene.assets||[]).filter(a=>String(a.href||"").toLowerCase().endsWith(".png")&&assetUrl(a.href)).map((a,i)=>({id:scene.scene_id+"-candidate-"+i,role:"preview",href:a.href,title:a.title||"Sentinel-2 candidate preview"})),
+   cogs:[]
+  }))
+  .filter(x=>x.previews.length);
+ const scenes=[...observations,...candidateScenes].sort((a,b)=>new Date(b.observation.acquired_at)-new Date(a.observation.acquired_at));
  if(!scenes.length){
   root.innerHTML='<div class="raster-empty"><i class="ph ph-image"></i><div><strong>No processed raster products published</strong><p>Catalogue records are available, but no processed raster previews are currently linked to the public manifest.</p></div></div>';
   if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>CATALOGUE AVAILABLE · RASTER PRODUCTS PENDING</strong><p>Only observations with published preview assets are shown here.</p></div>';
@@ -193,7 +205,7 @@ function renderRasterProducts(m){
   }).join("");
   const sensor=String(observation.source_id||"satellite").replaceAll("-"," ").toUpperCase();
   return '<article class="raster-scene-card"><div class="raster-scene-heading"><div><div class="raster-product-date">'+esc(sensor)+' · '+esc(date(observation.acquired_at))+' · '+esc(metric)+'</div><strong>'+esc(observation.scene_id)+'</strong></div><span>EXPLORATORY</span></div><div class="raster-product-grid">'+previewCards+'</div></article>';
- }).join("")+'</div><p class="raster-disclaimer">Products are sensor-specific. Landsat surface temperature is land-surface temperature, not flame or crater-core temperature; Sentinel-1 backscatter is not a temperature measurement; Sentinel-2 candidate masks are not independently verified crater boundaries. Products alone do not establish crater-boundary change.</p>';
+ }).join("")+'</div><p class="raster-disclaimer">Products are sensor-specific. Landsat ST_B10 (Landsat 8/9) or ST_B6 (Landsat 4-7) is land-surface temperature, not flame or crater-core temperature; Sentinel-1 backscatter is not a temperature measurement; Sentinel-2 candidate masks are not independently verified crater boundaries. Products alone do not establish crater-boundary change.</p>';
 }
 function renderChangePairs(m){
  const root=$("change-viewer"),empty=$("change-empty"),select=$("change-pair-select");
@@ -261,12 +273,12 @@ function renderAnalysisPanels(m){
  const thermalRoot=$("thermal-panel");
  if(thermalRoot){
   if(!thermal.length){
-   thermalRoot.innerHTML='<div class="analysis-empty"><i class="ph ph-thermometer"></i><strong>No ST_B10 raster linked</strong><p>The live manifest has no processed Landsat land-surface-temperature preview. This is a data-publication status, not a zero-temperature reading.</p></div>';
+   thermalRoot.innerHTML='<div class="analysis-empty"><i class="ph ph-thermometer"></i><strong>No Landsat surface-temperature raster linked</strong><p>The live manifest has no processed Landsat land-surface-temperature preview. This is a data-publication status, not a zero-temperature reading.</p></div>';
   }else{
-   thermalRoot.innerHTML='<div class="analysis-data-summary"><strong>'+fmt(thermal.length)+' SCENES WITH ST_B10</strong><span>30 m · land-surface temperature · °C</span></div><div class="analysis-thumb-grid">'+thermal.slice(0,3).map(({o,preview,cog})=>{
+   thermalRoot.innerHTML='<div class="analysis-data-summary"><strong>'+fmt(thermal.length)+' SCENES WITH SURFACE TEMPERATURE</strong><span>30 m · ST_B10 (Landsat 8/9) / ST_B6 (Landsat 4-7) · °C</span></div><div class="analysis-thumb-grid">'+thermal.slice(0,3).map(({o,preview,cog})=>{
     const url=assetUrl(preview.href),cogUrl=cog?assetUrl(cog.href):null,stats=o.surface_temperature_c||null;
     const values=stats?'<div class="temperature-summary"><span><small>MIN</small><b>'+Number(stats.min).toFixed(1)+' °C</b></span><span><small>MEDIAN</small><b>'+Number(stats.median).toFixed(1)+' °C</b></span><span><small>MEAN</small><b>'+Number(stats.mean).toFixed(1)+' °C</b></span><span><small>MAX</small><b>'+Number(stats.max).toFixed(1)+' °C</b></span></div><p class="temperature-range">P10–P90: '+Number(stats.p10).toFixed(1)+'–'+Number(stats.p90).toFixed(1)+' °C · '+fmt(stats.valid_pixel_count)+' valid pixels':'<p class="temperature-range">Numeric temperature summary pending next raster processing run';
-    return '<article class="analysis-thumb"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(url)+'" loading="eager" alt="Landsat ST_B10 surface temperature preview for '+esc(o.scene_id)+'"></a><div><strong>'+esc(date(o.acquired_at))+'</strong><span>'+esc(o.scene_id)+'</span>'+values+(cogUrl?'<a href="'+esc(cogUrl)+'" target="_blank" rel="noopener noreferrer">OPEN ST_B10 COG ↗</a>':'')+'</div></article>';
+    return '<article class="analysis-thumb"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(url)+'" loading="eager" alt="Landsat surface-temperature preview for '+esc(o.scene_id)+'"></a><div><strong>'+esc(date(o.acquired_at))+'</strong><span>'+esc(o.scene_id)+'</span>'+values+(cogUrl?'<a href="'+esc(cogUrl)+'" target="_blank" rel="noopener noreferrer">OPEN TEMPERATURE COG ↗</a>':'')+'</div></article>';
    }).join("")+'</div><p class="analysis-note">Values summarize valid 30 m land-surface-temperature pixels across the Darvaza area of interest. They are not flame or crater-core temperatures; overpass time, clouds, atmosphere and mixed pixels affect interpretation.</p>';
   }
  }
