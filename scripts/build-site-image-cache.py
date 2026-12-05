@@ -18,7 +18,16 @@ CRATER_PHOTO_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Da
 
 def absolute(href):
     value = str(href or "").strip()
-    return value if value.startswith(("https://", "http://")) else urllib.parse.urljoin(HF_BASE, value.lstrip("/"))
+    if value.startswith(("https://", "http://")):
+        return value
+    path = value.lstrip("/")
+    # The pipeline's co-registered change previews are stored in the canonical
+    # change folder, while older manifest entries contain only the PNG basename.
+    if "/" not in path and path.endswith(".png") and "_ndvi_" in path or (
+        "/" not in path and path.endswith(".png") and any(f"_{index}_" in path for index in ("ndmi", "mndwi", "lst"))
+    ):
+        path = "assets/landsat-processing/change/" + path
+    return urllib.parse.urljoin(HF_BASE, path)
 
 def ext_for(url, content_type=""):
     ext = Path(urllib.parse.urlparse(url).path).suffix.lower()
