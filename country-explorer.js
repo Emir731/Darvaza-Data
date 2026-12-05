@@ -5,7 +5,6 @@
     "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/catalog.json?download=true"
   ];
   const COUNTRY_BOUNDS = [[35.0,52.0],[43.0,67.5]];
-  const DARVAZA_MANIFEST_URL = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-2";
   const MODULES = [
     {id:"topography",name:"Topographic Explorer",summary:"See where the land is high, low, flat or mountainous.",source:"Esri World Hillshade · multi-source",plain:"A shaded relief map helps you recognise mountains, plateaus and plains across Turkmenistan.",action:"layer",actionLabel:"SHOW TERRAIN"},
     {id:"desertification",name:"Desertification Mapping",summary:"Compare vegetation conditions using satellite observations.",source:"NASA MODIS Terra · 250 m",plain:"This map shows how green or sparse vegetation appears from space. A single image does not prove that land is becoming desert.",action:"layer",actionLabel:"VIEW VEGETATION"},
@@ -921,7 +920,7 @@
     let payload=null,lastError=null;
     for(let attempt=0;attempt<2;attempt++){
       for(const url of CATALOG_URLS){
-        try{const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(5000)});if(!response.ok)throw new Error("Catalogue HTTP "+response.status);const candidate=await response.json();if(candidate.schema_version!=="1.0.0"||!Array.isArray(candidate.modules))throw new Error("Unsupported catalogue schema");payload=candidate;break;}catch(error){lastError=error;}
+        try{const freshUrl=new URL(url);freshUrl.searchParams.set("_",String(Date.now()));const response=await fetch(freshUrl.href,{cache:"no-store",signal:AbortSignal.timeout(7000)});if(!response.ok)throw new Error("Catalogue HTTP "+response.status);const candidate=await response.json();if(candidate.schema_version!=="1.0.0"||!Array.isArray(candidate.modules))throw new Error("Unsupported catalogue schema");payload=candidate;break;}catch(error){lastError=error;}
       }
       if(payload)break;
       if(attempt<1)await wait(1000);
