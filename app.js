@@ -1,7 +1,7 @@
 (() => {
 "use strict";
-const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true",FALLBACK_DATA_URL="https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/manifest.json",PAGE_SIZE=15;
-let all=[],page=1,activeManifestUrl=DATA_URL,filters={search:"",source:"all",cloud:"all"};
+const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true",PAGES_DATA_URL="./manifest-live.json",FALLBACK_DATA_URL="./manifest.json",HF_ASSET_BASE="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/",PAGE_SIZE=15;
+let all=[],page=1,activeManifestUrl=HF_ASSET_BASE,filters={search:"",source:"all",cloud:"all"};
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>{if(!v)return"—";const d=new Date(v);return isNaN(d)? "—":new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(d)};
@@ -162,10 +162,10 @@ function metrics(m){
  $("metric-products").textContent=fmt(productCount);
  $("metric-sources").textContent=fmt(sources.filter(x=>Number(x.scene_count)>0).length);
  $("metric-runs").textContent=fmt(runs.filter(x=>x.status==="success").length);
- $("metric-observations-note").textContent=m._feedSource==="GitHub backup snapshot"?"Backup snapshot · "+date(m.generated_at)+" · live data source unreachable":"Catalogue records · "+(m.is_sample?"sample data":"published manifest");
+ $("metric-observations-note").textContent=m._feedSource==="Repository backup snapshot"?"Repository backup snapshot · "+date(m.generated_at)+" · canonical feed unavailable":m._feedSource==="GitHub Pages live snapshot"?"Live dataset snapshot · "+date(m.generated_at):"Catalogue records · "+(m.is_sample?"sample data":"published manifest");
  const foot=document.querySelector("#metric-products")?.parentElement?.querySelector(".metric-foot");
  if(foot)foot.textContent=fmt(previews)+" previews · "+fmt(cogs)+" COGs · "+fmt(candidateFiles)+" candidate files";
- $("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase()+(m._feedSource==="GitHub backup snapshot"?" · BACKUP":""):"UPDATE TIME UNKNOWN";
+ $("last-updated").textContent=m.generated_at?"UPDATED "+date(m.generated_at).toUpperCase()+(m._feedSource==="Repository backup snapshot"?" · BACKUP":""):"UPDATE TIME UNKNOWN";
 }
 function renderRasterProducts(m){
  const root=$("raster-products"),status=$("analysis-status");
@@ -340,22 +340,23 @@ function sources(items){
 function bind(){ $("scene-search").addEventListener("input",e=>{filters.search=e.target.value;page=1;table()});$("source-filter").addEventListener("change",e=>{filters.source=e.target.value;page=1;table()});$("cloud-filter").addEventListener("change",e=>{filters.cloud=e.target.value;page=1;table()});$("page-prev").addEventListener("click",()=>{page=Math.max(1,page-1);table()});$("page-next").addEventListener("click",()=>{page++;table()})}
 async function fetchManifestWithRetry(){
  const sources=[
-  {url:DATA_URL,label:"Hugging Face live dataset",timeout:18000},
-  {url:FALLBACK_DATA_URL,label:"GitHub backup snapshot",timeout:15000}
+  {url:PAGES_DATA_URL,label:"GitHub Pages live snapshot",assetBase:HF_ASSET_BASE,timeout:45000},
+  {url:DATA_URL,label:"Hugging Face live dataset",assetBase:HF_ASSET_BASE,timeout:90000},
+  {url:FALLBACK_DATA_URL,label:"Repository backup snapshot",assetBase:new URL("./",window.location.href).href,timeout:15000}
  ];
  let lastError;
  for(const source of sources){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),source.timeout);
   try{
-   const liveUrl=new URL(source.url);liveUrl.searchParams.set("_",String(Date.now()));
+   const liveUrl=new URL(source.url,window.location.href);liveUrl.searchParams.set("_",String(Date.now()));
    const response=await fetch(liveUrl.href,{cache:"no-store",signal:controller.signal,headers:{"Cache-Control":"no-cache"}});
    if(!response.ok)throw new Error("Manifest HTTP "+response.status+" from "+source.label);
    const body=await response.text();
    if(!body.trim().startsWith("{"))throw new Error("Manifest endpoint returned non-JSON content from "+source.label);
    const manifest=JSON.parse(body);
    if(!Array.isArray(manifest.observations)||!Array.isArray(manifest.sources))throw new Error("Manifest schema mismatch from "+source.label);
-   activeManifestUrl=source.url;
+   activeManifestUrl=source.assetBase;
    manifest._feedSource=source.label;
    return manifest;
   }catch(error){
