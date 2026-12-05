@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-3",PAGE_SIZE=15;
+const AOI={lat:40.252,lon:58.439},DATA_URL="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true",PAGE_SIZE=15;
 let all=[],page=1,filters={search:"",source:"all",cloud:"all"};
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -342,7 +342,8 @@ async function fetchManifestWithRetry(){
  let lastError;
  for(let attempt=0;attempt<3;attempt++){
   try{
-   const response=await fetch(DATA_URL,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+   const liveUrl=new URL(DATA_URL);liveUrl.searchParams.set("_",String(Date.now()));
+   const response=await fetch(liveUrl.href,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
    if(!response.ok)throw new Error("Manifest HTTP "+response.status);
    const body=await response.text();
    if(!body.trim().startsWith("{"))throw new Error("Manifest endpoint returned a non-JSON response");
