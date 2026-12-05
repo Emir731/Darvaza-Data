@@ -286,9 +286,18 @@
           "url": "https://open-meteo.com/en/docs/elevation-api",
           "license": "Copernicus DEM free licence; Open-Meteo attribution required",
           "limitations": "The model samples a 36 × 36 grid (1,296 points) across the country; displayed mesh spacing is tens of kilometres (roughly 24–37 km). The displayed mesh is a national overview, not a 90 m terrain surface or a survey-grade elevation product."
+        },
+        {
+          "name": "NASA ASTER GDEM 30 m via OpenTopoData",
+          "provider": "NASA / METI · OpenTopoData",
+          "resolution": "30 m source DEM; the published national mesh is much coarser",
+          "temporal_coverage": "ASTER GDEM v3 global elevation model",
+          "url": "https://www.opentopodata.org/api/",
+          "license": "ASTER GDEM data terms apply; cite NASA / METI and OpenTopoData",
+          "limitations": "Used only as a fallback when the Copernicus/Open-Meteo source is unavailable. The 36 × 36 national mesh has roughly 24–37 km spacing and is not a 30 m terrain surface."
         }
       ],
-      "display_note": "The live 3D preview samples 1,296 elevation points on a 36 × 36 grid from Copernicus DEM GLO-90 (90 m) through the Open-Meteo Elevation API. Grid spacing is roughly 24–37 km apart. The mesh is clipped to a generalised geoBoundaries ADM0 administrative reference boundary. This is a national-scale visual overview, not a 90 m-resolution surface or a survey-grade model.",
+      "display_note": "The site build publishes a same-origin 36 × 36 elevation cache. It prefers Copernicus DEM GLO-90 (90 m) through Open-Meteo; if that service is rate-limited, the cache builder uses NASA ASTER GDEM 30 m through OpenTopoData. The mesh is a broad national overview with roughly 24–37 km grid spacing, not a 90 m terrain surface or survey-grade model.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
