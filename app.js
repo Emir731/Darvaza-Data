@@ -5,7 +5,7 @@ let all=[],page=1,activeManifestUrl=HF_ASSET_BASE,filters={search:"",source:"all
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>{if(!v)return"—";const d=new Date(v);return isNaN(d)? "—":new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(d)};
-const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const raw=String(v??"").trim();if(!raw)return null;const absolute=/^https?:\\/\\//i.test(raw);const path=absolute?raw:raw.replace(/^\\/+/, "");const u=new URL(path,activeManifestUrl);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
+const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const raw=String(v??"").trim();if(!raw)return null;const absolute=raw.startsWith("https://")||raw.startsWith("http://");const path=absolute?raw:raw.replace(/^\\/+/, "");const u=new URL(path,activeManifestUrl);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
 function nav(){
   const b=$("mobile-menu-toggle"),close=$("sidebar-close");
   const setOpen=open=>{
