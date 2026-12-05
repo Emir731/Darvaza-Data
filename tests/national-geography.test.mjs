@@ -225,9 +225,10 @@ test("Darvaza map layer prefers the compact same-origin Pages manifest", () => {
   assert.match(script, /\["\.\/manifest-live\.json", record\.url\]/);
 });
 
-test("Pages-hosted manifests resolve relative raster assets against the deployed site", () => {
+test("Pages-hosted manifests resolve dataset raster assets against Hugging Face storage", () => {
   const script = readFileSync(new URL("../app.js", import.meta.url), "utf8");
-  assert.match(script, /label:"GitHub Pages live snapshot",assetBase:new URL\("\.\/",window\.location\.href\)\.href/);
+  assert.match(script, /label:"GitHub Pages live snapshot",assetBase:HF_ASSET_BASE/);
+  assert.match(script, /while\(path\.startsWith\("\/"\)\)path=path\.slice\(1\)/);
 });
 
 test("elevation tools prefer a published same-origin DEM cache with explicit source metadata", () => {
