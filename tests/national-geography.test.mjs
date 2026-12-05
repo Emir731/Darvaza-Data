@@ -416,6 +416,12 @@ test("waterways and faults use distinct, readable vector symbology", () => {
   assert.match(script, /fault_type\|\|p\.activity/);
 });
 
+test("season-matched vegetation renderer defines its number formatter", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /const fmt = value => new Intl\.NumberFormat/);
+  assert.match(script, /fmt\(validPixels\)/);
+});
+
 test("five-city climate and vegetation lines have consistent colour-coded legends", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /const SERIES_COLORS=\["#e2b24d","#62b5d8","#91c77b","#e18a72","#b39be4"\]/);
