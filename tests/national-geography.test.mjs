@@ -69,7 +69,16 @@ test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /country-explorer\.css\?v=20261202-2/);
   assert.match(html, /country-explorer\.js\?v=20\d{6}-\d+/);
-  assert.match(html, /app\.js\?v=20261204-4/);
+  assert.match(html, /app\.js\?v=20\d{6}-\d+/);
+});
+
+test("live data feeds bypass stale CDN caches", () => {
+  const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+  const explorer = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(app, /liveUrl\.searchParams\.set\("_",String\(Date\.now\(\)\)\)/);
+  assert.match(app, /fetch\(liveUrl\.href,\{cache:"no-store"/);
+  assert.match(explorer, /freshUrl\.searchParams\.set\("_",String\(Date\.now\(\)\)\)/);
+  assert.match(explorer, /fetch\(freshUrl\.href,\{cache:"no-store"/);
 });
 
 test("explorer contains interactive elevation mesh and climate series tools", () => {
