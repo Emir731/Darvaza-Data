@@ -63,6 +63,9 @@ jobs:
           output.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
           print(f"Published site manifest: {len(observations):,} observations · {processed:,} processed scenes · {raster_assets:,} preview/COG assets · {output.stat().st_size:,} bytes (source {source.stat().st_size:,} bytes)")
           PY
+      - name: Build same-origin elevation cache (Copernicus with ASTER fallback)
+        continue-on-error: true
+        run: python scripts/build-elevation-cache.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
