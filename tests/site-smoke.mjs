@@ -431,6 +431,21 @@ try {
       }, null, { timeout: 30000 }).catch(() => {});
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
+    await page.waitForFunction(() => {
+      const img = document.querySelector("#footprint-panel .change-card-preview img");
+      return img && img.complete && img.naturalWidth > 0;
+    }, null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: Sentinel-2 candidate preview did not load`); });
+    const imageAudit = await page.evaluate(() => {
+      const selectors = [".crater-photo img", "#change-before-image", "#change-after-image", "#change-delta-image",
+        "#thermal-panel img", "#footprint-panel .change-card-preview img",
+        "#surface-change-panel img", ".raster-scene-card .raster-preview-link img"];
+      return selectors.flatMap(selector => [...document.querySelectorAll(selector)]).map(img => {
+        const url = new URL(img.currentSrc || img.src, location.href);
+        return {src: url.href, loaded: img.complete && img.naturalWidth > 0, sameOrigin: url.origin === location.origin};
+      });
+    });
+    const imageFailures = imageAudit.filter(item => !item.loaded || !item.sameOrigin);
+    if (imageFailures.length) failures.push(`${viewport.name}: ${imageFailures.length} visible images failed same-origin/load audit: ${JSON.stringify(imageFailures.slice(0, 5))}`);
     const expected = await page.evaluate(async () => {
       const manifestUrl = new URL("./manifest-live.json", location.href);
       manifestUrl.searchParams.set("_", String(Date.now()));

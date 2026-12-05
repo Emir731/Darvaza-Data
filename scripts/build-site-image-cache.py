@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Mirror visible Darvaza Watch analysis previews to same-origin Pages assets."""
+from __future__ import annotations
+import concurrent.futures
+import hashlib
+import json
+import mimetypes
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(".")
+MANIFEST = ROOT / "manifest-live.json"
+ASSET_DIR = ROOT / "site-assets"
+HF_BASE = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/"
+CRATER_PHOTO_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Darvaza_Gas_Crater_%2842435082502%29.jpg/1280px-Darvaza_Gas_Crater_%2842435082502%29.jpg"
+
+def absolute(href):
+    value = str(href or "").strip()
+    return value if value.startswith(("https://", "http://")) else urllib.parse.urljoin(HF_BASE, value.lstrip("/"))
+
+def ext_for(url, content_type=""):
+    ext = Path(urllib.parse.urlparse(url).path).suffix.lower()
+    if ext in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+        return ".jpg" if ext == ".jpeg" else ext
+    guessed = mimetypes.guess_extension(content_type.split(";")[0].strip())
+    return guessed if guessed in {".png", ".jpg", ".webp", ".gif"} else ".png"
+
+def local_path(url, ext=None):
+    suffix = ext or ext_for(url)
+    return "./site-assets/" + hashlib.sha256(url.encode()).hexdigest()[:24] + suffix
+
+def download(job):
+    url, fixed = job
+    error = None
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Darvaza-Watch-Pages/1.0"})
+            with urllib.request.urlopen(req, timeout=75) as response:
+                kind = response.headers.get("Content-Type", "")
+                data = response.read()
+            if not kind.lower().startswith("image/") or len(data) < 128:
+                raise RuntimeError(f"invalid image response: {kind}, {len(data)} bytes")
+            name = fixed or local_path(url, ext_for(url, kind))
+            dest = ROOT / name.removeprefix("./")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+            return url, name
+        except Exception as exc:
+            error = exc
+            if attempt < 4:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"image mirror failed for {url}: {error}")
+
+def main():
+    if not MANIFEST.exists():
+        raise SystemExit("manifest-live.json is missing")
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    observations = manifest.get("observations")
+    if not isinstance(observations, list):
+        raise SystemExit("manifest has no observations array")
+
+    requested = {}
+    def collect(href, fixed=None):
+        if not isinstance(href, str) or not href.strip():
+            return
+        url = absolute(href)
+        if urllib.parse.urlparse(url).scheme not in {"http", "https"}:
+            raise RuntimeError(f"unsupported image URL: {href}")
+        requested.setdefault(url, fixed)
+
+    processed = [
+        o for o in observations
+        if o.get("processed_at")
+        and not str(o.get("processing_version", "")).startswith(("catalogue-discovery/", "firms-discovery/"))
+        and any(isinstance(a, dict) and a.get("role") == "preview" for a in o.get("assets") or [])
+    ]
+    processed.sort(key=lambda o: str(o.get("acquired_at", "")), reverse=True)
+    displayed = {id(o) for o in processed[:20]}
+    for o in observations:
+        if id(o) in displayed:
+            for a in o.get("assets") or []:
+                if isinstance(a, dict) and a.get("role") == "preview":
+                    collect(a.get("href"))
+
+    thermal = [o for o in observations if o.get("processed_at") and str(o.get("processing_version", "")).startswith("landsat-environmental/")]
+    thermal.sort(key=lambda o: str(o.get("acquired_at", "")), reverse=True)
+    for o in thermal[:3]:
+        for a in o.get("assets") or []:
+            if isinstance(a, dict) and a.get("role") == "preview" and ("lst" in str(a.get("id", "")).lower() or "temperature" in str(a.get("title", "")).lower()):
+                collect(a.get("href"))
+
+    pairs = manifest.get("change_products") or manifest.get("before_after_pairs") or []
+    for pair in pairs:
+        assets = pair.get("assets") or {}
+        for key in ("preview", "before_preview", "after_preview", "delta_preview"):
+            collect(assets.get(key))
+        layers = pair.get("layer_previews") or assets.get("layer_previews") or {}
+        for key in ("before", "after", "delta"):
+            collect(layers.get(key))
+
+    segmentation = (manifest.get("time_series") or {}).get("crater_segmentation") or {}
+    candidates = segmentation.get("candidate_scenes") or []
+    if candidates:
+        candidates.sort(key=lambda o: str(o.get("acquired_at", "")), reverse=True)
+        for a in candidates[0].get("assets") or []:
+            if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
+                collect(a.get("href"))
+
+    requested[CRATER_PHOTO_URL] = "./site-assets/darvaza-crater-reference.jpg"
+    ASSET_DIR.mkdir(parents=True, exist_ok=True)
+    results = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        futures = [pool.submit(download, item) for item in requested.items()]
+        for future in concurrent.futures.as_completed(futures):
+            url, name = future.result()
+            results[url] = name
+
+    def localize(href):
+        if not isinstance(href, str) or not href:
+            return href
+        return results.get(absolute(href), href)
+
+    for o in observations:
+        if id(o) in displayed:
+            for a in o.get("assets") or []:
+                if isinstance(a, dict) and a.get("role") == "preview":
+                    a["href"] = localize(a.get("href"))
+    for o in thermal[:3]:
+        for a in o.get("assets") or []:
+            if isinstance(a, dict) and a.get("role") == "preview" and ("lst" in str(a.get("id", "")).lower() or "temperature" in str(a.get("title", "")).lower()):
+                a["href"] = localize(a.get("href"))
+    for pair in pairs:
+        assets = pair.get("assets") or {}
+        for key in ("preview", "before_preview", "after_preview", "delta_preview"):
+            if key in assets:
+                assets[key] = localize(assets[key])
+        layers = pair.get("layer_previews") or assets.get("layer_previews") or {}
+        for key in ("before", "after", "delta"):
+            if key in layers:
+                layers[key] = localize(layers[key])
+    if candidates:
+        for a in candidates[0].get("assets") or []:
+            if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
+                a["href"] = localize(a.get("href"))
+
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    size = sum(p.stat().st_size for p in ASSET_DIR.iterdir() if p.is_file())
+    print(f"Same-origin image cache ready: {len(results)} images · {size:,} bytes · {len(pairs)} selectable date pairs")
+
+if __name__ == "__main__":
+    main()

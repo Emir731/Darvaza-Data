@@ -5,7 +5,7 @@ let all=[],page=1,activeManifestUrl=HF_ASSET_BASE,filters={search:"",source:"all
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>{if(!v)return"—";const d=new Date(v);return isNaN(d)? "—":new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(d)};
-const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const raw=String(v??"").trim();if(!raw)return null;const absolute=raw.startsWith("https://")||raw.startsWith("http://");let path=raw;if(!absolute){while(path.startsWith("/"))path=path.slice(1);}const u=new URL(path,activeManifestUrl);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
+const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const raw=String(v??"").trim();if(!raw)return null;if(raw.startsWith("./site-assets/"))return new URL(raw,document.baseURI).href;const absolute=raw.startsWith("https://")||raw.startsWith("http://");let path=raw;if(!absolute){while(path.startsWith("/"))path=path.slice(1);}const u=new URL(path,activeManifestUrl);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
 function nav(){
   const b=$("mobile-menu-toggle"),close=$("sidebar-close");
   const setOpen=open=>{
@@ -52,7 +52,7 @@ async function globe(){
   root.innerHTML=
     '<div class="map-visual map-detail"><div id="crater-satellite" aria-label="Satellite imagery centred on the Darvaza gas crater"></div><div class="satellite-tag"><span class="satellite-live-dot"></span> DARVAZA · SATELLITE VIEW <span>40.25258 N / 58.43933 E</span></div></div>'+
     '<div class="map-visual map-globe"><div id="earth-globe" aria-label="3D Earth context view focused on Darvaza"></div><div class="globe-tag">3D EARTH · LOCKED TO DARVAZA</div></div>'+
-    '<figure class="map-visual crater-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Darvaza_Gas_Crater_%2842435082502%29.jpg/1280px-Darvaza_Gas_Crater_%2842435082502%29.jpg" alt="Darvaza gas crater burning at night, photographed in 2018" loading="lazy" referrerpolicy="no-referrer"><figcaption>CRATER REFERENCE · FIELD PHOTOGRAPH · 2018 <a href="https://commons.wikimedia.org/wiki/File:Darvaza_Gas_Crater_(42435082502).jpg" target="_blank" rel="noopener noreferrer">John Pavelka · CC BY 2.0</a></figcaption></figure>';
+    '<figure class="map-visual crater-photo"><img src="./site-assets/darvaza-crater-reference.jpg" alt="Darvaza gas crater burning at night, photographed in 2018" loading="lazy" referrerpolicy="no-referrer"><figcaption>CRATER REFERENCE · FIELD PHOTOGRAPH · 2018 <a href="https://commons.wikimedia.org/wiki/File:Darvaza_Gas_Crater_(42435082502).jpg" target="_blank" rel="noopener noreferrer">John Pavelka · CC BY 2.0</a></figcaption></figure>';
   const craterPhoto=root.querySelector(".crater-photo img");
   craterPhoto?.addEventListener("error",()=>{
     if(craterPhoto.dataset.fallbackAttempted==="true")return;
