@@ -742,7 +742,7 @@
         const x=28+((point.lon-minLon)/lonSpan)*664,y=136-((values[index]-min)/span)*104;
         return (index===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);
       }).join(" ");
-      output.innerHTML='<div class="tool-stat-row"><strong>'+min.toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+max.toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+minLon.toFixed(2)+'° E</text><text x="650" y="168">'+maxLon.toFixed(2)+'° E</text></svg><small>'+samples.length+' of 96 candidate positions; only in-country points shown · 39.5° N · Open-Meteo Elevation API · Copernicus DEM GLO-90 · 90 m</small>';
+      output.innerHTML='<div class="tool-stat-row"><strong>'+min.toFixed(0)+' m</strong><span>MINIMUM</span><strong>'+max.toFixed(0)+' m</strong><span>MAXIMUM</span></div><svg viewBox="0 0 720 180" role="img" aria-label="Elevation profile west to east"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="28" y="168">'+minLon.toFixed(2)+'° E</text><text x="650" y="168">'+maxLon.toFixed(2)+'° E</text></svg><small>'+samples.length+' of 32 candidate positions; only in-country points shown · 39.5° N · Open-Meteo Elevation API · Copernicus DEM GLO-90 · 90 m</small>';
     }catch(error){output.textContent="Profile unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
