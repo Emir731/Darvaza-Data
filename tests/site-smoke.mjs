@@ -67,6 +67,11 @@ try {
         body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
       });
     });
+    // Force the live-API fallback so this test actually exercises the 429 retry path;
+    // production runs should use the published elevation cache when it is available.
+    await page.route("**/geography/assets/elevation-cache.json*", route =>
+      route.fulfill({ status: 404, contentType: "text/plain", body: "cache intentionally unavailable in retry test" })
+    );
     await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi**", async route => {
       const requestUrl = new URL(route.request().url());
       if ((requestUrl.searchParams.get("REQUEST") || "").toLowerCase() === "describedomains") {
