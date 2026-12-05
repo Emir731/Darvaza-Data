@@ -413,6 +413,7 @@ test("waterways and faults use distinct, readable vector symbology", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /color:"#176f9d"/);
   assert.match(script, /dashArray:"6 5"/);
+  assert.match(script, /renderer:L\.canvas\(\{padding:0\.5,pane:"vector-overlay"\}\)/);
   assert.match(script, /fault_type\|\|p\.activity/);
 });
 
