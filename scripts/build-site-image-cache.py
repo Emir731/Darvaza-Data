@@ -137,9 +137,13 @@ def main():
     candidates = segmentation.get("candidate_scenes") or []
     if candidates:
         candidates.sort(key=lambda o: str(o.get("acquired_at", "")), reverse=True)
-        for a in candidates[0].get("assets") or []:
-            if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
-                collect(a.get("href"))
+        # Candidate scenes also appear in the 20-card raster gallery, not only
+        # in the latest-scene validation panel. Mirror every candidate PNG so
+        # gallery cards never fall back to external CDN requests.
+        for scene in candidates:
+            for a in scene.get("assets") or []:
+                if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
+                    collect(a.get("href"))
 
     requested[CRATER_PHOTO_URL] = "./site-assets/darvaza-crater-reference.jpg"
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
@@ -174,9 +178,10 @@ def main():
             if key in layers:
                 layers[key] = localize(layers[key])
     if candidates:
-        for a in candidates[0].get("assets") or []:
-            if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
-                a["href"] = localize(a.get("href"))
+        for scene in candidates:
+            for a in scene.get("assets") or []:
+                if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
+                    a["href"] = localize(a.get("href"))
 
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size = sum(p.stat().st_size for p in ASSET_DIR.iterdir() if p.is_file())
