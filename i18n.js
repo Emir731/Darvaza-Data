@@ -898,7 +898,22 @@
     "3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE": "3D ÝER ŞARY ELÝETERLI DÄL · HEMRA GÖRNÜŞI IŞJEŇ",
     "Surface temperature": "Ýerüsti temperatura",
     "Vegetation greenness": "Ösümlik ýaşyllygy",
-    "Green vegetation signal": "Ýaşyl ösümlik signaly"
+    "Green vegetation signal": "Ýaşyl ösümlik signaly",
+    "ELEVATION PROFILE · PUBLISHED DEM SAMPLES": "BEÝIKLIK PROFILI · NEŞIR EDILEN BEÝIKLIK NUSGALARY",
+    "Copernicus DEM GLO-90 via Open-Meteo Elevation API": "Open-Meteo beýiklik API-si arkaly Copernicus DEM GLO-90",
+    "NASA ASTER GDEM 30 m via OpenTopoData aster30m": "OpenTopoData aster30m arkaly NASA ASTER GDEM 30 m",
+    "nominal DEM resolution": "DEM-iň nominal çözgüdi",
+    "elevation samples": "beýiklik nusgalary",
+    "coarse sampled slope": "umumy nusgalanan eňňit",
+    "mesh spacing": "toruň aralygy",
+    "not a 90 m slope map": "90 m ölçegli eňňit kartasy däl",
+    "relief exaggerated for visibility": "görünmek üçin relýef ulaldylyp görkezildi",
+    "drag to rotate": "aýlamak üçin süýşüriň",
+    "scroll to zoom": "ýakynlaşdyrmak üçin aýlaň",
+    "source:": "çeşme:",
+    "Published DEM cache unavailable and Open-Meteo is rate-limiting requests. No terrain is fabricated; retry after the data cache is refreshed.": "Neşir edilen beýiklik keş faýly elýeterli däl we Open-Meteo haýyşlary çäklendirýär. Ýasama relýef görkezilmeýär; maglumat keş täzelenenden soň täzeden synanyşyň.",
+    "Copernicus DEM GLO-90 · ASTER GDEM 30 m fallback": "Copernicus DEM GLO-90 · ASTER GDEM 30 m ätiýaçlyk çeşmesi",
+    "The site build publishes a same-origin 36 × 36 elevation cache. It prefers Copernicus DEM GLO-90 (90 m) through Open-Meteo; if that service is rate-limited, the cache builder uses NASA ASTER GDEM 30 m through OpenTopoData. The mesh is a broad national overview with roughly 24–37 km grid spacing, not a 90 m terrain surface or survey-grade model.": "Sahypa döredilende şol bir saýtda 36 × 36 beýiklik keş faýly neşir edilýär. Ilki Open-Meteo arkaly Copernicus DEM GLO-90 (90 m) ulanylýar; hyzmat haýyşlary çäklendirse, keş dörediji OpenTopoData arkaly NASA ASTER GDEM 30 m maglumatlaryna geçýär. Tor takmynan 24–37 km aralykly milli umumy görnüşdir; 90 m çözgütli ýerüsti model ýa-da geodeziki ölçeg däldir."
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
