@@ -149,3 +149,27 @@
 
 /* Keep layer toggles comfortably tappable on narrow touch screens. */
 @media(max-width:640px){.country-layer-row{grid-template-columns:44px minmax(0,1fr) auto}.country-layer-row .layer-check-wrap{width:44px;min-height:44px}}
+
+
+/* 2026-12 map clarity pass: calm raster overlays, crisp vectors, readable layer states. */
+#country-map{background:#e7e7df;isolation:isolate}
+#country-map .leaflet-container{font-family:Manrope,Arial,sans-serif;background:#e7e7df}
+#country-map .leaflet-tile{filter:saturate(.88) contrast(1.035)}
+#country-map .leaflet-control-zoom a{background:#17231c;color:#eef2e9;border-color:rgba(255,255,255,.16)}
+#country-map .leaflet-control-attribution{background:rgba(247,248,243,.88);color:#36443a;font-size:9px}
+#country-map .leaflet-control-attribution a{color:#315f78}
+#country-map .leaflet-overlay-pane canvas{max-width:none}
+.country-layer-row{grid-template-columns:22px minmax(0,1fr) minmax(92px,auto);gap:10px;padding:7px 0}
+.layer-copy strong{font-size:12px;line-height:1.35}
+.layer-copy small{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.layer-status{max-width:150px;font-size:9px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.country-layer-row[data-status=error] .layer-status{font-weight:700}
+.country-active-legend{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.active-legend-item{padding:12px 0}
+.active-legend-title{font-size:12px;line-height:1.4}
+.active-legend-item p{font-size:11px;line-height:1.65}
+.active-legend-key{font-size:10px;line-height:1.5}
+.active-legend-item small{font-size:10px;line-height:1.65}
+.legend-symbol.raster-swatch{height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.legend-symbol.relief-swatch{height:12px;border-radius:3px}
+@media(max-width:640px){.country-layer-row{grid-template-columns:44px minmax(0,1fr) minmax(84px,auto);gap:7px}.layer-status{max-width:112px;font-size:8px}.layer-copy strong{font-size:11px}.layer-copy small{font-size:9px}.active-legend-item p{font-size:10px}}
