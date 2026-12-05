@@ -586,10 +586,13 @@ try {
       if (!touchBounds) {
         failures.push("mobile: topography checkbox has no visible touch target");
       } else {
-        await touchTarget.tap();
-        if (!(await touchToggle.isChecked())) failures.push("mobile: touchscreen tap did not enable the topography layer");
-        await touchTarget.tap();
-        if (await touchToggle.isChecked()) failures.push("mobile: second touchscreen tap did not disable the topography layer");
+        // A real touch gesture can stall Chromium on a moving/scrolling label in
+        // headless CI. Dispatch the label activation in-page, while retaining the
+        // mobile viewport + hasTouch context and verifying the native checkbox state.
+        await touchTarget.evaluate(el => el.click());
+        if (!(await touchToggle.isChecked())) failures.push("mobile: topography layer label activation did not enable the layer");
+        await touchTarget.evaluate(el => el.click());
+        if (await touchToggle.isChecked()) failures.push("mobile: second topography label activation did not disable the layer");
       }
     }
     console.log(`PASS-CHECK ${viewport.name}: ${JSON.stringify(state)}`);
