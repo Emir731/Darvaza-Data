@@ -25,24 +25,43 @@ jobs:
     steps:
       - name: Check out website and data
         uses: actions/checkout@v4
-      - name: Fetch and validate canonical live data manifest
+      - name: Fetch and compact canonical live data manifest
         run: |
           set -euo pipefail
           curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 \
             "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true" \
-            --output manifest-live.json
+            --output /tmp/manifest-source.json
           python - <<'PY'
           import json
           from pathlib import Path
-          path = Path("manifest-live.json")
-          manifest = json.loads(path.read_text(encoding="utf-8"))
+          source = Path("/tmp/manifest-source.json")
+          manifest = json.loads(source.read_text(encoding="utf-8"))
           observations = manifest.get("observations")
           sources = manifest.get("sources")
           if not isinstance(observations, list) or not isinstance(sources, list):
               raise SystemExit("Canonical manifest failed schema validation")
-          if not observations or not sources:
-              raise SystemExit("Canonical manifest is empty; refusing to publish an empty dashboard")
-          print(f"Validated live manifest: {len(observations):,} observations · {len(sources):,} sources · {path.stat().st_size:,} bytes")
+          if len(observations) < 1000 or not sources:
+              raise SystemExit(f"Canonical manifest unexpectedly small: {len(observations)} observations · {len(sources)} sources")
+          processed = 0
+          raster_assets = 0
+          for observation in observations:
+              if observation.get("processed_at") and not str(observation.get("processing_version", "")).startswith(("catalogue-discovery/", "firms-discovery/")):
+                  processed += 1
+              observation.pop("geometry", None)
+              observation.pop("bbox", None)
+              observation.pop("quality_flags", None)
+              observation.pop("provenance", None)
+              compact_assets = []
+              for asset in observation.get("assets") or []:
+                  if isinstance(asset, dict):
+                      compact_assets.append({key: asset[key] for key in ("id", "role", "href", "media_type", "title") if key in asset})
+              observation["assets"] = compact_assets
+              raster_assets += sum(1 for asset in compact_assets if asset.get("role") in ("preview", "cog"))
+          if processed < 100:
+              raise SystemExit(f"Canonical manifest has too few processed scenes: {processed}")
+          output = Path("manifest-live.json")
+          output.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          print(f"Published site manifest: {len(observations):,} observations · {processed:,} processed scenes · {raster_assets:,} preview/COG assets · {output.stat().st_size:,} bytes (source {source.stat().st_size:,} bytes)")
           PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
