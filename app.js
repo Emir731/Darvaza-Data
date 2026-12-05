@@ -5,7 +5,7 @@ let all=[],page=1,activeManifestUrl=HF_ASSET_BASE,filters={search:"",source:"all
 const $=id=>document.getElementById(id),fmt=v=>new Intl.NumberFormat("en-US").format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>{if(!v)return"—";const d=new Date(v);return isNaN(d)? "—":new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(d)};
-const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const u=new URL(v,activeManifestUrl);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
+const safeUrl=v=>{try{const u=new URL(v);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};const assetUrl=v=>{try{const raw=String(v??"").trim();if(!raw)return null;const absolute=/^https?:\\/\\//i.test(raw);const path=absolute?raw:raw.replace(/^\\/+/, "");const u=new URL(path,activeManifestUrl);return["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
 function nav(){
   const b=$("mobile-menu-toggle"),close=$("sidebar-close");
   const setOpen=open=>{
@@ -340,7 +340,7 @@ function sources(items){
 function bind(){ $("scene-search").addEventListener("input",e=>{filters.search=e.target.value;page=1;table()});$("source-filter").addEventListener("change",e=>{filters.source=e.target.value;page=1;table()});$("cloud-filter").addEventListener("change",e=>{filters.cloud=e.target.value;page=1;table()});$("page-prev").addEventListener("click",()=>{page=Math.max(1,page-1);table()});$("page-next").addEventListener("click",()=>{page++;table()})}
 async function fetchManifestWithRetry(){
  const sources=[
-  {url:PAGES_DATA_URL,label:"GitHub Pages live snapshot",assetBase:new URL("./",window.location.href).href,timeout:45000},
+  {url:PAGES_DATA_URL,label:"GitHub Pages live snapshot",assetBase:HF_ASSET_BASE,timeout:45000},
   {url:DATA_URL,label:"Hugging Face live dataset",assetBase:HF_ASSET_BASE,timeout:90000},
   {url:FALLBACK_DATA_URL,label:"Repository backup snapshot",assetBase:new URL("./",window.location.href).href,timeout:15000}
  ];
