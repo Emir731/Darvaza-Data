@@ -259,11 +259,11 @@
       throw lastError;
     }
   }
-  function setLayerError(id,label){
+  function setLayerError(id,label,detail){
     const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
-    if(row){row.dataset.status="error";const status=row.querySelector(".layer-status");if(status)status.textContent=label;}
+    if(row){row.dataset.status="error";const status=row.querySelector(".layer-status");if(status){status.textContent=label;if(detail)status.title=detail;}}
     const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
-    if(card){card.dataset.status="error";const badge=card.querySelector(".country-module-card-top span");if(badge)badge.textContent=label;}
+    if(card){card.dataset.status="error";const badge=card.querySelector(".country-module-card-top span");if(badge){badge.textContent=label;if(detail)badge.title=detail;}}
   }
   function legendDefinition(record){
     const id=record.id;
@@ -416,13 +416,36 @@
     }
     return null;
   }
+  function observationGeometry(observation) {
+    const candidate = observation.geometry?.type === "Feature" ? observation.geometry.geometry : observation.geometry;
+    if (!candidate || !["Point","MultiPoint","LineString","MultiLineString","Polygon","MultiPolygon"].includes(candidate.type) ||
+        !Array.isArray(candidate.coordinates) || !candidate.coordinates.length) return null;
+    return candidate;
+  }
   function observationBounds(observation) {
     const bbox = observation.bbox || observation.bounds || observation.extent;
-    if (Array.isArray(bbox) && bbox.length === 4 && bbox.every(value => Number.isFinite(Number(value)))) {
-      const [west,south,east,north] = bbox.map(Number);
-      return [[south,west],[north,east]];
+    if (Array.isArray(bbox) && bbox.length >= 4 && bbox.slice(0,4).every(value => Number.isFinite(Number(value)))) {
+      const [west,south,east,north] = bbox.slice(0,4).map(Number);
+      if (west < east && south < north) return [[south,west],[north,east]];
     }
-    return null;
+    const geometry = observationGeometry(observation);
+    if (!geometry || geometry.type === "Point") return null;
+    const coordinates = [];
+    const walk = value => {
+      if (!Array.isArray(value)) return;
+      if (value.length >= 2 && Number.isFinite(Number(value[0])) && Number.isFinite(Number(value[1]))) {
+        coordinates.push([Number(value[0]),Number(value[1])]);
+        return;
+      }
+      value.forEach(walk);
+    };
+    walk(geometry.coordinates);
+    if (!coordinates.length) return null;
+    const west = Math.min(...coordinates.map(point=>point[0]));
+    const east = Math.max(...coordinates.map(point=>point[0]));
+    const south = Math.min(...coordinates.map(point=>point[1]));
+    const north = Math.max(...coordinates.map(point=>point[1]));
+    return west < east && south < north ? [[south,west],[north,east]] : null;
   }
   async function hydrateManifestLayer(id, layer, record) {
     try {
@@ -450,12 +473,19 @@
       let mappedObservations = 0;
       observations.forEach(observation => {
         const point = observationPoint(observation);
+        const geometry = observationGeometry(observation);
         const bounds = observationBounds(observation);
         const label = String(observation.scene_id || observation.id || "Published observation");
         const date = String(observation.acquired_at || observation.date || "Date not supplied");
-        if (bounds) {
+        if (geometry && geometry.type !== "Point") {
+          L.geoJSON({type:"Feature",properties:{},geometry}, {
+            style:{color:"#d9a441",weight:1.15,opacity:.82,fillColor:"#d9a441",fillOpacity:.035}
+          }).bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published STAC scene geometry")
+            .addTo(layer);
+          mappedObservations++;
+        } else if (bounds) {
           L.rectangle(bounds, {color:"#d9a441", weight:1.2, fill:false})
-            .bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>Published observation footprint")
+            .bindPopup("<strong>"+esc(label)+"</strong><br>"+esc(date)+"<br>STAC bounding box · approximate scene extent")
             .addTo(layer);
           mappedObservations++;
         } else if (point && point.every(Number.isFinite)) {
@@ -467,17 +497,18 @@
       });
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
-      const detail=observations.length+" indexed observations · "+mappedObservations+" with per-observation geometry · published crater AOI shown; unmapped observations are not assigned invented locations";
+      const detail=observations.length+" indexed observations · "+mappedObservations+" with per-observation geometry or bounding extent · published crater AOI shown; records without scene geometry remain unmapped";
+      const label=mappedObservations?"PUBLISHED DATASET":"PUBLISHED AOI · NO SCENE FOOTPRINTS";
       [row,card].forEach(root=>{
         if(!root)return;
         root.dataset.status="available";
         const status=root.querySelector(".layer-status")||root.querySelector(".country-module-card-top span");
-        if(status){status.textContent="PUBLISHED DATASET";status.title=detail;}
+        if(status){status.textContent=label;status.title=detail;}
       });
       renderActiveLegend();
     } catch (error) {
       console.warn("PUBLISHED MANIFEST MAP FAILED | "+id+" | "+error.message);
-      setLayerError(id,"DATA ERROR · NO GEOMETRY");
+      setLayerError(id,"DATA FEED ERROR",error.message);
     }
   }
   function toggleLayer(id,enabled){
