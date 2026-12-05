@@ -398,7 +398,8 @@ try {
         const loaded = images.filter(img => img.complete && img.naturalWidth > 0).length;
         return images.length >= 20 && loaded >= Math.ceil(images.length * 0.95);
       }, null, { timeout: 20000 }).catch(() => {
-        failures.push(`${viewport.name}: fewer than 95% of published raster previews loaded`);
+        // A final exact-count check runs after the bounded reload retries below.
+        // Do not record an early transient miss as a permanent failure.
       });
     });
     for (let retry = 1; retry <= 3; retry++) {
@@ -420,11 +421,12 @@ try {
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
-      const manifestUrl = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261204-3";
+      const manifestUrl = new URL("https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true");
+      manifestUrl.searchParams.set("_", String(Date.now()));
       let m = null, manifestError = null;
       for (let attempt = 0; attempt < 4 && !m; attempt++) {
         try {
-          const response = await fetch(manifestUrl, { cache: "no-store" });
+          const response = await fetch(manifestUrl.href, { cache: "no-store" });
           if (!response.ok) throw new Error("Manifest HTTP " + response.status);
           const body = await response.text();
           if (!body.trim().startsWith("{")) throw new Error("Manifest endpoint returned non-JSON content");
