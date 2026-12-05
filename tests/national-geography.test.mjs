@@ -230,6 +230,20 @@ test("Pages-hosted manifests resolve relative raster assets against the deployed
   assert.match(script, /label:"GitHub Pages live snapshot",assetBase:new URL\("\.\/",window\.location\.href\)\.href/);
 });
 
+test("elevation tools prefer a published same-origin DEM cache with explicit source metadata", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /fetch\("\.\/geography\/assets\/elevation-cache\.json"/);
+  assert.match(script, /publishedCache\?\.mesh/);
+  assert.match(script, /publishedCache\?\.profile/);
+  const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
+  assert.match(builder, /query_copernicus/);
+  assert.match(builder, /query_aster/);
+  assert.match(builder, /aster30m/);
+  assert.match(builder, /source_resolution_m/);
+  const deploy = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  assert.match(deploy, /Build same-origin elevation cache/);
+});
+
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
   const catalog = JSON.parse(readFileSync(new URL("../geography/catalog.json", import.meta.url), "utf8"));
   const geology = catalog.modules.find(module => module.id === "geology");
