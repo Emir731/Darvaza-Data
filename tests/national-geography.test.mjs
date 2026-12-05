@@ -205,8 +205,30 @@ test("west-east elevation profile uses a validated national boundary and exclude
   assert.match(helper, /latitude: points\.map/);
   assert.match(profile, /fetchElevationSamples\(samples,100,"west-east-profile"/);
   assert.match(profile, /length:32/);
-  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:3,requestTimeout:20000,concurrency:3\}\),wait\(90000\)/);
+  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:4,requestTimeout:30000,concurrency:1\}\),wait\(150000\)/);
+  assert.match(helper, /HTTP 429/i);
+  assert.match(helper, /const concurrency = 1/);
   assert.match(helper, /Open-Meteo accepts between 1 and 100 elevation points per request/);
+});
+
+
+
+test("published map legends explain the meaning of green NDVI and WorldCover classes", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /Green shades represent a stronger MODIS Terra NDVI vegetation signal/);
+  assert.match(script, /Tree cover/);
+  assert.match(script, /Permanent water/);
+});
+
+test("Darvaza map layer prefers the compact same-origin Pages manifest", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const hydration = script.slice(script.indexOf("async function hydrateManifestLayer"), script.indexOf("function renderModules"));
+  assert.match(hydration, /\["\.\/manifest-live\.json", record\.url\]/);
+});
+
+test("Pages-hosted manifests resolve relative raster assets against the deployed site", () => {
+  const script = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(script, /label:"GitHub Pages live snapshot",assetBase:new URL\("\.\/",window\.location\.href\)\.href/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
