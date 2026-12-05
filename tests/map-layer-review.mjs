@@ -90,8 +90,8 @@ async function reviewLayer(page, persona, pass, spec) {
       const detail = state.detail.toLowerCase();
       const label = state.label.toLowerCase();
       const hasHonestCoverageState = mappedCount > 0
-        ? label.includes("published dataset")
-        : label.includes("no scene footprints");
+        ? (label.includes("published dataset") || label.includes("maglumat toplumy"))
+        : (label.includes("no scene footprints") || label.includes("sahne araçäkleri ýok"));
       if (state.status !== "available" || !observationCount || !Number.isFinite(mappedCount) ||
           !detail.includes("per-observation geometry or bounding extent") ||
           !detail.includes("published crater aoi shown") ||
