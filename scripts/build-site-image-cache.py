@@ -5,6 +5,7 @@ import concurrent.futures
 import hashlib
 import json
 import mimetypes
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -41,26 +42,46 @@ def local_path(url, ext=None):
     return "./site-assets/" + hashlib.sha256(url.encode()).hexdigest()[:24] + suffix
 
 def download(job):
-    url, fixed = job
-    error = None
-    for attempt in range(5):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Darvaza-Watch-Pages/1.0"})
-            with urllib.request.urlopen(req, timeout=75) as response:
-                kind = response.headers.get("Content-Type", "")
-                data = response.read()
-            if not kind.lower().startswith("image/") or len(data) < 128:
-                raise RuntimeError(f"invalid image response: {kind}, {len(data)} bytes")
-            name = fixed or local_path(url, ext_for(url, kind))
-            dest = ROOT / name.removeprefix("./")
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
-            return url, name
-        except Exception as exc:
-            error = exc
-            if attempt < 4:
-                time.sleep(2 ** attempt)
-    raise RuntimeError(f"image mirror failed for {url}: {error}")
+    url, fixed, optional = job
+    candidates = [url]
+    match = re.search(r"/assets/landsat-processing/change/([^/]+)$", urllib.parse.urlparse(url).path)
+    if match:
+        filename = match.group(1)
+        date_match = re.match(r"(\\d{4})-(\\d{2})-\\d{2}_", filename)
+        if date_match:
+            year, month = date_match.groups()
+            candidates.append(urllib.parse.urljoin(
+                HF_BASE,
+                f"satellites/landsat/{year}/{month}/landsat-processing/change/{filename}"
+            ))
+    errors = []
+    for candidate in candidates:
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(candidate, headers={"User-Agent": "Darvaza-Watch-Pages/1.0"})
+                with urllib.request.urlopen(req, timeout=75) as response:
+                    kind = response.headers.get("Content-Type", "")
+                    data = response.read()
+                if not kind.lower().startswith("image/") or len(data) < 128:
+                    raise RuntimeError(f"invalid image response: {kind}, {len(data)} bytes")
+                name = fixed or local_path(url, ext_for(url, kind))
+                dest = ROOT / name.removeprefix("./")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
+                return url, name
+            except urllib.error.HTTPError as exc:
+                errors.append(f"{candidate}: HTTP {exc.code}")
+                if exc.code == 404:
+                    break
+                if attempt < 4:
+                    time.sleep(2 ** attempt)
+            except Exception as exc:
+                errors.append(f"{candidate}: {exc}")
+                if attempt < 4:
+                    time.sleep(2 ** attempt)
+    if optional and all("HTTP 404" in error for error in errors):
+        return url, None
+    raise RuntimeError(f"image mirror failed for {url}: {'; '.join(errors[-4:])}")
 
 def main():
     if not MANIFEST.exists():
@@ -71,13 +92,16 @@ def main():
         raise SystemExit("manifest has no observations array")
 
     requested = {}
-    def collect(href, fixed=None):
+    optional_urls = set()
+    def collect(href, fixed=None, optional=False):
         if not isinstance(href, str) or not href.strip():
             return
         url = absolute(href)
         if urllib.parse.urlparse(url).scheme not in {"http", "https"}:
             raise RuntimeError(f"unsupported image URL: {href}")
         requested.setdefault(url, fixed)
+        if optional:
+            optional_urls.add(url)
 
     processed = [
         o for o in observations
@@ -104,10 +128,10 @@ def main():
     for pair in pairs:
         assets = pair.get("assets") or {}
         for key in ("preview", "before_preview", "after_preview", "delta_preview"):
-            collect(assets.get(key))
+            collect(assets.get(key), optional=True)
         layers = pair.get("layer_previews") or assets.get("layer_previews") or {}
         for key in ("before", "after", "delta"):
-            collect(layers.get(key))
+            collect(layers.get(key), optional=True)
 
     segmentation = (manifest.get("time_series") or {}).get("crater_segmentation") or {}
     candidates = segmentation.get("candidate_scenes") or []
@@ -121,7 +145,7 @@ def main():
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     results = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        futures = [pool.submit(download, item) for item in requested.items()]
+        futures = [pool.submit(download, (url, fixed, url in optional_urls)) for url, fixed in requested.items()]
         for future in concurrent.futures.as_completed(futures):
             url, name = future.result()
             results[url] = name
