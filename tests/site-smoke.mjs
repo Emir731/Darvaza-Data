@@ -421,7 +421,7 @@ try {
     }
     await page.waitForFunction(() => ["#change-before-image", "#change-after-image", "#change-delta-image"].every(sel => { const img = document.querySelector(sel); return img && img.complete && img.naturalWidth > 0; }), null, { timeout: 30000 }).catch(() => { failures.push(`${viewport.name}: comparison raster previews did not load`); });
     const expected = await page.evaluate(async () => {
-      const manifestUrl = new URL("https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true");
+      const manifestUrl = new URL("./manifest-live.json", location.href);
       manifestUrl.searchParams.set("_", String(Date.now()));
       let m = null, manifestError = null;
       for (let attempt = 0; attempt < 4 && !m; attempt++) {
@@ -454,7 +454,8 @@ try {
       const scenePreviewCount = sceneCards.reduce((n,x) => n + x.previews.length, 0);
       const cog = processed.flatMap(x => x.assets || []).find(a => a.role === "cog" && typeof a.href === "string");
       if (!cog) throw new Error("No published COG asset found in Hugging Face manifest");
-      const cogUrl = new URL(cog.href, manifestUrl).href;
+      const assetBase = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/";
+      const cogUrl = new URL(cog.href, assetBase).href;
       const range = await fetch(cogUrl, { headers: { Range: "bytes=0-16383" }, cache: "no-store" });
       const contentRange = range.headers.get("content-range");
       if (range.status !== 206 || !contentRange || !contentRange.startsWith("bytes 0-")) {
@@ -464,7 +465,7 @@ try {
       const rtcCog = (m.observations || []).filter(x => x.source_id === "sentinel-1-rtc")
         .flatMap(x => x.assets || []).find(a => a.role === "cog" && typeof a.href === "string");
       if (!rtcCog) throw new Error("No published Sentinel-1 RTC COG asset found in Hugging Face manifest");
-      const rtcRange = await fetch(new URL(rtcCog.href, manifestUrl).href, {
+      const rtcRange = await fetch(new URL(rtcCog.href, assetBase).href, {
         headers: { Range: "bytes=0-16383" }, cache: "no-store"
       });
       const rtcContentRange = rtcRange.headers.get("content-range");
