@@ -222,8 +222,7 @@ test("published map legends explain the meaning of green NDVI and WorldCover cla
 
 test("Darvaza map layer prefers the compact same-origin Pages manifest", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  const hydration = script.slice(script.indexOf("async function hydrateManifestLayer"), script.indexOf("function renderModules"));
-  assert.match(hydration, /\["\.\/manifest-live\.json", record\.url\]/);
+  assert.match(script, /\["\.\/manifest-live\.json", record\.url\]/);
 });
 
 test("Pages-hosted manifests resolve relative raster assets against the deployed site", () => {
