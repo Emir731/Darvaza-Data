@@ -143,12 +143,12 @@
           "limitations": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
         }
       ],
-      "url": "https://geoservice.dlr.de/eoc/swim/wms",
-      "type": "wms",
-      "layers": "SWIM_WE",
-      "version": "1.3.0",
-      "attribution": "DLR EOC · Surface Water Inventory and Monitoring (SWIM) · CC BY-NC 4.0",
-      "display_note": "DLR SWIM provides satellite-observed surface-water context; WHYMAP adds global groundwater-basin boundaries. GRACE total-water-storage anomalies are not a direct measurement of local groundwater. No local well-level or water-table dataset is currently integrated.",
+      "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+      "type": "tile",
+      "max_zoom": 13,
+      
+      "attribution": "European Commission JRC / Google · Global Surface Water v1.5 (1984–2024)",
+      "display_note": "The primary map uses JRC Global Surface Water v1.5, a Landsat-derived historical surface-water occurrence product (1984–2024) at 30 m. It is not a live water-level measurement or groundwater-depth product. GRACE provides coarse total-water-storage context only.",
       "additional_layers": [
         {
           "id": "water-groundwater-resources",
@@ -323,11 +323,11 @@
           "limitations": "Research-derived annual polygons; inspect the supplementary GeoPackage, study area, processing notes and validation scope before adopting as a Turkmenistan shoreline reference."
         }
       ],
-      "url": "https://geoservice.dlr.de/eoc/swim/wms",
-      "type": "wms",
-      "layers": "SWIM_WE",
-      "version": "1.3.0",
-      "attribution": "DLR EOC · SWIM · CC BY-NC 4.0",
+      "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
+      "type": "tile",
+      "max_zoom": 13,
+      
+      "attribution": "European Commission JRC / Google · Global Surface Water v1.5 (1984–2024)",
       "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast.",
       "additional_layers": [
         {
