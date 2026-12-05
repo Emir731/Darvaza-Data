@@ -88,11 +88,15 @@ async function reviewLayer(page, persona, pass, spec) {
       const geometryMatch = state.detail.match(/([0-9,]+) with per-observation geometry or bounding extent/i);
       const mappedCount = Number((geometryMatch?.[1] || "0").replace(/,/g, ""));
       const detail = state.detail.toLowerCase();
-      if (state.status !== "available" || !observationCount || !mappedCount ||
+      const label = state.label.toLowerCase();
+      const hasHonestCoverageState = mappedCount > 0
+        ? label.includes("published dataset")
+        : label.includes("no scene footprints");
+      if (state.status !== "available" || !observationCount || !Number.isFinite(mappedCount) ||
           !detail.includes("per-observation geometry or bounding extent") ||
           !detail.includes("published crater aoi shown") ||
-          !detail.includes("remain unmapped")) {
-        failures.push(persona + " pass " + pass + ": " + spec.id + " did not confirm scene geometry plus manifest AOI (" + JSON.stringify(state) + ")");
+          !detail.includes("remain unmapped") || !hasHonestCoverageState) {
+        failures.push(persona + " pass " + pass + ": " + spec.id + " did not report a truthful scene-coverage state and manifest AOI (" + JSON.stringify(state) + ")");
       }
     }
   } else {
