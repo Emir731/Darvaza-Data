@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "country-explorer.js"
+      - "scripts/build-elevation-cache.py"
+      - "geography/catalog.json"
+      - ".github/workflows/pages.yml"
       - "i18n.js"
       - "app.js"
       - "index.html"
@@ -70,6 +73,7 @@ jobs:
           node --check country-explorer.js
           node --check tests/map-layer-review.mjs
           node --check tests/responsive-layout.mjs
+          python -c "import ast, pathlib; ast.parse(pathlib.Path('scripts/build-elevation-cache.py').read_text(encoding='utf-8'))"
           node --test tests/national-geography.test.mjs
       - name: Install Playwright package
         timeout-minutes: 8
