@@ -779,7 +779,14 @@
     "3D terrain unavailable:": "3D relýef elýeterli däl:",
     "Loading published MODIS sample series…": "Neşir edilen MODIS nusgalarynyň hatary ýüklenýär…",
     "RECORDS": "ÝAZGY",
-    "Failed to fetch": "Maglumat serwerine birigip bolmady"
+    "Failed to fetch": "Maglumat serwerine birigip bolmady",
+    "Explore where Landsat observations detected surface water during 1984–2024. This historical map does not show current water levels or local groundwater depth.": "Landsat hemra gözegçilikleriniň 1984–2024-nji ýyllarda ýerüsti suwlary nirede anyklandygyny öwreniň. Bu taryhy karta häzirki suw derejesini ýa-da ýerli ýerasty suwlaryň çuňlugyny görkezmeýär.",
+    "Explore the historical distribution of surface water along Turkmenistan's Caspian coast. This is not a dated shoreline survey or a measured retreat result.": "Türkmenistanyň Hazar kenaryndaky ýerüsti suwlaryň taryhy ýaýraýşyny öwreniň. Bu belli senedäki kenarýaka barlagy ýa-da kenaryň yza çekilişiniň ölçegi däldir.",
+    "The national map shows dated satellite precipitation rate. Separate tools compare ERA5-Land daily conditions and 1991–2020 normals for five cities; these are reanalysis estimates, not station readings.": "Milli karta belli senelerdäki hemra arkaly ölçenen ygalyň tizligini görkezýär. Aýratyn gurallar bäş şäher üçin ERA5-Land gündelik şertlerini we 1991–2020-nji ýyllaryň kadalaryny deňeşdirýär; bular meteorologiýa stansiýalarynyň ölçegleri däl-de, gaýtadan seljeriş bahalarydyr.",
+    "Country-clipped sampled mesh from Copernicus DEM GLO-90 · 90 m. Drag to rotate; this is a national overview, not a full-resolution terrain model.": "Copernicus DEM GLO-90 · 90 m maglumatlaryndan alnan, ýurduň araçägi boýunça çäklendirilen beýiklik torunyň nusgasy. Aýlamak üçin süýşüriň; bu milli umumy görnüşdir, doly çözgütli ýer modeli däldir.",
+    "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "2016–2025-nji ýyllaryň iýul aýynyň ortasyndaky MOD13Q1 250 m nusgalaryny bäş şäheriň töweregindäki meýdan üçin deňeşdiriň. Diňe MODLAND QA-good (00) we VI usefulness 0–1 şertlerine laýyk gelýän ýokary hilli pikseller saklanýar; bu milli çölleşme meýli däldir.",
+    "dates confirmed by NASA GIBS. Only published observation dates are selectable.": "sene NASA GIBS tarapyndan tassyklandy. Diňe neşir edilen gözegçilik senelerini saýlap bolýar.",
+    "Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "Diňe MODLAND QA-good (00) we VI usefulness 0–1 şertlerine laýyk gelýän ýokary hilli pikseller saklanýar; bu milli çölleşme meýli däldir."
 
   };
 
