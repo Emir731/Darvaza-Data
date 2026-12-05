@@ -669,8 +669,6 @@
     "30 m delivered grid; effective thermal resolution is coarser":"Berilýän tor 30 m; hakyky termiki çözgüdi has gödek.",
     "1 km class products":"1 km synply önümler.",
     "Mixed sensor resolution":"Sensorlaryň garyşyk çözgüdi.",
-    "DARVAZA": "DERWEZE",
-    "WATCH": "GÖZEGÇILIK",
     "OVERVIEW": "UMUMY GÖRÜN",
     "SNAPSHOT · 17 NOV 2026": "MAGLUMATLAR · 17 NOÝABR 2026",
     "ENVIRONMENTAL INTELLIGENCE / 01": "DAŞKY GURŞAW MAGLUMATLARY / 01",
@@ -779,7 +777,10 @@
     "Vegetation sample series not loaded.": "Ösümlik nusgalarynyň hatary ýüklenmedi.",
     "Profile unavailable:": "Profil elýeterli däl:",
     "3D terrain unavailable:": "3D relýef elýeterli däl:",
-    "Loading published MODIS sample series…": "Neşir edilen MODIS nusgalarynyň hatary ýüklenýär…"
+    "Loading published MODIS sample series…": "Neşir edilen MODIS nusgalarynyň hatary ýüklenýär…",
+    "RECORDS": "ÝAZGY",
+    "Failed to fetch": "Maglumat serwerine birigip bolmady"
+
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
