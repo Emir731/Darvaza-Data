@@ -39,7 +39,10 @@ def ext_for(url, content_type=""):
 
 def local_path(url, ext=None):
     suffix = ext or ext_for(url)
-    return "./site-assets/" + hashlib.sha256(url.encode()).hexdigest()[:24] + suffix
+    basename = Path(urllib.parse.urlparse(url).path).name
+    if not basename.lower().endswith(suffix):
+        basename = basename.rsplit(".", 1)[0] + suffix if "." in basename else basename + suffix
+    return "./site-assets/" + hashlib.sha256(url.encode()).hexdigest()[:24] + "-" + basename
 
 def download(job):
     url, fixed, optional = job
