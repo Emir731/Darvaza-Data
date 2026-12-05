@@ -340,7 +340,7 @@ function sources(items){
 function bind(){ $("scene-search").addEventListener("input",e=>{filters.search=e.target.value;page=1;table()});$("source-filter").addEventListener("change",e=>{filters.source=e.target.value;page=1;table()});$("cloud-filter").addEventListener("change",e=>{filters.cloud=e.target.value;page=1;table()});$("page-prev").addEventListener("click",()=>{page=Math.max(1,page-1);table()});$("page-next").addEventListener("click",()=>{page++;table()})}
 async function fetchManifestWithRetry(){
  const sources=[
-  {url:PAGES_DATA_URL,label:"GitHub Pages live snapshot",assetBase:HF_ASSET_BASE,timeout:45000},
+  {url:PAGES_DATA_URL,label:"GitHub Pages live snapshot",assetBase:new URL("./",window.location.href).href,timeout:45000},
   {url:DATA_URL,label:"Hugging Face live dataset",assetBase:HF_ASSET_BASE,timeout:90000},
   {url:FALLBACK_DATA_URL,label:"Repository backup snapshot",assetBase:new URL("./",window.location.href).href,timeout:15000}
  ];
