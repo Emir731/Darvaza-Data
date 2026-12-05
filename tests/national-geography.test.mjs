@@ -67,7 +67,7 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20261202-2/);
+  assert.match(html, /country-explorer\.css\?v=20\d{6}-\d+/);
   assert.match(html, /country-explorer\.js\?v=20\d{6}-\d+/);
   assert.match(html, /app\.js\?v=20\d{6}-\d+/);
 });
@@ -201,10 +201,12 @@ test("west-east elevation profile uses a validated national boundary and exclude
   const helper = script.slice(script.indexOf("const ELEVATION_CACHE_PREFIX"), script.indexOf("function initMap"));
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
-  assert.match(helper, /api\.opentopodata\.org\/v1\/aster30m/);
-  assert.match(profile, /fetchElevationSamples\(samples,80,"west-east-profile"\)/);
-  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:2,requestTimeout:7000,concurrency:1\}\),wait\(65000\)/);
-  assert.doesNotMatch(helper, /api\.open-meteo\.com\/v1\/elevation/);
+  assert.match(helper, /api\.open-meteo\.com\/v1\/elevation/);
+  assert.match(helper, /latitude: points\.map/);
+  assert.match(profile, /fetchElevationSamples\(samples,100,"west-east-profile"/);
+  assert.match(profile, /length:32/);
+  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:3,requestTimeout:20000,concurrency:3\}\),wait\(90000\)/);
+  assert.match(helper, /Open-Meteo accepts between 1 and 100 elevation points per request/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
@@ -249,12 +251,12 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
   assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
-  assert.match(script, /NASA\/METI ASTER GDEM 30 M/);
+  assert.match(script, /COPERNICUS DEM GLO-90 · 90 M/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
-  assert.match(script, /Array\.from\(\{length:96\},\(_,i\)=>\(\{lon:52\+\(15\.5\*i\/95\),lat:39\.5\}\)\)/);
-  assert.match(script, /of 96 candidate positions; only in-country points shown/);
+  assert.match(script, /Array\.from\(\{length:32\},\(_,i\)=>\(\{lon:52\+\(15\.5\*i\/31\),lat:39\.5\}\)\)/);
+  assert.match(script, /of 32 candidate positions; only in-country points shown/);
   assert.match(script, /slopeSamples=\[\]/);
   assert.match(script, /Math\.cos\(coords\[index\]\.lat\*Math\.PI\/180\)/);
   assert.match(script, /Math\.atan\(Math\.hypot\(dzdx,dzdy\)\)/);
@@ -409,8 +411,8 @@ test("tile errors are distinguished from partial tile coverage instead of failin
 
 test("waterways and faults use distinct, readable vector symbology", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /color:"#46a9d5"/);
-  assert.match(script, /dashArray:"7 5"/);
+  assert.match(script, /color:"#176f9d"/);
+  assert.match(script, /dashArray:"6 5"/);
   assert.match(script, /fault_type\|\|p\.activity/);
 });
 
