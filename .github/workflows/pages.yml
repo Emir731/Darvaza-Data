@@ -3,6 +3,8 @@ name: Deploy Darvaza Watch
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "11 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,25 @@ jobs:
     steps:
       - name: Check out website and data
         uses: actions/checkout@v4
+      - name: Fetch and validate canonical live data manifest
+        run: |
+          set -euo pipefail
+          curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 \
+            "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true" \
+            --output manifest-live.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("manifest-live.json")
+          manifest = json.loads(path.read_text(encoding="utf-8"))
+          observations = manifest.get("observations")
+          sources = manifest.get("sources")
+          if not isinstance(observations, list) or not isinstance(sources, list):
+              raise SystemExit("Canonical manifest failed schema validation")
+          if not observations or not sources:
+              raise SystemExit("Canonical manifest is empty; refusing to publish an empty dashboard")
+          print(f"Validated live manifest: {len(observations):,} observations · {len(sources):,} sources · {path.stat().st_size:,} bytes")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
