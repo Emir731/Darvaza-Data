@@ -191,7 +191,7 @@
     if(record.type==="geojson"){
       const layer=L.geoJSON(null,{
         pane:"vector-overlay",
-        renderer:L.canvas({padding:0.5}),
+        renderer:L.canvas({padding:0.5,pane:"vector-overlay"}),
         smoothFactor:1.5,
         filter:geometryIntersectsCountry,
         style:feature=>{
