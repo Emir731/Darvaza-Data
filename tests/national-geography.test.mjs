@@ -286,7 +286,9 @@ test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit an
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
   assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
-  assert.match(script, /COPERNICUS DEM GLO-90 · 90 M/);
+  assert.match(script, /source\.toUpperCase\(\)/);
+  assert.match(script, /sourceResolution\+" m nominal DEM resolution/);
+  assert.match(script, /Copernicus DEM GLO-90 via Open-Meteo Elevation API/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
