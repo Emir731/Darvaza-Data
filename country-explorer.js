@@ -379,16 +379,20 @@
   function monitorTileLayer(id,layer,record){
     if(monitoredTileLayers.has(layer)||!layer.on)return;
     monitoredTileLayers.add(layer);
-    let loaded=0,errors=0,settled=false,fallbackApplied=false;
+    let loaded=0,errors=0,settled=false,fallbackApplied=false,retryAttempts=0,retryScheduled=false,noResponseTimer;
     const update=(state,label,detail)=>{
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
       if(row){row.dataset.status=state;const status=row.querySelector(".layer-status");if(status){status.textContent=label;if(detail)status.title=detail;}}
       if(card){card.dataset.status=state;const badge=card.querySelector(".country-module-card-top span");if(badge){badge.textContent=label;if(detail)badge.title=detail;}}
     };
-    const noResponseTimer=window.setTimeout(()=>{
-      if(loaded===0&&errors===0)update("error","SERVICE ERROR · NO TILES","No tile response within 15 seconds.");
-    },15000);
+    const armNoResponseTimer=()=>{
+      window.clearTimeout(noResponseTimer);
+      noResponseTimer=window.setTimeout(()=>{
+        if(loaded===0&&errors===0)update("error","SERVICE ERROR · NO TILES","No tile response within 15 seconds, including provider retries.");
+      },15000);
+    };
+    armNoResponseTimer();
     layer.on("tileloadstart",()=>{if(!settled&&loaded===0)update("loading","LOADING MAP TILES…");});
     layer.on("tileload",()=>{
       loaded++;
@@ -419,7 +423,20 @@
             renderActiveLegend();
             return;
           }
-          update("error","SERVICE ERROR · NO TILES","No tiles loaded. Failed request: "+failedUrl);
+          if(retryAttempts<2&&!retryScheduled){
+            retryScheduled=true;
+            window.setTimeout(()=>{
+              retryScheduled=false;
+              if(loaded>0||!map?.hasLayer(layer))return;
+              retryAttempts++;
+              errors=0;
+              update("loading","RETRYING MAP TILES…","The provider returned no usable tiles. Retrying the same source (attempt "+retryAttempts+" of 2).");
+              armNoResponseTimer();
+              layer.redraw?.();
+            },2500);
+          }else if(retryAttempts>=2){
+            update("error","SERVICE ERROR · NO TILES","No tiles loaded after two automatic retries. Latest failed request: "+failedUrl);
+          }
         } else if(loaded>0&&errors>0) {
           update("partial","PARTIAL TILE COVERAGE",loaded+" map tiles loaded; some tile requests failed. Latest failed request: "+failedUrl);
         }
