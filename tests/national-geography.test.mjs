@@ -599,7 +599,7 @@ test("WHYMAP uses the ArcGIS layer's own class legend instead of guessed colours
   assert.match(groundwater, /keys:\[\]/);
   assert.match(groundwater, /actual class symbols and colours must come from that service/);
   assert.match(script, /data-arcgis-legend/);
-  assert.match(script, /MapServer\/legend\?f=pjson/);
+  assert.match(script, /base\+"\/legend\?f=pjson"/);
   assert.match(script, /entry\.imageData/);
   assert.match(script, /major groundwater basins, complex hydrogeological structures, and local or shallow aquifers/);
   const macrostrat = script.slice(script.indexOf('if(id==="geology-lithology")'), script.indexOf('\n    if(id==="desertification")'));
