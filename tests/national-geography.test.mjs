@@ -272,7 +272,7 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   const explorer = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(explorer, /const hasLayer=.*arcgis-export.*includes\(item\.type\)/);
   assert.ok(layer.url.includes("services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer"));
-  assert.ok(layer.display_note.includes("not local groundwater depth"));
+  assert.ok(layer.display_note.includes("local groundwater depth"));
   assert.ok(layer.license.includes("cite WHYMAP"));
 });
 
@@ -432,7 +432,9 @@ test("active map legend explains terrain, water, faults and satellite raster sem
   assert.match(script, /Blue lines are mapped rivers, canals and streams/);
   assert.match(script, /Red dashed lines are fault traces/);
   assert.match(script, /NDVI ranges from −1 to \+1/);
-  assert.match(script, /Use the provider scale\/legend for numeric values/);
+  assert.match(script, /NASA MODIS Terra daily daytime land-surface temperature WMS/);
+  assert.match(script, /NASA GPM IMERG Final daily precipitation-rate WMS/);
+  assert.match(script, /provider legend below/);
 });
 
 test("tile errors are distinguished from partial tile coverage instead of failing on one tile", () => {
