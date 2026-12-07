@@ -616,3 +616,10 @@ test("climate normals batch all selected cities and retry rate-limited archive r
   assert.match(normals, /attempt<4/);
   assert.match(normals, /Array\.isArray\(payload\)/);
 });
+
+
+test("Darvaza legend symbol shows both published scene extents and point locations", () => {
+  const css = readFileSync(new URL("../country-explorer.css", import.meta.url), "utf8");
+  assert.match(css, /\.legend-symbol\.point-swatch/);
+  assert.match(css, /\.legend-symbol\.point-swatch::after/);
+});
