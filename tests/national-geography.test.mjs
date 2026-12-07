@@ -213,11 +213,14 @@ test("west-east elevation profile uses a validated national boundary and exclude
 
 
 
-test("published map legends explain the meaning of green NDVI and WorldCover classes", () => {
+test("published raster legends use provider WMS classes instead of local guessed swatches", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /Green shades represent a stronger MODIS Terra NDVI vegetation signal/);
-  assert.match(script, /Tree cover/);
-  assert.match(script, /Permanent water/);
+  assert.match(script, /provider-published colour scale below/);
+  assert.match(script, /Terrascope WMS provider legend/);
+  assert.match(script, /function renderProviderLegend/);
+  assert.match(script, /data-provider-legend=/);
+  assert.doesNotMatch(script, /Green shades represent a stronger MODIS Terra NDVI vegetation signal/);
+  assert.doesNotMatch(script, /\["#006400","Tree cover"\]/);
 });
 
 test("Darvaza map layer prefers the compact same-origin Pages manifest", () => {
@@ -428,7 +431,7 @@ test("active map legend explains terrain, water, faults and satellite raster sem
   assert.match(html, /id="country-active-legend"/);
   assert.match(script, /function legendDefinition/);
   assert.match(script, /function renderActiveLegend/);
-  assert.match(script, /Hillshade shows terrain shape using light and shadow/);
+  assert.match(script, /Esri World Hillshade is a rendered shaded-relief service/);
   assert.match(script, /Blue lines are mapped rivers, canals and streams/);
   assert.match(script, /Red dashed lines are fault traces/);
   assert.match(script, /NDVI ranges from −1 to \+1/);
