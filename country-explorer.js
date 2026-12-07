@@ -301,16 +301,16 @@
     if(id==="topography")return {kind:"relief",description:"Hillshade shows terrain shape using light and shadow. It is not an elevation-value map: dark does not automatically mean low.",keys:[["#d7d7d0","Illuminated slope"],["#555b58","Shadowed slope"]],note:"Use the elevation profile or 3D preview for sampled elevation values in metres."};
     if(id==="rivers")return {kind:"vector",description:"Blue lines are mapped rivers, canals and streams. Blue filled shapes are mapped water bodies or reservoirs. These are not live flow measurements.",keys:[["#46a9d5","River / canal / stream line"],["#46a9d5","Water body / reservoir polygon"]]};
     if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[["#e07868","Mapped fault trace"]],note:"Select a line to inspect its available attributes."};
-    if(id==="geology-lithology")return {kind:"generic",description:"Macrostrat Carto tiles show compiled geological map units. Colours distinguish source-map units; there is no single nationwide colour-to-rock key. This is not a hazard map.",keys:[],note:"The tile service supplies the map styling. Consult Macrostrat source-map metadata for the meaning and scale of an individual unit."};
+    if(id==="geology-lithology")return {kind:"generic",description:"Macrostrat Carto is a pre-rendered global geological map. Its tile colours show compiled map units, but this tile endpoint does not publish a matching class legend or a single nationwide colour-to-rock key.",keys:[],note:"No colour swatches are shown here because the rendered tile service does not expose a verified class legend. Do not identify a rock type from tile colour alone; source-map units, scale and age vary by location. This is not a hazard map."};
     if(id==="desertification")return {kind:"raster",description:"Green shades represent a stronger MODIS Terra NDVI vegetation signal (generally greener vegetation); low or near-zero values often indicate sparse vegetation or bare ground. This is not a direct desertification measurement.",keys:[["#6f9f62","Higher positive NDVI · greener vegetation"],["#b69a62","Low / near-zero NDVI · sparse cover or bare ground"]],note:"NDVI ranges from −1 to +1. Water, clouds, snow, soil brightness and season affect the signal. Compare matching seasons; a green or brown patch alone does not prove land degradation."};
     if(id==="change-detection")return {kind:"raster",description:"This layer displays MODIS Terra NDVI (vegetation greenness), not a measured change map. Green shades indicate a stronger vegetation signal; they do not show the amount or cause of change.",keys:[["#6f9f62","Higher positive NDVI · greener vegetation"],["#b69a62","Low / near-zero NDVI · sparse cover or bare ground"]],note:"NDVI ranges from −1 to +1. Use the date controls to compare matching seasons. A colour difference alone is not a validated environmental-change measurement."};
     if(id==="climate")return {kind:"raster",description:"NASA GPM IMERG Final daily precipitation-rate WMS. NASA GIBS renders the colour ramp; use the provider legend below. The dated layer represents precipitation rate in mm/h at approximately 0.1° (~11 km), not long-term climate normals or station totals.",keys:[],note:"The colour scale is supplied by NASA GIBS. Do not infer numeric rainfall values from a locally invented swatch or from screen colour alone."};
     if(id==="darvaza")return {kind:"vector",description:"Published Darvaza manifest observation footprints and points plotted only where geographic metadata is supplied by the source dataset.",keys:[["#d9a441","Published observation footprint / point"]],note:"Missing coordinates remain unmapped; this layer does not imply nationwide coverage."};
     if(id==="temperature")return {kind:"raster",description:"NASA MODIS Terra daily daytime land-surface temperature WMS. NASA GIBS renders the colour ramp; use the provider legend below for values. It is approximately 1 km and is not air temperature, crater-fire temperature or a 30 m measurement.",keys:[],note:"The colour scale is supplied by NASA GIBS. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone."};
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 assigns each 10 m pixel to a land-cover class. Green shades are vegetation classes, not a single measure of vegetation health; other colours identify cropland, built-up land, bare ground and water.",keys:[["#006400","Tree cover"],["#ffbb22","Shrubland"],["#ffff4c","Grassland"],["#f096ff","Cropland"],["#fa0000","Built-up"],["#b4b4b4","Bare / sparse vegetation"],["#0064c8","Permanent water"]],note:"These are ESA WorldCover class colours. This is the 2021 reference map, not live land cover; consult the complete ESA legend for all classes."};
-    if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps historical Landsat-derived surface-water occurrence during 1984–2024. It is not a current water level or groundwater map.",keys:[["#3f9fc7","JRC provider-rendered historical occurrence layer"]],note:"The tile service renders its own occurrence classes; do not infer exact percentages from screen colour. Cloud, season, sensor coverage and classification affect the result. Along the Caspian coast this is historical water context, not a dated shoreline-retreat measurement."};
-    if(id==="water"||id==="caspian-coast")return {kind:"raster",description:"JRC Global Surface Water v1.5 shows Landsat-derived historical surface-water occurrence from 1984–2024 at 30 m. It is not a current water level or a dated shoreline survey.",keys:[["#3f9fc7","JRC historical surface-water occurrence"]],note:"This is historical frequency context, not groundwater depth, river discharge, current water level or a measured annual shoreline-retreat series."};
-    if(id==="water-groundwater-resources")return {kind:"vector",description:"WHYMAP Groundwater layer 5 draws compiled polygons in three hydrogeological settings: major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. These are map classes, not measurements of local groundwater depth or water-table level.",keys:[["#b3f2ff","In major groundwater basins"],["#b3f299","In complex hydrogeological structures"],["#e6d9b3","In local and shallow aquifers"]],note:"BGR / UNESCO global reference compilation. Source-map coverage and scale vary; it is not a local well survey or a current recharge measurement."};
+    if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps historical Landsat-derived surface-water occurrence during 1984–2024. It is not a current water level or groundwater map.",keys:[],note:"The rendered tile endpoint does not expose a verified matching colour legend, so no colour swatch is invented here. The tile colours represent historical occurrence classes; do not infer exact percentages from screen colour alone. Along the Caspian coast this is historical water context, not a dated shoreline-retreat measurement."};
+    if(id==="water"||id==="caspian-coast")return {kind:"raster",description:"JRC Global Surface Water v1.5 shows Landsat-derived historical surface-water occurrence from 1984–2024 at 30 m. It is not a current water level or a dated shoreline survey.",keys:[],note:"No local colour swatch is shown because the tile endpoint does not expose a verified matching class legend. This is historical frequency context, not groundwater depth, river discharge, current water level or a measured annual shoreline-retreat series."};
+    if(id==="water-groundwater-resources")return {kind:"generic",description:"WHYMAP Groundwater layer 5 is rendered as polygons by the BGR / UNESCO ArcGIS service. Its actual class symbols and colours must come from that service's layer-5 legend, not locally guessed swatches.",keys:[],note:"The provider legend below is fetched from the same ArcGIS MapServer layer that draws the map. These are regional hydrogeological classes, not measurements of local groundwater depth, well level, salinity or current recharge."};
     return {kind:"generic",description:record.display_note||record.summary||"Reference map layer.",keys:[],note:"Read the source metadata before interpreting this layer."};
   }
   function sourceLegendUrl(record){
@@ -350,6 +350,32 @@
     if(!providerLegendCache.has(record.id))providerLegendCache.set(record.id,resolveProviderLegendUrl(record));
     return providerLegendCache.get(record.id);
   }
+  async function renderArcgisProviderLegend(record,slot){
+    const base=record.url.replace(/\/+$/,"");
+    const response=await fetch(base+"/legend?f=pjson",{cache:"force-cache",signal:AbortSignal.timeout(15000)});
+    if(!response.ok)throw new Error("ArcGIS legend HTTP "+response.status);
+    const payload=await response.json();
+    if(payload.error)throw new Error(payload.error.message||"ArcGIS legend service error");
+    const layer=(payload.layers||[]).find(item=>String(item.layerId)===String(record.layers));
+    if(!layer||!Array.isArray(layer.legend)||!layer.legend.length)throw new Error("No class legend published for ArcGIS layer "+record.layers);
+    const fragment=document.createDocumentFragment();
+    for(const entry of layer.legend){
+      const row=document.createElement("div");
+      row.className="active-legend-key provider-legend-key";
+      if(entry.imageData){
+        const image=document.createElement("img");
+        image.alt=entry.label||"Provider map symbol";
+        image.src="data:"+(entry.contentType||"image/png")+";base64,"+entry.imageData;
+        image.style.width="28px";image.style.height="22px";image.style.objectFit="contain";image.style.flex="0 0 28px";
+        row.appendChild(image);
+      }
+      const label=document.createElement("span");
+      label.textContent=entry.label||((entry.values||[]).join(", "))||"Unlabelled provider class";
+      row.appendChild(label);
+      fragment.appendChild(row);
+    }
+    slot.replaceChildren(fragment);
+  }
   function renderActiveLegend(){
     const root=$("country-active-legend");if(!root)return;
     const active=layerRecords.filter(record=>{const layer=activeLayers.get(record.id);return layer&&map?.hasLayer(layer);});
@@ -357,15 +383,22 @@
     root.innerHTML='<div class="active-legend-heading"><strong>MAP LEGEND · WHAT YOU ARE SEEING</strong><span>'+active.length+' ACTIVE '+(active.length===1?"LAYER":"LAYERS")+'</span></div>'+active.map(record=>{
       const definition=legendDefinition(record);
       const symbols=definition.keys.map(([color,label],index)=>{
-        const shape=definition.kind==="vector"?(record.id==="rivers"?(index===0?"water-line":"water-area"):"fault-line"):definition.kind==="relief"?"relief-swatch":"raster-swatch";
+        const shape=record.id==="rivers"?(index===0?"water-line":"water-area"):record.id==="geology"?"fault-line":record.id==="darvaza"?"point-swatch":definition.kind==="relief"?"relief-swatch":"raster-swatch";
         return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
       }).join("");
       const providerLegend=record.type==="wms"?'<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading provider colour legend…</small></div>':"";
-      const arcgisLegend=record.type==="arcgis-export"?'<a class="source-legend-link" href="'+esc(record.url.replace(/\/$/,"")+'/legend?f=pjson')+'" target="_blank" rel="noopener noreferrer">OPEN PROVIDER LEGEND ↗</a>':"";
+      const arcgisLegend=record.type==="arcgis-export"?'<div class="provider-legend" data-arcgis-legend="'+esc(record.id)+'"><small>Loading actual provider class symbols…</small></div><a class="source-legend-link" href="'+esc(record.url.replace(/\/$/,"")+'/legend?f=pjson')+'" target="_blank" rel="noopener noreferrer">OPEN PROVIDER LEGEND ↗</a>':"";
       const sourceUrl=sourceLegendUrl(record);
       const capabilitiesLink=sourceUrl?'<a class="source-legend-link" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">OPEN WMS CAPABILITIES ↗</a>':"";
       return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+arcgisLegend+capabilitiesLink+'</article>';
     }).join("");
+    root.querySelectorAll("[data-arcgis-legend]").forEach(slot=>{
+      const record=layerRecords.find(item=>item.id===slot.dataset.arcgisLegend);
+      if(!record)return;
+      renderArcgisProviderLegend(record,slot).catch(error=>{
+        if(slot.isConnected)slot.textContent="The provider did not return a readable class legend. No local colours or polygon symbols are substituted. "+error.message;
+      });
+    });
     root.querySelectorAll("[data-provider-legend]").forEach(slot=>{
       const record=layerRecords.find(item=>item.id===slot.dataset.providerLegend);
       if(!record)return;
