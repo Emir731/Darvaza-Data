@@ -58,8 +58,8 @@ async function reviewLayer(page, persona, pass, spec) {
       const slot = document.querySelector(selector);
       if (!slot) return false;
       const images = [...slot.querySelectorAll("img")];
-      return (images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0)) ||
-        (slot.textContent || "").trim().length > 20;
+      if (images.length > 0) return images.every(image => image.complete && image.naturalWidth > 0);
+      return (slot.textContent || "").trim().length > 20;
     }, selector, { timeout: 15000 }).catch(() => {});
     const providerLegendState = await page.locator(selector).evaluate(slot => {
       const images = [...slot.querySelectorAll("img")];
