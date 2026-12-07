@@ -552,3 +552,60 @@ test("Darvaza published dataset map uses the published manifest without claiming
   assert.match(darvaza.url, /manifest\.json/);
   assert.match(darvaza.display_note, /does not imply national coverage/);
 });
+
+
+test("36x36 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
+  const boundary = JSON.parse(readFileSync(new URL("../geography/assets/turkmenistan-adm0.geojson", import.meta.url), "utf8"));
+  const geometry = boundary.type === "Feature" ? boundary.geometry : boundary;
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  const insideRing = (point, ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[i], b = ring[j];
+      if (((a[1] > point[1]) !== (b[1] > point[1])) &&
+          point[0] < (b[0] - a[0]) * (point[1] - a[1]) / ((b[1] - a[1]) || 1e-12) + a[0]) inside = !inside;
+    }
+    return inside;
+  };
+  let insideCount = 0;
+  for (let row = 0; row < 36; row++) for (let col = 0; col < 36; col++) {
+    const lat = 35.14 + 7.65 * row / 35;
+    const lon = 52.44 + 14.21 * col / 35;
+    if (polygons.some(rings => insideRing([lon, lat], rings[0]) && !rings.slice(1).some(hole => insideRing([lon, lat], hole)))) insideCount++;
+  }
+  assert.ok(insideCount > 36 * 36 * 0.35, "the 36x36 grid should contain enough in-country samples");
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /inside\.filter\(Boolean\)\.length<side\*side\.35/);
+});
+
+test("provider-rendered WMS legends use the service capabilities instead of invented raster swatches", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /REQUEST","GetCapabilities"/);
+  assert.match(script, /getElementsByTagNameNS\("\*","LegendURL"\)/);
+  assert.match(script, /data-provider-legend/);
+  for (const id of ["temperature", "climate"]) {
+    const start = script.indexOf('if(id==="' + id + '")');
+    const end = script.indexOf("\n    if(id===", start + 1);
+    const block = script.slice(start, end < 0 ? start + 1800 : end);
+    assert.match(block, /keys:\[\]/, id + " must not invent a local colour ramp");
+  }
+});
+
+test("WHYMAP legend labels and colours match BGR Groundwater layer 5 categories", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /#b3f2ff/);
+  assert.match(script, /#b3f299/);
+  assert.match(script, /#e6d9b3/);
+  assert.match(script, /major groundwater basins, complex hydrogeological structures, and local or shallow aquifers/);
+  assert.match(script, /Macrostrat Carto tiles show compiled geological map units/);
+});
+
+test("climate normals batch all selected cities and retry rate-limited archive requests", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const normals = script.slice(script.indexOf("async function loadClimateNormals"), script.indexOf("async function loadClimateSeries"));
+  assert.match(normals, /latitude:targets\.map/);
+  assert.match(normals, /longitude:targets\.map/);
+  assert.match(normals, /response\.status===429/);
+  assert.match(normals, /attempt<4/);
+  assert.match(normals, /Array\.isArray\(payload\)/);
+});
