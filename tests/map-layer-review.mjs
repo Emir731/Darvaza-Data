@@ -276,3 +276,19 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("PASS: geography professor, beginner-friendly teacher and student reviews all passed three times on live Pages.");
+
+test("every visible map layer exposes its actual provider and explanatory notes", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /item\.source\|\|item\.attribution/);
+  assert.match(script, /item\.display_note/);
+  assert.match(script, /function legendDefinition/);
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  for (const phrase of [
+    "Blue lines are mapped rivers, canals and streams.",
+    "This layer displays MODIS Terra NDVI (vegetation greenness), not a measured change map.",
+    "WHYMAP polygons show compiled regional groundwater-resource basins",
+    "Tree cover",
+    "Regional groundwater basin",
+    "JRC provider-rendered historical occurrence layer"
+  ]) assert.ok(translations.includes(phrase), "Missing Turkmen map explanation: " + phrase);
+});
