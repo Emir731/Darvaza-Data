@@ -167,11 +167,21 @@ try {
       }
       if (await ndviCompare.isDisabled()) failures.push(viewport.name + ": NDVI compare button stayed disabled after NASA confirmed available dates");
       await ndviCompare.click();
-      await page.waitForFunction(() => document.querySelector("#ndvi-compare-error")?.textContent?.includes("Both NASA NDVI maps loaded successfully"), null, { timeout: 35000 }).catch(async () => {
-        failures.push(viewport.name + ": both available-date NDVI observations did not load: " + (await page.locator("#ndvi-compare-error").textContent()).slice(0, 300));
-      });
-      if (await page.locator("#ndvi-before-map .leaflet-tile").count() === 0 || await page.locator("#ndvi-after-map .leaflet-tile").count() === 0) {
-        failures.push(viewport.name + ": NDVI comparison maps did not create visible tiles");
+      const ndviTilesLoaded = await page.waitForFunction(() => {
+        const hasNasaTile = selector => [...document.querySelectorAll(selector + ' img.leaflet-tile')]
+          .some(image => image.src.includes("gibs.earthdata.nasa.gov") && image.complete && image.naturalWidth > 0);
+        return hasNasaTile("#ndvi-before-map") && hasNasaTile("#ndvi-after-map");
+      }, null, { timeout: 65000 }).then(() => true).catch(() => false);
+      if (!ndviTilesLoaded) {
+        const status = (await page.locator("#ndvi-compare-error").textContent()).slice(0, 300);
+        failures.push(viewport.name + ": NASA NDVI WMS tiles did not load in both maps: " + status);
+      }
+      const ndviTileAudit = await page.evaluate(() => Object.fromEntries(["#ndvi-before-map", "#ndvi-after-map"].map(selector => {
+        const tiles = [...document.querySelectorAll(selector + ' img.leaflet-tile')].filter(image => image.src.includes("gibs.earthdata.nasa.gov"));
+        return [selector, { count: tiles.length, loaded: tiles.filter(image => image.complete && image.naturalWidth > 0).length }];
+      })));
+      if (!ndviTilesLoaded && Object.values(ndviTileAudit).some(result => result.count === 0)) {
+        failures.push(viewport.name + ": one or both NDVI comparison maps did not create NASA image tiles: " + JSON.stringify(ndviTileAudit));
       }
     } else {
       failures.push(viewport.name + ": NDVI date selectors are missing or have no verified options");
