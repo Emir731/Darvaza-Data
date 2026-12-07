@@ -513,6 +513,8 @@ test("NASA MODIS LST and JRC surface-water fallbacks use published layer records
   assert.ok(water.additional_layers.some(layer => layer.id === "water-occurrence-jrc" && layer.type === "tile"));
   const coast = catalogue.modules.find(module => module.id === "caspian-coast");
   assert.ok(coast.additional_layers.some(layer => layer.id === "caspian-water-occurrence-jrc" && layer.type === "tile"));
+  assert.match(coast.display_note, /JRC Global Surface Water v1\.5 historical Landsat-derived water occurrence \(1984–2024\)/);
+  assert.doesNotMatch(coast.display_note, /^Current satellite surface-water extent/);
 });
 
 
