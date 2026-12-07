@@ -53,9 +53,7 @@ async function reviewLayer(page, persona, pass, spec) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
   }
   if (spec.providerLegend) {
-    const selector = spec.id === "water-groundwater-resources"
-      ? '#country-active-legend [data-arcgis-legend="' + spec.id + '"]'
-      : '#country-active-legend [data-provider-legend="' + spec.id + '"]';
+    const selector = '#country-active-legend [data-provider-legend="' + spec.id + '"]';
     await page.waitForFunction(selector => {
       const slot = document.querySelector(selector);
       const images = [...(slot?.querySelectorAll("img") || [])];
@@ -338,8 +336,6 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   const source = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const groundwater = source.slice(source.indexOf('if(id==="water-groundwater-resources")'), source.indexOf('\n    return {kind:"generic"', source.indexOf('if(id==="water-groundwater-resources")')));
   assert.match(groundwater, /keys:\[\]/, "WHYMAP must not use guessed local colour swatches");
-  assert.match(source, /data-arcgis-legend/);
-  assert.match(source, /base\+"\/legend\?f=pjson"/);
   assert.match(source, /entry\.imageData/);
   assert.match(source, /record\.id==="geology"\?"fault-line"/);
   assert.match(source, /record\.id==="darvaza"\?"point-swatch"/);
@@ -347,3 +343,6 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   assert.match(macrostrat, /keys:\[\]/, "Macrostrat tiles must not get invented colour keys");
   assert.match(macrostrat, /does not publish a matching class legend/);
 }
+  assert.match(source, /data-provider-legend/);
+  assert.match(source, /provider-legends/);
+  assert.match(source, /renderProviderLegend/);
