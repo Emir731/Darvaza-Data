@@ -38,6 +38,18 @@ async function reviewLayer(page, persona, pass, spec) {
   }
 
   await toggle.check();
+  await page.waitForFunction(id => {
+    const legend = document.querySelector("#country-active-legend .active-legend-item");
+    return legend && legend.querySelector("p")?.textContent?.trim().length > 30;
+  }, spec.id, { timeout: 12000 }).catch(() => {});
+  const layerCopy = await page.locator('#country-layer-list [data-layer-id="' + spec.id + '"] .layer-copy small').textContent().catch(() => "");
+  const legendCopy = await page.locator("#country-active-legend .active-legend-item p").first().textContent().catch(() => "");
+  if (!layerCopy || layerCopy.length < 25 || layerCopy.includes("Source metadata unavailable")) {
+    failures.push(persona + " pass " + pass + ": " + spec.id + " has no useful source/description under its layer name");
+  }
+  if (!legendCopy || legendCopy.trim().length < 30 || /^(This layer|Blue lines|Use the|Hillshade shows|JRC Global)/i.test(legendCopy.trim())) {
+    failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
+  }
   if (spec.kind === "image") {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
