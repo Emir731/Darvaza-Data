@@ -338,7 +338,7 @@
       "type": "tile",
       "max_zoom": 13,
       "attribution": "European Commission JRC / Google · Global Surface Water v1.5 (1984–2024)",
-      "display_note": "Current satellite surface-water extent can help inspect the coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is now catalogued as an external reference, but has not yet been ingested or independently checked against the Turkmen coast.",
+      "display_note": "The map shows JRC Global Surface Water v1.5 historical Landsat-derived water occurrence (1984–2024) at 30 m along the Caspian coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is catalogued as an external reference, but has not been ingested or independently checked against the Turkmen coast.",
       "additional_layers": [
         {
           "id": "caspian-water-occurrence-jrc",
