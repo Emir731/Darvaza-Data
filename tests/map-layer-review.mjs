@@ -336,7 +336,10 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   const source = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const groundwater = source.slice(source.indexOf('if(id==="water-groundwater-resources")'), source.indexOf('\n    return {kind:"generic"', source.indexOf('if(id==="water-groundwater-resources")')));
   assert.match(groundwater, /keys:\[\]/, "WHYMAP must not use guessed local colour swatches");
-  assert.match(source, /entry\.imageData/);
+  assert.match(source, /Array\.isArray\(item\.entries\)/, "WHYMAP must render cached provider legend entries");
+  assert.match(source, /image\.src=entry\.image/, "WHYMAP legend symbols must use the cached provider image files");
+  const providerCacheBuilder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
+  assert.match(providerCacheBuilder, /item\.get\("imageData"\)/, "ArcGIS provider legend images must be decoded from the source imageData");
   assert.match(source, /record\.id==="geology"\?"fault-line"/);
   assert.match(source, /record\.id==="darvaza"\?"point-swatch"/);
   const macrostrat = source.slice(source.indexOf('if(id==="geology-lithology")'), source.indexOf('\n    if(id==="desertification")'));
