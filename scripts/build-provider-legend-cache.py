@@ -110,7 +110,8 @@ def main():
             else: failures[layer_id]="No supported provider legend adapter exists for this source type."
         except Exception as exc:
             failures[layer_id]=str(exc); print(f"UNAVAILABLE {layer_id}: {exc}")
-        else: print(f"OK {layer_id}: provider legend cached ({results[layer_id]['type']})")
+        if layer_id in results: print(f"OK {layer_id}: provider legend cached ({results[layer_id]['type']})")
+        else: print(f"UNAVAILABLE {layer_id}: {failures[layer_id]}")
     required_failures=REQUIRED & failures.keys()
     if required_failures: raise SystemExit("Required provider legends failed: "+json.dumps({k:failures[k] for k in sorted(required_failures)}))
     OUT.mkdir(parents=True,exist_ok=True); INDEX.parent.mkdir(parents=True,exist_ok=True)
