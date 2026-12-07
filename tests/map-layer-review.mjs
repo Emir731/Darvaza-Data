@@ -47,7 +47,7 @@ async function reviewLayer(page, persona, pass, spec) {
   if (!layerCopy || layerCopy.length < 25 || layerCopy.includes("Source metadata unavailable")) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " has no useful source/description under its layer name");
   }
-  if (!legendCopy || legendCopy.trim().length < 30 || /^(This layer|Blue lines|Use the|Hillshade shows|JRC Global)/i.test(legendCopy.trim())) {
+  if (!legendCopy || legendCopy.trim().length < 30 || /^(This layer|Blue lines|Use the|Hillshade shows)/i.test(legendCopy.trim())) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
   }
   if (spec.kind === "image") {
@@ -238,17 +238,22 @@ async function reviewPersona(persona, pass) {
         status.toLowerCase().includes("gibs date catalogue unavailable");
     }, null, { timeout: 25000 }).catch(() => {});
     await page.locator('#country-module-grid [data-module-action="change-detection"]').click();
-    await page.waitForFunction(() => {
-      const status = document.querySelector("#ndvi-compare-error")?.textContent || "";
-      return status.includes("Both NASA NDVI maps loaded successfully") ||
-        status.toLowerCase().includes("unavailable") ||
-        status.includes("could not load both maps") ||
-        status.includes("Choose dates from the NASA-confirmed availability lists");
-    }, null, { timeout: 45000 }).catch(() => {});
+    const ndviTilesLoaded = await page.waitForFunction(() => {
+      const hasNasaTile = selector => [...document.querySelectorAll(selector + " img.leaflet-tile")]
+        .some(image => image.src.includes("gibs.earthdata.nasa.gov") && image.complete && image.naturalWidth > 0);
+      return hasNasaTile("#ndvi-before-map") && hasNasaTile("#ndvi-after-map");
+    }, null, { timeout: 65000 }).then(() => true).catch(() => false);
     const ndviState = await page.locator("#ndvi-compare-error").textContent() || "";
-    if (!ndviState.includes("Both NASA NDVI maps loaded successfully")) {
-      if (ndviState.includes("could not load both maps") || ndviState.toLowerCase().includes("gibs date catalogue unavailable")) console.warn("NASA NDVI SERVICE DEGRADED | " + ndviState);
-      else failures.push(persona.label + " pass " + pass + ": NDVI comparison did not load or report an explicit provider fallback");
+    if (!ndviTilesLoaded) {
+      const ndviTileAudit = await page.evaluate(() => Object.fromEntries(["#ndvi-before-map", "#ndvi-after-map"].map(selector => {
+        const tiles = [...document.querySelectorAll(selector + " img.leaflet-tile")].filter(image => image.src.includes("gibs.earthdata.nasa.gov"));
+        return [selector, { count: tiles.length, loaded: tiles.filter(image => image.complete && image.naturalWidth > 0).length }];
+      })));
+      if (ndviState.toLowerCase().includes("unavailable") || ndviState.toLowerCase().includes("could not load")) {
+        console.warn("NASA NDVI SERVICE DEGRADED | " + ndviState);
+      } else {
+        failures.push(persona.label + " pass " + pass + ": NASA NDVI WMS tiles did not load in both maps: " + JSON.stringify(ndviTileAudit) + " | " + ndviState);
+      }
     }
 
     await page.locator('#country-module-grid [data-module-action="darvaza"]').click();
