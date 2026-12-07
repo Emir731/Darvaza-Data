@@ -356,7 +356,7 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   const macrostrat = source.slice(source.indexOf('if(id==="geology-lithology")'), source.indexOf('\n    if(id==="desertification")'));
   assert.match(macrostrat, /keys:\[\]/, "Macrostrat tiles must not get invented colour keys");
   assert.match(macrostrat, /does not publish a matching class legend/);
-}
   assert.match(source, /data-provider-legend/);
   assert.match(source, /provider-legends/);
   assert.match(source, /renderProviderLegend/);
+}
