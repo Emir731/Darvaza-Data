@@ -56,16 +56,27 @@ async function reviewLayer(page, persona, pass, spec) {
     const selector = '#country-active-legend [data-provider-legend="' + spec.id + '"]';
     await page.waitForFunction(selector => {
       const slot = document.querySelector(selector);
-      const images = [...(slot?.querySelectorAll("img") || [])];
-      return images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0);
+      if (!slot) return false;
+      const images = [...slot.querySelectorAll("img")];
+      return (images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0)) ||
+        (slot.textContent || "").trim().length > 20;
     }, selector, { timeout: 15000 }).catch(() => {});
     const providerLegendState = await page.locator(selector).evaluate(slot => {
       const images = [...slot.querySelectorAll("img")];
       return { loaded: images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0), count: images.length, text: slot.textContent || "" };
     }).catch(() => ({ loaded: false, count: 0, text: "provider legend slot missing" }));
-    if (!providerLegendState.loaded) {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " provider-matched legend did not load (" + providerLegendState.text + ")");
+    const requiredProviderLegend = ["climate", "temperature", "water-groundwater-resources"].includes(spec.id);
+    if ((requiredProviderLegend && !providerLegendState.loaded) || (!providerLegendState.loaded && providerLegendState.text.trim().length <= 20)) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " provider legend was neither loaded nor given a clear source limitation (" + providerLegendState.text + ")");
     }
+    const discovered = await page.evaluate(async id => {
+      const response = await fetch("./site-assets/provider-legends.json");
+      if (!response.ok) return false;
+      const index = await response.json();
+      return Array.isArray(index.discovered_layers) && index.discovered_layers.includes(id) &&
+        (Boolean(index.legends?.[id]) || Boolean(index.unavailable?.[id]));
+    }, spec.id).catch(() => false);
+    if (!discovered) failures.push(persona + " pass " + pass + ": " + spec.id + " is missing from the automated provider-legend discovery index");
   }
   if (spec.kind === "image") {
     await page.waitForFunction(id => {
