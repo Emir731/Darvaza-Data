@@ -21,7 +21,7 @@ const layers = [
   { id: "caspian-coast", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
   { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
   { id: "temperature", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
-  { id: "water-groundwater-resources", kind: "image", match: "MapServer/export" },
+  { id: "water-groundwater-resources", kind: "image", match: "MapServer/export", providerLegend: true },
   { id: "water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
   { id: "geology-lithology", kind: "image", match: "tiles.macrostrat.org/carto" },
   { id: "caspian-water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" }
@@ -53,18 +53,20 @@ async function reviewLayer(page, persona, pass, spec) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
   }
   if (spec.providerLegend) {
-    await page.waitForFunction(id => {
-      const slot = document.querySelector('#country-active-legend [data-provider-legend="' + CSS.escape(id) + '"]');
-      const image = slot?.querySelector("img");
-      return (image && image.complete && image.naturalWidth > 0) ||
-        (slot?.textContent || "").includes("Provider legend unavailable");
-    }, spec.id, { timeout: 15000 }).catch(() => {});
-    const providerLegendState = await page.locator('#country-active-legend [data-provider-legend="' + spec.id + '"]').evaluate(slot => {
-      const image = slot.querySelector("img");
-      return { loaded: !!image && image.complete && image.naturalWidth > 0, text: slot.textContent || "" };
-    }).catch(() => ({ loaded: false, text: "provider legend slot missing" }));
+    const selector = spec.id === "water-groundwater-resources"
+      ? '#country-active-legend [data-arcgis-legend="' + spec.id + '"]'
+      : '#country-active-legend [data-provider-legend="' + spec.id + '"]';
+    await page.waitForFunction(selector => {
+      const slot = document.querySelector(selector);
+      const images = [...(slot?.querySelectorAll("img") || [])];
+      return images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0);
+    }, selector, { timeout: 15000 }).catch(() => {});
+    const providerLegendState = await page.locator(selector).evaluate(slot => {
+      const images = [...slot.querySelectorAll("img")];
+      return { loaded: images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0), count: images.length, text: slot.textContent || "" };
+    }).catch(() => ({ loaded: false, count: 0, text: "provider legend slot missing" }));
     if (!providerLegendState.loaded) {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " provider colour legend did not load (" + providerLegendState.text + ")");
+      failures.push(persona + " pass " + pass + ": " + spec.id + " provider-matched legend did not load (" + providerLegendState.text + ")");
     }
   }
   if (spec.kind === "image") {
@@ -329,4 +331,19 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
     "JRC provider-rendered historical occurrence layer"
   ]) assert.ok(translations.includes(phrase), "Missing Turkmen map explanation: " + phrase);
 
+}
+
+
+{
+  const source = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const groundwater = source.slice(source.indexOf('if(id==="water-groundwater-resources")'), source.indexOf('\n    return {kind:"generic"', source.indexOf('if(id==="water-groundwater-resources")')));
+  assert.match(groundwater, /keys:\[\]/, "WHYMAP must not use guessed local colour swatches");
+  assert.match(source, /data-arcgis-legend/);
+  assert.match(source, /MapServer\/legend\?f=pjson/);
+  assert.match(source, /entry\.imageData/);
+  assert.match(source, /record\.id==="geology"\?"fault-line"/);
+  assert.match(source, /record\.id==="darvaza"\?"point-swatch"/);
+  const macrostrat = source.slice(source.indexOf('if(id==="geology-lithology")'), source.indexOf('\n    if(id==="desertification")'));
+  assert.match(macrostrat, /keys:\[\]/, "Macrostrat tiles must not get invented colour keys");
+  assert.match(macrostrat, /does not publish a matching class legend/);
 }
