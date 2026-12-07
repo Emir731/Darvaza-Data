@@ -143,7 +143,7 @@
           "temporal_coverage": "Compiled source maps; source dates vary",
           "url": "https://services.bgr.de/wms/grundwasser/whymap_rgwb/",
           "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
-          "limitations": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region."
+          "limitations": "BGR ArcGIS Groundwater layer 5 groups compiled global polygons into major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. These are regional map classes, not local groundwater-depth, well-level, salinity or current recharge measurements. Source coverage and map scale vary by region."
         }
       ],
       "url": "https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",
@@ -162,7 +162,7 @@
           "type": "arcgis-export",
           "attribution": "WHYMAP · © BGR Hannover & UNESCO Paris",
           "license": "BGR general terms apply; cite WHYMAP and © BGR Hannover & UNESCO Paris",
-          "display_note": "Global-scale compiled groundwater-basin polygons. They provide regional hydrogeological context, not local groundwater depth, well levels, salinity or current recharge measurements. Source coverage and map scale vary by region.",
+          "display_note": "BGR / UNESCO WHYMAP ArcGIS Groundwater layer 5 displays compiled global polygons in three hydrogeological settings: major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. The colours identify these source-map classes; they do not measure local groundwater depth, well levels, salinity or current recharge. Source coverage and map scale vary by region.",
           "opacity": 0.76
         },
         {
