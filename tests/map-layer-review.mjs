@@ -185,8 +185,9 @@ async function reviewPersona(persona, pass) {
       const status = document.documentElement.dataset.dataStatus;
       return status === "live" || status === "error";
     }, null, { timeout: 65000 }).catch(() => failures.push(persona.label + " pass " + pass + ": published observation feed did not reach a confirmed live or unavailable state within 65 seconds"));
-    if (document.documentElement.dataset.dataStatus !== "live") {
-      failures.push(persona.label + " pass " + pass + ": published observation feed is unavailable after bounded source fallbacks");
+    const feedStatus = await page.evaluate(() => document.documentElement.dataset.dataStatus);
+    if (feedStatus !== "live") {
+      failures.push(persona.label + " pass " + pass + ": published observation feed is unavailable after bounded source fallbacks (status: " + feedStatus + ")");
     }
 
     const mapRows = await page.locator("#country-layer-list [data-layer-id]").count();
