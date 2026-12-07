@@ -15,12 +15,12 @@ const layers = [
   { id: "rivers", kind: "geojson", match: ["turkmenistan-waterways.geojson", "overpass-api.de/api/interpreter", "overpass.kumi.systems/api/interpreter"] },
   { id: "water", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
   { id: "land-cover", kind: "image", match: "mapproxy.terrascope.be" },
-  { id: "climate", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "climate", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "darvaza", kind: "manifest", match: "manifest.json" },
   { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
   { id: "caspian-coast", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
   { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
-  { id: "temperature", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "temperature", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "water-groundwater-resources", kind: "image", match: "MapServer/export" },
   { id: "water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
   { id: "geology-lithology", kind: "image", match: "tiles.macrostrat.org/carto" },
@@ -51,6 +51,21 @@ async function reviewLayer(page, persona, pass, spec) {
   }
   if (!legendCopy || legendCopy.trim().length < 30 || /^(This layer|Blue lines|Use the|Hillshade shows)/i.test(legendCopy.trim())) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
+  }
+  if (spec.providerLegend) {
+    await page.waitForFunction(id => {
+      const slot = document.querySelector('#country-active-legend [data-provider-legend="' + CSS.escape(id) + '"]');
+      const image = slot?.querySelector("img");
+      return (image && image.complete && image.naturalWidth > 0) ||
+        (slot?.textContent || "").includes("Provider legend unavailable");
+    }, spec.id, { timeout: 15000 }).catch(() => {});
+    const providerLegendState = await page.locator('#country-active-legend [data-provider-legend="' + spec.id + '"]').evaluate(slot => {
+      const image = slot.querySelector("img");
+      return { loaded: !!image && image.complete && image.naturalWidth > 0, text: slot.textContent || "" };
+    }).catch(() => ({ loaded: false, text: "provider legend slot missing" }));
+    if (!providerLegendState.loaded) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " provider colour legend did not load (" + providerLegendState.text + ")");
+    }
   }
   if (spec.kind === "image") {
     await page.waitForFunction(id => {
