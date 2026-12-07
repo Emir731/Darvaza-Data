@@ -178,9 +178,16 @@ async function reviewPersona(persona, pass) {
       const catalogue = document.documentElement.dataset.geographyCatalogStatus;
       return (catalogue === "ready" || catalogue === "fallback") &&
         document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
-        document.querySelectorAll("#country-layer-list [data-layer-id]").length === 16 &&
-        document.documentElement.dataset.dataStatus === "live";
-    }, null, { timeout: 30000 }).catch(() => failures.push(persona.label + " pass " + pass + ": the 12 modules and 4 additional layers did not load after catalogue rendering completed"));
+        document.querySelectorAll("#country-layer-list [data-layer-id]").length === 16;
+    }, null, { timeout: 30000 }).catch(() => failures.push(persona.label + " pass " + pass + ": geography catalogue did not render 12 modules and 16 map layers within 30 seconds"));
+
+    await page.waitForFunction(() => {
+      const status = document.documentElement.dataset.dataStatus;
+      return status === "live" || status === "error";
+    }, null, { timeout: 65000 }).catch(() => failures.push(persona.label + " pass " + pass + ": published observation feed did not reach a confirmed live or unavailable state within 65 seconds"));
+    if (document.documentElement.dataset.dataStatus !== "live") {
+      failures.push(persona.label + " pass " + pass + ": published observation feed is unavailable after bounded source fallbacks");
+    }
 
     const mapRows = await page.locator("#country-layer-list [data-layer-id]").count();
     if (mapRows !== 16) failures.push(persona.label + " pass " + pass + ": expected 16 map entries, found " + mapRows);
