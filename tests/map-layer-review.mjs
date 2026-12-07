@@ -10,21 +10,21 @@ const personas = [
 ];
 
 const layers = [
-  { id: "topography", kind: "image", match: "World_Hillshade" },
-  { id: "desertification", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "topography", kind: "image", match: "World_Hillshade", providerLegend: true },
+  { id: "desertification", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "rivers", kind: "geojson", match: ["turkmenistan-waterways.geojson", "overpass-api.de/api/interpreter", "overpass.kumi.systems/api/interpreter"] },
-  { id: "water", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
-  { id: "land-cover", kind: "image", match: "mapproxy.terrascope.be" },
+  { id: "water", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence", providerLegend: true },
+  { id: "land-cover", kind: "image", match: "mapproxy.terrascope.be", providerLegend: true },
   { id: "climate", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "darvaza", kind: "manifest", match: "manifest.json" },
   { id: "geology", kind: "geojson", match: "gem_active_faults.geojson" },
-  { id: "caspian-coast", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
-  { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov" },
+  { id: "caspian-coast", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence", providerLegend: true },
+  { id: "change-detection", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "temperature", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "water-groundwater-resources", kind: "image", match: "MapServer/export", providerLegend: true },
-  { id: "water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" },
+  { id: "water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence", providerLegend: true },
   { id: "geology-lithology", kind: "image", match: "tiles.macrostrat.org/carto" },
-  { id: "caspian-water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence" }
+  { id: "caspian-water-occurrence-jrc", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence", providerLegend: true }
 ];
 
 const interactiveModules = ["elevation-3d", "climate", "change-detection", "darvaza"];
