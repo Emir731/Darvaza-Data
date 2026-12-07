@@ -593,13 +593,18 @@ test("provider-rendered WMS legends use the service capabilities instead of inve
   }
 });
 
-test("WHYMAP legend labels and colours match BGR Groundwater layer 5 categories", () => {
+test("WHYMAP uses the ArcGIS layer's own class legend instead of guessed colours", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /#b3f2ff/);
-  assert.match(script, /#b3f299/);
-  assert.match(script, /#e6d9b3/);
+  const groundwater = script.slice(script.indexOf('if(id==="water-groundwater-resources")'), script.indexOf('\n    return {kind:"generic"', script.indexOf('if(id==="water-groundwater-resources")')));
+  assert.match(groundwater, /keys:\[\]/);
+  assert.match(groundwater, /actual class symbols and colours must come from that service/);
+  assert.match(script, /data-arcgis-legend/);
+  assert.match(script, /MapServer\/legend\?f=pjson/);
+  assert.match(script, /entry\.imageData/);
   assert.match(script, /major groundwater basins, complex hydrogeological structures, and local or shallow aquifers/);
-  assert.match(script, /Macrostrat Carto tiles show compiled geological map units/);
+  const macrostrat = script.slice(script.indexOf('if(id==="geology-lithology")'), script.indexOf('\n    if(id==="desertification")'));
+  assert.match(macrostrat, /keys:\[\]/);
+  assert.match(macrostrat, /does not publish a matching class legend/);
 });
 
 test("climate normals batch all selected cities and retry rate-limited archive requests", () => {
