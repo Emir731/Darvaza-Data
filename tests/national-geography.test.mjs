@@ -582,9 +582,12 @@ test("36x36 national terrain grid accepts the real generalized Turkmenistan boun
 
 test("provider-rendered WMS legends use the service capabilities instead of invented raster swatches", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /REQUEST","GetCapabilities"/);
-  assert.match(script, /getElementsByTagNameNS\("\*","LegendURL"\)/);
   assert.match(script, /data-provider-legend/);
+  assert.match(script, /site-assets\/provider-legends\.json/);
+  assert.match(script, /renderProviderLegend/);
+  const cacheBuilder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
+  assert.match(cacheBuilder, /GetCapabilities/);
+  assert.match(cacheBuilder, /LegendURL/);
   for (const id of ["temperature", "climate"]) {
     const start = script.indexOf('if(id==="' + id + '")');
     const end = script.indexOf("\n    if(id===", start + 1);
@@ -598,9 +601,11 @@ test("WHYMAP uses the ArcGIS layer's own class legend instead of guessed colours
   const groundwater = script.slice(script.indexOf('if(id==="water-groundwater-resources")'), script.indexOf('\n    return {kind:"generic"', script.indexOf('if(id==="water-groundwater-resources")')));
   assert.match(groundwater, /keys:\[\]/);
   assert.match(groundwater, /actual class symbols and colours must come from that service/);
-  assert.match(script, /data-arcgis-legend/);
-  assert.match(script, /base\+"\/legend\?f=pjson"/);
-  assert.match(script, /entry\.imageData/);
+  assert.match(script, /data-provider-legend/);
+  assert.match(script, /renderProviderLegend/);
+  const cacheBuilder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
+  assert.match(cacheBuilder, /legend\?f=pjson/);
+  assert.match(cacheBuilder, /imageData/);
   assert.match(script, /major groundwater basins, complex hydrogeological structures, and local or shallow aquifers/);
   const macrostrat = script.slice(script.indexOf('if(id==="geology-lithology")'), script.indexOf('\n    if(id==="desertification")'));
   assert.match(macrostrat, /keys:\[\]/);
