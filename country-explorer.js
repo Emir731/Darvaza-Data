@@ -30,7 +30,7 @@
   const fmt = value => new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number.isFinite(Number(value))?Number(value):0);
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
-  const providerLegendCache=new Map();
+  let providerLegendIndexPromise=null;
   const statusLabel = item => {
     const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson","manifest"].includes(item.type) && isHttps(item.url);
     if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
@@ -321,60 +321,37 @@
     url.searchParams.set("VERSION",record.version||"1.3.0");
     return url.href;
   }
-  async function resolveProviderLegendUrl(record){
-    try{
-      const response=await fetch(sourceLegendUrl(record),{cache:"force-cache",signal:AbortSignal.timeout(15000)});
-      if(!response.ok)throw new Error("WMS capabilities HTTP "+response.status);
-      const xml=new DOMParser().parseFromString(await response.text(),"application/xml");
-      if(xml.querySelector("parsererror"))throw new Error("WMS capabilities XML could not be parsed");
-      const layers=Array.from(xml.getElementsByTagNameNS("*","Layer"));
-      const target=layers.find(layer=>Array.from(layer.children).some(child=>child.localName==="Name"&&child.textContent.trim()===record.layers));
-      const styles=target?Array.from(target.children).filter(child=>child.localName==="Style"):[];
-      for(const style of styles){
-        const legend=Array.from(style.getElementsByTagNameNS("*","LegendURL"))[0];
-        const resource=legend&&Array.from(legend.getElementsByTagNameNS("*","OnlineResource"))[0];
-        const href=resource&&(resource.getAttributeNS("http://www.w3.org/1999/xlink","href")||resource.getAttribute("xlink:href")||resource.getAttribute("href"));
-        if(href)return new URL(href,record.url).href;
-      }
-    }catch(error){console.info("Provider WMS legend metadata unavailable for "+record.id,error);}
-    const fallback=new URL(record.url);
-    fallback.searchParams.set("SERVICE","WMS");
-    fallback.searchParams.set("REQUEST","GetLegendGraphic");
-    fallback.searchParams.set("VERSION","1.1.1");
-    fallback.searchParams.set("FORMAT","image/png");
-    fallback.searchParams.set("STYLE","default");
-    fallback.searchParams.set("LAYER",record.layers);
-    return fallback.href;
-  }
-  function providerLegendUrl(record){
-    if(!providerLegendCache.has(record.id))providerLegendCache.set(record.id,resolveProviderLegendUrl(record));
-    return providerLegendCache.get(record.id);
-  }
-  async function renderArcgisProviderLegend(record,slot){
-    const base=record.url.replace(/\/+$/,"");
-    const response=await fetch(base+"/legend?f=pjson",{cache:"force-cache",signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw new Error("ArcGIS legend HTTP "+response.status);
-    const payload=await response.json();
-    if(payload.error)throw new Error(payload.error.message||"ArcGIS legend service error");
-    const layer=(payload.layers||[]).find(item=>String(item.layerId)===String(record.layers));
-    if(!layer||!Array.isArray(layer.legend)||!layer.legend.length)throw new Error("No class legend published for ArcGIS layer "+record.layers);
-    const fragment=document.createDocumentFragment();
-    for(const entry of layer.legend){
-      const row=document.createElement("div");
-      row.className="active-legend-key provider-legend-key";
-      if(entry.imageData){
-        const image=document.createElement("img");
-        image.alt=entry.label||"Provider map symbol";
-        image.src="data:"+(entry.contentType||"image/png")+";base64,"+entry.imageData;
-        image.style.width="28px";image.style.height="22px";image.style.objectFit="contain";image.style.flex="0 0 28px";
-        row.appendChild(image);
-      }
-      const label=document.createElement("span");
-      label.textContent=entry.label||((entry.values||[]).join(", "))||"Unlabelled provider class";
-      row.appendChild(label);
-      fragment.appendChild(row);
+  async function loadProviderLegendIndex(){
+    if(!providerLegendIndexPromise){
+      providerLegendIndexPromise=fetch("./site-assets/provider-legends.json",{cache:"no-store",signal:AbortSignal.timeout(15000)})
+        .then(response=>{if(!response.ok)throw new Error("Same-origin provider legend index HTTP "+response.status);return response.json();})
+        .then(payload=>payload&&payload.schema_version==="1.0.0"&&payload.legends?payload.legends:{});
     }
-    slot.replaceChildren(fragment);
+    return providerLegendIndexPromise;
+  }
+  async function renderProviderLegend(record,slot){
+    const legends=await loadProviderLegendIndex();
+    const item=legends[record.id];
+    if(!item)throw new Error("No source-native legend was cached for this layer during deployment");
+    const fragment=document.createDocumentFragment();
+    if(item.type==="wms"&&item.image){
+      const image=document.createElement("img");
+      image.src=item.image;image.alt=item.label||"Provider colour legend";
+      image.style.maxWidth="100%";image.style.height="auto";image.style.display="block";
+      fragment.appendChild(image);
+    }else if(item.type==="arcgis"&&Array.isArray(item.entries)){
+      for(const entry of item.entries){
+        const row=document.createElement("div");row.className="active-legend-key provider-legend-key";
+        const image=document.createElement("img");image.src=entry.image;image.alt=entry.label||"Provider map symbol";
+        image.style.width="28px";image.style.height="22px";image.style.objectFit="contain";image.style.flex="0 0 28px";
+        const label=document.createElement("span");label.textContent=entry.label||"Map class";
+        row.append(image,label);fragment.appendChild(row);
+      }
+    }else throw new Error("Cached provider legend has an unsupported format");
+    const link=document.createElement("a");
+    link.className="source-legend-link";link.href=item.source_url||record.url;
+    link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN PROVIDER LEGEND ↗";
+    fragment.appendChild(link);slot.replaceChildren(fragment);
   }
   function renderActiveLegend(){
     const root=$("country-active-legend");if(!root)return;
@@ -386,42 +363,16 @@
         const shape=record.id==="rivers"?(index===0?"water-line":"water-area"):record.id==="geology"?"fault-line":record.id==="darvaza"?"point-swatch":definition.kind==="relief"?"relief-swatch":"raster-swatch";
         return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
       }).join("");
-      const providerLegend=record.type==="wms"?'<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading provider colour legend…</small></div>':"";
-      const arcgisLegend=record.type==="arcgis-export"?'<div class="provider-legend" data-arcgis-legend="'+esc(record.id)+'"><small>Loading actual provider class symbols…</small></div><a class="source-legend-link" href="'+esc(record.url.replace(/\/$/,"")+'/legend?f=pjson')+'" target="_blank" rel="noopener noreferrer">OPEN PROVIDER LEGEND ↗</a>':"";
+      const providerLegend=["wms","arcgis-export"].includes(record.type)?'<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading source-native map legend…</small></div>':"";
       const sourceUrl=sourceLegendUrl(record);
       const capabilitiesLink=sourceUrl?'<a class="source-legend-link" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">OPEN WMS CAPABILITIES ↗</a>':"";
-      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+arcgisLegend+capabilitiesLink+'</article>';
+      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+capabilitiesLink+'</article>';
     }).join("");
-    root.querySelectorAll("[data-arcgis-legend]").forEach(slot=>{
-      const record=layerRecords.find(item=>item.id===slot.dataset.arcgisLegend);
-      if(!record)return;
-      renderArcgisProviderLegend(record,slot).catch(error=>{
-        if(slot.isConnected)slot.textContent="The provider did not return a readable class legend. No local colours or polygon symbols are substituted. "+error.message;
-      });
-    });
     root.querySelectorAll("[data-provider-legend]").forEach(slot=>{
       const record=layerRecords.find(item=>item.id===slot.dataset.providerLegend);
       if(!record)return;
-      providerLegendUrl(record).then(url=>{
-        if(!slot.isConnected)return;
-        const image=document.createElement("img");
-        image.src=url;
-        image.alt="NASA GIBS provider colour legend";
-        image.style.maxWidth="100%";
-        image.style.height="auto";
-        image.style.display="block";
-        image.addEventListener("error",()=>{
-          slot.textContent="Provider legend unavailable. The map uses the provider's own colour rendering; numeric values are not inferred from colours.";
-        },{once:true});
-        const link=document.createElement("a");
-        link.className="source-legend-link";
-        link.href=url;
-        link.target="_blank";
-        link.rel="noopener noreferrer";
-        link.textContent="OPEN PROVIDER LEGEND ↗";
-        slot.replaceChildren(image,link);
-      }).catch(()=>{
-        if(slot.isConnected)slot.textContent="Provider legend unavailable. The map uses the provider's own colour rendering; numeric values are not inferred from colours.";
+      renderProviderLegend(record,slot).catch(error=>{
+        if(slot.isConnected)slot.textContent="Source legend could not be loaded from the same-origin published cache: "+error.message;
       });
     });
   }
