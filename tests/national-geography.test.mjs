@@ -577,7 +577,7 @@ test("36x36 national terrain grid accepts the real generalized Turkmenistan boun
   }
   assert.ok(insideCount > 36 * 36 * 0.35, "the 36x36 grid should contain enough in-country samples");
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /inside\.filter\(Boolean\)\.length<side\*side\.35/);
+  assert.match(script, /inside\.filter\(Boolean\)\.length<side\*side\*\.35/);
 });
 
 test("provider-rendered WMS legends use the service capabilities instead of invented raster swatches", () => {
