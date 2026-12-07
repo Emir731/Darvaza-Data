@@ -339,7 +339,7 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   const groundwater = source.slice(source.indexOf('if(id==="water-groundwater-resources")'), source.indexOf('\n    return {kind:"generic"', source.indexOf('if(id==="water-groundwater-resources")')));
   assert.match(groundwater, /keys:\[\]/, "WHYMAP must not use guessed local colour swatches");
   assert.match(source, /data-arcgis-legend/);
-  assert.match(source, /MapServer\/legend\?f=pjson/);
+  assert.match(source, /base\+"\/legend\?f=pjson"/);
   assert.match(source, /entry\.imageData/);
   assert.match(source, /record\.id==="geology"\?"fault-line"/);
   assert.match(source, /record\.id==="darvaza"\?"point-swatch"/);
