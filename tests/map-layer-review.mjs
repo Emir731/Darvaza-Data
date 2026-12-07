@@ -1,4 +1,6 @@
 import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 const baseUrl = process.env.BASE_URL || "https://emir731.github.io/Darvaza-Data/";
 const personas = [
@@ -294,7 +296,10 @@ if (failures.length) {
 }
 console.log("PASS: geography professor, beginner-friendly teacher and student reviews all passed three times on live Pages.");
 
-test("every visible map layer exposes its actual provider and explanatory notes", () => {
+
+// Static regression checks for provider notes and Turkmen map-layer translations.
+{
+
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /item\.source\|\|item\.attribution/);
   assert.match(script, /item\.display_note/);
@@ -308,4 +313,5 @@ test("every visible map layer exposes its actual provider and explanatory notes"
     "Regional groundwater basin",
     "JRC provider-rendered historical occurrence layer"
   ]) assert.ok(translations.includes(phrase), "Missing Turkmen map explanation: " + phrase);
-});
+
+}
