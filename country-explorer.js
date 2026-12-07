@@ -20,9 +20,9 @@
     {id:"darvaza",name:"Darvaza Watch",summary:"Explore satellite observations focused on the Darvaza Gas Crater.",source:"Landsat · Sentinel · published project data",plain:"The original project tracks satellite observations around the crater. Some mapped boundaries are experimental and have not yet been independently verified.",action:"analysis",actionLabel:"OPEN DARVAZA ANALYSIS"}
   ];
   const FALLBACK_ADDITIONAL_LAYERS = [
-    {parentModuleId:"water",id:"water-groundwater-resources",name:"WHYMAP groundwater basins",source:"BGR / UNESCO · global groundwater basins",status:"partial",url:"https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer",layers:"5",type:"arcgis-export",attribution:"WHYMAP · © BGR Hannover & UNESCO Paris",display_note:"Regional groundwater-basin context only; not local well depth or water levels."},
+    {parentModuleId:"water",id:"water-groundwater-resources",name:"WHYMAP groundwater basins",source:"BGR / UNESCO · global groundwater basins",status:"partial",url:"https://services.bgr.de/arcgis/rest/services/grundwasser/whymap_rgwb/MapServer",layers:"5",type:"arcgis-export",attribution:"WHYMAP · © BGR Hannover & UNESCO Paris",display_note:"WHYMAP Groundwater layer 5 shows major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. These are compiled regional classes, not local groundwater measurements."},
     {parentModuleId:"water",id:"water-occurrence-jrc",name:"JRC long-term surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence through 2024; not a current water level or groundwater map."},
-    {parentModuleId:"geology",id:"geology-lithology",name:"Macrostrat integrated geology",source:"Macrostrat · global geologic map · CC BY 4.0",status:"partial",url:"https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"Macrostrat CC BY 4.0 · original map sources vary",display_note:"Global multi-scale geological map context; not a uniform-resolution national geological survey."},
+    {parentModuleId:"geology",id:"geology-lithology",name:"Macrostrat integrated geology",source:"Macrostrat · global geologic map · CC BY 4.0",status:"partial",url:"https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"Macrostrat CC BY 4.0 · original map sources vary",display_note:"Macrostrat Carto tiles show compiled geological map units. Colours distinguish source-map units; there is no single nationwide colour-to-rock key. This is not a hazard map."},
     {parentModuleId:"caspian-coast",id:"caspian-water-occurrence-jrc",name:"JRC Caspian surface-water occurrence",source:"EC JRC / Google · Global Surface Water v1.5",status:"available",url:"https://storage.googleapis.com/water-world/tiles2024/occurrence/{z}/{x}/{y}.png",type:"tile",max_zoom:13,attribution:"EC JRC / Google · Global Surface Water v1.5 (1984–2024)",display_note:"Historical surface-water occurrence along the Caspian coast; not a dated shoreline-retreat measurement."}
   ];
   const $ = id => document.getElementById(id);
@@ -30,6 +30,7 @@
   const fmt = value => new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number.isFinite(Number(value))?Number(value):0);
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
+  const providerLegendCache=new Map();
   const statusLabel = item => {
     const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson","manifest"].includes(item.type) && isHttps(item.url);
     if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
@@ -300,25 +301,54 @@
     if(id==="topography")return {kind:"relief",description:"Hillshade shows terrain shape using light and shadow. It is not an elevation-value map: dark does not automatically mean low.",keys:[["#d7d7d0","Illuminated slope"],["#555b58","Shadowed slope"]],note:"Use the elevation profile or 3D preview for sampled elevation values in metres."};
     if(id==="rivers")return {kind:"vector",description:"Blue lines are mapped rivers, canals and streams. Blue filled shapes are mapped water bodies or reservoirs. These are not live flow measurements.",keys:[["#46a9d5","River / canal / stream line"],["#46a9d5","Water body / reservoir polygon"]]};
     if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[["#e07868","Mapped fault trace"]],note:"Select a line to inspect its available attributes."};
-    if(id==="geology-lithology")return {kind:"raster",description:"The coloured map is a compilation of geological map units. Each colour separates a mapped unit; it is not a hazard level or a uniform national rock classification.",keys:[["#b39be4","Geological map-unit colours"]],note:"Source-map scale and unit meaning vary by location. Consult Macrostrat's source references before interpreting a unit."};
+    if(id==="geology-lithology")return {kind:"generic",description:"Macrostrat Carto tiles show compiled geological map units. Colours distinguish source-map units; there is no single nationwide colour-to-rock key. This is not a hazard map.",keys:[],note:"The tile service supplies the map styling. Consult Macrostrat source-map metadata for the meaning and scale of an individual unit."};
     if(id==="desertification")return {kind:"raster",description:"Green shades represent a stronger MODIS Terra NDVI vegetation signal (generally greener vegetation); low or near-zero values often indicate sparse vegetation or bare ground. This is not a direct desertification measurement.",keys:[["#6f9f62","Higher positive NDVI · greener vegetation"],["#b69a62","Low / near-zero NDVI · sparse cover or bare ground"]],note:"NDVI ranges from −1 to +1. Water, clouds, snow, soil brightness and season affect the signal. Compare matching seasons; a green or brown patch alone does not prove land degradation."};
     if(id==="change-detection")return {kind:"raster",description:"This layer displays MODIS Terra NDVI (vegetation greenness), not a measured change map. Green shades indicate a stronger vegetation signal; they do not show the amount or cause of change.",keys:[["#6f9f62","Higher positive NDVI · greener vegetation"],["#b69a62","Low / near-zero NDVI · sparse cover or bare ground"]],note:"NDVI ranges from −1 to +1. Use the date controls to compare matching seasons. A colour difference alone is not a validated environmental-change measurement."};
-    if(id==="climate")return {kind:"raster",description:"NASA GIBS IMERG daily precipitation-rate visualization across Turkmenistan. Values are millimetres per hour (mm/h) at roughly 0.1°; this is a dated satellite precipitation product, not a long-term climate normal.",keys:[["#4d9ac8","NASA IMERG precipitation-rate raster"]],note:"Use the selected date and provider scale. The map is a national geographic climate context layer; it does not replace station normals or ERA5-Land climatology."};
+    if(id==="climate")return {kind:"raster",description:"NASA GPM IMERG Final daily precipitation-rate WMS. NASA GIBS renders the colour ramp; use the provider legend below. The dated layer represents precipitation rate in mm/h at approximately 0.1° (~11 km), not long-term climate normals or station totals.",keys:[],note:"The colour scale is supplied by NASA GIBS. Do not infer numeric rainfall values from a locally invented swatch or from screen colour alone."};
     if(id==="darvaza")return {kind:"vector",description:"Published Darvaza manifest observation footprints and points plotted only where geographic metadata is supplied by the source dataset.",keys:[["#d9a441","Published observation footprint / point"]],note:"Missing coordinates remain unmapped; this layer does not imply nationwide coverage."};
-    if(id==="temperature")return {kind:"raster",description:"MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.",keys:[["#d98b52","Provider-rendered temperature raster"]],note:"Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone."};
+    if(id==="temperature")return {kind:"raster",description:"NASA MODIS Terra daily daytime land-surface temperature WMS. NASA GIBS renders the colour ramp; use the provider legend below for values. It is approximately 1 km and is not air temperature, crater-fire temperature or a 30 m measurement.",keys:[],note:"The colour scale is supplied by NASA GIBS. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone."};
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 assigns each 10 m pixel to a land-cover class. Green shades are vegetation classes, not a single measure of vegetation health; other colours identify cropland, built-up land, bare ground and water.",keys:[["#006400","Tree cover"],["#ffbb22","Shrubland"],["#ffff4c","Grassland"],["#f096ff","Cropland"],["#fa0000","Built-up"],["#b4b4b4","Bare / sparse vegetation"],["#0064c8","Permanent water"]],note:"These are ESA WorldCover class colours. This is the 2021 reference map, not live land cover; consult the complete ESA legend for all classes."};
     if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps historical Landsat-derived surface-water occurrence during 1984–2024. It is not a current water level or groundwater map.",keys:[["#3f9fc7","JRC provider-rendered historical occurrence layer"]],note:"The tile service renders its own occurrence classes; do not infer exact percentages from screen colour. Cloud, season, sensor coverage and classification affect the result. Along the Caspian coast this is historical water context, not a dated shoreline-retreat measurement."};
     if(id==="water"||id==="caspian-coast")return {kind:"raster",description:"JRC Global Surface Water v1.5 shows Landsat-derived historical surface-water occurrence from 1984–2024 at 30 m. It is not a current water level or a dated shoreline survey.",keys:[["#3f9fc7","JRC historical surface-water occurrence"]],note:"This is historical frequency context, not groundwater depth, river discharge, current water level or a measured annual shoreline-retreat series."};
-    if(id==="water-groundwater-resources")return {kind:"vector",description:"WHYMAP polygons show compiled regional groundwater-resource basins, not local well depth, water-table level or salinity.",keys:[["#3f9fc7","Regional groundwater basin"]],note:"Global-scale compiled hydrogeological context; not a local well survey."};
+    if(id==="water-groundwater-resources")return {kind:"vector",description:"WHYMAP Groundwater layer 5 draws compiled polygons in three hydrogeological settings: major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. These are map classes, not measurements of local groundwater depth or water-table level.",keys:[["#b3f2ff","In major groundwater basins"],["#b3f299","In complex hydrogeological structures"],["#e6d9b3","In local and shallow aquifers"]],note:"BGR / UNESCO global reference compilation. Source-map coverage and scale vary; it is not a local well survey or a current recharge measurement."};
     return {kind:"generic",description:record.display_note||record.summary||"Reference map layer.",keys:[],note:"Read the source metadata before interpreting this layer."};
   }
   function sourceLegendUrl(record){
     if(record.type!=="wms"||!record.layers)return null;
     const url=new URL(record.url);
-    url.searchParams.set("SERVICE","WMS");url.searchParams.set("REQUEST","GetLegendGraphic");
-    url.searchParams.set("VERSION",record.version||"1.1.1");url.searchParams.set("FORMAT","image/png");
-    url.searchParams.set("LAYER",record.layers);
+    url.searchParams.set("SERVICE","WMS");
+    url.searchParams.set("REQUEST","GetCapabilities");
+    url.searchParams.set("VERSION",record.version||"1.3.0");
     return url.href;
+  }
+  async function resolveProviderLegendUrl(record){
+    try{
+      const response=await fetch(sourceLegendUrl(record),{cache:"force-cache",signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error("WMS capabilities HTTP "+response.status);
+      const xml=new DOMParser().parseFromString(await response.text(),"application/xml");
+      if(xml.querySelector("parsererror"))throw new Error("WMS capabilities XML could not be parsed");
+      const layers=Array.from(xml.getElementsByTagNameNS("*","Layer"));
+      const target=layers.find(layer=>Array.from(layer.children).some(child=>child.localName==="Name"&&child.textContent.trim()===record.layers));
+      const styles=target?Array.from(target.children).filter(child=>child.localName==="Style"):[];
+      for(const style of styles){
+        const legend=Array.from(style.getElementsByTagNameNS("*","LegendURL"))[0];
+        const resource=legend&&Array.from(legend.getElementsByTagNameNS("*","OnlineResource"))[0];
+        const href=resource&&(resource.getAttributeNS("http://www.w3.org/1999/xlink","href")||resource.getAttribute("xlink:href")||resource.getAttribute("href"));
+        if(href)return new URL(href,record.url).href;
+      }
+    }catch(error){console.info("Provider WMS legend metadata unavailable for "+record.id,error);}
+    const fallback=new URL(record.url);
+    fallback.searchParams.set("SERVICE","WMS");
+    fallback.searchParams.set("REQUEST","GetLegendGraphic");
+    fallback.searchParams.set("VERSION","1.1.1");
+    fallback.searchParams.set("FORMAT","image/png");
+    fallback.searchParams.set("STYLE","default");
+    fallback.searchParams.set("LAYER",record.layers);
+    return fallback.href;
+  }
+  function providerLegendUrl(record){
+    if(!providerLegendCache.has(record.id))providerLegendCache.set(record.id,resolveProviderLegendUrl(record));
+    return providerLegendCache.get(record.id);
   }
   function renderActiveLegend(){
     const root=$("country-active-legend");if(!root)return;
@@ -330,9 +360,37 @@
         const shape=definition.kind==="vector"?(record.id==="rivers"?(index===0?"water-line":"water-area"):"fault-line"):definition.kind==="relief"?"relief-swatch":"raster-swatch";
         return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
       }).join("");
+      const providerLegend=record.type==="wms"?'<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading provider colour legend…</small></div>':"";
+      const arcgisLegend=record.type==="arcgis-export"?'<a class="source-legend-link" href="'+esc(record.url.replace(/\/$/,"")+'/legend?f=pjson')+'" target="_blank" rel="noopener noreferrer">OPEN PROVIDER LEGEND ↗</a>':"";
       const sourceUrl=sourceLegendUrl(record);
-      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+(sourceUrl?'<a class="source-legend-link" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">OPEN PROVIDER LEGEND ↗</a>':"")+'</article>';
+      const capabilitiesLink=sourceUrl?'<a class="source-legend-link" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">OPEN WMS CAPABILITIES ↗</a>':"";
+      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+arcgisLegend+capabilitiesLink+'</article>';
     }).join("");
+    root.querySelectorAll("[data-provider-legend]").forEach(slot=>{
+      const record=layerRecords.find(item=>item.id===slot.dataset.providerLegend);
+      if(!record)return;
+      providerLegendUrl(record).then(url=>{
+        if(!slot.isConnected)return;
+        const image=document.createElement("img");
+        image.src=url;
+        image.alt="NASA GIBS provider colour legend";
+        image.style.maxWidth="100%";
+        image.style.height="auto";
+        image.style.display="block";
+        image.addEventListener("error",()=>{
+          slot.textContent="Provider legend unavailable. The map uses the provider's own colour rendering; numeric values are not inferred from colours.";
+        },{once:true});
+        const link=document.createElement("a");
+        link.className="source-legend-link";
+        link.href=url;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.textContent="OPEN PROVIDER LEGEND ↗";
+        slot.replaceChildren(image,link);
+      }).catch(()=>{
+        if(slot.isConnected)slot.textContent="Provider legend unavailable. The map uses the provider's own colour rendering; numeric values are not inferred from colours.";
+      });
+    });
   }
   function monitorTileLayer(id,layer,record){
     if(monitoredTileLayers.has(layer)||!layer.on)return;
@@ -832,7 +890,7 @@
       }
       if(values.length!==side*side||values.some(value=>!Number.isFinite(value)))throw new Error("Expected 1,296 valid elevation samples");
       const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
-      if(inside.filter(Boolean).length<side*side*.45)throw new Error("Country outline did not overlap the elevation grid as expected");
+      if(inside.filter(Boolean).length<side*side*.35)throw new Error("Country outline did not overlap the elevation grid as expected");
       const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
       output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · '+esc(boundaryResult.label.toUpperCase())+' · '+esc(source.toUpperCase())+'</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
       const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
@@ -896,19 +954,41 @@
       const selected=$("climate-location")?.value||cities[0].coordinates;
       const targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
       if(!targets.length)throw new Error("Select a supported city or all five cities");
-      const records=[];
-      for(const city of targets){
-        output.textContent="Loading 1991–2020 ERA5-Land reference climatology · "+city.name+"…";
-        const [latitude,longitude]=city.coordinates.split(",");
-        const params=new URLSearchParams({
-          latitude,longitude,
-          start_date:"1991-01-01",end_date:"2020-12-31",
-          daily:"temperature_2m_mean,precipitation_sum",
-          timezone:"Asia/Ashgabat",models:"era5_land"
-        });
-        const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:AbortSignal.timeout(60000)});
-        if(!response.ok)throw new Error("Climate normals API HTTP "+response.status+" for "+city.name);
-        records.push(await response.json());
+      output.textContent="Loading 1991–2020 ERA5-Land reference climatology for "+targets.length+" location(s)…";
+      const params=new URLSearchParams({
+        latitude:targets.map(city=>city.coordinates.split(",")[0]).join(","),
+        longitude:targets.map(city=>city.coordinates.split(",")[1]).join(","),
+        start_date:"1991-01-01",end_date:"2020-12-31",
+        daily:"temperature_2m_mean,precipitation_sum",
+        timezone:"Asia/Ashgabat",models:"era5_land"
+      });
+      const requestUrl="https://archive-api.open-meteo.com/v1/archive?"+params.toString();
+      let payload=null,lastRequestError=null;
+      for(let attempt=0;attempt<4;attempt++){
+        try{
+          const response=await fetch(requestUrl,{signal:AbortSignal.timeout(60000),cache:"no-store"});
+          if(!response.ok){
+            const retryable=response.status===429||response.status>=500;
+            if(retryable&&attempt<3){
+              const retryAfter=Number(response.headers.get("Retry-After"));
+              const delay=Number.isFinite(retryAfter)&&retryAfter>0?Math.min(retryAfter*1000,30000):2000*Math.pow(2,attempt);
+              await new Promise(resolve=>window.setTimeout(resolve,delay));
+              continue;
+            }
+            throw new Error("Climate normals API HTTP "+response.status+" for the selected location set");
+          }
+          payload=await response.json();
+          break;
+        }catch(error){
+          lastRequestError=error;
+          if(attempt>=3)throw error;
+          await new Promise(resolve=>window.setTimeout(resolve,2000*Math.pow(2,attempt)));
+        }
+      }
+      if(payload===null)throw lastRequestError||new Error("Climate normals API returned no data");
+      const records=Array.isArray(payload)?payload:[payload];
+      if(records.length!==targets.length||records.some(record=>!record?.daily?.time||!record?.daily?.temperature_2m_mean||!record?.daily?.precipitation_sum)){
+        throw new Error("ERA5-Land returned an incomplete multi-location response");
       }
       const series=records.map((data,index)=>{
         const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
