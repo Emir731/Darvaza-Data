@@ -984,11 +984,16 @@
       gl.useProgram(program);
       const bind=(name,data)=>{const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const location=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,3,gl.FLOAT,false,0,0);};
       bind("aPosition",positions);bind("aColor",colors);bind("aNormal",normals);
-      const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+      // The 480 × 360 mesh has more than 65,535 vertices. Uint16 indices
+      // silently wrap and connect the wrong terrain points; require the WebGL
+      // extension that enables full 32-bit element indices.
+      const uintIndexExtension=gl.getExtension("OES_element_index_uint");
+      if(!uintIndexExtension)throw new Error("This browser's WebGL implementation does not support 32-bit terrain mesh indices");
+      const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW);
       gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(.055,.085,.068,1);
       const yawLoc=gl.getUniformLocation(program,"uYaw"),pitchLoc=gl.getUniformLocation(program,"uPitch"),zoomLoc=gl.getUniformLocation(program,"uZoom");
       let yaw=-.62,pitch=.72,zoom=1,dragging=false,lastX=0,lastY=0;
-      const draw=()=>{const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLoc,yaw);gl.uniform1f(pitchLoc,pitch);gl.uniform1f(zoomLoc,zoom);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);};
+      const draw=()=>{const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLoc,yaw);gl.uniform1f(pitchLoc,pitch);gl.uniform1f(zoomLoc,zoom);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0);};
       canvas.addEventListener("pointerdown",event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
       canvas.addEventListener("pointermove",event=>{if(!dragging)return;yaw+=(event.clientX-lastX)*.006;pitch=Math.max(.12,Math.min(1.35,pitch+(event.clientY-lastY)*.005));lastX=event.clientX;lastY=event.clientY;draw();});
       canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
