@@ -101,9 +101,10 @@ test("waterway layer has an Overpass fallback and retries transient failures", (
 test("dynamic terrain and climate analysis captions have Turkmen translations", () => {
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
   for (const phrase of [
-    "1,296 elevation samples",
-    "coarse sampled slope: mean",
-    "slope spacing ~24–37 km, not a 90 m slope map",
+    "in-country raster samples",
+    "mean sampled slope",
+    "national mesh spacing",
+    "vertical display scale 8×",
     "drag to rotate",
     "scroll to zoom",
     "1991–2020 annual mean",
