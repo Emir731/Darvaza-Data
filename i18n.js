@@ -1380,6 +1380,14 @@
     "Static Copernicus DEM 2021 GLO-90 release": "Copernicus DEM 2021 GLO-90 statiki neşiri",
     "1980s–present": "1980-nji ýyllardan häzirki wagta çenli",
     "1940–present": "1940-njy ýyldan häzirki wagta çenli",
+    "A 3D model of Turkmenistan itself: the country outline forms one continuous terrain surface, and each grid point is raised according to its Copernicus DEM elevation. The low, broad Karakum interior contrasts with higher relief along the Kopet Dag border and around Köýtendag. This is a 240 × 180 national overview (~5 km grid), not a building model or a 30 m detailed view. Drag to rotate; scroll to zoom.":"Türkmenistanyň özüni görkezýän 3D model: ýurduň araçägi bitewi ýer üstüni emele getirýär, toruň her nokady bolsa Copernicus DEM beýiklik maglumatyna görä galdyrylýar. Merkezi Garagum giň we pes relýefli; Köpetdag serhedi hem-de Köýtendag töweregi has beýikdir. Bu 240 × 180 ölçegli milli syn modeli (~5 km tor); bina modeli ýa-da 30 m jikme-jik şekil däldir. Aýlamak üçin süýşüriň, ulaltmak üçin aýlaň.",
+    "3D ELEVATION SURFACE · ":"3D BEÝIKLIK ÜSTI · ",
+    "3D ELEVATION SURFACE ·  ":"3D BEÝIKLIK ÜSTI ·  ",
+    "LOWER GROUND":"PES ÝERLER",
+    "HIGHER GROUND":"BEÝIK ÝERLER",
+    "One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.":"Türkmenistanyň bitewi ýer üsti: daşky görnüşi ýurduň araçägidir, beýiklikler Copernicus raster maglumatlaryndan alynýar. Merkezi Garagum esasan pes we ýapgytlygy az; Köpetdag serhedi hem-de Köýtendag sebiti has beýikdir.",
+    "vertical display scale 18× (metres converted to kilometres)":"dik görkeziliş masştaby 18× (metrler kilometre geçirildi)",
+    "3D ELEVATION SURFACE":"3D BEÝIKLIK ÜSTI"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
