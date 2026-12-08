@@ -398,7 +398,13 @@
     const update=(state,label,detail)=>{
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
-      if(row){row.dataset.status=state;const status=row.querySelector(".layer-status");if(status){status.textContent=label;if(detail)status.title=detail;}}
+      if(row){
+        row.dataset.status=state;
+        row.dataset.tileLoaded=String(loaded);
+        row.dataset.tileErrors=String(errors);
+        const status=row.querySelector(".layer-status");
+        if(status){status.textContent=label;if(detail)status.title=detail;}
+      }
       if(card){card.dataset.status=state;const badge=card.querySelector(".country-module-card-top span");if(badge){badge.textContent=label;if(detail)badge.title=detail;}}
     };
     const armNoResponseTimer=()=>{
@@ -616,6 +622,9 @@
       [row,card].forEach(root=>{
         if(!root)return;
         root.dataset.status="available";
+        root.dataset.observationCount=String(observations.length);
+        root.dataset.mappedObservationCount=String(mappedObservations);
+        root.dataset.aoiPublished="true";
         const status=root.querySelector(".layer-status")||root.querySelector(".country-module-card-top span");
         if(status){status.textContent=label;status.title=detail;}
       });
