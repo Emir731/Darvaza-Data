@@ -377,12 +377,13 @@
           "name": "ERA5 reanalysis precipitation",
           "provider": "ECMWF / Copernicus via Open-Meteo Historical Weather API",
           "resolution": "0.25° (~25 km)",
+          "temporal_coverage": "1940–present",
           "url": "https://open-meteo.com/en/docs/historical-weather-api",
           "license": "CC BY 4.0",
           "limitations": "Used for precipitation normals only; this is a reanalysis estimate, not a station observation."
         }
       ],
-      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals.",
+      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. Each variable requires at least 20 qualifying years; precipitation totals use complete daily records for each calendar month and year. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
