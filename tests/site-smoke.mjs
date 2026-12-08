@@ -301,7 +301,7 @@ try {
         { timeout: 20000 }
       ).catch(() => failures.push("desktop: 1991–2020 climate normals did not finish within 20 seconds"));
       const normalRows = await page.locator("#climate-normals-result .climate-rainfall-table tbody tr").count();
-      if (!climateNormalPeriod || climateNormalRequestCount !== 1 || climateNormalRequestLocations !== 5 || climateNormalRequestLocationCounts.length !== 1 || climateNormalRequestLocationCounts[0] !== 5) failures.push(`desktop: climate normals should request one batched 1991–2020 record for five cities; got ${climateNormalRequestCount} requests with location counts ${climateNormalRequestLocationCounts.join(",")}`);
+      if (!climateNormalPeriod || climateNormalRequestCount !== 2 || climateNormalRequestLocations !== 5 || climateNormalRequestLocationCounts.length !== 2 || climateNormalRequestLocationCounts.some(count => count !== 5) || [...climateNormalRequestModels].sort().join(",") !== "era5,era5_land") failures.push(`desktop: climate normals should request one five-city batch each for ERA5-Land temperature and ERA5 precipitation; got ${climateNormalRequestCount} requests with models ${climateNormalRequestModels.join(",")} and location counts ${climateNormalRequestLocationCounts.join(",")}`);
       if (normalRows !== 5) failures.push(`desktop: expected five 30-year climate-normal rows, found ${normalRows}; result: ${(await page.locator("#climate-normals-result").textContent())?.slice(0,500)}`);
       if (normalRows === 5 && await page.locator("#climate-normals-result svg[aria-label]").count() !== 1) failures.push("desktop: climate-normal temperature chart is missing its accessible description");
       await page.locator('#language-switch [data-language="en"]').click();
