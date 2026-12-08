@@ -32,6 +32,7 @@ try {
           climateNormalRequestLocations = latitudes.length;
           climateNormalRequestCount++;
           climateNormalRequestLocationCounts.push(latitudes.length);
+          climateNormalRequestModels.push(url.searchParams.get("models") || "");
           climateNormalPeriod = true;
         }
         const start = new Date(url.searchParams.get("start_date") + "T00:00:00Z");
