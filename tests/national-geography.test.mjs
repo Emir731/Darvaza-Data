@@ -46,7 +46,7 @@ test("climate catalogue documents the published 1991–2020 normals tool", () =>
   assert.match(climate.display_note, /ERA5/);
   assert.match(climate.display_note, /separate completeness counts/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /1991–2020 normals/);
+  assert.match(script, /1991–2020 ERA5-Land \/ ERA5 reference climatology/);
 });
 
 test("GeoJSON country filter retains features whose geometry crosses the country between outside vertices", () => {
@@ -115,20 +115,21 @@ test("dynamic terrain and climate analysis captions have Turkmen translations", 
   ]) assert.ok(translations.includes(phrase), "missing translation for " + phrase);
 });
 
-test("climate tool provides a 1991–2020 ERA5-Land reference climatology with completeness checks", () => {
+test("climate normals use separate supported ERA5-Land temperature and ERA5 precipitation series", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
   assert.match(script, /async function loadClimateNormals/);
   assert.match(script, /start_date:"1991-01-01",end_date:"2020-12-31"/);
-  assert.match(script, /value\.count>=25/);
+  assert.match(script, /requestDaily\("era5_land","temperature_2m_mean"\)/);
+  assert.match(script, /requestDaily\("era5","precipitation_sum"\)/);
   assert.match(script, /value\.count>=330/);
-  assert.match(script, /value\.rainCount===new Date\(Date\.UTC\(Number\(key\.slice\(0,4\)\),month,0\)\)\.getUTCDate\(\)/);
-  assert.match(script, /value\.rainCount===\(Date\.UTC\(Number\(year\)\+1,0,1\)-Date\.UTC\(Number\(year\),0,1\)\)\/86400000/);
-  assert.match(script, /complete daily precipitation totals/);
+  assert.match(script, /value\.count===daysInMonth/);
+  assert.match(script, /timezone:"UTC"/);
+  assert.match(script, /complete precipitation years/);
   assert.match(script, /Climate normals not loaded/);
   assert.match(translations, /LOAD 1991–2020 CLIMATE NORMALS/);
 });
-
+ 
 test("climate tool offers multiple Turkmenistan reference locations", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   for (const city of ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"]) {
@@ -200,7 +201,6 @@ test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset wi
 
 test("west-east elevation profile uses a validated national boundary and excludes outside samples", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  const boundaryLoader = script.slice(script.indexOf("async function loadNationalBoundary"), script.indexOf("async function loadElevationProfile"));
   const helper = script.slice(script.indexOf("const ELEVATION_CACHE_PREFIX"), script.indexOf("function initMap"));
   const profile = script.slice(script.indexOf("async function loadElevationProfile"), script.indexOf("async function loadTerrainMesh"));
   const terrain = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("async function loadClimateNormals"));
@@ -208,14 +208,15 @@ test("west-east elevation profile uses a validated national boundary and exclude
   assert.match(helper, /latitude: points\.map/);
   assert.match(profile, /fetchElevationSamples\(samples,100,"west-east-profile"/);
   assert.match(profile, /length:32/);
-  assert.match(terrain, /Promise\.race\(\[fetchElevationSamples\(coords,100,"national-3d-mesh",\{maxAttempts:4,requestTimeout:30000,concurrency:1\}\),wait\(150000\)/);
+  assert.match(terrain, /published Copernicus DEM raster cache is unavailable/);
+  assert.match(terrain, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
+  assert.match(terrain, /verticalScale=8/);
+  assert.doesNotMatch(terrain, /fetchElevationSamples\(coords/);
   assert.match(helper, /HTTP 429/i);
   assert.match(helper, /const concurrency = 1/);
-  assert.match(helper, /Open-Meteo accepts between 1 and 100 elevation points per request/);
 });
-
-
-
+ 
+ 
 test("published raster legends use provider WMS classes instead of local guessed swatches", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /provider-published colour scale below/);
@@ -251,7 +252,8 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   assert.doesNotMatch(builder, /api.opentopodata.org/);
   const deploy = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
   assert.match(deploy, /Build country-clipped Copernicus DEM raster mesh/);
-  assert.doesNotMatch(deploy, /continue-on-error: trues+run: python scripts/build-elevation-cache.py/);
+  assert.match(deploy, /Install raster reader for public Copernicus DEM COG tiles/);
+  assert.doesNotMatch(deploy, /continue-on-error: true/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
