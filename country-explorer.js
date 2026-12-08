@@ -12,7 +12,7 @@
     {id:"water",name:"Groundwater & Surface Water",summary:"View historical satellite-observed surface-water occurrence and regional water-storage context.",source:"EC JRC Global Surface Water v1.5 · Landsat · 30 m · 1984–2024",plain:"Explore where Landsat observations detected surface water during 1984–2024. This historical map does not show current water levels or local groundwater depth.",action:"layer",actionLabel:"VIEW WATER"},
     {id:"land-cover",name:"Land Cover Map",summary:"Explore the main types of land seen from satellites.",source:"ESA WorldCover · 10 m · 2021",plain:"The map classifies land such as cropland, built-up areas, water and bare ground. It is a 2021 reference map, not a live land survey.",action:"layer",actionLabel:"SHOW LAND COVER"},
     {id:"geology",name:"Geological Explorer",summary:"Inspect the locations of faults included in a global reference database.",source:"GEM Global Active Faults",plain:"This layer highlights faults recorded in a global database. It is not a complete geological map and does not show every rock type.",action:"layer",actionLabel:"SHOW FAULTS"},
-    {id:"elevation-3d",name:"Elevation 3D Map",summary:"Rotate a three-dimensional model of the country's terrain.",source:"Copernicus DEM GLO-90 · ASTER GDEM 30 m fallback",plain:"Explore a sampled 3D view of the country's high and low areas. The published cache records which DEM source was used; the national mesh is a broad overview, not a 90 m terrain surface or engineering model.",action:"terrain",actionLabel:"BUILD 3D MODEL"},
+    {id:"elevation-3d",name:"Elevation 3D Map",summary:"Rotate a raster-derived three-dimensional model of the country's terrain.",source:"Copernicus DEM GLO-30 COG · GLO-90 coverage fallback",plain:"Explore a country-clipped 3D terrain mesh sampled from public Copernicus DEM raster tiles. The national mesh is a simplified overview, not a 30 m display or engineering model.",action:"terrain",actionLabel:"BUILD 3D MODEL"},
     {id:"caspian-coast",name:"Caspian Coastal Geography",summary:"Inspect historical satellite-observed surface-water occurrence along the Caspian coast.",source:"EC JRC Global Surface Water v1.5 · Landsat · 30 m · 1984–2024",plain:"Explore the historical distribution of surface water along Turkmenistan's Caspian coast. This is not a dated shoreline survey or a measured retreat result.",action:"layer",actionLabel:"VIEW CASPIAN COAST"},
     {id:"climate",name:"Climate Geography",summary:"View a national satellite precipitation map, then compare climate estimates for five cities.",source:"NASA GPM IMERG Final · precipitation rate · ~0.1° · mm/h",plain:"The national map shows dated satellite precipitation rate. Separate tools compare ERA5-Land daily conditions and 1991–2020 normals for five cities; these are reanalysis estimates, not station readings.",action:"climate",actionLabel:"LOAD CITY CLIMATE"},
     {id:"change-detection",name:"Geographic Change Detection",summary:"Compare satellite vegetation maps from two different dates.",source:"NASA MODIS Terra 8-day NDVI · 250 m",plain:"Look at two satellite dates side by side. This helps you spot visual differences but does not calculate a verified amount of environmental change.",action:"compare",actionLabel:"COMPARE TWO DATES"},
@@ -68,13 +68,16 @@
           });
           if (!response.ok) return null;
           const cache = await response.json();
-          const valid = (section, count) =>
-            Array.isArray(section?.points) && section.points.length === count &&
-            Array.isArray(section?.elevations) && section.elevations.length === count &&
+          const valid = section =>
+            Array.isArray(section?.points) && section.points.length >= 2 &&
+            Array.isArray(section?.elevations) && section.elevations.length === section.points.length &&
             section.points.every(point => Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) &&
             section.elevations.every(value => Number.isFinite(Number(value)));
-          if (cache.schema_version !== "1.0.0" || !cache.source ||
-              !valid(cache.mesh, 1296) || !valid(cache.profile, 32)) return null;
+          if (cache.schema_version !== "2.0.0" || !cache.source ||
+              !valid(cache.mesh) || !Number.isInteger(cache.mesh.width) ||
+              !Number.isInteger(cache.mesh.height) ||
+              cache.mesh.width * cache.mesh.height !== cache.mesh.points.length ||
+              !valid(cache.profile)) return null;
           return cache;
         } catch (error) {
           console.info("Published elevation cache unavailable; using bounded live sampling:", error);
@@ -649,7 +652,7 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · PUBLISHED DEM SAMPLES</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus DEM GLO-90 · 90 m. Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND</div><p>Compare 1991–2020 monthly temperature and precipitation normals derived from reanalysis. These are not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label for="ndvi-before-date">EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label for="ndvi-after-date">LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · PUBLISHED DEM SAMPLES</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus DEM GLO-90 · 90 m. Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND + ERA5</div><p>Compare 1991–2020 temperature normals from ERA5-Land and precipitation normals from ERA5. These are reanalysis estimates, not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label for="ndvi-before-date">EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label for="ndvi-after-date">LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     section.insertAdjacentHTML("beforeend","<article class=\"national-tool-card\"><div class=\"eyebrow\">SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS</div><h3>Summer vegetation sample series</h3><p>Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.</p><label class=\"national-tool-select-label\" for=\"vegetation-site\">REFERENCE LOCATION</label><select id=\"vegetation-site\"><option value=\"all\">Compare all five cities</option><option value=\"Ashgabat\">Ashgabat</option><option value=\"Turkmenbashi\">Turkmenbashi</option><option value=\"Dashoguz\">Dashoguz</option><option value=\"Mary\">Mary</option><option value=\"Turkmenabat\">Turkmenabat</option></select><button type=\"button\" id=\"load-vegetation-series\">LOAD 2016–2025 SAMPLES</button><div id=\"vegetation-series-result\" class=\"national-tool-result\">Vegetation sample series not loaded.</div><small>NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only</small></article>");
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
@@ -859,11 +862,10 @@
   }
   async function loadTerrainMesh(){
     const output=$("terrain-mesh-result"),button=$("load-terrain-mesh");if(!output||!button)return;
-    button.disabled=true;output.textContent="Loading the country outline and sampling a 36 × 36 elevation grid…";
+    button.disabled=true;output.textContent="Loading the published Copernicus raster-derived terrain mesh…";
     try{
       const boundaryResult=await loadNationalBoundary();
-      const boundaryFeature=boundaryResult.feature;
-      const geometry=boundaryFeature.type==="Feature"?boundaryFeature.geometry:boundaryFeature;
+      const geometry=boundaryResult.feature.type==="Feature"?boundaryResult.feature.geometry:boundaryResult.feature;
       if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Country outline geometry is unavailable");
       const pointInRing=(point,ring)=>{
         let inside=false;
@@ -875,75 +877,78 @@
       };
       const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
-      const side=36;
-      let coords=[],values,source,sourceResolution;
-      const publishedCache=await loadPublishedElevationCache();
-      if(publishedCache?.mesh){
-        coords=publishedCache.mesh.points.map(point=>({lat:Number(point.lat),lon:Number(point.lon)}));
-        values=publishedCache.mesh.elevations.map(Number);
-        source=publishedCache.source;
-        sourceResolution=publishedCache.source_resolution_m;
-      }else{
-        for(let row=0;row<side;row++)for(let col=0;col<side;col++)coords.push({lat:35.14+(7.65*row/(side-1)),lon:52.44+(14.21*col/(side-1))});
-        values=await Promise.race([fetchElevationSamples(coords,100,"national-3d-mesh",{maxAttempts:4,requestTimeout:30000,concurrency:1}),wait(150000).then(()=>{throw new Error("Copernicus GLO-90 sampling exceeded the 150-second render budget");})]);
-        source="Copernicus DEM GLO-90 via Open-Meteo Elevation API";
-        sourceResolution=90;
+      const cache=await loadPublishedElevationCache();
+      if(!cache?.mesh)throw new Error("The published Copernicus DEM raster cache is unavailable. Coarse API point samples are not used as a substitute.");
+      const width=cache.mesh.width,height=cache.mesh.height,total=width*height;
+      const coords=cache.mesh.points.map(point=>({lat:Number(point.lat),lon:Number(point.lon)})),values=cache.mesh.elevations.map(Number);
+      if(coords.length!==total||values.length!==total||values.some(value=>!Number.isFinite(value)))throw new Error("The published DEM mesh failed its dimensions or value checks");
+      const inside=coords.map(point=>isInsideCountry(point.lon,point.lat)),insideValues=values.filter((value,index)=>inside[index]);
+      if(insideValues.length<5000)throw new Error("The country boundary overlaps too few DEM mesh points");
+      const min=Math.min(...insideValues),max=Math.max(...insideValues),span=max-min||1;
+      const minLon=Math.min(...coords.map(point=>point.lon)),maxLon=Math.max(...coords.map(point=>point.lon));
+      const minLat=Math.min(...coords.map(point=>point.lat)),maxLat=Math.max(...coords.map(point=>point.lat));
+      const meanLat=(minLat+maxLat)/2,lonKm=111.32*Math.cos(meanLat*Math.PI/180)*(maxLon-minLon),latKm=111.32*(maxLat-minLat);
+      const horizontalSpanKm=Math.max(lonKm,latKm),verticalScale=8;
+      const point=(row,col)=>{
+        const index=row*width+col,p=coords[index];
+        return [
+          ((p.lon-minLon)*111.32*Math.cos(meanLat*Math.PI/180)/horizontalSpanKm)*2-lonKm/horizontalSpanKm,
+          ((values[index]-min)/horizontalSpanKm)*2*verticalScale,
+          ((p.lat-minLat)*111.32/horizontalSpanKm)*2-latKm/horizontalSpanKm
+        ];
+      };
+      const positions=[],colors=[],normals=[],indices=[],slopeSamples=[];
+      for(let row=1;row<height-1;row++)for(let col=1;col<width-1;col++){
+        const index=row*width+col;
+        if(!inside[index]||!inside[index-1]||!inside[index+1]||!inside[index-width]||!inside[index+width])continue;
+        const dx=111320*Math.cos(coords[index].lat*Math.PI/180)*(coords[index+1].lon-coords[index-1].lon);
+        const dy=111320*(coords[index+width].lat-coords[index-width].lat);
+        if(dx>0&&dy>0)slopeSamples.push(Math.atan(Math.hypot((values[index+1]-values[index-1])/dx,(values[index+width]-values[index-width])/dy))*180/Math.PI);
       }
-      if(values.length!==side*side||values.some(value=>!Number.isFinite(value)))throw new Error("Expected 1,296 valid elevation samples");
-      const inside=coords.map(p=>isInsideCountry(p.lon,p.lat));
-      if(inside.filter(Boolean).length<side*side*.35)throw new Error("Country outline did not overlap the elevation grid as expected");
-      const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive shaded three-dimensional terrain model of Turkmenistan");
-      output.innerHTML='<div class="terrain-viewer-toolbar"><span>1,296-POINT COUNTRY-MASKED MESH · '+esc(boundaryResult.label.toUpperCase())+' · '+esc(source.toUpperCase())+'</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
-      const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
-      const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
-      const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight+0.2,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
-      const shader=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)||"Terrain shader compilation failed");return sh;};
-      const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"Terrain shader link failed");
-      const min=Math.min(...values),max=Math.max(...values),span=max-min||1,positions=[],colors=[],normals=[],indices=[];
-       const latSpacingKm=111.32*(7.65/(side-1)),slopeSamples=[];
-       for(let r=1;r<side-1;r++)for(let c=1;c<side-1;c++){
-         const index=r*side+c;
-         if(!inside[index]||!inside[index+1]||!inside[index-1]||!inside[index+side]||!inside[index-side])continue;
-         const lonSpacingKm=111.32*Math.cos(coords[index].lat*Math.PI/180)*(14.21/(side-1));
-         const dzdx=(values[index+1]-values[index-1])/(2*lonSpacingKm*1000);
-         const dzdy=(values[index+side]-values[index-side])/(2*latSpacingKm*1000);
-         slopeSamples.push(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);
-       }
-       if(!slopeSamples.length)throw new Error("No in-country slope samples could be calculated");
-       const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=Math.max(...slopeSamples);
-      const point=(r,c)=>[c/(side-1)*2-1,((values[r*side+c]-min)/span)*1.12-0.18,r/(side-1)*2-1];
+      if(!slopeSamples.length)throw new Error("No valid in-country slope samples could be calculated");
+      const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=Math.max(...slopeSamples);
       const colorAt=h=>h<.24?[.30+.20*h,.34+.20*h,.22+.08*h]:h<.62?[.36+.22*((h-.24)/.38),.39+.17*((h-.24)/.38),.25+.08*((h-.24)/.38)]:[.58+.22*((h-.62)/.38),.56+.20*((h-.62)/.38),.47+.24*((h-.62)/.38)];
-      for(let r=0;r<side;r++)for(let c=0;c<side;c++){
-        const p=point(r,c),left=point(r,Math.max(0,c-1)),right=point(r,Math.min(side-1,c+1)),up=point(Math.max(0,r-1),c),down=point(Math.min(side-1,r+1),c);
+      for(let row=0;row<height;row++)for(let col=0;col<width;col++){
+        const index=row*width+col,p=point(row,col),left=point(row,Math.max(0,col-1)),right=point(row,Math.min(width-1,col+1)),up=point(Math.max(0,row-1),col),down=point(Math.min(height-1,row+1),col);
         const dx=[right[0]-left[0],right[1]-left[1],right[2]-left[2]],dz=[down[0]-up[0],down[1]-up[1],down[2]-up[2]];
         let nx=dx[1]*dz[2]-dx[2]*dz[1],ny=dx[2]*dz[0]-dx[0]*dz[2],nz=dx[0]*dz[1]-dx[1]*dz[0],nl=Math.hypot(nx,ny,nz)||1;if(ny<0){nx=-nx;ny=-ny;nz=-nz;}
-        positions.push(...p);colors.push(...colorAt((values[r*side+c]-min)/span));normals.push(nx/nl,ny/nl,nz/nl);
-        if(r<side-1&&c<side-1){const a=r*side+c,b=a+side,cellInside=inside[a]&&inside[b]&&inside[a+1]&&inside[b+1]&&isInsideCountry((coords[a].lon+coords[b+1].lon)/2,(coords[a].lat+coords[b+1].lat)/2);if(cellInside)indices.push(a,b,a+1,a+1,b,b+1);}
+        positions.push(...p);colors.push(...colorAt((values[index]-min)/span));normals.push(nx/nl,ny/nl,nz/nl);
+        if(row<height-1&&col<width-1){
+          const a=index,b=index+width,cellInside=inside[a]&&inside[b]&&inside[a+1]&&inside[b+1]&&isInsideCountry((coords[a].lon+coords[b+1].lon)/2,(coords[a].lat+coords[b+1].lat)/2);
+          if(cellInside)indices.push(a,b,a+1,a+1,b,b+1);
+        }
       }
+      if(indices.length<3000)throw new Error("Too few in-country DEM triangles were generated");
+      const canvas=document.createElement("canvas");canvas.className="terrain-webgl-canvas";canvas.width=1100;canvas.height=650;canvas.setAttribute("aria-label","Interactive Copernicus DEM terrain model of Turkmenistan");
+      output.innerHTML='<div class="terrain-viewer-toolbar"><span>'+fmt(total)+' RASTER MESH VERTICES · '+esc(boundaryResult.label.toUpperCase())+' · '+esc(cache.source.toUpperCase())+'</span><button type="button" id="terrain-reset-view">RESET VIEW</button></div>';output.appendChild(canvas);
+      const gl=canvas.getContext("webgl",{antialias:true,alpha:false});if(!gl)throw new Error("WebGL is unavailable on this device");
+      const vs="attribute vec3 aPosition;attribute vec3 aColor;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=aPosition;float rx=p.x*cy-p.z*sy;float rz=p.x*sy+p.z*cy;float ry=p.y*cp-rz*sp;float depth=p.y*sp+rz*cp;float perspective=1.0/(1.85+depth*0.34);gl_Position=vec4(rx*1.55*perspective*uZoom,ry*1.38*perspective*uZoom,depth*0.10,1.0);vec3 n=vec3(aNormal.x*cy-aNormal.z*sy,aNormal.y*cp-(aNormal.x*sy+aNormal.z*cy)*sp,aNormal.y*sp+(aNormal.x*sy+aNormal.z*cy)*cp);vNormal=normalize(n);vColor=aColor;vHeight=aPosition.y;}";
+      const fs="precision mediump float;varying vec3 vColor;varying vec3 vNormal;varying float vHeight;void main(){vec3 light=normalize(vec3(-0.45,0.82,0.58));float diffuse=max(dot(normalize(vNormal),light),0.0);float shade=0.42+0.68*diffuse;float rim=0.92+0.08*clamp(vHeight,0.0,1.0);gl_FragColor=vec4(vColor*shade*rim,1.0);}";
+      const shader=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)||"Terrain shader compilation failed");return sh;};
+      const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"Terrain shader link failed");
       gl.useProgram(program);
-      const bind=(name,values)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);};
+      const bind=(name,data)=>{const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const location=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,3,gl.FLOAT,false,0,0);};
       bind("aPosition",positions);bind("aColor",colors);bind("aNormal",normals);
       const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
       gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(.055,.085,.068,1);
       const yawLoc=gl.getUniformLocation(program,"uYaw"),pitchLoc=gl.getUniformLocation(program,"uPitch"),zoomLoc=gl.getUniformLocation(program,"uZoom");
       let yaw=-.62,pitch=.72,zoom=1,dragging=false,lastX=0,lastY=0;
       const draw=()=>{const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLoc,yaw);gl.uniform1f(pitchLoc,pitch);gl.uniform1f(zoomLoc,zoom);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);};
-      canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-      canvas.addEventListener("pointermove",e=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.006;pitch=Math.max(.12,Math.min(1.35,pitch+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;draw();});
+      canvas.addEventListener("pointerdown",event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
+      canvas.addEventListener("pointermove",event=>{if(!dragging)return;yaw+=(event.clientX-lastX)*.006;pitch=Math.max(.12,Math.min(1.35,pitch+(event.clientY-lastY)*.005));lastX=event.clientX;lastY=event.clientY;draw();});
       canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
-      canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
+      canvas.addEventListener("wheel",event=>{event.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(event.deltaY<0?.06:-.06)));draw();},{passive:false});
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent="1,296 elevation samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · coarse sampled slope: mean "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · nominal DEM resolution "+sourceResolution+" m; mesh spacing ~24–37 km, not a 90 m slope map · relief exaggerated for visibility · drag to rotate · scroll to zoom · source: "+source+" · outline: "+boundaryResult.label+"; generalised administrative boundary, not legal survey";output.appendChild(stats);
+      const spacing=Number(cache.mesh.approx_spacing_km)||Math.max(lonKm/(width-1),latKm/(height-1));
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValues.length)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale 8× · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
     }catch(error){
-      const note=document.createElement("p");note.className="terrain-model-caption";
-      note.textContent=error.message.includes("HTTP 429") ? "3D terrain temporarily unavailable: the published DEM cache is not available and Open-Meteo is rate-limiting requests. No terrain is fabricated; retry after the data cache is refreshed." : "3D terrain unavailable: "+error.message;
-      output.replaceChildren(note);
+      const note=document.createElement("p");note.className="terrain-model-caption";note.textContent="3D terrain unavailable: "+error.message;output.replaceChildren(note);
     }finally{button.disabled=false;}
   }
   async function loadClimateNormals(){
     const output=$("climate-normals-result"),button=$("load-climate-normals");if(!output||!button)return;
-    button.disabled=true;output.textContent="Loading 1991–2020 ERA5-Land reference climatology…";
+    button.disabled=true;output.textContent="Loading 1991–2020 ERA5-Land / ERA5 reference climatology…";
     const cities=[
       {name:"Ashgabat",coordinates:"37.9601,58.3261"},
       {name:"Turkmenbashi",coordinates:"40.0222,52.9552"},
@@ -952,77 +957,76 @@
       {name:"Turkmenabat",coordinates:"39.0733,63.5786"}
     ];
     try{
-      const selected=$("climate-location")?.value||cities[0].coordinates;
-      const targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
+      const selected=$("climate-location")?.value||cities[0].coordinates,targets=selected==="all"?cities:cities.filter(city=>city.coordinates===selected);
       if(!targets.length)throw new Error("Select a supported city or all five cities");
-      output.textContent="Loading 1991–2020 ERA5-Land reference climatology for "+targets.length+" location(s)…";
-      const params=new URLSearchParams({
-        latitude:targets.map(city=>city.coordinates.split(",")[0]).join(","),
-        longitude:targets.map(city=>city.coordinates.split(",")[1]).join(","),
-        start_date:"1991-01-01",end_date:"2020-12-31",
-        daily:"temperature_2m_mean,precipitation_sum",
-        timezone:"Asia/Ashgabat",models:"era5_land"
-      });
-      const requestUrl="https://archive-api.open-meteo.com/v1/archive?"+params.toString();
-      let payload=null,lastRequestError=null;
-      for(let attempt=0;attempt<4;attempt++){
-        try{
-          const response=await fetch(requestUrl,{signal:AbortSignal.timeout(60000),cache:"no-store"});
-          if(!response.ok){
-            const retryable=response.status===429||response.status>=500;
-            if(retryable&&attempt<3){
-              const retryAfter=Number(response.headers.get("Retry-After"));
-              const delay=Number.isFinite(retryAfter)&&retryAfter>0?Math.min(retryAfter*1000,30000):2000*Math.pow(2,attempt);
-              await new Promise(resolve=>window.setTimeout(resolve,delay));
-              continue;
+      const coordinates=targets.map(city=>city.coordinates.split(","));
+      const requestDaily=async(model,variable)=>{
+        const params=new URLSearchParams({latitude:coordinates.map(point=>point[0]).join(","),longitude:coordinates.map(point=>point[1]).join(","),
+          start_date:"1991-01-01",end_date:"2020-12-31",daily:variable,timezone:"UTC",models:model});
+        const url="https://archive-api.open-meteo.com/v1/archive?"+params.toString();let lastError=null;
+        for(let attempt=0;attempt<4;attempt++){
+          try{
+            const response=await fetch(url,{signal:AbortSignal.timeout(60000),cache:"no-store"});
+            if(!response.ok){
+              if((response.status===429||response.status>=500)&&attempt<3){
+                const retryAfter=Number(response.headers.get("Retry-After"));
+                await wait(Number.isFinite(retryAfter)&&retryAfter>0?Math.min(retryAfter*1000,30000):2000*Math.pow(2,attempt));continue;
+              }
+              throw new Error("Open-Meteo "+model+" HTTP "+response.status);
             }
-            throw new Error("Climate normals API HTTP "+response.status+" for the selected location set");
-          }
-          payload=await response.json();
-          break;
-        }catch(error){
-          lastRequestError=error;
-          if(attempt>=3)throw error;
-          await new Promise(resolve=>window.setTimeout(resolve,2000*Math.pow(2,attempt)));
+            const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
+            if(records.length!==targets.length||records.some(record=>!Array.isArray(record?.daily?.time)||!Array.isArray(record?.daily?.[variable])))throw new Error("Open-Meteo "+model+" returned incomplete "+variable+" data");
+            return records;
+          }catch(error){lastError=error;if(attempt>=3)throw error;await wait(1500*Math.pow(2,attempt));}
         }
-      }
-      if(payload===null)throw lastRequestError||new Error("Climate normals API returned no data");
-      const records=Array.isArray(payload)?payload:[payload];
-      if(records.length!==targets.length||records.some(record=>!record?.daily?.time||!record?.daily?.temperature_2m_mean||!record?.daily?.precipitation_sum)){
-        throw new Error("ERA5-Land returned an incomplete multi-location response");
-      }
-      const series=records.map((data,index)=>{
-        const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
-        const byYearMonth=new Map(),byYear=new Map();
-        temps.forEach((temp,i)=>{
-          if(!Number.isFinite(temp)||!days[i])return;
-          const year=days[i].slice(0,4),month=Number(days[i].slice(5,7)),ym=year+"-"+String(month).padStart(2,"0");
-          const bucket=byYearMonth.get(ym)||{tempSum:0,count:0,rain:0,rainCount:0};
-          bucket.tempSum+=temp;bucket.count++;if(Number.isFinite(rain[i])){bucket.rain+=rain[i];bucket.rainCount++;}byYearMonth.set(ym,bucket);
-          const annual=byYear.get(year)||{tempSum:0,count:0,rain:0,rainCount:0};
-          annual.tempSum+=temp;annual.count++;if(Number.isFinite(rain[i])){annual.rain+=rain[i];annual.rainCount++;}byYear.set(year,annual);
-        });
+        throw lastError||new Error("Open-Meteo "+model+" returned no data");
+      };
+      output.textContent="Loading ERA5-Land temperature and ERA5 precipitation for "+targets.length+" location(s)…";
+      const [temperatureRecords,precipitationRecords]=await Promise.all([
+        requestDaily("era5_land","temperature_2m_mean"),requestDaily("era5","precipitation_sum")
+      ]);
+      const series=targets.map((city,index)=>{
+        const tempDaily=temperatureRecords[index].daily,rainDaily=precipitationRecords[index].daily;
+        const tempByMonth=new Map(),rainByMonth=new Map(),tempByYear=new Map(),rainByYear=new Map();
+        const collect=(daily,variable,monthly,annual)=>{
+          const dates=daily.time||[],values=daily[variable]||[];
+          for(let i=0;i<Math.min(dates.length,values.length);i++){
+            const date=dates[i],value=values[i];if(!date||!Number.isFinite(value))continue;
+            const year=date.slice(0,4),month=Number(date.slice(5,7)),ym=year+"-"+String(month).padStart(2,"0");
+            const mb=monthly.get(ym)||{sum:0,count:0};mb.sum+=value;mb.count++;monthly.set(ym,mb);
+            const yb=annual.get(year)||{sum:0,count:0};yb.sum+=value;yb.count++;annual.set(year,yb);
+          }
+        };
+        collect(tempDaily,"temperature_2m_mean",tempByMonth,tempByYear);
+        collect(rainDaily,"precipitation_sum",rainByMonth,rainByYear);
         const months=Array.from({length:12},(_,i)=>{
-          const month=i+1,values=[...byYearMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count>=25&&value.rainCount===new Date(Date.UTC(Number(key.slice(0,4)),month,0)).getUTCDate()).map(([,value])=>value);
-          if(values.length<20)throw new Error(targets[index].name+": fewer than 20 valid years for month "+month);
-          return {month,temp:values.reduce((sum,value)=>sum+value.tempSum/value.count,0)/values.length,rain:values.reduce((sum,value)=>sum+value.rain,0)/values.length,years:values.length};
+          const month=i+1,daysInMonth=new Date(Date.UTC(2000,month,0)).getUTCDate();
+          const tempYears=[...tempByMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count>=Math.ceil(daysInMonth*.8)).map(([,value])=>value);
+          const rainYears=[...rainByMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count===daysInMonth).map(([,value])=>value);
+          if(tempYears.length<20)throw new Error(city.name+": fewer than 20 valid ERA5-Land temperature years for month "+month+" ("+tempYears.length+"/30)");
+          if(rainYears.length<20)throw new Error(city.name+": fewer than 20 complete ERA5 precipitation years for month "+month+" ("+rainYears.length+"/30)");
+          return {month,temp:tempYears.reduce((sum,value)=>sum+value.sum/value.count,0)/tempYears.length,
+            rain:rainYears.reduce((sum,value)=>sum+value.sum,0)/rainYears.length,tempYears:tempYears.length,rainYears:rainYears.length};
         });
-        const completeYears=[...byYear.entries()].filter(([year,value])=>value.count>=330&&value.rainCount===(Date.UTC(Number(year)+1,0,1)-Date.UTC(Number(year),0,1))/86400000).map(([,value])=>value);
-        if(completeYears.length<20)throw new Error(targets[index].name+": fewer than 20 sufficiently complete annual records");
-        return {name:targets[index].name,months,annualMean:completeYears.reduce((sum,value)=>sum+value.tempSum/value.count,0)/completeYears.length,annualRain:completeYears.reduce((sum,value)=>sum+value.rain,0)/completeYears.length,years:completeYears.length};
+        const completeTempYears=[...tempByYear.entries()].filter(([year,value])=>value.count>=330).map(([,value])=>value);
+        const completeRainYears=[...rainByYear.entries()].filter(([year,value])=>value.count===(Date.UTC(Number(year)+1,0,1)-Date.UTC(Number(year),0,1))/86400000).map(([,value])=>value);
+        if(completeTempYears.length<20)throw new Error(city.name+": fewer than 20 sufficiently complete ERA5-Land annual temperature records");
+        if(completeRainYears.length<20)throw new Error(city.name+": fewer than 20 complete ERA5 annual precipitation records");
+        return {name:city.name,months,annualMean:completeTempYears.reduce((sum,value)=>sum+value.sum/value.count,0)/completeTempYears.length,
+          annualRain:completeRainYears.reduce((sum,value)=>sum+value.sum,0)/completeRainYears.length,
+          tempYears:completeTempYears.length,rainYears:completeRainYears.length};
       });
-      const allTemps=series.flatMap(item=>item.months.map(month=>month.temp));
-      const min=Math.floor(Math.min(...allTemps)),max=Math.ceil(Math.max(...allTemps)),span=max-min||1,pad=30,width=720,height=220;
+      const allTemps=series.flatMap(item=>item.months.map(month=>month.temp)),min=Math.floor(Math.min(...allTemps)),max=Math.ceil(Math.max(...allTemps)),span=max-min||1,pad=30,width=720,height=220;
       const dash=["","9 5","2 4","12 4 2 4","1 5"];
       const paths=series.map((item,index)=>{
         const points=item.months.map((month,i)=>((i/11)*(width-2*pad)+pad).toFixed(1)+","+((height-pad)-((month.temp-min)/span)*(height-2*pad)).toFixed(1)).join(" ");
         return '<polyline points="'+points+'" fill="none" stroke="'+SERIES_COLORS[index%SERIES_COLORS.length]+'" stroke-width="'+(index===0?3:2.4)+'" stroke-dasharray="'+dash[index]+'" vector-effect="non-scaling-stroke"/>';
       }).join("");
-      const stats=series.map(item=>'<article><strong>'+esc(item.name)+'</strong><span>'+item.annualMean.toFixed(1)+' °C</span><small>1991–2020 annual mean</small><span>'+item.annualRain.toFixed(0)+' mm</span><small>Mean annual precipitation</small><small>'+item.years+'/30 sufficiently complete years</small></article>').join("");
+      const stats=series.map(item=>'<article><strong>'+esc(item.name)+'</strong><span>'+item.annualMean.toFixed(1)+' °C</span><small>1991–2020 annual mean · '+item.tempYears+'/30 years</small><span>'+item.annualRain.toFixed(0)+' mm</span><small>Mean annual precipitation · '+item.rainYears+'/30 years</small></article>').join("");
       const legend=series.map((item,index)=>'<span><i style="border-top-style:'+(index===0?"solid":index===1?"dashed":index===2?"dotted":index===3?"double":"dashed")+';border-top-color:'+SERIES_COLORS[index%SERIES_COLORS.length]+'"></i>'+esc(item.name)+'</span>').join("");
       const rainfall=series.map(item=>'<tr><th>'+esc(item.name)+'</th>'+item.months.map(month=>'<td>'+month.rain.toFixed(0)+'</td>').join("")+'</tr>').join("");
       const monthNames=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      output.innerHTML='<div class="climate-city-stat-grid">'+stats+'</div><div class="climate-chart-title"><strong>1991–2020 monthly mean 2 m air temperature</strong><small>Shared vertical scale: '+min+' to '+max+' °C</small></div><svg viewBox="0 0 720 220" role="img" aria-label="1991 to 2020 monthly mean air temperature normals for Turkmenistan cities">'+paths+'<text x="30" y="212">JAN</text><text x="650" y="212">DEC</text></svg><div class="climate-comparison-legend">'+legend+'</div><div class="climate-chart-title"><strong>Mean monthly precipitation normal (mm)</strong><small>Average monthly total across valid reference years</small></div><div class="climate-rainfall-table-wrap"><table class="climate-rainfall-table"><thead><tr><th>City</th>'+monthNames.map(month=>'<th>'+month+'</th>').join("")+'</tr></thead><tbody>'+rainfall+'</tbody></table></div><small>ERA5-Land reanalysis · 1991–2020 · monthly temperature means use years with at least 25 valid daily temperature records and precipitation normals use complete monthly precipitation totals; annual summaries use at least 330 valid temperature days and complete daily precipitation totals. Model-based reference climatology, not official station normals. Monthly precipitation values are climatological averages, not forecasts.</small>';
+      output.innerHTML='<div class="climate-city-stat-grid">'+stats+'</div><div class="climate-chart-title"><strong>1991–2020 monthly mean 2 m air temperature · ERA5-Land</strong><small>Shared vertical scale: '+min+' to '+max+' °C</small></div><svg viewBox="0 0 720 220" role="img" aria-label="1991 to 2020 monthly mean air temperature normals for Turkmenistan cities">'+paths+'<text x="30" y="212">JAN</text><text x="650" y="212">DEC</text></svg><div class="climate-comparison-legend">'+legend+'</div><div class="climate-chart-title"><strong>Mean monthly precipitation normal · ERA5 (mm)</strong><small>Average monthly total across complete reference years</small></div><div class="climate-rainfall-table-wrap"><table class="climate-rainfall-table"><thead><tr><th>City</th>'+monthNames.map(month=>'<th>'+month+'</th>').join("")+'</tr></thead><tbody>'+rainfall+'</tbody></table></div><small>1991–2020 reanalysis climatology · temperature: ERA5-Land (~0.1°); precipitation: ERA5 (~0.25°), because the Open-Meteo Historical Weather API does not provide precipitation variables for ERA5-Land. Monthly temperature averages use years with at least 80% valid daily values; precipitation normals use complete months. Annual summaries use at least 330 temperature days and complete precipitation years. These are model-based reference values, not official station normals.</small>';
     }catch(error){output.textContent="Climate normals unavailable: "+error.message;}
     finally{button.disabled=false;}
   }
