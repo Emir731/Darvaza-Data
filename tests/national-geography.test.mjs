@@ -392,7 +392,7 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(script, /Line patterns distinguish cities/);
   assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
   assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /240 × 180 vertices/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /mesh spacing is roughly 5 km/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /sampled at roughly 5 km spacing/);
 });
 
 
