@@ -91,7 +91,8 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   assert.match(script, /getContext\("webgl"/);
   assert.match(script, /verticalScale=8/);
   const terrainRenderer = script.slice(script.indexOf("async function loadTerrainMesh"), script.indexOf("function loadVegetationSeries"));
-  assert.doesNotMatch(terrainRenderer, /Math\\.(?:min|max)\\(\\.\\.\\./);
+  assert.equal(terrainRenderer.includes("Math.min(..."), false);
+  assert.equal(terrainRenderer.includes("Math.max(..."), false);
   assert.match(terrainRenderer, /new Uint32Array\\(indices\\)/);
   assert.match(terrainRenderer, /gl\\.UNSIGNED_INT/);
   assert.match(script, /\(\(values\[index\]-min\)\/1000\)\/horizontalSpanKm/);
