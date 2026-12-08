@@ -145,9 +145,9 @@ def main():
     lat_spacing=111.32*(BOUNDS["north"]-BOUNDS["south"])/(HEIGHT-1)
     source="Copernicus DEM GLO-30 public COG" if not fallback_count else "Copernicus DEM GLO-30 public COG with GLO-90 coverage fallback"
     if used_resolutions==[90]:source="Copernicus DEM GLO-90 public COG"
-    payload={"schema_version":"2.0.0","generated_at":datetime.now(timezone.utc).isoformat(),
+    payload={"schema_version":"3.0.0","generated_at":datetime.now(timezone.utc).isoformat(),
       "source":source,"source_resolutions_m":used_resolutions,"fallback_sample_count":fallback_count,"adjacent_pixel_recovery_count":sum(recovered.values()),
-      "mesh":{"width":WIDTH,"height":HEIGHT,"points":mesh_points,"elevations":mesh_values,
+      "mesh":{"width":WIDTH,"height":HEIGHT,"bounds":BOUNDS,"elevations":mesh_values,
               "in_country_sample_count":len(inside_mesh),"approx_spacing_km":round((lon_spacing+lat_spacing)/2,2)},
       "profile":{"points":PROFILE_POINTS,"elevations":profile_values,"latitude":39.5}}
     OUTPUT.write_text(json.dumps(payload,separators=(",",":")),encoding="utf-8")
