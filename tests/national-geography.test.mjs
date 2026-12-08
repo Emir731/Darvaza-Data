@@ -42,7 +42,9 @@ test("climate catalogue documents the published 1991–2020 normals tool", () =>
   const climate = catalogue.modules.find(module => module.id === "climate");
   assert.match(climate.display_note, /1991–2020 reference climatology/);
   assert.match(climate.display_note, /not official station normals/);
-  assert.match(climate.display_note, /at least 20 qualifying years/);
+  assert.match(climate.display_note, /ERA5-Land/);
+  assert.match(climate.display_note, /ERA5/);
+  assert.match(climate.display_note, /separate completeness counts/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /1991–2020 normals/);
 });
@@ -240,12 +242,15 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   assert.match(script, /publishedCache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
-  assert.match(builder, /query_copernicus/);
-  assert.match(builder, /query_aster/);
-  assert.match(builder, /aster30m/);
-  assert.match(builder, /source_resolution_m/);
+  assert.match(builder, /copernicus-dem-30m/);
+  assert.match(builder, /copernicus-dem-90m/);
+  assert.match(builder, /rasterio.open/);
+  assert.match(builder, /WIDTH, HEIGHT = 240, 180/);
+  assert.match(builder, /source_resolutions_m/);
+  assert.doesNotMatch(builder, /api.opentopodata.org/);
   const deploy = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
-  assert.match(deploy, /Build same-origin elevation cache/);
+  assert.match(deploy, /Build country-clipped Copernicus DEM raster mesh/);
+  assert.doesNotMatch(deploy, /continue-on-error: trues+run: python scripts/build-elevation-cache.py/);
 });
 
 test("geology explorer exposes a separately switchable Macrostrat lithology context layer", () => {
