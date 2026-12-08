@@ -123,7 +123,8 @@ test("climate normals use separate supported ERA5-Land temperature and ERA5 prec
   assert.match(script, /requestDaily\("era5_land","temperature_2m_mean"\)/);
   assert.match(script, /requestDaily\("era5","precipitation_sum"\)/);
   assert.match(script, /value\.count>=330/);
-  assert.match(script, /value\.count===daysInMonth/);
+  assert.match(script, /predicate\(value\.count,daysInMonth\)/);
+  assert.match(script, /new Date\(Date\.UTC\(year,keyMonth,0\)\)\.getUTCDate\(\)/);
   assert.match(script, /timezone:"UTC"/);
   assert.match(script, /complete precipitation years/);
   assert.match(script, /Climate normals not loaded/);
