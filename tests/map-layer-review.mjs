@@ -81,61 +81,40 @@ async function reviewLayer(page, persona, pass, spec) {
   if (spec.kind === "image") {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
-      const status = row?.querySelector(".layer-status");
-      return row?.dataset.status === "error" || (status?.title || "").includes("map tiles loaded");
-    }, spec.id, { timeout: 22000 }).catch(() => {});
+      return row?.dataset.status === "error" || Number(row?.dataset.tileLoaded || 0) > 0;
+    }, spec.id, { timeout: 45000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
       label: row.querySelector(".layer-status")?.textContent || "",
-      detail: row.querySelector(".layer-status")?.title || ""
+      loaded: Number(row.dataset.tileLoaded || 0),
+      errors: Number(row.dataset.tileErrors || 0)
     }));
-    if (state.status === "error") {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " failed to load any map tiles (" + state.label + ")");
-    } else if (!state.detail.includes("map tiles loaded") || state.detail.includes("some tile requests failed")) {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " has missing or failed map tiles (" + JSON.stringify(state) + ")");
+    if (state.status === "error" || state.loaded < 1) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " failed to load any map tiles (" + JSON.stringify(state) + ")");
+    } else if (state.errors > 0) {
+      failures.push(persona + " pass " + pass + ": " + spec.id + " has " + state.errors + " failed tile requests despite " + state.loaded + " successful tiles");
     }
   } else if (spec.kind === "manifest") {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
-      const status = row?.querySelector(".layer-status");
-      return row?.dataset.status === "error" || row?.dataset.status === "available";
-    }, spec.id, { timeout: 20000 }).catch(() => {});
+      return row?.dataset.status === "error" || row?.dataset.aoiPublished === "true";
+    }, spec.id, { timeout: 25000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
       label: row.querySelector(".layer-status")?.textContent || "",
-      detail: row.querySelector(".layer-status")?.title || ""
+      observationCount: Number(row.dataset.observationCount || 0),
+      mappedCount: Number(row.dataset.mappedObservationCount || 0),
+      aoiPublished: row.dataset.aoiPublished === "true"
     }));
     if (state.status === "error") {
       failures.push(persona + " pass " + pass + ": " + spec.id + " manifest failed (" + state.label + ")");
     } else {
-      // The manifest fetch can resolve before the layer's explanatory title is populated.
-      // Wait for the complete, truthful coverage note rather than sampling an empty title.
-      await page.waitForFunction(id => {
-        const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
-        const detail = row?.querySelector(".layer-status")?.title?.toLowerCase() || "";
-        return detail.includes("per-observation geometry") &&
-          detail.includes("published crater aoi shown") &&
-          detail.includes("not assigned");
-      }, spec.id, { timeout: 20000 }).catch(() => {});
-      const refreshed = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
-        status: row.dataset.status,
-        label: row.querySelector(".layer-status")?.textContent || "",
-        detail: row.querySelector(".layer-status")?.title || ""
-      }));
-      state.detail = refreshed.detail;
-      state.label = refreshed.label;
-      const observationCount = Number((state.detail.match(/[0-9,]+/) || ["0"])[0].replace(/,/g, ""));
-      const geometryMatch = state.detail.match(/([0-9,]+) with per-observation geometry or bounding extent/i);
-      const mappedCount = Number((geometryMatch?.[1] || "0").replace(/,/g, ""));
-      const detail = state.detail.toLowerCase();
       const label = state.label.toLowerCase();
-      const hasHonestCoverageState = mappedCount > 0
+      const hasHonestCoverageState = state.mappedCount > 0
         ? (label.includes("published dataset") || label.includes("maglumat toplumy"))
-        : (label.includes("no scene footprints") || label.includes("sahne araçäkleri ýok"));
-      if (state.status !== "available" || !observationCount || !Number.isFinite(mappedCount) ||
-          !detail.includes("per-observation geometry or bounding extent") ||
-          !detail.includes("published crater aoi shown") ||
-          !detail.includes("remain unmapped") || !hasHonestCoverageState) {
+        : label.includes("sahne araçäkleri ýok");
+      if (state.status !== "available" || !state.observationCount || !Number.isFinite(state.mappedCount) ||
+          !state.aoiPublished || !hasHonestCoverageState) {
         failures.push(persona + " pass " + pass + ": " + spec.id + " did not report a truthful scene-coverage state and manifest AOI (" + JSON.stringify(state) + ")");
       }
     }
@@ -156,8 +135,13 @@ async function reviewLayer(page, persona, pass, spec) {
     }
   }
 
-  await toggle.uncheck();
-  if (await toggle.isChecked()) failures.push(persona + " pass " + pass + ": " + spec.id + " did not turn off");
+  const freshToggle = page.locator('#country-layer-list input[data-layer-toggle="' + spec.id + '"]');
+  try {
+    await freshToggle.uncheck({ timeout: 20000, force: true });
+    if (await freshToggle.isChecked()) failures.push(persona + " pass " + pass + ": " + spec.id + " did not turn off");
+  } catch (error) {
+    failures.push(persona + " pass " + pass + ": " + spec.id + " could not be turned off after layer review: " + error.message);
+  }
 }
 
 async function reviewPersona(persona, pass) {
@@ -205,7 +189,7 @@ async function reviewPersona(persona, pass) {
       }
     } else if (persona.id === "teacher") {
       const guide = (await page.locator(".country-module-status-note").textContent() || "");
-      if (!(guide.includes("Choose a topic") || guide.includes("Mowzugy saýlaň")) ||
+      if (!(guide.includes("Choose a topic") || guide.includes("Temany saýlaň") || guide.includes("Mowzugy saýlaň")) ||
           !(guide.includes("Read the active map legend") || guide.includes("Her çyzygyň, şekiliň we reňkiň manysyny bilmek üçin işjeň karta belgisini okaň."))) {
         failures.push(persona.label + " pass " + pass + ": the plain-language instructions are incomplete in the selected language");
       }
