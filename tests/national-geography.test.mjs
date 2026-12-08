@@ -344,6 +344,10 @@ test("judge-facing geography guide and module actions have Turkmen translations"
 test("catalogue reports the verified river publication and honest 3D terrain sampling scale", () => {
   const rivers = catalogue.modules.find(module => module.id === "rivers");
   const terrain = catalogue.modules.find(module => module.id === "elevation-3d");
+  assert.match(terrain.datasets[0].name, /Copernicus DEM GLO-30 public COG/);
+  assert.match(terrain.datasets[1].name, /GLO-90 public COG coverage fallback/);
+  assert.equal(terrain.datasets.length, 2);
+  assert.doesNotMatch(JSON.stringify(terrain.datasets), /ASTER|OpenTopoData/);
   assert.match(rivers.display_note, /published in the Hugging Face dataset/);
   assert.match(rivers.display_note, /10.98 MB/);
   assert.match(terrain.display_note, /240 × 180 vertices/);
