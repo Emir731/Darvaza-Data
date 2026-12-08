@@ -89,6 +89,7 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   assert.match(script, /async function loadTerrainMesh/);
   assert.match(script, /async function loadClimateSeries/);
   assert.match(script, /getContext\("webgl"/);
+  assert.match(script, /verticalScale=3\.5/);
   assert.equal(catalogue.modules.find(module => module.id === "desertification")?.layers, "MODIS_Terra_NDVI_8Day");
 });
 
@@ -104,6 +105,9 @@ test("dynamic terrain and climate analysis captions have Turkmen translations", 
   for (const phrase of [
     "in-country raster samples",
     "mean sampled slope",
+    "vertical display scale 3.5×",
+    "Country-clipped mesh sampled from Copernicus DEM GLO-30 public COG raster data.",
+    "RASTER MESH VERTICES",
     "national mesh spacing",
     "vertical display scale 8×",
     "drag to rotate",
