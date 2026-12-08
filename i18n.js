@@ -1217,7 +1217,7 @@
     "WebGL is unavailable on this device": "Bu enjamda WebGL elýeterli däl",
     "Terrain shader compilation failed": "Relýefiň grafiki kölegelendirijisini düzmek başartmady",
     "Terrain shader link failed": "Relýefiň grafiki kölegelendirijisini baglamak başartmady",
-    "Interactive Copernicus DEM terrain model of Turkmenistan": "Türkmenistanyň Copernicus DEM maglumatlaryna esaslanýan interaktiw relýef modeli"
+    "Interactive Copernicus DEM terrain model of Turkmenistan": "Türkmenistanyň Copernicus DEM maglumatlaryna esaslanýan interaktiw relýef modeli",
     "SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW": "HEMRA KARTASYNYŇ KITAPHANASY ELÝETERLI DÄL · KRATERIŇ SURATYNY AŞAKDAN GÖRÜŇ",
     "Darvaza gas crater · Turkmenistan": "Derweze gaz krateri · Türkmenistan",
     "Catalogue records are available, but no processed raster previews are currently linked to the public manifest.": "Katalog ýazgylary bar, emma häzirki wagtda köpçülige açyk manifestde işlenen raster deslapky görnüşlerine baglanyşyk ýok.",
