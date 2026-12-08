@@ -968,6 +968,11 @@
       "processing_version",
       "retrieval_timestamp"
     ],
-    "missing_data": "Missing values remain missing; no synthetic observations are created."
+    "missing_data": "Missing values remain missing; no synthetic observations are created.",
+    "provider_health_report": {
+      "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json",
+      "schedule": "Weekly and manual",
+      "meaning": "Checks registered metadata/service URL reachability only; does not prove product availability, data freshness, scientific validity or ingestion."
+    }
   }
 }
