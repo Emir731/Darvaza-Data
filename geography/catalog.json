@@ -276,25 +276,25 @@
       "id": "elevation-3d",
       "name": "Elevation 3D Map",
       "status": "partial",
-      "summary": "Three-dimensional terrain rendered from the same elevation source as Topographic Explorer.",
+      "summary": "Three-dimensional national terrain overview sampled from public Copernicus DEM raster tiles.",
       "datasets": [
         {
-          "name": "Copernicus DEM GLO-90 via Open-Meteo Elevation API",
-          "provider": "ESA Copernicus · Open-Meteo",
-          "resolution": "90 m source DEM; sampled national mesh is much coarser",
-          "temporal_coverage": "Static Copernicus DEM 2021 GLO-90 release",
-          "url": "https://open-meteo.com/en/docs/elevation-api",
-          "license": "Copernicus DEM free licence; Open-Meteo attribution required",
-          "limitations": "The 240 × 180 displayed mesh spacing is roughly 5 km; the source GLO-30 raster is not displayed at 30 m. GLO-90 is used only where public GLO-30 coverage is missing. The boundary is a generalised administrative reference, not a legal survey."
+          "name": "Copernicus DEM GLO-30 public COG",
+          "provider": "ESA Copernicus · AWS Open Data",
+          "resolution": "30 m source raster; national overview mesh ~5 km",
+          "temporal_coverage": "Static Copernicus DEM 2021 GLO-30 Public release",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "license": "Copernicus DEM free licence; attribution required",
+          "limitations": "The source is a digital surface model that includes vegetation and buildings. The 240 × 180 national mesh is sampled at roughly 5 km spacing, not rendered at 30 m. GLO-90 is used only where public GLO-30 coverage is missing; vertical display scale is 8×."
         },
         {
-          "name": "NASA ASTER GDEM 30 m via OpenTopoData",
-          "provider": "NASA / METI · OpenTopoData",
-          "resolution": "30 m source DEM; the published national mesh is much coarser",
-          "temporal_coverage": "ASTER GDEM v3 global elevation model",
-          "url": "https://www.opentopodata.org/api/",
-          "license": "ASTER GDEM data terms apply; cite NASA / METI and OpenTopoData",
-          "limitations": "Used only as a fallback when the Copernicus/Open-Meteo source is unavailable. The 36 × 36 national mesh has roughly 24–37 km spacing and is not a 30 m terrain surface."
+          "name": "Copernicus DEM GLO-90 public COG coverage fallback",
+          "provider": "ESA Copernicus · AWS Open Data",
+          "resolution": "90 m source raster; sampled into the same ~5 km national mesh",
+          "temporal_coverage": "Static Copernicus DEM 2021 GLO-90 release",
+          "url": "https://copernicus-dem-90m.s3.amazonaws.com/readme.html",
+          "license": "Copernicus DEM free licence; attribution required",
+          "limitations": "Used only for in-country raster samples where the public GLO-30 tile is unavailable. It is not a 90 m rendered national surface."
         }
       ],
       "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 240 × 180 vertices at roughly 5 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled.",
