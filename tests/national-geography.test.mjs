@@ -216,7 +216,7 @@ test("west-east elevation profile uses a validated national boundary and exclude
   assert.match(profile, /length:32/);
   assert.match(terrain, /published Copernicus DEM raster cache is unavailable/);
   assert.match(terrain, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
-  assert.match(terrain, /verticalScale=8/);
+  assert.match(terrain, /verticalScale=3.5/);
   assert.doesNotMatch(terrain, /fetchElevationSamples\(coords/);
   assert.match(helper, /HTTP 429/i);
   assert.match(helper, /const concurrency = 1/);
@@ -300,7 +300,7 @@ test("terrain viewer uses a raster-derived country-masked 240 by 180 mesh with o
   assert.match(script, /cache\.schema_version !== "2\.0\.0"/);
   assert.match(script, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
   assert.match(script, /published Copernicus DEM raster cache is unavailable/);
-  assert.match(script, /verticalScale=8/);
+  assert.match(script, /verticalScale=3.5/);
   assert.match(script, /turkmenistan-adm0\.geojson/);
   assert.match(script, /Natural Earth 1:50m fallback/);
   assert.match(script, /loadNationalBoundary\(\)/);
