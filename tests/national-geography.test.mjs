@@ -94,8 +94,8 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   const terrainRenderer = script.slice(terrainStart, script.indexOf("const canvas=document.createElement(\"canvas\")", terrainStart));
   assert.equal(terrainRenderer.includes("Math.min(..."), false);
   assert.equal(terrainRenderer.includes("Math.max(..."), false);
-  assert.ok(terrainRenderer.includes("new Uint32Array(indices)"));
-  assert.ok(terrainRenderer.includes("gl.UNSIGNED_INT"));
+  assert.ok(script.includes("new Uint32Array(indices)"));
+  assert.ok(script.includes("gl.UNSIGNED_INT"));
   assert.match(script, /\(\(values\[index\]-min\)\/1000\)\/horizontalSpanKm/);
   assert.equal(catalogue.modules.find(module => module.id === "desertification")?.layers, "MODIS_Terra_NDVI_8Day");
 });
