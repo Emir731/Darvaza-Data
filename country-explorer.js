@@ -395,6 +395,8 @@
     if(monitoredTileLayers.has(layer)||!layer.on)return;
     monitoredTileLayers.add(layer);
     let loaded=0,errors=0,settled=false,fallbackApplied=false,retryAttempts=0,retryScheduled=false,noResponseTimer;
+    const initialRow=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+    if(initialRow){initialRow.dataset.tileLoaded="0";initialRow.dataset.tileErrors="0";initialRow.dataset.tileBatchComplete="false";}
     const update=(state,label,detail)=>{
       const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
       const card=document.querySelector('[data-module-id="'+CSS.escape(id)+'"]');
@@ -423,6 +425,16 @@
       update(errors||evidencePartial?"partial":"available",errors
         ?"PARTIAL TILE COVERAGE"
         :evidencePartial?"LIVE MAP · PARTIAL EVIDENCE":"LIVE MAP LAYER",loaded+" map tiles loaded");
+    });
+    layer.on("load",()=>{
+      settled=true;
+      window.clearTimeout(noResponseTimer);
+      const evidencePartial=record.status==="partial";
+      update(errors>0?"partial":evidencePartial?"partial":"available",
+        errors>0?"PARTIAL TILE COVERAGE":evidencePartial?"LIVE MAP · PARTIAL EVIDENCE":"LIVE MAP LAYER",
+        errors>0?loaded+" map tiles loaded; "+errors+" tile requests failed.":loaded+" map tiles loaded");
+      const row=document.querySelector('[data-layer-id="'+CSS.escape(id)+'"]');
+      if(row)row.dataset.tileBatchComplete="true";
     });
     layer.on("tileerror",event=>{
       errors++;
