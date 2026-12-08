@@ -35,7 +35,8 @@ test("topography metadata identifies the actual Esri hillshade service rather th
   assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
   assert.match(topography.display_note, /not a numeric DEM/);
   assert.match(topography.display_note, /Copernicus DEM GLO-30 raster processing is not integrated/);
-  assert.match(topography.display_note, /coarse sampled slope summary is not a 90 m slope map/);
+  assert.match(topography.display_note, /240 × 180 country-clipped mesh/);
+  assert.match(topography.display_note, /not a 30 m display/);
 });
 
 test("climate catalogue documents the published 1991–2020 normals tool", () => {
