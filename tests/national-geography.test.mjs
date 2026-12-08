@@ -34,7 +34,7 @@ test("topography metadata identifies the actual Esri hillshade service rather th
   assert.equal(topography.datasets[0].name, "Esri World Hillshade");
   assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
   assert.match(topography.display_note, /not a numeric DEM/);
-  assert.match(topography.display_note, /Copernicus DEM GLO-30 raster processing is not integrated/);
+  assert.match(topography.display_note, /Copernicus DEM raster processing is not part of this hillshade layer/);
   assert.match(topography.display_note, /240 × 180 country-clipped mesh/);
   assert.match(topography.display_note, /not a 30 m display/);
 });
