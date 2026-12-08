@@ -99,10 +99,10 @@ def sample_resolution(resolution,pending,tile_index,output,output_resolution,rec
                             if bounds.left<=x<=bounds.right and bounds.bottom<=y<=bounds.top:
                                 candidates.append((x,y))
                         if candidates:
-                            for sample in ds.sample(candidates,masked=True):
-                                elevation=valid_elevation(sample,ds.nodata)
-                                if elevation is not None:candidates_value=elevation;break
-                            else:candidates_value=None
+                            adjacent_values=[value for value in
+                                (valid_elevation(sample,ds.nodata) for sample in ds.sample(candidates,masked=True))
+                                if value is not None]
+                            candidates_value=float(np.median(adjacent_values)) if adjacent_values else None
                         else:candidates_value=None
                         if candidates_value is None:
                             remaining.append(item);continue
