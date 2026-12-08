@@ -928,11 +928,20 @@
           lon:bounds.west+(bounds.east-bounds.west)*col/(width-1)
         };
       });
-      const inside=coords.map(point=>isInsideCountry(point.lon,point.lat)),insideValues=values.filter((value,index)=>inside[index]);
-      if(insideValues.length<5000)throw new Error("The country boundary overlaps too few DEM mesh points");
-      const min=Math.min(...insideValues),max=Math.max(...insideValues),span=max-min||1;
-      const minLon=Math.min(...coords.map(point=>point.lon)),maxLon=Math.max(...coords.map(point=>point.lon));
-      const minLat=Math.min(...coords.map(point=>point.lat)),maxLat=Math.max(...coords.map(point=>point.lat));
+      const inside=coords.map(point=>isInsideCountry(point.lon,point.lat));
+      let insideCount=0,min=Infinity,max=-Infinity;
+      for(let index=0;index<total;index++){
+        if(!inside[index])continue;
+        insideCount++;
+        const value=values[index];
+        if(value<min)min=value;
+        if(value>max)max=value;
+      }
+      if(insideCount<5000)throw new Error("The country boundary overlaps too few DEM mesh points");
+      const insideValuesCount=insideCount,span=max-min||1;
+      // Bounds are already carried by the compact regular-grid asset. Avoid
+      // spreading 172,800 values into Math.min/Math.max argument lists.
+      const minLon=bounds.west,maxLon=bounds.east,minLat=bounds.south,maxLat=bounds.north;
       const meanLat=(minLat+maxLat)/2,lonKm=111.32*Math.cos(meanLat*Math.PI/180)*(maxLon-minLon),latKm=111.32*(maxLat-minLat);
       const horizontalSpanKm=Math.max(lonKm,latKm),verticalScale=8;
       const point=(row,col)=>{
@@ -952,7 +961,7 @@
         if(dx>0&&dy>0)slopeSamples.push(Math.atan(Math.hypot((values[index+1]-values[index-1])/dx,(values[index+width]-values[index-width])/dy))*180/Math.PI);
       }
       if(!slopeSamples.length)throw new Error("No valid in-country slope samples could be calculated");
-      const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=Math.max(...slopeSamples);
+      const meanSlope=slopeSamples.reduce((sum,value)=>sum+value,0)/slopeSamples.length,maxSlope=slopeSamples.reduce((maximum,value)=>Math.max(maximum,value),-Infinity);
       const colorAt=h=>h<.24?[.30+.20*h,.34+.20*h,.22+.08*h]:h<.62?[.36+.22*((h-.24)/.38),.39+.17*((h-.24)/.38),.25+.08*((h-.24)/.38)]:[.58+.22*((h-.62)/.38),.56+.20*((h-.62)/.38),.47+.24*((h-.62)/.38)];
       for(let row=0;row<height;row++)for(let col=0;col<width;col++){
         const index=row*width+col,p=point(row,col),left=point(row,Math.max(0,col-1)),right=point(row,Math.min(width-1,col+1)),up=point(Math.max(0,row-1),col),down=point(Math.min(height-1,row+1),col);
@@ -987,7 +996,7 @@
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
       const spacing=Number(cache.mesh.approx_spacing_km)||Math.max(lonKm/(width-1),latKm/(height-1));
-      const legend=document.createElement("div");legend.className="terrain-legend";legend.innerHTML='<div class="terrain-compass"><strong>N</strong><span>↑</span></div><div class="terrain-height-key"><div><span>LOWER GROUND</span><span>HIGHER GROUND</span></div><i></i></div><p>One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.</p>';output.appendChild(legend);const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValues.length)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale " + verticalScale + "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
+      const legend=document.createElement("div");legend.className="terrain-legend";legend.innerHTML='<div class="terrain-compass"><strong>N</strong><span>↑</span></div><div class="terrain-height-key"><div><span>LOWER GROUND</span><span>HIGHER GROUND</span></div><i></i></div><p>One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.</p>';output.appendChild(legend);const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValuesCount)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale " + verticalScale + "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
     }catch(error){
       const note=document.createElement("p");note.className="terrain-model-caption";note.textContent="3D terrain unavailable: "+error.message;output.replaceChildren(note);
     }finally{button.disabled=false;}
