@@ -89,7 +89,8 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   assert.match(script, /async function loadTerrainMesh/);
   assert.match(script, /async function loadClimateSeries/);
   assert.match(script, /getContext\("webgl"/);
-  assert.match(script, /verticalScale=3\.5/);
+  assert.match(script, /verticalScale=18/);
+  assert.match(script, /\(\(values\[index\]-min\)\/1000\)\/horizontalSpanKm/);
   assert.equal(catalogue.modules.find(module => module.id === "desertification")?.layers, "MODIS_Terra_NDVI_8Day");
 });
 
