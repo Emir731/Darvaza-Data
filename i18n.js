@@ -1197,6 +1197,27 @@
     "Plots only observation points or bounding boxes that are present in the published manifest metadata, with scene identifiers and acquisition dates. It is crater-centred coverage and does not imply national coverage; observations without geographic metadata remain unmapped.": "Diňe neşir edilen manifest metamaglumatlarynda bar bolan gözegçilik nokatlaryny ýa-da çäk gutularyny, sahna belgileri we düşürilen seneleri bilen görkezýär. Örtük krateriň töweregine gönükdirilendir we tutuş ýurdy öz içine alýandygyny aňlatmaýar; geografik metamaglumaty bolmadyk gözegçilikler kartada görkezilmeýär.",
     "The map shows JRC Global Surface Water v1.5 historical Landsat-derived water occurrence (1984–2024) at 30 m along the Caspian coast. A dated, season-matched Landsat shoreline series and quantified retreat/advance are not yet published. A 2016–2025 Caspian-wide research dataset is catalogued as an external reference, but has not been ingested or independently checked against the Turkmen coast.": "Karta Hazar kenary boýunça 30 m çözgütli JRC Global Surface Water v1.5 taryhy Landsat suw ýygylygyny (1984–2024) görkezýär. Seneleri we pasyllary deňeşdirilen Landsat kenar hatary hem-de kenaryň yza ýa-da öňe süýşmesiniň mukdar ölçegi entek neşir edilmedi. 2016–2025-nji ýyllaryň tutuş Hazar deňzine degişli ylmy maglumatlar toplumy daşarky çeşme hökmünde katalogda bar, emma ol ulgama goşulmady we Türkmenistanyň kenary boýunça garaşsyz barlanmady.",
 
+    "Country-clipped mesh sampled from Copernicus DEM GLO-30 public COG raster data. The 240 × 180 national mesh has roughly 5 km spacing; it is an overview, not a 30 m display. Drag to rotate.": "Copernicus DEM GLO-30 köpçülige açyk COG raster maglumatlaryndan nusga alnan, ýurduň araçägi boýunça kesilen beýiklik torudyr. Milli 240 × 180 toruň aralygy takmynan 5 km; bu umumy görnüş, 30 m çözgütli model däldir. Aýlamak üçin süýşüriň.",
+    "in-country raster samples": "ýurt çägindäki raster nusgalary",
+    "mean sampled slope": "nusgalanan eňňidiň ortaça bahasy",
+    "national mesh spacing": "milli toruň aralygy",
+    "vertical display scale 3.5×": "dik görkezme masştaby 3,5 esse ulaldyldy",
+    "drag to rotate": "aýlamak üçin süýşüriň",
+    "scroll to zoom": "ýakynlaşdyrmak üçin aýlaň",
+    "source raster:": "çeşme rasteri:",
+    "boundary:": "araçäk:",
+    "generalised administrative reference, not legal survey": "umumylaşdyrylan administratiw salgylanma, resmi geodeziki ölçeg däl",
+    "RASTER MESH VERTICES": "BEÝIKLIK TORUNYŇ DEGIŞ NOKATLARY",
+    "Loading the published Copernicus raster-derived terrain mesh…": "Copernicus rasterlerinden döredilen çap edilen ýer relýefi modeli ýüklenýär…",
+    "published Copernicus DEM raster cache is unavailable: ": "çap edilen Copernicus DEM raster keş faýly elýeterli däl: ",
+    "The published DEM mesh failed its dimensions or value checks": "Çap edilen beýiklik torunyň ölçegleri ýa-da bahalary barlagdan geçmedi",
+    "The country boundary overlaps too few DEM mesh points": "Ýurt araçägi bilen beýiklik torunyň nokatlary ýeterlik derejede gabat gelmeýär",
+    "No valid in-country slope samples could be calculated": "Ýurt çägindäki ýaramly eňňit nusgalaryny hasaplap bolmady",
+    "Too few in-country DEM triangles were generated": "Ýurt çäginde beýiklik modeliniň üçburçluklary ýeterlik döredilmedi",
+    "WebGL is unavailable on this device": "Bu enjamda WebGL elýeterli däl",
+    "Terrain shader compilation failed": "Relýefiň grafiki kölegelendirijisini düzmek başartmady",
+    "Terrain shader link failed": "Relýefiň grafiki kölegelendirijisini baglamak başartmady",
+    "Interactive Copernicus DEM terrain model of Turkmenistan": "Türkmenistanyň Copernicus DEM maglumatlaryna esaslanýan interaktiw relýef modeli"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
