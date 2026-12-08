@@ -890,7 +890,7 @@
       const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const cache=await loadPublishedElevationCache();
-      if(!cache?.mesh)throw new Error("Published Copernicus DEM raster cache unavailable: "+(publishedElevationCacheError?.message||"asset could not be loaded")+". Coarse API point samples are not used as a substitute.");
+      if(!cache?.mesh)throw new Error("Published Copernicus DEM raster cache is unavailable: "+(publishedElevationCacheError?.message||"asset could not be loaded")+". Coarse API point samples are not used as a substitute.");
       const width=cache.mesh.width,height=cache.mesh.height,total=width*height;
       const coords=cache.mesh.points.map(point=>({lat:Number(point.lat),lon:Number(point.lon)})),values=cache.mesh.elevations.map(Number);
       if(coords.length!==total||values.length!==total||values.some(value=>!Number.isFinite(value)))throw new Error("The published DEM mesh failed its dimensions or value checks");
