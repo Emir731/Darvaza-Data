@@ -1000,9 +1000,15 @@
         collect(tempDaily,"temperature_2m_mean",tempByMonth,tempByYear);
         collect(rainDaily,"precipitation_sum",rainByMonth,rainByYear);
         const months=Array.from({length:12},(_,i)=>{
-          const month=i+1,daysInMonth=new Date(Date.UTC(2000,month,0)).getUTCDate();
-          const tempYears=[...tempByMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count>=Math.ceil(daysInMonth*.8)).map(([,value])=>value);
-          const rainYears=[...rainByMonth.entries()].filter(([key,value])=>Number(key.slice(5,7))===month&&value.count===daysInMonth).map(([,value])=>value);
+          const month=i+1;
+          const validYears=(monthly,predicate)=>[...monthly.entries()].filter(([key,value])=>{
+            const year=Number(key.slice(0,4)),keyMonth=Number(key.slice(5,7));
+            if(keyMonth!==month)return false;
+            const daysInMonth=new Date(Date.UTC(year,keyMonth,0)).getUTCDate();
+            return predicate(value.count,daysInMonth);
+          }).map(([,value])=>value);
+          const tempYears=validYears(tempByMonth,(count,days)=>count>=Math.ceil(days*.8));
+          const rainYears=validYears(rainByMonth,(count,days)=>count===days);
           if(tempYears.length<20)throw new Error(city.name+": fewer than 20 valid ERA5-Land temperature years for month "+month+" ("+tempYears.length+"/30)");
           if(rainYears.length<20)throw new Error(city.name+": fewer than 20 complete ERA5 precipitation years for month "+month+" ("+rainYears.length+"/30)");
           return {month,temp:tempYears.reduce((sum,value)=>sum+value.sum/value.count,0)/tempYears.length,
