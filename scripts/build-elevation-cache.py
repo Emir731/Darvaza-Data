@@ -1,155 +1,123 @@
 #!/usr/bin/env python3
-"""Build a same-origin elevation cache for the static Darvaza Watch site.
+"""Build a country-clipped 3D mesh from public Copernicus DEM COG tiles.
 
-Prefer Copernicus DEM GLO-90 through Open-Meteo. If that service is rate-limited,
-fall back to NASA ASTER GDEM 30 m through the public OpenTopoData API. The
-actual source and nominal DEM resolution are recorded in the JSON output.
+GLO-30 is used where public tiles exist; GLO-90 fills missing GLO-30 coverage.
+The output is a 240 x 180 national overview mesh sampled from actual rasters.
 """
 from __future__ import annotations
-
-import json
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
+import json, math, re, urllib.request
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+import numpy as np
+import rasterio
 
-SIDE = 36
-GRID_POINTS = [
-    {"lat": 35.14 + 7.65 * row / (SIDE - 1),
-     "lon": 52.44 + 14.21 * col / (SIDE - 1)}
-    for row in range(SIDE)
-    for col in range(SIDE)
-]
-PROFILE_POINTS = [
-    {"lat": 39.5, "lon": 52.0 + 15.5 * index / 31}
-    for index in range(32)
-]
-ALL_POINTS = GRID_POINTS + PROFILE_POINTS
-BATCH_SIZE = 100
+WIDTH, HEIGHT = 240, 180
+BOUNDS = {"west":52.44,"east":67.50,"south":35.14,"north":42.79}
+PROFILE_POINTS = [{"lat":39.5,"lon":52.0+15.5*i/31} for i in range(32)]
 OUTPUT = Path("geography/assets/elevation-cache.json")
+BOUNDARY_URL = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/assets/turkmenistan-adm0.geojson?download=true"
+LOCAL_BOUNDARY = Path("geography/turkmenistan-boundary.geojson")
+TILE_PATTERN = re.compile(r"Copernicus_DSM_COG_(10|30)_([NS])(\d+)_00_([EW])(\d+)_00_DEM")
+BUCKETS = {30:("copernicus-dem-30m","10"),90:("copernicus-dem-90m","30")}
 
+def fetch_text(url):
+    request=urllib.request.Request(url,headers={"User-Agent":"Darvaza-Watch-DEM-Builder/2.0"})
+    with urllib.request.urlopen(request,timeout=45) as response:return response.read().decode("utf-8")
 
-def request_json(url: str, data: bytes | None = None, headers: dict | None = None) -> dict:
-    request_headers = {"User-Agent": "Darvaza-Watch-Elevation-Cache/1.0", "Accept": "application/json"}
-    if headers:
-        request_headers.update(headers)
-    request = urllib.request.Request(url, data=data, headers=request_headers)
-    with urllib.request.urlopen(request, timeout=45) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, dict):
-        raise RuntimeError("Elevation provider returned a non-object response")
-    return payload
+def load_boundary():
+    try: payload=json.loads(fetch_text(BOUNDARY_URL))
+    except Exception: payload=json.loads(LOCAL_BOUNDARY.read_text(encoding="utf-8"))
+    if payload.get("type")=="FeatureCollection":
+        features=payload.get("features") or []
+        if not features: raise RuntimeError("Country boundary FeatureCollection is empty")
+        payload=features[0]
+    geometry=payload.get("geometry") if payload.get("type")=="Feature" else payload
+    if not isinstance(geometry,dict) or geometry.get("type") not in ("Polygon","MultiPolygon"):
+        raise RuntimeError("Country boundary is not a Polygon or MultiPolygon")
+    return geometry
 
+def point_in_ring(lon,lat,ring):
+    inside=False;j=len(ring)-1
+    for i,a in enumerate(ring):
+        b=ring[j]
+        if ((a[1]>lat)!=(b[1]>lat)) and lon<(b[0]-a[0])*(lat-a[1])/((b[1]-a[1]) or 1e-12)+a[0]:inside=not inside
+        j=i
+    return inside
 
-def query_copernicus(points: list[dict]) -> list[float]:
-    values: list[float] = []
-    for offset in range(0, len(points), BATCH_SIZE):
-        batch = points[offset:offset + BATCH_SIZE]
-        params = urllib.parse.urlencode({
-            "latitude": ",".join(f'{point["lat"]:.5f}' for point in batch),
-            "longitude": ",".join(f'{point["lon"]:.5f}' for point in batch),
-        })
-        url = "https://api.open-meteo.com/v1/elevation?" + params
-        last_error = None
-        for attempt in range(2):
+def point_in_country(lon,lat,geometry):
+    polygons=[geometry["coordinates"]] if geometry["type"]=="Polygon" else geometry["coordinates"]
+    return any(point_in_ring(lon,lat,rings[0]) and not any(point_in_ring(lon,lat,hole) for hole in rings[1:]) for rings in polygons)
+
+def tile_id(resolution,lat,lon):
+    code=BUCKETS[resolution][1];a,b=math.floor(lat),math.floor(lon)
+    return f"Copernicus_DSM_COG_{code}_{'N' if a>=0 else 'S'}{abs(a):02d}_00_{'E' if b>=0 else 'W'}{abs(b):03d}_00_DEM"
+
+def load_tile_index(resolution):
+    bucket,_=BUCKETS[resolution]
+    text=fetch_text(f"https://{bucket}.s3.eu-central-1.amazonaws.com/tileList.txt")
+    names={m.group(0) for m in TILE_PATTERN.finditer(text)}
+    if not names:raise RuntimeError(f"Could not parse the public GLO-{resolution} tile index")
+    return names
+
+def sample_resolution(resolution,pending,tile_index,output):
+    bucket,_=BUCKETS[resolution];groups=defaultdict(list);remaining=[]
+    for item in pending:
+        idx,lon,lat=item;name=tile_id(resolution,lat,lon)
+        if name in tile_index:groups[name].append(item)
+        else:remaining.append(item)
+    with rasterio.Env(AWS_NO_SIGN_REQUEST="YES",GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
+                      CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif",GDAL_HTTP_MAX_RETRY="3",GDAL_HTTP_RETRY_DELAY="2"):
+        for name,items in groups.items():
+            url=f"/vsicurl/https://{bucket}.s3.eu-central-1.amazonaws.com/{name}/{name}.tif"
             try:
-                payload = request_json(url)
-                batch_values = payload.get("elevation")
-                if not isinstance(batch_values, list) or len(batch_values) != len(batch):
-                    raise RuntimeError("Open-Meteo returned an incomplete Copernicus GLO-90 batch")
-                batch_values = [float(value) for value in batch_values]
-                if any(value != value or abs(value) == float("inf") for value in batch_values):
-                    raise RuntimeError("Open-Meteo returned non-finite elevation values")
-                values.extend(batch_values)
-                break
-            except Exception as error:  # provider errors trigger the complete ASTER fallback
-                last_error = error
-                if attempt == 0:
-                    time.sleep(5)
-        else:
-            raise RuntimeError(f"Copernicus/Open-Meteo unavailable: {last_error}")
-        if offset + BATCH_SIZE < len(points):
-            time.sleep(1.2)
-    return values
-
-
-def query_aster(points: list[dict]) -> list[float]:
-    values: list[float] = []
-    for offset in range(0, len(points), BATCH_SIZE):
-        batch = points[offset:offset + BATCH_SIZE]
-        locations = "|".join(f'{point["lat"]:.5f},{point["lon"]:.5f}' for point in batch)
-        body = urllib.parse.urlencode({"locations": locations, "interpolation": "bilinear"}).encode("utf-8")
-        last_error = None
-        for attempt in range(4):
-            try:
-                payload = request_json(
-                    "https://api.opentopodata.org/v1/aster30m",
-                    data=body,
-                    headers={"Content-Type": "application/x-www-form-urlencoded"},
-                )
-                if payload.get("status") != "OK":
-                    raise RuntimeError(str(payload.get("error") or "OpenTopoData returned an error"))
-                results = payload.get("results")
-                if not isinstance(results, list) or len(results) != len(batch):
-                    raise RuntimeError("OpenTopoData returned an incomplete ASTER batch")
-                batch_values = [item.get("elevation") for item in results]
-                if any(value is None for value in batch_values):
-                    raise RuntimeError("ASTER GDEM has missing elevation samples in the national grid")
-                batch_values = [float(value) for value in batch_values]
-                if any(value != value or abs(value) == float("inf") for value in batch_values):
-                    raise RuntimeError("OpenTopoData returned non-finite elevation values")
-                values.extend(batch_values)
-                break
+                with rasterio.open(url) as ds:
+                    samples=ds.sample([(lon,lat) for _,lon,lat in items],masked=True)
+                    for item,sample in zip(items,samples):
+                        value=sample[0]
+                        if np.ma.is_masked(value):remaining.append(item);continue
+                        elevation=float(value)
+                        if not math.isfinite(elevation) or (ds.nodata is not None and elevation==ds.nodata):
+                            remaining.append(item);continue
+                        output[item[0]]=elevation
             except Exception as error:
-                last_error = error
-                if attempt < 3:
-                    time.sleep(min(8 * (2 ** attempt), 30))
-        else:
-            raise RuntimeError(f"ASTER/OpenTopoData unavailable: {last_error}")
-        if offset + BATCH_SIZE < len(points):
-            time.sleep(1.2)  # Public service limit: one request per second.
-    return values
+                print(f"GLO-{resolution} tile unavailable {name}: {error}")
+                remaining.extend(items)
+    return remaining
 
+def main():
+    OUTPUT.parent.mkdir(parents=True,exist_ok=True);geometry=load_boundary()
+    mesh_points=[{"lat":BOUNDS["south"]+(BOUNDS["north"]-BOUNDS["south"])*r/(HEIGHT-1),
+                  "lon":BOUNDS["west"]+(BOUNDS["east"]-BOUNDS["west"])*c/(WIDTH-1)}
+                 for r in range(HEIGHT) for c in range(WIDTH)]
+    inside_mesh=[(i,p["lon"],p["lat"]) for i,p in enumerate(mesh_points) if point_in_country(p["lon"],p["lat"],geometry)]
+    profile_inside=[(WIDTH*HEIGHT+i,p["lon"],p["lat"]) for i,p in enumerate(PROFILE_POINTS) if point_in_country(p["lon"],p["lat"],geometry)]
+    if len(inside_mesh)<5000:raise RuntimeError(f"Country boundary intersects too few mesh points: {len(inside_mesh)}")
+    pending=inside_mesh+profile_inside;sampled={}
+    tile30=load_tile_index(30);pending=sample_resolution(30,pending,tile30,sampled)
+    if pending:
+        tile90=load_tile_index(90);pending=sample_resolution(90,pending,tile90,sampled)
+    if pending:raise RuntimeError(f"Copernicus DEM has no valid raster sample for {len(pending)} in-country points")
+    in_values=[sampled[i] for i,_,_ in inside_mesh]
+    if not in_values:raise RuntimeError("No valid in-country Copernicus DEM samples were produced")
+    minimum,maximum=min(in_values),max(in_values)
+    if minimum < -500 or maximum > 6000:raise RuntimeError(f"Implausible national elevation range {minimum:.1f}–{maximum:.1f} m; refusing publication")
+    fill=float(np.median(in_values))
+    mesh_values=[sampled.get(i,fill) for i in range(WIDTH*HEIGHT)]
+    profile_values=[sampled.get(WIDTH*HEIGHT+i,fill) for i in range(len(PROFILE_POINTS))]
+    fallback_count=sum(1 for i,_,_ in inside_mesh if tile_id(30,mesh_points[i]["lat"],mesh_points[i]["lon"]) not in tile30)
+    used_resolutions=sorted({30 if tile_id(30,mesh_points[i]["lat"],mesh_points[i]["lon"]) in tile30 else 90 for i,_,_ in inside_mesh})
+    mean_lat=(BOUNDS["south"]+BOUNDS["north"])/2
+    lon_spacing=111.32*math.cos(math.radians(mean_lat))*(BOUNDS["east"]-BOUNDS["west"])/(WIDTH-1)
+    lat_spacing=111.32*(BOUNDS["north"]-BOUNDS["south"])/(HEIGHT-1)
+    source="Copernicus DEM GLO-30 public COG" if not fallback_count else "Copernicus DEM GLO-30 public COG with GLO-90 coverage fallback"
+    if used_resolutions==[90]:source="Copernicus DEM GLO-90 public COG"
+    payload={"schema_version":"2.0.0","generated_at":datetime.now(timezone.utc).isoformat(),
+      "source":source,"source_resolutions_m":used_resolutions,"fallback_sample_count":fallback_count,
+      "mesh":{"width":WIDTH,"height":HEIGHT,"points":mesh_points,"elevations":mesh_values,
+              "in_country_sample_count":len(inside_mesh),"approx_spacing_km":round((lon_spacing+lat_spacing)/2,2)},
+      "profile":{"points":PROFILE_POINTS,"elevations":profile_values,"latitude":39.5}}
+    OUTPUT.write_text(json.dumps(payload,separators=(",",":")),encoding="utf-8")
+    print(f"Published Copernicus raster-derived DEM mesh: {WIDTH}x{HEIGHT} · {len(inside_mesh):,} in-country samples · {minimum:.0f}–{maximum:.0f} m · source resolutions {used_resolutions} m · {OUTPUT.stat().st_size:,} bytes")
 
-def main() -> None:
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        elevations = query_copernicus(ALL_POINTS)
-        source = "Copernicus DEM GLO-90 via Open-Meteo Elevation API"
-        resolution_m = 90
-    except Exception as primary_error:
-        print(f"Primary DEM unavailable; using explicit ASTER fallback: {primary_error}")
-        elevations = query_aster(ALL_POINTS)
-        source = "NASA ASTER GDEM 30 m via OpenTopoData aster30m"
-        resolution_m = 30
-
-    if len(elevations) != len(ALL_POINTS):
-        raise RuntimeError("Elevation cache length does not match the requested point grid")
-
-    payload = {
-        "schema_version": "1.0.0",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": source,
-        "source_resolution_m": resolution_m,
-        "mesh": {
-            "side": SIDE,
-            "points": GRID_POINTS,
-            "elevations": elevations[:len(GRID_POINTS)],
-        },
-        "profile": {
-            "points": PROFILE_POINTS,
-            "elevations": elevations[len(GRID_POINTS):],
-            "latitude": 39.5,
-        },
-    }
-    OUTPUT.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    print(
-        f"Published elevation cache: {source} · {len(GRID_POINTS):,} mesh points · "
-        f"{len(PROFILE_POINTS)} profile points · {OUTPUT.stat().st_size:,} bytes"
-    )
-
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__":main()
