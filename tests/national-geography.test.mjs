@@ -665,3 +665,15 @@ test("Turkmen locale covers generated map, feed, validation and terrain status m
     "Products are sensor-specific. Landsat ST_B10"
   ]) assert.ok(translations.includes(phrase), "missing Turkmen translation for " + phrase);
 });
+
+test("Turkmen locale covers the remaining groundwater, geology and catalogue metadata", () => {
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  for (const phrase of [
+    "Macrostrat Carto is a pre-rendered global geological map",
+    "The provider legend below is fetched from the same ArcGIS MapServer layer",
+    "The primary map uses JRC Global Surface Water v1.5",
+    "BGR / UNESCO WHYMAP ArcGIS Groundwater layer 5",
+    "Copernicus DEM free licence; attribution required",
+    "30 m source raster; national overview mesh ~5 km"
+  ]) assert.ok(translations.includes(phrase), "missing Turkmen translation for " + phrase);
+});
