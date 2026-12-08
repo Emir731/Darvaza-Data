@@ -57,32 +57,44 @@
     catch (_) { /* Private browsing or a full storage quota must not break the map. */ }
   }
   let publishedElevationCachePromise = null;
+  let publishedElevationCacheError = null;
   async function loadPublishedElevationCache() {
     if (!publishedElevationCachePromise) {
       publishedElevationCachePromise = (async () => {
-        try {
-          const response = await fetch("./geography/assets/elevation-cache.json", {
-            cache:"force-cache",
-            signal:AbortSignal.timeout(12000),
-            headers:{Accept:"application/json"}
-          });
-          if (!response.ok) return null;
-          const cache = await response.json();
-          const valid = section =>
-            Array.isArray(section?.points) && section.points.length >= 2 &&
-            Array.isArray(section?.elevations) && section.elevations.length === section.points.length &&
-            section.points.every(point => Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) &&
-            section.elevations.every(value => Number.isFinite(Number(value)));
-          if (cache.schema_version !== "2.0.0" || !cache.source ||
-              !valid(cache.mesh) || !Number.isInteger(cache.mesh.width) ||
-              !Number.isInteger(cache.mesh.height) ||
-              cache.mesh.width * cache.mesh.height !== cache.mesh.points.length ||
-              !valid(cache.profile)) return null;
-          return cache;
-        } catch (error) {
-          console.info("Published Copernicus raster cache unavailable; the 3D terrain preview will remain unavailable:", error);
-          return null;
+        const assetUrl = new URL("geography/assets/elevation-cache.json", document.baseURI);
+        assetUrl.searchParams.set("v", "20261208-dem-raster-v2");
+        let lastError = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const response = await fetch(assetUrl.toString(), {
+              cache:"no-store",
+              signal:AbortSignal.timeout(30000),
+              headers:{Accept:"application/json"}
+            });
+            if (!response.ok) throw new Error("DEM asset request returned HTTP " + response.status);
+            const cache = await response.json();
+            const valid = section =>
+              Array.isArray(section?.points) && section.points.length >= 2 &&
+              Array.isArray(section?.elevations) && section.elevations.length === section.points.length &&
+              section.points.every(point => Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) &&
+              section.elevations.every(value => Number.isFinite(Number(value)));
+            if (cache.schema_version !== "2.0.0" || !cache.source ||
+                !valid(cache.mesh) || !Number.isInteger(cache.mesh.width) ||
+                !Number.isInteger(cache.mesh.height) ||
+                cache.mesh.width * cache.mesh.height !== cache.mesh.points.length ||
+                !valid(cache.profile)) {
+              throw new Error("Published DEM asset failed schema or mesh validation");
+            }
+            publishedElevationCacheError = null;
+            return cache;
+          } catch (error) {
+            lastError = error;
+            if (attempt < 2) await wait(1000 * (attempt + 1));
+          }
         }
+        publishedElevationCacheError = lastError || new Error("Unknown DEM asset loading error");
+        console.warn("Published Copernicus raster cache could not be loaded:", publishedElevationCacheError);
+        return null;
       })();
     }
     return publishedElevationCachePromise;
@@ -652,7 +664,7 @@
   function renderInteractiveTools(){
     const grid=$("country-module-grid");if(!grid||$("national-data-tools"))return;
     const section=document.createElement("section");section.id="national-data-tools";section.className="national-data-tools";
-    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · PUBLISHED DEM SAMPLES</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped sampled mesh from Copernicus DEM GLO-90 · 90 m. Drag to rotate; this is a national overview, not a full-resolution terrain model.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND + ERA5</div><p>Compare 1991–2020 temperature normals from ERA5-Land and precipitation normals from ERA5. These are reanalysis estimates, not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label for="ndvi-before-date">EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label for="ndvi-after-date">LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
+    section.innerHTML='<article class="national-tool-card"><div class="eyebrow">ELEVATION PROFILE · PUBLISHED DEM SAMPLES</div><h3>West–east terrain transect</h3><p>Sampled elevations along 39.5° N. This is a profile, not a 3D DEM surface.</p><button type="button" id="load-elevation-profile">GENERATE ELEVATION PROFILE</button><div id="elevation-profile-result" class="national-tool-result">Profile not loaded.</div></article><article class="national-tool-card national-terrain-card"><div class="eyebrow">3D TERRAIN · SAMPLED ELEVATION GRID</div><h3>Turkmenistan 3D terrain preview</h3><p>Country-clipped mesh sampled from Copernicus DEM GLO-30 public COG raster data. The 240 × 180 national mesh has roughly 5 km spacing; it is an overview, not a 30 m display. Drag to rotate.</p><button type="button" id="load-terrain-mesh">BUILD 3D TERRAIN</button><div id="terrain-mesh-result" class="national-tool-result">3D terrain not loaded.</div></article><article class="national-tool-card"><div class="eyebrow">CLIMATE SERIES · ERA5-LAND</div><h3>Turkmenistan city climate series</h3><p>Daily mean 2 m air temperature and precipitation from reanalysis; not station observations.</p><label class="national-tool-select-label" for="climate-location">REFERENCE LOCATION</label><select id="climate-location"><option value="all">Compare all five cities</option><option value="37.9601,58.3261">Ashgabat</option><option value="40.0222,52.9552">Turkmenbashi</option><option value="41.8363,59.9666">Dashoguz</option><option value="37.6000,61.8333">Mary</option><option value="39.0733,63.5786">Turkmenabat</option></select><button type="button" id="load-climate-series">LOAD LAST 12 MONTHS</button><div id="climate-series-result" class="national-tool-result">Climate series not loaded.</div><div class="eyebrow">30-YEAR REFERENCE CLIMATOLOGY · ERA5-LAND + ERA5</div><p>Compare 1991–2020 temperature normals from ERA5-Land and precipitation normals from ERA5. These are reanalysis estimates, not official station normals.</p><button type="button" id="load-climate-normals">LOAD 1991–2020 CLIMATE NORMALS</button><div id="climate-normals-result" class="national-tool-result">Climate normals not loaded.</div></article><article class="national-tool-card national-compare-card"><div class="eyebrow">VISUAL NDVI DATE COMPARISON · NASA MODIS</div><h3>Compare two vegetation observations</h3><p>Choose season-matched dates to inspect the 250 m NDVI map side by side. This is a visual comparison, not a pixel-wise validated change product.</p><div class="compare-date-fields"><label for="ndvi-before-date">EARLIER DATE<select id="ndvi-before-date" disabled><option value="">Loading available dates…</option></select></label><label for="ndvi-after-date">LATER DATE<select id="ndvi-after-date" disabled><option value="">Loading available dates…</option></select></label></div><button type="button" id="load-ndvi-comparison">COMPARE DATES</button><div id="ndvi-compare-error" class="national-tool-result"></div><div class="ndvi-compare-grid"><div><strong>EARLIER</strong><div id="ndvi-before-map" class="ndvi-compare-map"></div></div><div><strong>LATER</strong><div id="ndvi-after-map" class="ndvi-compare-map"></div></div></div><small>NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply</small></article>';
     section.insertAdjacentHTML("beforeend","<article class=\"national-tool-card\"><div class=\"eyebrow\">SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS</div><h3>Summer vegetation sample series</h3><p>Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.</p><label class=\"national-tool-select-label\" for=\"vegetation-site\">REFERENCE LOCATION</label><select id=\"vegetation-site\"><option value=\"all\">Compare all five cities</option><option value=\"Ashgabat\">Ashgabat</option><option value=\"Turkmenbashi\">Turkmenbashi</option><option value=\"Dashoguz\">Dashoguz</option><option value=\"Mary\">Mary</option><option value=\"Turkmenabat\">Turkmenabat</option></select><button type=\"button\" id=\"load-vegetation-series\">LOAD 2016–2025 SAMPLES</button><div id=\"vegetation-series-result\" class=\"national-tool-result\">Vegetation sample series not loaded.</div><small>NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only</small></article>");
     grid.insertAdjacentElement("afterend",section);
     $("load-elevation-profile").addEventListener("click",loadElevationProfile);
@@ -878,7 +890,7 @@
       const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const cache=await loadPublishedElevationCache();
-      if(!cache?.mesh)throw new Error("The published Copernicus DEM raster cache is unavailable. Coarse API point samples are not used as a substitute.");
+      if(!cache?.mesh)throw new Error("Published Copernicus DEM raster cache unavailable: "+(publishedElevationCacheError?.message||"asset could not be loaded")+". Coarse API point samples are not used as a substitute.");
       const width=cache.mesh.width,height=cache.mesh.height,total=width*height;
       const coords=cache.mesh.points.map(point=>({lat:Number(point.lat),lon:Number(point.lon)})),values=cache.mesh.elevations.map(Number);
       if(coords.length!==total||values.length!==total||values.some(value=>!Number.isFinite(value)))throw new Error("The published DEM mesh failed its dimensions or value checks");
