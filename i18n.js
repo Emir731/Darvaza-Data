@@ -1387,8 +1387,8 @@
     "HIGHER GROUND":"BEÝIK ÝERLER",
     "One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.":"Türkmenistanyň bitewi ýer üsti: daşky görnüşi ýurduň araçägidir, beýiklikler Copernicus raster maglumatlaryndan alynýar. Merkezi Garagum esasan pes we ýapgytlygy az; Köpetdag serhedi hem-de Köýtendag sebiti has beýikdir.",
     "vertical display scale 8× (metres converted to kilometres)":"dik görkeziliş masştaby 8× (metrler kilometre geçirildi)",
-    "3D ELEVATION SURFACE":"3D BEÝIKLIK ÜSTI"
-        "Current primary source": "Häzirki esasy çeşme",
+    "3D ELEVATION SURFACE":"3D BEÝIKLIK ÜSTI",
+    "Current primary source": "Häzirki esasy çeşme",
     "Provider": "Maglumat üpjün ediji",
     "Native resolution": "Asyl giňişlik çözgüdi",
     "Integration status": "Birleşdiriliş ýagdaýy",
