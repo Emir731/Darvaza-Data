@@ -281,7 +281,7 @@
         {
           "name": "Copernicus DEM GLO-30 public COG",
           "provider": "ESA Copernicus · AWS Open Data",
-          "resolution": "30 m source raster; national overview mesh ~5 km",
+          "resolution": "30 m source raster; national overview mesh ~2.5 km",
           "temporal_coverage": "Static Copernicus DEM 2021 GLO-30 Public release",
           "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
           "license": "Copernicus DEM free licence; attribution required",
