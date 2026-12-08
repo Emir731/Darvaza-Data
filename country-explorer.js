@@ -62,7 +62,7 @@
     if (!publishedElevationCachePromise) {
       publishedElevationCachePromise = (async () => {
         const assetUrl = new URL("geography/assets/elevation-cache.json", document.baseURI);
-        assetUrl.searchParams.set("v", "20261208-dem-raster-v3");
+        assetUrl.searchParams.set("v", "20261208-dem-compact-v4");
         let lastError = null;
         for (let attempt = 0; attempt < 3; attempt++) {
           try {
@@ -73,17 +73,21 @@
             });
             if (!response.ok) throw new Error("DEM asset request returned HTTP " + response.status);
             const cache = await response.json();
-            const valid = section =>
+            const validProfile = section =>
               Array.isArray(section?.points) && section.points.length >= 2 &&
               Array.isArray(section?.elevations) && section.elevations.length === section.points.length &&
               section.points.every(point => Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) &&
               section.elevations.every(value => Number.isFinite(Number(value)));
-            if (cache.schema_version !== "2.0.0" || !cache.source ||
-                !valid(cache.mesh) || !Number.isInteger(cache.mesh.width) ||
-                !Number.isInteger(cache.mesh.height) ||
-                cache.mesh.width * cache.mesh.height !== cache.mesh.points.length ||
-                !valid(cache.profile)) {
-              throw new Error("Published DEM asset failed schema or mesh validation");
+            const mesh = cache.mesh;
+            const validMesh = Number.isInteger(mesh?.width) && Number.isInteger(mesh?.height) &&
+              mesh.width > 1 && mesh.height > 1 &&
+              mesh.width * mesh.height === mesh.elevations?.length &&
+              mesh.elevations.every(value => Number.isFinite(Number(value))) &&
+              [mesh.bounds?.west, mesh.bounds?.east, mesh.bounds?.south, mesh.bounds?.north].every(Number.isFinite) &&
+              mesh.bounds.east > mesh.bounds.west && mesh.bounds.north > mesh.bounds.south;
+            if (cache.schema_version !== "3.0.0" || !cache.source ||
+                !validMesh || !validProfile(cache.profile)) {
+              throw new Error("Published compact DEM asset failed schema or mesh validation");
             }
             publishedElevationCacheError = null;
             return cache;
@@ -912,9 +916,18 @@
       const isInsideCountry=(lon,lat)=>polygons.some(rings=>pointInRing([lon,lat],rings[0])&&!rings.slice(1).some(hole=>pointInRing([lon,lat],hole)));
       const cache=await loadPublishedElevationCache();
       if(!cache?.mesh)throw new Error("published Copernicus DEM raster cache is unavailable: "+(publishedElevationCacheError?.message||"asset could not be loaded")+". Coarse API point samples are not used as a substitute.");
-      const width=cache.mesh.width,height=cache.mesh.height,total=width*height;
-      const coords=cache.mesh.points.map(point=>({lat:Number(point.lat),lon:Number(point.lon)})),values=cache.mesh.elevations.map(Number);
-      if(coords.length!==total||values.length!==total||values.some(value=>!Number.isFinite(value)))throw new Error("The published DEM mesh failed its dimensions or value checks");
+      const width=cache.mesh.width,height=cache.mesh.height,total=width*height,bounds=cache.mesh.bounds;
+      const values=cache.mesh.elevations.map(Number);
+      if(values.length!==total||values.some(value=>!Number.isFinite(value)))throw new Error("The published DEM mesh failed its dimensions or value checks");
+      // The national mesh is a regular grid: derive coordinates from its bounds
+      // instead of downloading 172,800 repeated {lat, lon} objects.
+      const coords=Array.from({length:total},(_,index)=>{
+        const row=Math.floor(index/width),col=index%width;
+        return {
+          lat:bounds.south+(bounds.north-bounds.south)*row/(height-1),
+          lon:bounds.west+(bounds.east-bounds.west)*col/(width-1)
+        };
+      });
       const inside=coords.map(point=>isInsideCountry(point.lon,point.lat)),insideValues=values.filter((value,index)=>inside[index]);
       if(insideValues.length<5000)throw new Error("The country boundary overlaps too few DEM mesh points");
       const min=Math.min(...insideValues),max=Math.max(...insideValues),span=max-min||1;
@@ -974,7 +987,7 @@
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
       const spacing=Number(cache.mesh.approx_spacing_km)||Math.max(lonKm/(width-1),latKm/(height-1));
-      const legend=document.createElement("div");legend.className="terrain-legend";legend.innerHTML='<div class="terrain-compass"><strong>N</strong><span>↑</span></div><div class="terrain-height-key"><div><span>LOWER GROUND</span><span>HIGHER GROUND</span></div><i></i></div><p>One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.</p>';output.appendChild(legend);const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValues.length)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale 18× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
+      const legend=document.createElement("div");legend.className="terrain-legend";legend.innerHTML='<div class="terrain-compass"><strong>N</strong><span>↑</span></div><div class="terrain-height-key"><div><span>LOWER GROUND</span><span>HIGHER GROUND</span></div><i></i></div><p>One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.</p>';output.appendChild(legend);const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValues.length)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale " + verticalScale + "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
     }catch(error){
       const note=document.createElement("p");note.className="terrain-model-caption";note.textContent="3D terrain unavailable: "+error.message;output.replaceChildren(note);
     }finally{button.disabled=false;}
