@@ -33,7 +33,46 @@
       "attribution": "Esri World Hillshade · multi-source elevation visualization",
       "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM raster processing is not part of this hillshade layer. The separate 3D preview uses public Copernicus DEM GLO-30 COG raster tiles, with GLO-90 used only where GLO-30 coverage is missing. Its 480 × 360 country-clipped mesh has roughly 2.5 km spacing; it is not a 30 m display or a 30 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson",
-      "opacity": 0.48
+      "opacity": 0.48,
+      "source_strategy": {
+        "measurement_group": "elevation",
+        "primary": {
+          "id": "TOPOGRAPHY_PRIMARY",
+          "name": "Copernicus DEM GLO-30",
+          "provider": "ESA Copernicus",
+          "resolution": "30 m DSM",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html"
+        },
+        "backups": [
+          {
+            "id": "NASADEM_HGT",
+            "name": "NASADEM",
+            "provider": "NASA / USGS",
+            "resolution": "30 m elevation model",
+            "url": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "ALOS_AW3D30",
+            "name": "ALOS World 3D 30m",
+            "provider": "JAXA",
+            "resolution": "~30 m DSM",
+            "url": "https://www.eorc.jaxa.jp/ALOS/en/aw3d30/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "FABDEM",
+            "name": "Forest And Buildings removed DEM",
+            "provider": "University of Bristol",
+            "resolution": "~30 m terrain-adjusted DEM",
+            "url": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Compare aligned elevations and terrain derivatives; do not average DSM and terrain-adjusted DTM products without a documented model.",
+        "scientific_limitations": "Compare aligned elevations and terrain derivatives; do not average DSM and terrain-adjusted DTM products without a documented model.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "desertification",
@@ -70,7 +109,38 @@
       "time_enabled": true,
       "analysis_asset_path": "geography/assets/modis-vegetation-samples.json",
       "opacity": 0.76,
-      "max_native_zoom": 8
+      "max_native_zoom": 8,
+      "source_strategy": {
+        "measurement_group": "vegetation-index",
+        "primary": {
+          "id": "DESERTIFICATION_PRIMARY",
+          "name": "Landsat Collection 2 Level-2",
+          "provider": "USGS / NASA",
+          "resolution": "30 m optical",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+        },
+        "backups": [
+          {
+            "id": "SENTINEL2_L2A",
+            "name": "Sentinel-2 L2A",
+            "provider": "ESA / Copernicus",
+            "resolution": "10–20 m optical",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "MODIS_MOD13Q1",
+            "name": "MODIS MOD13Q1",
+            "provider": "NASA",
+            "resolution": "250 m vegetation index",
+            "url": "https://lpdaac.usgs.gov/products/mod13q1v061/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Season-match observations and apply cloud, shadow, aerosol and product QA; MODIS is regional context, not a pixel-equivalent 30 m backup.",
+        "scientific_limitations": "Season-match observations and apply cloud, shadow, aerosol and product QA; MODIS is regional context, not a pixel-equivalent 30 m backup.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "rivers",
@@ -101,7 +171,46 @@
       "type": "geojson",
       "asset_path": "geography/assets/turkmenistan-waterways.geojson",
       "attribution": "© OpenStreetMap contributors · Open Database License (ODbL)",
-      "display_note": "OpenStreetMap waterways GeoJSON is published in the Hugging Face dataset (10.98 MB at the last verification). It includes mapped rivers, canals, streams, drains and water bodies; completeness and flow attributes are not guaranteed, and it is not an authoritative hydrological survey."
+      "display_note": "OpenStreetMap waterways GeoJSON is published in the Hugging Face dataset (10.98 MB at the last verification). It includes mapped rivers, canals, streams, drains and water bodies; completeness and flow attributes are not guaranteed, and it is not an authoritative hydrological survey.",
+      "source_strategy": {
+        "measurement_group": "hydrography",
+        "primary": {
+          "id": "RIVERS_PRIMARY",
+          "name": "HydroRIVERS / HydroBASINS",
+          "provider": "HydroSHEDS",
+          "resolution": "Global vector network",
+          "url": "https://www.hydrosheds.org/products"
+        },
+        "backups": [
+          {
+            "id": "OSM_WATERWAYS",
+            "name": "OpenStreetMap waterways",
+            "provider": "OpenStreetMap contributors",
+            "resolution": "Community vector mapping",
+            "url": "https://www.openstreetmap.org/copyright",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "SENTINEL2_WATER",
+            "name": "Sentinel-2 water observations",
+            "provider": "ESA / Copernicus",
+            "resolution": "10 m optical observations",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "SENTINEL1_WATER",
+            "name": "Sentinel-1 SAR water observations",
+            "provider": "ESA / Copernicus",
+            "resolution": "SAR observations",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Vector hydrography and satellite-derived water detections are different products; imagery can validate presence/seasonality but cannot replace named river-network topology.",
+        "scientific_limitations": "Vector hydrography and satellite-derived water detections are different products; imagery can validate presence/seasonality but cannot replace named river-network topology.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "water",
@@ -181,7 +290,46 @@
         }
       ],
       "opacity": 0.72,
-      "max_native_zoom": 13
+      "max_native_zoom": 13,
+      "source_strategy": {
+        "measurement_group": "surface-water-and-storage",
+        "primary": {
+          "id": "WATER_PRIMARY",
+          "name": "JRC Global Surface Water v1.5",
+          "provider": "EC JRC / Google",
+          "resolution": "30 m Landsat-derived occurrence",
+          "url": "https://global-surface-water.appspot.com/download"
+        },
+        "backups": [
+          {
+            "id": "SENTINEL1_WATER",
+            "name": "Sentinel-1 SAR water observations",
+            "provider": "ESA / Copernicus",
+            "resolution": "SAR observations",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "SENTINEL2_WATER",
+            "name": "Sentinel-2 NDWI/MNDWI observations",
+            "provider": "ESA / Copernicus",
+            "resolution": "10 m optical observations",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "GRACE_FO",
+            "name": "GRACE / GRACE-FO mascon",
+            "provider": "NASA JPL",
+            "resolution": "Coarse monthly total-water-storage anomaly",
+            "url": "https://grace.jpl.nasa.gov/data/get-data/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Surface-water extent and total terrestrial water storage are separate variables. GRACE is context-only and never a local groundwater-depth backup.",
+        "scientific_limitations": "Surface-water extent and total terrestrial water storage are separate variables. GRACE is context-only and never a local groundwater-depth backup.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "land-cover",
@@ -215,7 +363,38 @@
       "attribution": "ESA WorldCover 2021 v200 · Contains modified Copernicus Sentinel data",
       "display_note": "ESA WorldCover 2021 v200 10 m map is available as a rendered visual layer. It is not an editable classification raster, and 2020/2021 product versions are not directly comparable for change.",
       "opacity": 0.82,
-      "max_native_zoom": 14
+      "max_native_zoom": 14,
+      "source_strategy": {
+        "measurement_group": "land-cover-classification",
+        "primary": {
+          "id": "LAND_COVER_PRIMARY",
+          "name": "ESA WorldCover 2021 v200",
+          "provider": "ESA",
+          "resolution": "10 m classification",
+          "url": "https://esa-worldcover.org/en/data-access"
+        },
+        "backups": [
+          {
+            "id": "DYNAMIC_WORLD",
+            "name": "Dynamic World",
+            "provider": "Google / World Resources Institute",
+            "resolution": "10 m Sentinel-2-derived probabilities",
+            "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "MODIS_MCD12Q1",
+            "name": "MODIS MCD12Q1",
+            "provider": "NASA",
+            "resolution": "500 m annual classification",
+            "url": "https://lpdaac.usgs.gov/products/mcd12q1v061/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Retain class legend and algorithm version; do not subtract different classification products as if their classes were identical.",
+        "scientific_limitations": "Retain class legend and algorithm version; do not subtract different classification products as if their classes were identical.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "geology",
@@ -270,7 +449,38 @@
           "opacity": 0.84,
           "max_native_zoom": 13
         }
-      ]
+      ],
+      "source_strategy": {
+        "measurement_group": "geological-mapping",
+        "primary": {
+          "id": "GEOLOGY_PRIMARY",
+          "name": "Macrostrat integrated global geology",
+          "provider": "Macrostrat / University of Wisconsin",
+          "resolution": "Multi-scale compiled map",
+          "url": "https://macrostrat.org/docs/data-services"
+        },
+        "backups": [
+          {
+            "id": "ONEGEOLOGY",
+            "name": "OneGeology services",
+            "provider": "OneGeology / national geological agencies",
+            "resolution": "Source-map-dependent scale",
+            "url": "https://www.onegeology.org/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "GEM_FAULTS",
+            "name": "GEM Global Active Faults",
+            "provider": "Global Earthquake Model",
+            "resolution": "Regional/global fault vectors",
+            "url": "https://github.com/GEMScienceTools/gem-global-active-faults",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Remote sensing can identify surface proxies but cannot substitute for geological mapping or prove the absence of faults.",
+        "scientific_limitations": "Remote sensing can identify surface proxies but cannot substitute for geological mapping or prove the absence of faults.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "elevation-3d",
@@ -298,7 +508,46 @@
         }
       ],
       "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 480 × 360 vertices at roughly 2.5 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled. The source is a digital surface model, so vegetation and infrastructure can affect local elevations.",
-      "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
+      "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson",
+      "source_strategy": {
+        "measurement_group": "elevation",
+        "primary": {
+          "id": "ELEVATION_3D_PRIMARY",
+          "name": "Copernicus DEM GLO-30",
+          "provider": "ESA Copernicus",
+          "resolution": "30 m DSM source; current national mesh ~2.5 km",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html"
+        },
+        "backups": [
+          {
+            "id": "NASADEM_HGT",
+            "name": "NASADEM",
+            "provider": "NASA / USGS",
+            "resolution": "30 m elevation model",
+            "url": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "ALOS_AW3D30",
+            "name": "ALOS World 3D 30m",
+            "provider": "JAXA",
+            "resolution": "~30 m DSM",
+            "url": "https://www.eorc.jaxa.jp/ALOS/en/aw3d30/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "FABDEM",
+            "name": "Forest And Buildings removed DEM",
+            "provider": "University of Bristol",
+            "resolution": "~30 m terrain-adjusted DEM",
+            "url": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "A higher-resolution mesh must be sampled from native raster pixels. Align vertical datums and compare source-specific surfaces; never invent mountain peaks from visual imagery.",
+        "scientific_limitations": "A higher-resolution mesh must be sampled from native raster pixels. Align vertical datums and compare source-specific surfaces; never invent mountain peaks from visual imagery.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "caspian-coast",
@@ -356,7 +605,46 @@
         }
       ],
       "opacity": 0.72,
-      "max_native_zoom": 13
+      "max_native_zoom": 13,
+      "source_strategy": {
+        "measurement_group": "shoreline-water-boundary",
+        "primary": {
+          "id": "CASPIAN_COAST_PRIMARY",
+          "name": "Landsat Collection 2 Level-2",
+          "provider": "USGS / NASA",
+          "resolution": "30 m optical",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+        },
+        "backups": [
+          {
+            "id": "SENTINEL2_L2A",
+            "name": "Sentinel-2 L2A",
+            "provider": "ESA / Copernicus",
+            "resolution": "10 m optical",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "SENTINEL1_GRD",
+            "name": "Sentinel-1 GRD / RTC",
+            "provider": "ESA / Copernicus",
+            "resolution": "SAR; acquisition-dependent",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "JRC_GSW",
+            "name": "JRC Global Surface Water v1.5",
+            "provider": "EC JRC / Google",
+            "resolution": "30 m historical occurrence",
+            "url": "https://global-surface-water.appspot.com/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Match season and water level where possible; water masks are not automatically survey-grade shorelines. Record acquisition dates and georegistration error.",
+        "scientific_limitations": "Match season and water level where possible; water masks are not automatically survey-grade shorelines. Record acquisition dates and georegistration error.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "climate",
@@ -391,7 +679,46 @@
       "time": "default",
       "attribution": "NASA EOSDIS GIBS · GPM IMERG Final precipitation rate · mm/h · ~0.1°",
       "opacity": 0.76,
-      "max_native_zoom": 8
+      "max_native_zoom": 8,
+      "source_strategy": {
+        "measurement_group": "climate-and-precipitation",
+        "primary": {
+          "id": "CLIMATE_PRIMARY",
+          "name": "ERA5-Land",
+          "provider": "ECMWF / Copernicus C3S",
+          "resolution": "~9 km reanalysis",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land"
+        },
+        "backups": [
+          {
+            "id": "ERA5",
+            "name": "ERA5 reanalysis",
+            "provider": "ECMWF / Copernicus C3S",
+            "resolution": "~25 km reanalysis",
+            "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "GPM_IMERG",
+            "name": "GPM IMERG",
+            "provider": "NASA",
+            "resolution": "~0.1° satellite precipitation",
+            "url": "https://gpm.nasa.gov/data/imerg",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "CHIRPS",
+            "name": "CHIRPS precipitation",
+            "provider": "Climate Hazards Center",
+            "resolution": "~0.05° satellite/station blend",
+            "url": "https://www.chc.ucsb.edu/data/chirps",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Reanalysis, satellite precipitation and station blends have different error structures; compare monthly totals and do not label gridded estimates as station observations.",
+        "scientific_limitations": "Reanalysis, satellite precipitation and station blends have different error structures; compare monthly totals and do not label gridded estimates as station observations.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "change-detection",
@@ -418,7 +745,46 @@
       "attribution": "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI",
       "display_note": "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags.",
       "opacity": 0.76,
-      "max_native_zoom": 8
+      "max_native_zoom": 8,
+      "source_strategy": {
+        "measurement_group": "surface-change",
+        "primary": {
+          "id": "CHANGE_DETECTION_PRIMARY",
+          "name": "Landsat Collection 2 Level-2",
+          "provider": "USGS / NASA",
+          "resolution": "30 m optical",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+        },
+        "backups": [
+          {
+            "id": "SENTINEL1_GRD",
+            "name": "Sentinel-1 GRD / RTC",
+            "provider": "ESA / Copernicus",
+            "resolution": "SAR; acquisition-dependent",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "SENTINEL2_L2A",
+            "name": "Sentinel-2 L2A",
+            "provider": "ESA / Copernicus",
+            "resolution": "10–20 m optical",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "MODIS_MOD13Q1",
+            "name": "MODIS MOD13Q1",
+            "provider": "NASA",
+            "resolution": "250 m vegetation index",
+            "url": "https://lpdaac.usgs.gov/products/mod13q1v061/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Only compare co-registered, season-matched observations with sensor-specific QA; optical indices and SAR backscatter are complementary, not interchangeable.",
+        "scientific_limitations": "Only compare co-registered, season-matched observations with sensor-specific QA; optical indices and SAR backscatter are complementary, not interchangeable.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "temperature",
@@ -454,7 +820,38 @@
       "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement. Date selection uses NASA GIBS time dimension where the requested daily tile is available.",
       "time_enabled": true,
       "opacity": 0.76,
-      "max_native_zoom": 8
+      "max_native_zoom": 8,
+      "source_strategy": {
+        "measurement_group": "land-surface-temperature",
+        "primary": {
+          "id": "TEMPERATURE_PRIMARY",
+          "name": "Landsat Collection 2 Level-2 ST",
+          "provider": "USGS / NASA",
+          "resolution": "Delivered 30 m grid; effective thermal resolution coarser",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+        },
+        "backups": [
+          {
+            "id": "MODIS_LST",
+            "name": "MODIS land-surface temperature",
+            "provider": "NASA",
+            "resolution": "~1 km",
+            "url": "https://modis.gsfc.nasa.gov/data/dataprod/mod11.php",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "VIIRS_LST",
+            "name": "VIIRS land-surface temperature",
+            "provider": "NASA / NOAA",
+            "resolution": "~750 m class",
+            "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-vnp21a1d-002",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Compare clear-sky land-surface temperature only after overpass-time and emissivity considerations; none is crater flame or subsurface temperature.",
+        "scientific_limitations": "Compare clear-sky land-surface temperature only after overpass-time and emissivity considerations; none is crater flame or subsurface temperature.",
+        "automatic_substitution": false
+      }
     },
     {
       "id": "darvaza",
@@ -475,7 +872,63 @@
       "display_note": "Plots only observation points or bounding boxes that are present in the published manifest metadata, with scene identifiers and acquisition dates. It is crater-centred coverage and does not imply national coverage; observations without geographic metadata remain unmapped.",
       "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261203-1",
       "type": "manifest",
-      "attribution": "Darvaza Watch published manifest · Hugging Face dataset"
+      "attribution": "Darvaza Watch published manifest · Hugging Face dataset",
+      "source_strategy": {
+        "measurement_group": "crater-observation",
+        "primary": {
+          "id": "DARVAZA_PRIMARY",
+          "name": "Landsat Collection 2 Level-2",
+          "provider": "USGS / NASA",
+          "resolution": "30 m optical; thermal product coarser effective resolution",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+        },
+        "backups": [
+          {
+            "id": "SENTINEL1_RTC",
+            "name": "Sentinel-1 RTC",
+            "provider": "ESA / Copernicus / Planetary Computer",
+            "resolution": "SAR backscatter",
+            "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "SENTINEL2_L2A",
+            "name": "Sentinel-2 L2A",
+            "provider": "ESA / Copernicus",
+            "resolution": "10–20 m optical",
+            "url": "https://dataspace.copernicus.eu/",
+            "role": "independent corroboration; not silent substitution"
+          },
+          {
+            "id": "VIIRS_FIRMS",
+            "name": "VIIRS active-fire detections",
+            "provider": "NASA FIRMS",
+            "resolution": "Point detections; sensor footprint varies",
+            "url": "https://firms.modaps.eosdis.nasa.gov/",
+            "role": "independent corroboration; not silent substitution"
+          }
+        ],
+        "quality_gate": "Optical, SAR, thermal and active-fire detections measure different signals. Preserve each product independently; FIRMS points are not crater-temperature rasters.",
+        "scientific_limitations": "Optical, SAR, thermal and active-fire detections measure different signals. Preserve each product independently; FIRMS points are not crater-temperature rasters.",
+        "automatic_substitution": false
+      }
     }
-  ]
+  ],
+  "source_strategy_policy": {
+    "registry": "geography/source-registry.json",
+    "policy": "Primary and backup datasets are separate evidence streams. Backups are not automatically substituted, merged or averaged. Only aligned, compatible products may be compared.",
+    "provenance_required": [
+      "provider",
+      "mission_or_product",
+      "product_version",
+      "acquisition_or_reference_period",
+      "native_resolution",
+      "crs",
+      "quality_flags",
+      "licence",
+      "processing_version",
+      "retrieval_timestamp"
+    ],
+    "missing_data": "Missing values remain missing; no synthetic observations are created."
+  }
 }
