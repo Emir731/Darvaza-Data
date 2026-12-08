@@ -74,7 +74,8 @@
         "backup_policy": "No directly comparable backup is currently configured; contextual datasets are not substitutes.",
         "quality_gate": "The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.",
         "scientific_limitations": "The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -145,7 +146,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Use season-matched vegetation indices with each sensor's QA. MODIS is a coarser regional series; Landsat and Sentinel-2 are not pixel-equivalent.",
         "scientific_limitations": "Use season-matched vegetation indices with each sensor's QA. MODIS is a coarser regional series; Landsat and Sentinel-2 are not pixel-equivalent.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -219,7 +221,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Vector networks corroborate mapped river topology. Satellite water detections are context-only: they do not replace named river-network geometry or measure flow.",
         "scientific_limitations": "Vector networks corroborate mapped river topology. Satellite water detections are context-only: they do not replace named river-network geometry or measure flow.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -350,7 +353,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "GRACE total-water-storage anomalies and WHYMAP groundwater-resource maps are contextual evidence only; neither is a local groundwater-depth or surface-water-occurrence backup.",
         "scientific_limitations": "GRACE total-water-storage anomalies and WHYMAP groundwater-resource maps are contextual evidence only; neither is a local groundwater-depth or surface-water-occurrence backup.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -418,7 +422,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Retain each legend and algorithm version; class codes differ across products and must not be subtracted as though identical.",
         "scientific_limitations": "Retain each legend and algorithm version; class codes differ across products and must not be subtracted as though identical.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -507,7 +512,8 @@
         "backup_policy": "No directly comparable backup is currently configured; contextual datasets are not substitutes.",
         "quality_gate": "The displayed fault layer is a reference compilation. General geological maps are contextual and cannot independently confirm fault traces or prove fault absence.",
         "scientific_limitations": "The displayed fault layer is a reference compilation. General geological maps are contextual and cannot independently confirm fault traces or prove fault absence.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -577,7 +583,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Align vertical datums, grid, void masks and DSM/DTM semantics before comparing. The 30 m native source is downsampled to a coarse national overview mesh.",
         "scientific_limitations": "Align vertical datums, grid, void masks and DSM/DTM semantics before comparing. The 30 m native source is downsampled to a coarse national overview mesh.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -677,7 +684,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Compare season- and water-level-matched observations; these are water masks, not survey-grade shoreline positions or proof of retreat.",
         "scientific_limitations": "Compare season- and water-level-matched observations; these are water masks, not survey-grade shoreline positions or proof of retreat.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -754,7 +762,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Compare monthly totals and account for different retrieval/reanalysis error structures. The existing five-city climate series remains ERA5-Land, distinct from the GPM map layer.",
         "scientific_limitations": "Compare monthly totals and account for different retrieval/reanalysis error structures. The existing five-city climate series remains ERA5-Land, distinct from the GPM map layer.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -815,7 +824,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Only compare co-registered, season-matched vegetation-index observations with sensor-specific QA; differences are screening signals, not proof of physical land change.",
         "scientific_limitations": "Only compare co-registered, season-matched vegetation-index observations with sensor-specific QA; differences are screening signals, not proof of physical land change.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -885,7 +895,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Compare clear-sky overpass-time and emissivity conditions. Land-surface temperature is not air temperature or crater flame temperature.",
         "scientific_limitations": "Compare clear-sky overpass-time and emissivity conditions. Land-surface temperature is not air temperature or crater flame temperature.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     },
     {
@@ -949,7 +960,8 @@
         "backup_policy": "Independent cross-check only; never silently substitute.",
         "quality_gate": "Optical reflectance, SAR backscatter, thermal products and active-fire detections are separate signals. They must remain separate evidence streams; FIRMS points are not crater-temperature rasters.",
         "scientific_limitations": "Optical reflectance, SAR backscatter, thermal products and active-fire detections are separate signals. They must remain separate evidence streams; FIRMS points are not crater-temperature rasters.",
-        "automatic_substitution": false
+        "automatic_substitution": false,
+        "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
     }
   ],
