@@ -60,7 +60,7 @@ def load_tile_index(resolution):
     if not names:raise RuntimeError(f"Could not parse the public GLO-{resolution} tile index")
     return names
 
-def sample_resolution(resolution,pending,tile_index,output):
+def sample_resolution(resolution,pending,tile_index,output,output_resolution):
     bucket,_=BUCKETS[resolution];groups=defaultdict(list);remaining=[]
     for item in pending:
         idx,lon,lat=item;name=tile_id(resolution,lat,lon)
@@ -80,6 +80,7 @@ def sample_resolution(resolution,pending,tile_index,output):
                         if not math.isfinite(elevation) or (ds.nodata is not None and elevation==ds.nodata):
                             remaining.append(item);continue
                         output[item[0]]=elevation
+                        output_resolution[item[0]]=resolution
             except Exception as error:
                 print(f"GLO-{resolution} tile unavailable {name}: {error}")
                 remaining.extend(items)
@@ -93,10 +94,14 @@ def main():
     inside_mesh=[(i,p["lon"],p["lat"]) for i,p in enumerate(mesh_points) if point_in_country(p["lon"],p["lat"],geometry)]
     profile_inside=[(WIDTH*HEIGHT+i,p["lon"],p["lat"]) for i,p in enumerate(PROFILE_POINTS) if point_in_country(p["lon"],p["lat"],geometry)]
     if len(inside_mesh)<5000:raise RuntimeError(f"Country boundary intersects too few mesh points: {len(inside_mesh)}")
-    pending=inside_mesh+profile_inside;sampled={}
-    tile30=load_tile_index(30);pending=sample_resolution(30,pending,tile30,sampled)
+    pending=inside_mesh+profile_inside;sampled={};sampled_resolution={}
+    try: tile30=load_tile_index(30)
+    except Exception as error:
+        print(f"GLO-30 tile index unavailable; all points will use GLO-90: {error}")
+        tile30=set()
+    pending=sample_resolution(30,pending,tile30,sampled,sampled_resolution)
     if pending:
-        tile90=load_tile_index(90);pending=sample_resolution(90,pending,tile90,sampled)
+        tile90=load_tile_index(90);pending=sample_resolution(90,pending,tile90,sampled,sampled_resolution)
     if pending:raise RuntimeError(f"Copernicus DEM has no valid raster sample for {len(pending)} in-country points")
     in_values=[sampled[i] for i,_,_ in inside_mesh]
     if not in_values:raise RuntimeError("No valid in-country Copernicus DEM samples were produced")
@@ -105,8 +110,8 @@ def main():
     fill=float(np.median(in_values))
     mesh_values=[sampled.get(i,fill) for i in range(WIDTH*HEIGHT)]
     profile_values=[sampled.get(WIDTH*HEIGHT+i,fill) for i in range(len(PROFILE_POINTS))]
-    fallback_count=sum(1 for i,_,_ in inside_mesh if tile_id(30,mesh_points[i]["lat"],mesh_points[i]["lon"]) not in tile30)
-    used_resolutions=sorted({30 if tile_id(30,mesh_points[i]["lat"],mesh_points[i]["lon"]) in tile30 else 90 for i,_,_ in inside_mesh})
+    fallback_count=sum(1 for i,_,_ in inside_mesh if sampled_resolution.get(i)==90)
+    used_resolutions=sorted({sampled_resolution[i] for i,_,_ in inside_mesh if i in sampled_resolution})
     mean_lat=(BOUNDS["south"]+BOUNDS["north"])/2
     lon_spacing=111.32*math.cos(math.radians(mean_lat))*(BOUNDS["east"]-BOUNDS["west"])/(WIDTH-1)
     lat_spacing=111.32*(BOUNDS["north"]-BOUNDS["south"])/(HEIGHT-1)
