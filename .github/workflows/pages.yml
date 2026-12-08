@@ -64,8 +64,9 @@ jobs:
         run: python scripts/build-site-image-cache.py
       - name: Cache source-native map legends to same-origin Pages assets
         run: python scripts/build-provider-legend-cache.py
-      - name: Build same-origin elevation cache (Copernicus with ASTER fallback)
-        continue-on-error: true
+      - name: Install raster reader for public Copernicus DEM COG tiles
+        run: python -m pip install --disable-pip-version-check rasterio numpy
+      - name: Build country-clipped Copernicus DEM raster mesh
         run: python scripts/build-elevation-cache.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
