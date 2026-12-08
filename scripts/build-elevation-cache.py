@@ -2,7 +2,7 @@
 """Build a country-clipped 3D mesh from public Copernicus DEM COG tiles.
 
 GLO-30 is used where public tiles exist; GLO-90 fills missing GLO-30 coverage.
-The output is a 240 x 180 national overview mesh sampled from actual rasters.
+The output is a 480 x 360 national overview mesh sampled from actual rasters.
 """
 from __future__ import annotations
 import json, math, re, urllib.request
@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import rasterio
 
-WIDTH, HEIGHT = 240, 180
+WIDTH, HEIGHT = 480, 360
 BOUNDS = {"west":52.44,"east":67.50,"south":35.14,"north":42.79}
 PROFILE_POINTS = [{"lat":39.5,"lon":52.0+15.5*i/31} for i in range(32)]
 OUTPUT = Path("geography/assets/elevation-cache.json")
