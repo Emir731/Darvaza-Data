@@ -81,7 +81,7 @@ async function reviewLayer(page, persona, pass, spec) {
   if (spec.kind === "image") {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
-      return row?.dataset.status === "error" || Number(row?.dataset.tileLoaded || 0) > 0;
+      return row?.dataset.status === "error" || row?.dataset.tileBatchComplete === "true";
     }, spec.id, { timeout: 45000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
