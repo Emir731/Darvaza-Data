@@ -900,7 +900,7 @@
       const minLon=Math.min(...coords.map(point=>point.lon)),maxLon=Math.max(...coords.map(point=>point.lon));
       const minLat=Math.min(...coords.map(point=>point.lat)),maxLat=Math.max(...coords.map(point=>point.lat));
       const meanLat=(minLat+maxLat)/2,lonKm=111.32*Math.cos(meanLat*Math.PI/180)*(maxLon-minLon),latKm=111.32*(maxLat-minLat);
-      const horizontalSpanKm=Math.max(lonKm,latKm),verticalScale=8;
+      const horizontalSpanKm=Math.max(lonKm,latKm),verticalScale=3.5;
       const point=(row,col)=>{
         const index=row*width+col,p=coords[index];
         return [
@@ -953,7 +953,7 @@
       $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
       const spacing=Number(cache.mesh.approx_spacing_km)||Math.max(lonKm/(width-1),latKm/(height-1));
-      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValues.length)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale 8× · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
+      const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValues.length)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale 3.5× · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
     }catch(error){
       const note=document.createElement("p");note.className="terrain-model-caption";note.textContent="3D terrain unavailable: "+error.message;output.replaceChildren(note);
     }finally{button.disabled=false;}
