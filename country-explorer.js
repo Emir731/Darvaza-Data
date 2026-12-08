@@ -80,7 +80,7 @@
               !valid(cache.profile)) return null;
           return cache;
         } catch (error) {
-          console.info("Published elevation cache unavailable; using bounded live sampling:", error);
+          console.info("Published Copernicus raster cache unavailable; the 3D terrain preview will remain unavailable:", error);
           return null;
         }
       })();
