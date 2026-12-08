@@ -651,3 +651,17 @@ test("Darvaza legend symbol shows both published scene extents and point locatio
   assert.match(css, /\.legend-symbol\.point-swatch/);
   assert.match(css, /\.legend-symbol\.point-swatch::after/);
 });
+
+test("Turkmen locale covers generated map, feed, validation and terrain status messages", () => {
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  for (const phrase of [
+    "Locked three-dimensional Earth globe focused on the Darvaza gas crater in Turkmenistan",
+    "SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW",
+    "Published manifest has no valid EPSG:4326 AOI bounding box",
+    "No tile response within 15 seconds, including provider retries.",
+    "Open-Meteo accepts between 1 and 100 elevation points per request",
+    "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles",
+    "WHYMAP Groundwater layer 5 shows major groundwater basins",
+    "Products are sensor-specific. Landsat ST_B10"
+  ]) assert.ok(translations.includes(phrase), "missing Turkmen translation for " + phrase);
+});
