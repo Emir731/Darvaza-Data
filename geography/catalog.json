@@ -285,7 +285,7 @@
           "temporal_coverage": "Static Copernicus DEM 2021 GLO-30 Public release",
           "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
           "license": "Copernicus DEM free licence; attribution required",
-          "limitations": "The source is a digital surface model that includes vegetation and buildings. The 240 × 180 national mesh is sampled at roughly 5 km spacing, not rendered at 30 m. GLO-90 is used only where public GLO-30 coverage is missing; vertical display scale is 8×."
+          "limitations": "The source is a digital surface model that includes vegetation and buildings. The 240 × 180 national mesh is sampled at roughly 5 km spacing, not rendered at 30 m. GLO-90 is used only where public GLO-30 coverage is missing; vertical display scale is 3.5×."
         },
         {
           "name": "Copernicus DEM GLO-90 public COG coverage fallback",
@@ -297,7 +297,7 @@
           "limitations": "Used only for in-country raster samples where the public GLO-30 tile is unavailable. It is not a 90 m rendered national surface."
         }
       ],
-      "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 240 × 180 vertices at roughly 5 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled.",
+      "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 240 × 180 vertices at roughly 5 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 3.5× and is explicitly labelled.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
