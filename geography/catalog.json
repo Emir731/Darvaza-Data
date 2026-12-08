@@ -285,7 +285,7 @@
           "temporal_coverage": "Static Copernicus DEM 2021 GLO-90 release",
           "url": "https://open-meteo.com/en/docs/elevation-api",
           "license": "Copernicus DEM free licence; Open-Meteo attribution required",
-          "limitations": "The model samples a 36 × 36 grid (1,296 points) across the country; displayed mesh spacing is tens of kilometres (roughly 24–37 km). The displayed mesh is a national overview, not a 90 m terrain surface or a survey-grade elevation product."
+          "limitations": "The 240 × 180 displayed mesh spacing is roughly 5 km; the source GLO-30 raster is not displayed at 30 m. GLO-90 is used only where public GLO-30 coverage is missing. The boundary is a generalised administrative reference, not a legal survey."
         },
         {
           "name": "NASA ASTER GDEM 30 m via OpenTopoData",
@@ -297,7 +297,7 @@
           "limitations": "Used only as a fallback when the Copernicus/Open-Meteo source is unavailable. The 36 × 36 national mesh has roughly 24–37 km spacing and is not a 30 m terrain surface."
         }
       ],
-      "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 240 × 180 vertices at roughly 5 km spacing. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled.",
+      "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 240 × 180 vertices at roughly 5 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson"
     },
     {
@@ -382,7 +382,7 @@
           "limitations": "Used for precipitation normals only; this is a reanalysis estimate, not a station observation."
         }
       ],
-      "display_note": "The 1991–2020 city climatology uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals.",
+      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
