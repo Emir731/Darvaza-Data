@@ -242,7 +242,9 @@ test("Pages-hosted manifests resolve dataset raster assets against Hugging Face 
 
 test("elevation tools prefer a published same-origin DEM cache with explicit source metadata", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /fetch\("\.\/geography\/assets\/elevation-cache\.json"/);
+  assert.match(script, /new URL\("geography\/assets\/elevation-cache\.json", document\.baseURI\)/);
+  assert.match(script, /cache:"no-store"/);
+  assert.match(script, /20261208-dem-raster-v2/);
   assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
