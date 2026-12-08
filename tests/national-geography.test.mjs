@@ -607,7 +607,7 @@ test("480x360 national terrain grid accepts the real generalized Turkmenistan bo
   }
   assert.ok(insideCount > 480 * 360 * 0.35, "the 480x360 grid should contain enough in-country samples");
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /insideValues\.length<5000/);
+  assert.match(script, /insideCount<5000/);
   assert.match(script, /cache\.mesh\.width/);
 });
 
