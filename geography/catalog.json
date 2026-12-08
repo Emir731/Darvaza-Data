@@ -372,9 +372,17 @@
           "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means",
           "license": "CC BY 4.0",
           "limitations": "Reanalysis is a model-data synthesis, not a local weather-station observation."
+        },
+        {
+          "name": "ERA5 reanalysis precipitation",
+          "provider": "ECMWF / Copernicus via Open-Meteo Historical Weather API",
+          "resolution": "0.25° (~25 km)",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "license": "CC BY 4.0",
+          "limitations": "Used for precipitation normals only; this is a reanalysis estimate, not a station observation."
         }
       ],
-      "display_note": "The map layer shows NASA GPM IMERG daily precipitation rate across Turkmenistan and provides national geographic coverage at approximately 0.1° (~11 km at the equator), with dated daily rasters and units of mm/h. The interactive ERA5-Land series covers five cities: Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat. Its 1991–2020 reference climatology is not official station normals, requires at least 20 qualifying years and complete daily precipitation totals. The reference tools remain separate from the GPM map layer.",
+      "display_note": "The 1991–2020 city climatology uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
