@@ -250,7 +250,7 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /new URL\("geography\/assets\/elevation-cache\.json", document\.baseURI\)/);
   assert.match(script, /cache:"no-store"/);
-  assert.match(script, /20261208-dem-raster-v3/);
+  assert.match(script, /20261208-dem-compact-v4/);
   assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
@@ -297,10 +297,12 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.ok(layer.license.includes("cite WHYMAP"));
 });
 
-test("terrain viewer uses a raster-derived country-masked 240 by 180 mesh with orbit and zoom controls", () => {
+test("terrain viewer uses a compact raster-derived country-masked 480 by 360 grid with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /cache\.schema_version !== "2\.0\.0"/);
-  assert.match(script, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
+  assert.match(script, /cache\.schema_version !== "3\.0\.0"/);
+  assert.match(script, /const width=cache\.mesh\.width,height=cache\.mesh\.height,total=width\*height,bounds=cache\.mesh\.bounds/);
+  assert.match(script, /derive coordinates from its bounds/);
+  assert.match(script, /cache\.mesh\.elevations/);
   assert.match(script, /published Copernicus DEM raster cache is unavailable/);
   assert.match(script, /verticalScale=8/);
   assert.match(script, /turkmenistan-adm0\.geojson/);
