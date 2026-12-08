@@ -35,7 +35,7 @@ test("topography metadata identifies the actual Esri hillshade service rather th
   assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
   assert.match(topography.display_note, /not a numeric DEM/);
   assert.match(topography.display_note, /Copernicus DEM raster processing is not part of this hillshade layer/);
-  assert.match(topography.display_note, /240 × 180 country-clipped mesh/);
+  assert.match(topography.display_note, /480 × 360 country-clipped mesh/);
   assert.match(topography.display_note, /not a 30 m display/);
 });
 
@@ -89,7 +89,7 @@ test("explorer contains interactive elevation mesh and climate series tools", ()
   assert.match(script, /async function loadTerrainMesh/);
   assert.match(script, /async function loadClimateSeries/);
   assert.match(script, /getContext\("webgl"/);
-  assert.match(script, /verticalScale=18/);
+  assert.match(script, /verticalScale=8/);
   assert.match(script, /\(\(values\[index\]-min\)\/1000\)\/horizontalSpanKm/);
   assert.equal(catalogue.modules.find(module => module.id === "desertification")?.layers, "MODIS_Terra_NDVI_8Day");
 });
@@ -217,7 +217,7 @@ test("west-east elevation profile uses a validated national boundary and exclude
   assert.match(profile, /length:32/);
   assert.match(terrain, /published Copernicus DEM raster cache is unavailable/);
   assert.match(terrain, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
-  assert.match(terrain, /verticalScale=18/);
+  assert.match(terrain, /verticalScale=8/);
   assert.match(terrain, /\(\(values\[index\]-min\)\/1000\)\/horizontalSpanKm/);
   assert.doesNotMatch(terrain, /fetchElevationSamples\(coords/);
   assert.match(helper, /HTTP 429/i);
@@ -257,7 +257,7 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   assert.match(builder, /copernicus-dem-30m/);
   assert.match(builder, /copernicus-dem-90m/);
   assert.match(builder, /rasterio.open/);
-  assert.match(builder, /WIDTH, HEIGHT = 240, 180/);
+  assert.match(builder, /WIDTH, HEIGHT = 480, 360/);
   assert.match(builder, /source_resolutions_m/);
   assert.doesNotMatch(builder, /api.opentopodata.org/);
   const deploy = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
@@ -302,7 +302,7 @@ test("terrain viewer uses a raster-derived country-masked 240 by 180 mesh with o
   assert.match(script, /cache\.schema_version !== "2\.0\.0"/);
   assert.match(script, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
   assert.match(script, /published Copernicus DEM raster cache is unavailable/);
-  assert.match(script, /verticalScale=18/);
+  assert.match(script, /verticalScale=8/);
   assert.match(script, /turkmenistan-adm0\.geojson/);
   assert.match(script, /Natural Earth 1:50m fallback/);
   assert.match(script, /loadNationalBoundary\(\)/);
@@ -360,8 +360,8 @@ test("catalogue reports the verified river publication and honest 3D terrain sam
   assert.doesNotMatch(JSON.stringify(terrain.datasets), /ASTER|OpenTopoData/);
   assert.match(rivers.display_note, /published in the Hugging Face dataset/);
   assert.match(rivers.display_note, /10.98 MB/);
-  assert.match(terrain.display_note, /240 × 180 vertices/);
-  assert.match(terrain.display_note, /roughly 5 km spacing/);
+  assert.match(terrain.display_note, /480 × 360 vertices/);
+  assert.match(terrain.display_note, /roughly 2.5 km spacing/);
   assert.match(terrain.display_note, /not a 30 m display/);
 });
 
@@ -401,8 +401,8 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(script, /records\.length!==targets\.length/);
   assert.match(script, /Line patterns distinguish cities/);
   assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /240 × 180 vertices/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /sampled at roughly 5 km spacing/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /480 × 360 vertices/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /sampled at roughly 2.5 km spacing/);
 });
 
 
@@ -578,7 +578,7 @@ test("Darvaza published dataset map uses the published manifest without claiming
 });
 
 
-test("240x180 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
+test("480x360 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
   const boundary = JSON.parse(readFileSync(new URL("../geography/assets/turkmenistan-adm0.geojson", import.meta.url), "utf8"));
   const geometry = boundary.type === "Feature" ? boundary.geometry : boundary;
   const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
@@ -592,12 +592,12 @@ test("240x180 national terrain grid accepts the real generalized Turkmenistan bo
     return inside;
   };
   let insideCount = 0;
-  for (let row = 0; row < 180; row++) for (let col = 0; col < 240; col++) {
-    const lat = 35.14 + 7.65 * row / 179;
-    const lon = 52.44 + 15.06 * col / 239;
+  for (let row = 0; row < 360; row++) for (let col = 0; col < 480; col++) {
+    const lat = 35.14 + 7.65 * row / 359;
+    const lon = 52.44 + 15.06 * col / 479;
     if (polygons.some(rings => insideRing([lon, lat], rings[0]) && !rings.slice(1).some(hole => insideRing([lon, lat], hole)))) insideCount++;
   }
-  assert.ok(insideCount > 240 * 180 * 0.35, "the 240x180 grid should contain enough in-country samples");
+  assert.ok(insideCount > 480 * 360 * 0.35, "the 480x360 grid should contain enough in-country samples");
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /insideValues\.length<5000/);
   assert.match(script, /cache\.mesh\.width/);
