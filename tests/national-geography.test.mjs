@@ -106,7 +106,7 @@ test("dynamic terrain and climate analysis captions have Turkmen translations", 
   for (const phrase of [
     "in-country raster samples",
     "mean sampled slope",
-    "vertical display scale 3.5×",
+    "vertical display scale 8×",
     "Country-clipped mesh sampled from Copernicus DEM GLO-30 public COG raster data.",
     "RASTER MESH VERTICES",
     "national mesh spacing",
@@ -250,7 +250,7 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /new URL\("geography\/assets\/elevation-cache\.json", document\.baseURI\)/);
   assert.match(script, /cache:"no-store"/);
-  assert.match(script, /20261208-dem-raster-v2/);
+  assert.match(script, /20261208-dem-raster-v3/);
   assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
@@ -676,6 +676,6 @@ test("Turkmen locale covers the remaining groundwater, geology and catalogue met
     "The primary map uses JRC Global Surface Water v1.5",
     "BGR / UNESCO WHYMAP ArcGIS Groundwater layer 5",
     "Copernicus DEM free licence; attribution required",
-    "30 m source raster; national overview mesh ~5 km"
+    "30 m source raster; national overview mesh ~2.5 km"
   ]) assert.ok(translations.includes(phrase), "missing Turkmen translation for " + phrase);
 });
