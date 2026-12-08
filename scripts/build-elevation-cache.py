@@ -60,7 +60,14 @@ def load_tile_index(resolution):
     if not names:raise RuntimeError(f"Could not parse the public GLO-{resolution} tile index")
     return names
 
-def sample_resolution(resolution,pending,tile_index,output,output_resolution):
+def valid_elevation(sample, nodata):
+    value=sample[0]
+    if np.ma.is_masked(value):return None
+    elevation=float(value)
+    if not math.isfinite(elevation) or (nodata is not None and elevation==nodata):return None
+    return elevation
+
+def sample_resolution(resolution,pending,tile_index,output,output_resolution,recovered):
     bucket,_=BUCKETS[resolution];groups=defaultdict(list);remaining=[]
     for item in pending:
         idx,lon,lat=item;name=tile_id(resolution,lat,lon)
@@ -73,14 +80,35 @@ def sample_resolution(resolution,pending,tile_index,output,output_resolution):
             try:
                 with rasterio.open(url) as ds:
                     samples=ds.sample([(lon,lat) for _,lon,lat in items],masked=True)
+                    missing=[]
                     for item,sample in zip(items,samples):
-                        value=sample[0]
-                        if np.ma.is_masked(value):remaining.append(item);continue
-                        elevation=float(value)
-                        if not math.isfinite(elevation) or (ds.nodata is not None and elevation==ds.nodata):
-                            remaining.append(item);continue
+                        elevation=valid_elevation(sample,ds.nodata)
+                        if elevation is None:missing.append(item);continue
                         output[item[0]]=elevation
                         output_resolution[item[0]]=resolution
+                    # A small number of boundary pixels can be nodata even when the
+                    # country grid point is inside the administrative polygon. Try
+                    # the eight adjacent source pixels (one native pixel away) before
+                    # declaring a hole. This never fabricates a regional elevation.
+                    dx,dy=abs(ds.res[0]),abs(ds.res[1])
+                    bounds=ds.bounds
+                    for item in missing:
+                        idx,lon,lat=item;candidates=[]
+                        for ox,oy in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(-1,1),(1,-1),(1,1)):
+                            x,y=lon+ox*dx,lat+oy*dy
+                            if bounds.left<=x<=bounds.right and bounds.bottom<=y<=bounds.top:
+                                candidates.append((x,y))
+                        if candidates:
+                            for sample in ds.sample(candidates,masked=True):
+                                elevation=valid_elevation(sample,ds.nodata)
+                                if elevation is not None:candidates_value=elevation;break
+                            else:candidates_value=None
+                        else:candidates_value=None
+                        if candidates_value is None:
+                            remaining.append(item);continue
+                        output[idx]=candidates_value
+                        output_resolution[idx]=resolution
+                        recovered[resolution]+=1
             except Exception as error:
                 print(f"GLO-{resolution} tile unavailable {name}: {error}")
                 remaining.extend(items)
@@ -94,14 +122,14 @@ def main():
     inside_mesh=[(i,p["lon"],p["lat"]) for i,p in enumerate(mesh_points) if point_in_country(p["lon"],p["lat"],geometry)]
     profile_inside=[(WIDTH*HEIGHT+i,p["lon"],p["lat"]) for i,p in enumerate(PROFILE_POINTS) if point_in_country(p["lon"],p["lat"],geometry)]
     if len(inside_mesh)<5000:raise RuntimeError(f"Country boundary intersects too few mesh points: {len(inside_mesh)}")
-    pending=inside_mesh+profile_inside;sampled={};sampled_resolution={}
+    pending=inside_mesh+profile_inside;sampled={};sampled_resolution={};recovered=defaultdict(int)
     try: tile30=load_tile_index(30)
     except Exception as error:
         print(f"GLO-30 tile index unavailable; all points will use GLO-90: {error}")
         tile30=set()
-    pending=sample_resolution(30,pending,tile30,sampled,sampled_resolution)
+    pending=sample_resolution(30,pending,tile30,sampled,sampled_resolution,recovered)
     if pending:
-        tile90=load_tile_index(90);pending=sample_resolution(90,pending,tile90,sampled,sampled_resolution)
+        tile90=load_tile_index(90);pending=sample_resolution(90,pending,tile90,sampled,sampled_resolution,recovered)
     if pending:raise RuntimeError(f"Copernicus DEM has no valid raster sample for {len(pending)} in-country points")
     in_values=[sampled[i] for i,_,_ in inside_mesh]
     if not in_values:raise RuntimeError("No valid in-country Copernicus DEM samples were produced")
@@ -118,11 +146,11 @@ def main():
     source="Copernicus DEM GLO-30 public COG" if not fallback_count else "Copernicus DEM GLO-30 public COG with GLO-90 coverage fallback"
     if used_resolutions==[90]:source="Copernicus DEM GLO-90 public COG"
     payload={"schema_version":"2.0.0","generated_at":datetime.now(timezone.utc).isoformat(),
-      "source":source,"source_resolutions_m":used_resolutions,"fallback_sample_count":fallback_count,
+      "source":source,"source_resolutions_m":used_resolutions,"fallback_sample_count":fallback_count,"adjacent_pixel_recovery_count":sum(recovered.values()),
       "mesh":{"width":WIDTH,"height":HEIGHT,"points":mesh_points,"elevations":mesh_values,
               "in_country_sample_count":len(inside_mesh),"approx_spacing_km":round((lon_spacing+lat_spacing)/2,2)},
       "profile":{"points":PROFILE_POINTS,"elevations":profile_values,"latitude":39.5}}
     OUTPUT.write_text(json.dumps(payload,separators=(",",":")),encoding="utf-8")
-    print(f"Published Copernicus raster-derived DEM mesh: {WIDTH}x{HEIGHT} · {len(inside_mesh):,} in-country samples · {minimum:.0f}–{maximum:.0f} m · source resolutions {used_resolutions} m · {OUTPUT.stat().st_size:,} bytes")
+    print(f"Published Copernicus raster-derived DEM mesh: {WIDTH}x{HEIGHT} · {len(inside_mesh):,} in-country samples · {minimum:.0f}–{maximum:.0f} m · source resolutions {used_resolutions} m · {sum(recovered.values()):,} adjacent-pixel recoveries · {OUTPUT.stat().st_size:,} bytes")
 
 if __name__=="__main__":main()
