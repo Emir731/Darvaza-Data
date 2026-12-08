@@ -241,7 +241,7 @@ test("Pages-hosted manifests resolve dataset raster assets against Hugging Face 
 test("elevation tools prefer a published same-origin DEM cache with explicit source metadata", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /fetch\("\.\/geography\/assets\/elevation-cache\.json"/);
-  assert.match(script, /publishedCache\?\.mesh/);
+  assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
   assert.match(builder, /copernicus-dem-30m/);
@@ -287,31 +287,27 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.ok(layer.license.includes("cite WHYMAP"));
 });
 
-test("terrain viewer uses a country-masked 36 by 36 elevation mesh with orbit and zoom controls", () => {
+test("terrain viewer uses a raster-derived country-masked 240 by 180 mesh with orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /const side=36/);
-  assert.match(script, /Expected 1,296 valid elevation samples/);
+  assert.match(script, /cache\.schema_version !== "2\.0\.0"/);
+  assert.match(script, /const width=cache\.mesh\.width,height=cache\.mesh\.height/);
+  assert.match(script, /published Copernicus DEM raster cache is unavailable/);
+  assert.match(script, /verticalScale=8/);
   assert.match(script, /turkmenistan-adm0\.geojson/);
   assert.match(script, /Natural Earth 1:50m fallback/);
   assert.match(script, /loadNationalBoundary\(\)/);
-  assert.doesNotMatch(script, /geojson-maps\.kyd\.au/);
   assert.match(script, /pointInRing/);
   assert.match(script, /cellInside=inside\[a\]&&inside\[b\]&&inside\[a\+1\]&&inside\[b\+1\]/);
-  assert.match(script, /1,296-POINT COUNTRY-MASKED MESH/);
   assert.match(script, /source\.toUpperCase\(\)/);
-  assert.match(script, /esc\(String\(sourceResolution\)\)/);
-  assert.match(script, /Copernicus DEM GLO-90 via Open-Meteo Elevation API/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
-  assert.match(script, /Array\.from\(\{length:32\},\(_,i\)=>\(\{lon:52\+\(15\.5\*i\/31\),lat:39\.5\}\)\)/);
-  assert.match(script, /of 32 candidate positions; only in-country points shown/);
   assert.match(script, /slopeSamples=\[\]/);
-  assert.match(script, /Math\.cos\(coords\[index\]\.lat\*Math\.PI\/180\)/);
-  assert.match(script, /Math\.atan\(Math\.hypot\(dzdx,dzdy\)\)/);
-  assert.match(script, /coarse sampled slope/);
+  assert.match(script, /mean sampled slope/);
+  assert.doesNotMatch(script, /const side=36/);
+  assert.doesNotMatch(script, /ASTER GDEM 30 m fallback/);
 });
-
+ 
 test("WMS layers omit undefined TIME and only send documented dates or NASA default", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.ok(script.includes("const wmsOptions={"));
@@ -350,9 +346,9 @@ test("catalogue reports the verified river publication and honest 3D terrain sam
   const terrain = catalogue.modules.find(module => module.id === "elevation-3d");
   assert.match(rivers.display_note, /published in the Hugging Face dataset/);
   assert.match(rivers.display_note, /10.98 MB/);
-  assert.match(terrain.display_note, /1,296 elevation points/);
-  assert.match(terrain.display_note, /24–37 km apart/);
-  assert.match(terrain.display_note, /not a 90 m-resolution surface/);
+  assert.match(terrain.display_note, /240 × 180 vertices/);
+  assert.match(terrain.display_note, /roughly 5 km spacing/);
+  assert.match(terrain.display_note, /not a 30 m display/);
 });
 
 
@@ -391,8 +387,8 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(script, /records\.length!==targets\.length/);
   assert.match(script, /Line patterns distinguish cities/);
   assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /1,296 elevation points/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /displayed mesh spacing is tens of kilometres/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /240 × 180 vertices/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /mesh spacing is roughly 5 km/);
 });
 
 
@@ -554,6 +550,7 @@ test("climate geography is a real national raster layer with units and provenanc
   assert.match(climate.attribution, /NASA EOSDIS GIBS/);
   assert.match(climate.display_note, /mm\/h/);
   assert.match(climate.display_note, /national geographic coverage/);
+  assert.match(climate.display_note, /1991–2020 reference climatology/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /record\.action==="climate"/);
   assert.match(script, /data-layer-toggle/);
@@ -567,7 +564,7 @@ test("Darvaza published dataset map uses the published manifest without claiming
 });
 
 
-test("36x36 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
+test("240x180 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
   const boundary = JSON.parse(readFileSync(new URL("../geography/assets/turkmenistan-adm0.geojson", import.meta.url), "utf8"));
   const geometry = boundary.type === "Feature" ? boundary.geometry : boundary;
   const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
@@ -581,14 +578,15 @@ test("36x36 national terrain grid accepts the real generalized Turkmenistan boun
     return inside;
   };
   let insideCount = 0;
-  for (let row = 0; row < 36; row++) for (let col = 0; col < 36; col++) {
-    const lat = 35.14 + 7.65 * row / 35;
-    const lon = 52.44 + 14.21 * col / 35;
+  for (let row = 0; row < 180; row++) for (let col = 0; col < 240; col++) {
+    const lat = 35.14 + 7.65 * row / 179;
+    const lon = 52.44 + 15.06 * col / 239;
     if (polygons.some(rings => insideRing([lon, lat], rings[0]) && !rings.slice(1).some(hole => insideRing([lon, lat], hole)))) insideCount++;
   }
-  assert.ok(insideCount > 36 * 36 * 0.35, "the 36x36 grid should contain enough in-country samples");
+  assert.ok(insideCount > 240 * 180 * 0.35, "the 240x180 grid should contain enough in-country samples");
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /inside\.filter\(Boolean\)\.length<side\*side\*\.35/);
+  assert.match(script, /insideValues\.length<5000/);
+  assert.match(script, /cache\.mesh\.width/);
 });
 
 test("provider-rendered WMS legends use the service capabilities instead of invented raster swatches", () => {
@@ -626,8 +624,10 @@ test("WHYMAP uses the ArcGIS layer's own class legend instead of guessed colours
 test("climate normals batch all selected cities and retry rate-limited archive requests", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const normals = script.slice(script.indexOf("async function loadClimateNormals"), script.indexOf("async function loadClimateSeries"));
-  assert.match(normals, /latitude:targets\.map/);
-  assert.match(normals, /longitude:targets\.map/);
+  assert.match(normals, /latitude:coordinates\.map/);
+  assert.match(normals, /longitude:coordinates\.map/);
+  assert.match(normals, /requestDaily\("era5_land","temperature_2m_mean"\)/);
+  assert.match(normals, /requestDaily\("era5","precipitation_sum"\)/);
   assert.match(normals, /response\.status===429/);
   assert.match(normals, /attempt<4/);
   assert.match(normals, /Array\.isArray\(payload\)/);
