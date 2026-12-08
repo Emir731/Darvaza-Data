@@ -88,6 +88,15 @@ jobs:
           curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 \
             "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true" \
             --output /tmp/manifest-source.json
+          # The dataset's main branch was temporarily replaced by a truncated
+          # 182-row site snapshot. Fall back to the immutable last-known-good
+          # full manifest rather than weakening the 1,000-observation guard.
+          if ! python -c 'import json; d=json.load(open("/tmp/manifest-source.json", encoding="utf-8")); raise SystemExit(0 if isinstance(d.get("observations"), list) and len(d["observations"]) >= 1000 else 1)'; then
+            echo "Main manifest is incomplete; restoring verified snapshot f634e6e9855e74cdbb86bd867d5be88d1a30b52d."
+            curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 \
+              "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/f634e6e9855e74cdbb86bd867d5be88d1a30b52d/manifest.json?download=true" \
+              --output /tmp/manifest-source.json
+          fi
           python - <<'PY'
           import json
           from pathlib import Path
