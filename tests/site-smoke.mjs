@@ -19,6 +19,7 @@ try {
     let climateNormalRequestLocations = 0;
     let climateNormalRequestCount = 0;
     const climateNormalRequestLocationCounts = [];
+    const climateNormalRequestModels = [];
     let climateNormalPeriod = false;
     page.on("pageerror", error => pageErrors.push(error.message));
     if (viewport.name === "desktop") {
