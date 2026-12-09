@@ -356,7 +356,8 @@
             "coverage_fraction": 1,
             "processed_items": 76,
             "comparison": "computed_on_common_720x540_grid; vertical datum and DSM/DTM semantics still require review",
-            "publication": "Hugging Face upload_folder step completed successfully in workflow; public listing not independently inspected"
+            "publication": "Verified on the public Hugging Face dataset: GeoTIFF and report.json are present under geography/backups/elevation-3d.",
+            "scientific_validation": "pending_vertical_datum_and_surface_semantics_review"
           }
         },
         {
@@ -376,7 +377,8 @@
             "coverage_fraction": 1,
             "processed_items": 76,
             "comparison": "computed_on_common_720x540_grid; vertical datum and DSM/DTM semantics still require review",
-            "publication": "Hugging Face upload_folder step completed successfully in workflow; public listing not independently inspected"
+            "publication": "Verified on the public Hugging Face dataset: GeoTIFF and report.json are present under geography/backups/elevation-3d.",
+            "scientific_validation": "pending_vertical_datum_and_surface_semantics_review"
           }
         },
         {
