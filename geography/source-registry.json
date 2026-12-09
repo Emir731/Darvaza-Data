@@ -472,11 +472,11 @@
           "name": "ERA5-Land precipitation",
           "provider": "ECMWF / Copernicus C3S",
           "resolution": "~9 km reanalysis",
-          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
           "role": "backup",
           "measurement_group": "gridded-precipitation-estimate",
           "automatic_substitution": false,
-          "integration_status": "candidate_not_yet_ingested_as_module_product"
+          "integration_status": "processed_five_city_daily_series_2021_pending_full_publication"
         },
         {
           "id": "CHIRPS",
@@ -494,26 +494,15 @@
           "name": "ERA5 precipitation",
           "provider": "ECMWF / Copernicus C3S",
           "resolution": "~25 km reanalysis",
-          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
           "role": "backup",
           "measurement_group": "gridded-precipitation-estimate",
           "automatic_substitution": false,
-          "integration_status": "city_point_comparison_reference_via_Open-Meteo_archive_API"
-        },
-        {
-          "id": "TERRACLIMATE_PPT",
-          "name": "TerraClimate monthly precipitation",
-          "provider": "Climatology Lab / Microsoft Planetary Computer",
-          "resolution": "~4 km (1/24 degree), monthly accumulation",
-          "url": "https://planetarycomputer.microsoft.com/dataset/terraclimate",
-          "role": "backup",
-          "measurement_group": "gridded-precipitation-estimate",
-          "automatic_substitution": false,
-          "integration_status": "pipeline_implemented_pending_first_success"
+          "integration_status": "processed_five_city_comparison_reference_2021"
         }
       ],
-      "quality_gate": "TerraClimate monthly ppt (mm/month) is compared with ERA5 daily precipitation aggregated to monthly totals at five city sample points. The GPM map is a precipitation-rate layer (mm/h) and is not directly compared with monthly totals without temporal integration.",
-      "scientific_limitations": "TerraClimate archive currently ends in 2021; five city samples are not national validation. GPM mm/h and monthly mm totals are different temporal quantities. Retain all source differences; no averaging or automatic substitution.",
+      "quality_gate": "Open-Meteo ERA5-Land daily precipitation and mean 2 m temperature are processed for the five city-series locations and compared month-by-month with ERA5 at the same coordinates. The national GPM map is a precipitation-rate layer (mm/h) and is not directly compared with monthly city totals.",
+      "scientific_limitations": "Five-city point series are not a national gridded backup or station observations. ERA5 and ERA5-Land are related ECMWF reanalyses at different native grid resolutions. GPM mm/h and accumulated mm are different temporal quantities.",
       "context_sources": [],
       "backup_policy": "Independent cross-check only; never silently substitute."
     },
