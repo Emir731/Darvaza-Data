@@ -713,16 +713,16 @@
           "limitations": "Used for precipitation normals only; this is a reanalysis estimate, not a station observation."
         },
         {
-          "name": "TerraClimate monthly precipitation backup",
-          "provider": "Climatology Lab / Microsoft Planetary Computer",
-          "resolution": "~4 km (1/24 degree), monthly",
-          "temporal_coverage": "1958–2021 (latest complete archive year processed: 2021)",
-          "url": "https://planetarycomputer.microsoft.com/dataset/terraclimate",
-          "license": "CC0-1.0",
-          "limitations": "Monthly precipitation accumulation (mm/month), not the GPM map's precipitation rate (mm/h). Compared with ERA5 daily totals aggregated to monthly values at five city sample points; not national station validation."
+          "name": "ERA5-Land daily five-city climate backup",
+          "provider": "ECMWF via Open-Meteo Historical Weather API",
+          "resolution": "~0.1° (~11 km), daily",
+          "temporal_coverage": "1950–present; 2021 daily series processed for five city locations",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "license": "CC BY 4.0",
+          "limitations": "Point-series backup for five cities, not a national gridded raster or station observations. Compared month-by-month with ERA5 (~0.25°) at matching coordinates. GPM precipitation-rate map (mm/h) is not directly comparable with monthly accumulated precipitation (mm)."
         }
       ],
-      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat) uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. Each variable requires at least 20 qualifying years; precipitation totals use complete daily records for each calendar month and year. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals. TerraClimate monthly precipitation backup is archived through 2021; five-city ERA5 comparisons are available in the module QA report. Do not compare monthly totals directly with GPM mm/h without temporal integration.",
+      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat) uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. Each variable requires at least 20 qualifying years; precipitation totals use complete daily records for each calendar month and year. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals. Do not compare monthly totals directly with GPM mm/h without temporal integration. Five-city ERA5-Land daily climate backup is compared month-by-month with ERA5 at matching coordinates; this does not constitute national gridded validation.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
@@ -747,8 +747,8 @@
             "name": "ERA5-Land precipitation",
             "provider": "ECMWF / Copernicus C3S",
             "resolution": "~9 km reanalysis",
-            "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
-            "integration_status": "candidate_not_yet_ingested_as_module_product"
+            "url": "https://open-meteo.com/en/docs/historical-weather-api",
+            "integration_status": "processed_five_city_daily_series_2021_pending_full_publication"
           },
           {
             "id": "CHIRPS",
@@ -763,8 +763,8 @@
             "name": "ERA5 precipitation",
             "provider": "ECMWF / Copernicus C3S",
             "resolution": "~25 km reanalysis",
-            "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
-            "integration_status": "candidate_not_yet_ingested_as_module_product"
+            "url": "https://open-meteo.com/en/docs/historical-weather-api",
+            "integration_status": "processed_five_city_comparison_reference_2021"
           }
         ],
         "context_sources": [],
