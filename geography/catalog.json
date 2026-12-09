@@ -713,16 +713,25 @@
           "limitations": "Used for precipitation normals only; this is a reanalysis estimate, not a station observation."
         },
         {
-          "name": "ERA5-Land daily five-city climate backup",
+          "name": "ECMWF IFS daily precipitation cross-check",
+          "provider": "ECMWF via Open-Meteo Historical Weather API",
+          "resolution": "~9 km, daily",
+          "temporal_coverage": "2017–present; 2021 daily series processed for five city locations",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "license": "CC BY 4.0",
+          "limitations": "Five-city point-series comparison with ERA5; not a national gridded raster or rain-gauge observation. Differences are retained, not averaged."
+        },
+        {
+          "name": "ERA5-Land daily temperature cross-check",
           "provider": "ECMWF via Open-Meteo Historical Weather API",
           "resolution": "~0.1° (~11 km), daily",
           "temporal_coverage": "1950–present; 2021 daily series processed for five city locations",
           "url": "https://open-meteo.com/en/docs/historical-weather-api",
           "license": "CC BY 4.0",
-          "limitations": "Point-series backup for five cities, not a national gridded raster or station observations. Compared month-by-month with ERA5 (~0.25°) at matching coordinates. GPM precipitation-rate map (mm/h) is not directly comparable with monthly accumulated precipitation (mm)."
+          "limitations": "Temperature-only comparison at five city points; ERA5-Land precipitation is not used because a complete daily precipitation series is not exposed by this API."
         }
       ],
-      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat) uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. Each variable requires at least 20 qualifying years; precipitation totals use complete daily records for each calendar month and year. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals. Do not compare monthly totals directly with GPM mm/h without temporal integration. Five-city ERA5-Land daily climate backup is compared month-by-month with ERA5 at matching coordinates; this does not constitute national gridded validation.",
+      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The five-city daily climate cross-check processes ECMWF IFS precipitation (~9 km) against ERA5 precipitation (~25 km), and ERA5-Land daily 2 m temperature (~11 km) against ERA5 temperature. ERA5-Land precipitation is not used because the archive endpoint does not expose a complete daily precipitation series for that model. These are related model/reanalysis products, not official station observations; differences remain separate and are not averaged. Do not compare monthly totals directly with GPM mm/h without temporal integration. The five-city series are not a national gridded backup.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
@@ -743,14 +752,6 @@
         },
         "backups": [
           {
-            "id": "ERA5_LAND",
-            "name": "ERA5-Land precipitation",
-            "provider": "ECMWF / Copernicus C3S",
-            "resolution": "~9 km reanalysis",
-            "url": "https://open-meteo.com/en/docs/historical-weather-api",
-            "integration_status": "processed_five_city_daily_series_2021_pending_full_publication"
-          },
-          {
             "id": "CHIRPS",
             "name": "CHIRPS precipitation",
             "provider": "Climate Hazards Center",
@@ -759,18 +760,35 @@
             "integration_status": "candidate_not_yet_ingested_as_module_product"
           },
           {
+            "id": "ECMWF_IFS",
+            "name": "ECMWF IFS historical daily precipitation",
+            "provider": "ECMWF via Open-Meteo",
+            "resolution": "~9 km, daily accumulated precipitation",
+            "url": "https://open-meteo.com/en/docs/historical-weather-api",
+            "integration_status": "pipeline_implemented_pending_first_success"
+          }
+        ],
+        "context_sources": [
+          {
             "id": "ERA5",
-            "name": "ERA5 precipitation",
+            "name": "ERA5 daily precipitation comparison reference",
             "provider": "ECMWF / Copernicus C3S",
             "resolution": "~25 km reanalysis",
             "url": "https://open-meteo.com/en/docs/historical-weather-api",
-            "integration_status": "processed_five_city_comparison_reference_2021"
+            "integration_status": "comparison_reference_configured_pending_first_success"
+          },
+          {
+            "id": "ERA5_LAND",
+            "name": "ERA5-Land daily 2 m temperature comparison reference",
+            "provider": "ECMWF / Copernicus C3S",
+            "resolution": "~9 km reanalysis",
+            "url": "https://open-meteo.com/en/docs/historical-weather-api",
+            "integration_status": "temperature_comparison_reference_configured_pending_first_success"
           }
         ],
-        "context_sources": [],
         "backup_policy": "Independent cross-check only; never silently substitute.",
-        "quality_gate": "Compare monthly totals and account for different retrieval/reanalysis error structures. The existing five-city climate series remains ERA5-Land, distinct from the GPM map layer.",
-        "scientific_limitations": "Compare monthly totals and account for different retrieval/reanalysis error structures. The existing five-city climate series remains ERA5-Land, distinct from the GPM map layer.",
+        "quality_gate": "ECMWF IFS daily precipitation sums are compared with ERA5 daily precipitation at five city sample points; ERA5-Land daily mean 2 m temperature is separately compared with ERA5 temperature. The national GPM precipitation-rate raster (mm/h) is not compared directly with monthly totals.",
+        "scientific_limitations": "Five-city point series are not a national gridded backup or station observations. ECMWF IFS, ERA5 and ERA5-Land are related model/reanalysis products at different resolutions. GPM mm/h and accumulated mm are different temporal quantities.",
         "automatic_substitution": false,
         "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }
