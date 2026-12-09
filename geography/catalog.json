@@ -711,9 +711,18 @@
           "url": "https://open-meteo.com/en/docs/historical-weather-api",
           "license": "CC BY 4.0",
           "limitations": "Used for precipitation normals only; this is a reanalysis estimate, not a station observation."
+        },
+        {
+          "name": "TerraClimate monthly precipitation backup",
+          "provider": "Climatology Lab / Microsoft Planetary Computer",
+          "resolution": "~4 km (1/24 degree), monthly",
+          "temporal_coverage": "1958–2021 (latest complete archive year processed: 2021)",
+          "url": "https://planetarycomputer.microsoft.com/dataset/terraclimate",
+          "license": "CC0-1.0",
+          "limitations": "Monthly precipitation accumulation (mm/month), not the GPM map's precipitation rate (mm/h). Compared with ERA5 daily totals aggregated to monthly values at five city sample points; not national station validation."
         }
       ],
-      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat) uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. Each variable requires at least 20 qualifying years; precipitation totals use complete daily records for each calendar month and year. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals.",
+      "display_note": "The NASA GPM IMERG map provides national geographic coverage of satellite precipitation rate in mm/h. The 1991–2020 reference climatology for five cities (Ashgabat, Turkmenbashi, Dashoguz, Mary and Turkmenabat) uses ERA5-Land (~0.1°) for daily temperature and ERA5 (~0.25°) for precipitation, because precipitation is not exposed for ERA5-Land by the Historical Weather API. Each variable requires at least 20 qualifying years; precipitation totals use complete daily records for each calendar month and year. The two variables have separate completeness counts. These are reanalysis estimates, not official station normals. TerraClimate monthly precipitation backup is archived through 2021; five-city ERA5 comparisons are available in the module QA report. Do not compare monthly totals directly with GPM mm/h without temporal integration.",
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
       "type": "wms",
       "layers": "IMERG_Precipitation_Rate",
@@ -780,6 +789,15 @@
           "url": "https://dataspace.copernicus.eu/",
           "license": "Provider-specific",
           "limitations": "Optical cloud masking, SAR calibration, terrain effects, co-registration and independent checks are required."
+        },
+        {
+          "name": "MODIS Aqua MYD13Q1 16-day NDVI backup",
+          "provider": "NASA LP DAAC / Microsoft Planetary Computer",
+          "resolution": "250 m, 16-day composite",
+          "temporal_coverage": "2000–present; reliability class 0 only",
+          "url": "https://lpdaac.usgs.gov/products/mod13q1v061/",
+          "license": "NASA data policy",
+          "limitations": "Terra/Aqua compositing windows and overpass times differ. NDVI difference is a screening signal, not proof of desertification or land change."
         }
       ],
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
@@ -789,7 +807,7 @@
       "time": "default",
       "time_enabled": true,
       "attribution": "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI",
-      "display_note": "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags.",
+      "display_note": "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags. MODIS Aqua MYD13Q1 is processed separately from Terra MOD13Q1 with reliability class 0 QA; same-tile differences are retained without averaging.",
       "opacity": 0.76,
       "max_native_zoom": 8,
       "source_strategy": {
@@ -851,6 +869,15 @@
           "url": "https://modis.gsfc.nasa.gov/data/dataprod/mod11.php",
           "license": "NASA data policy",
           "limitations": "Too coarse for direct crater-core temperature."
+        },
+        {
+          "name": "MODIS Aqua MYD11A1 daily daytime land-surface temperature backup",
+          "provider": "NASA LP DAAC / Microsoft Planetary Computer",
+          "resolution": "~1 km daily",
+          "temporal_coverage": "2000–present; only clear-sky QA-valid observations retained",
+          "url": "https://lpdaac.usgs.gov/products/mod11a1v061/",
+          "license": "NASA data policy",
+          "limitations": "Aqua overpass time differs from Terra; compare same-day intersecting tiles only. LST is not air temperature or crater flame/core temperature."
         }
       ],
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
@@ -859,7 +886,7 @@
       "version": "1.3.0",
       "time": "default",
       "attribution": "NASA EOSDIS GIBS · MODIS Terra daily daytime land-surface temperature · 1 km",
-      "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement. Date selection uses NASA GIBS time dimension where the requested daily tile is available.",
+      "display_note": "MODIS Terra daily daytime land-surface temperature WMS is available at approximately 1 km. It is not air temperature, crater flame temperature or a 30 m thermal measurement. Date selection uses NASA GIBS time dimension where the requested daily tile is available. MODIS Aqua daily LST is retained as a separate backup stream with QC_Day filtering and same-day tile comparisons; no automatic substitution.",
       "time_enabled": true,
       "opacity": 0.76,
       "max_native_zoom": 8,
@@ -913,9 +940,18 @@
           "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data",
           "license": "Upstream source terms apply",
           "limitations": "Segmentation outputs remain candidates until independent reference validation is complete."
+        },
+        {
+          "name": "Sentinel-2 L2A crater-area optical NDVI backup",
+          "provider": "ESA Copernicus / Microsoft Planetary Computer",
+          "resolution": "10 m surface reflectance; 20 m scene-classification QA",
+          "temporal_coverage": "2015–present, cloud-filtered AOI scenes",
+          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+          "license": "Copernicus Sentinel data terms",
+          "limitations": "SCL land classes 4/5 only; cloud/shadow/cirrus/water/snow excluded. NDVI is not crater temperature, gas flux or rim displacement."
         }
       ],
-      "display_note": "Plots only observation points or bounding boxes that are present in the published manifest metadata, with scene identifiers and acquisition dates. It is crater-centred coverage and does not imply national coverage; observations without geographic metadata remain unmapped.",
+      "display_note": "Plots only observation points or bounding boxes that are present in the published manifest metadata, with scene identifiers and acquisition dates. It is crater-centred coverage and does not imply national coverage; observations without geographic metadata remain unmapped. Sentinel-2 L2A NDVI and Sentinel-1 RTC backscatter are separate backup observations; neither is interpreted as crater temperature or fused with Landsat.",
       "url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true&v=20261203-1",
       "type": "manifest",
       "attribution": "Darvaza Watch published manifest · Hugging Face dataset",
@@ -936,7 +972,7 @@
             "provider": "ESA / Copernicus / Planetary Computer",
             "resolution": "SAR backscatter observations",
             "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
-            "integration_status": "candidate_not_yet_ingested_as_module_product"
+            "integration_status": "pipeline_implemented_pending_first_success"
           },
           {
             "id": "SENTINEL2_L2A",
@@ -944,7 +980,7 @@
             "provider": "ESA / Copernicus",
             "resolution": "10–20 m optical observations",
             "url": "https://dataspace.copernicus.eu/",
-            "integration_status": "candidate_not_yet_ingested_as_module_product"
+            "integration_status": "pipeline_implemented_pending_first_success"
           }
         ],
         "context_sources": [
