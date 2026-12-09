@@ -348,7 +348,16 @@
           "role": "backup",
           "measurement_group": "elevation-model",
           "automatic_substitution": false,
-          "integration_status": "candidate_not_yet_ingested_as_module_product"
+          "integration_status": "downloaded_processed_full_national_coverage_2026-12-09",
+          "processing": {
+            "workflow_run": 48338840084,
+            "report_path": "geography/backups/elevation-3d/report.json",
+            "raster_path": "geography/backups/elevation-3d/nasadem.tif",
+            "coverage_fraction": 1,
+            "processed_items": 76,
+            "comparison": "computed_on_common_720x540_grid; vertical datum and DSM/DTM semantics still require review",
+            "publication": "Hugging Face upload_folder step completed successfully in workflow; public listing not independently inspected"
+          }
         },
         {
           "id": "ALOS_AW3D30",
@@ -359,7 +368,16 @@
           "role": "backup",
           "measurement_group": "elevation-model",
           "automatic_substitution": false,
-          "integration_status": "candidate_not_yet_ingested_as_module_product"
+          "integration_status": "downloaded_processed_full_national_coverage_2026-12-09",
+          "processing": {
+            "workflow_run": 48338840084,
+            "report_path": "geography/backups/elevation-3d/report.json",
+            "raster_path": "geography/backups/elevation-3d/alos-dem.tif",
+            "coverage_fraction": 1,
+            "processed_items": 76,
+            "comparison": "computed_on_common_720x540_grid; vertical datum and DSM/DTM semantics still require review",
+            "publication": "Hugging Face upload_folder step completed successfully in workflow; public listing not independently inspected"
+          }
         },
         {
           "id": "FABDEM",
@@ -373,8 +391,8 @@
           "integration_status": "candidate_not_yet_ingested_as_module_product"
         }
       ],
-      "quality_gate": "Align vertical datums, grid, void masks and DSM/DTM semantics before comparing. The 30 m native source is downsampled to a coarse national overview mesh.",
-      "scientific_limitations": "Align vertical datums, grid, void masks and DSM/DTM semantics before comparing. The 30 m native source is downsampled to a coarse national overview mesh.",
+      "quality_gate": "Both NASADEM and ALOS World 3D have been downloaded and processed across the full national grid (720 × 540; 100% grid coverage) and compared with a separately downloaded Copernicus baseline on common valid pixels. Do not rank accuracy or substitute/fuse products until vertical datum, DSM/DTM semantics and residual differences have been reviewed. The national overview mesh is ~1.65 km despite 30 m source rasters.",
+      "scientific_limitations": "The national 720 × 540 overview mesh is approximately 1.65 km and is not a 30 m display. Full grid coverage is not proof of equal accuracy. Copernicus and ALOS are DSM-like surfaces while NASADEM has different SRTM-derived surface semantics; vertical reference systems differ or require item-level confirmation. Comparison metrics are diagnostic only until datum harmonization.",
       "context_sources": [],
       "backup_policy": "Independent cross-check only; never silently substitute."
     },
