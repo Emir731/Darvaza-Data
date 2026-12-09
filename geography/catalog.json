@@ -31,7 +31,7 @@
       "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
       "type": "tile",
       "attribution": "Esri World Hillshade · multi-source elevation visualization",
-      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM raster processing is not part of this hillshade layer. The separate 3D preview uses public Copernicus DEM GLO-30 COG raster tiles, with GLO-90 used only where GLO-30 coverage is missing. Its 480 × 360 country-clipped mesh has roughly 2.5 km spacing; it is not a 30 m display or a 30 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.",
+      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM raster processing is not part of this hillshade layer. The separate 3D preview uses public Copernicus DEM GLO-30 COG raster tiles, with GLO-90 used only where GLO-30 coverage is missing. Its 720 × 540 country-clipped mesh has roughly 1.65 km spacing; it is not a 30 m display or a 30 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson",
       "opacity": 0.48,
       "source_strategy": {
@@ -50,7 +50,7 @@
             "id": "COPERNICUS_DEM_GLO30",
             "name": "Copernicus DEM GLO-30",
             "provider": "ESA Copernicus / AWS Open Data",
-            "resolution": "30 m DSM source raster; current 480 × 360 national mesh ~2.5 km",
+            "resolution": "30 m DSM source raster; current 720 × 540 national mesh ~1.65 km",
             "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
             "integration_status": "context_only_not_a_backup"
           },
@@ -525,11 +525,11 @@
         {
           "name": "Copernicus DEM GLO-30 public COG",
           "provider": "ESA Copernicus · AWS Open Data",
-          "resolution": "30 m source raster; national overview mesh ~2.5 km",
+          "resolution": "30 m source raster; national overview mesh ~1.65 km",
           "temporal_coverage": "Static Copernicus DEM 2021 GLO-30 Public release",
           "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
           "license": "Copernicus DEM free licence; attribution required",
-          "limitations": "The source is a digital surface model that includes vegetation and buildings. The 480 × 360 national mesh is sampled at roughly 2.5 km spacing, not rendered at 30 m. GLO-90 is used only where public GLO-30 coverage is missing; vertical display scale is 8×."
+          "limitations": "The source is a digital surface model that includes vegetation and buildings. The 720 × 540 national mesh is sampled at roughly 1.65 km spacing, not rendered at 30 m. GLO-90 is used only where public GLO-30 coverage is missing; vertical display scale is 8×."
         },
         {
           "name": "Copernicus DEM GLO-90 public COG coverage fallback",
@@ -541,7 +541,7 @@
           "limitations": "Used only for in-country raster samples where the public GLO-30 tile is unavailable. It is not a 90 m rendered national surface."
         }
       ],
-      "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 480 × 360 vertices at roughly 2.5 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled. The source is a digital surface model, so vegetation and infrastructure can affect local elevations.",
+      "display_note": "The 3D terrain preview is built from public Copernicus DEM GLO-30 COG raster tiles, using GLO-90 only where GLO-30 public coverage is missing. The country-clipped mesh contains 720 × 540 vertices at roughly 1.65 km spacing. It uses the geoBoundaries ADM0 administrative reference boundary. It is a simplified national overview, not a 30 m display or engineering model; the vertical display scale is 8× and is explicitly labelled. The source is a digital surface model, so vegetation and infrastructure can affect local elevations.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson",
       "source_strategy": {
         "measurement_group": "elevation-model",
@@ -549,7 +549,7 @@
           "id": "COPERNICUS_DEM_GLO30",
           "name": "Copernicus DEM GLO-30 public COG",
           "provider": "ESA Copernicus / AWS Open Data",
-          "resolution": "30 m source raster; current 480 × 360 national mesh ~2.5 km",
+          "resolution": "30 m source raster; current 720 × 540 national mesh ~1.65 km",
           "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
           "integration_status": "connected_primary_layer"
         },
