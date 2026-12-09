@@ -1000,13 +1000,14 @@
       const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW);
       gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(.055,.085,.068,1);
       const yawLoc=gl.getUniformLocation(program,"uYaw"),pitchLoc=gl.getUniformLocation(program,"uPitch"),zoomLoc=gl.getUniformLocation(program,"uZoom");
-      let yaw=-.62,pitch=.72,zoom=1,dragging=false,lastX=0,lastY=0;
+      // Geographic north is +Z. A negative camera pitch keeps +Z toward the top of the initial view.
+      let yaw=0,pitch=-.72,zoom=1,dragging=false,lastX=0,lastY=0;
       const draw=()=>{const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(yawLoc,yaw);gl.uniform1f(pitchLoc,pitch);gl.uniform1f(zoomLoc,zoom);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0);};
       canvas.addEventListener("pointerdown",event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
-      canvas.addEventListener("pointermove",event=>{if(!dragging)return;yaw+=(event.clientX-lastX)*.006;pitch=Math.max(.12,Math.min(1.35,pitch+(event.clientY-lastY)*.005));lastX=event.clientX;lastY=event.clientY;draw();});
+      canvas.addEventListener("pointermove",event=>{if(!dragging)return;yaw+=(event.clientX-lastX)*.006;pitch=Math.max(-1.35,Math.min(1.35,pitch+(event.clientY-lastY)*.005));lastX=event.clientX;lastY=event.clientY;draw();});
       canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
       canvas.addEventListener("wheel",event=>{event.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom+(event.deltaY<0?.06:-.06)));draw();},{passive:false});
-      $("terrain-reset-view").addEventListener("click",()=>{yaw=-.62;pitch=.72;zoom=1;draw();});
+      $("terrain-reset-view").addEventListener("click",()=>{yaw=0;pitch=-.72;zoom=1;draw();});
       if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);draw();
       const spacing=Number(cache.mesh.approx_spacing_km)||Math.max(lonKm/(width-1),latKm/(height-1));
       const legend=document.createElement("div");legend.className="terrain-legend";legend.innerHTML='<div class="terrain-compass"><strong>N</strong><span>↑</span></div><div class="terrain-height-key"><div><span>LOWER GROUND</span><span>HIGHER GROUND</span></div><i></i></div><p>One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.</p>';output.appendChild(legend);const stats=document.createElement("small");stats.className="terrain-model-caption";stats.textContent=fmt(insideValuesCount)+" in-country raster samples · "+min.toFixed(0)+"–"+max.toFixed(0)+" m · mean sampled slope "+meanSlope.toFixed(1)+"°, max "+maxSlope.toFixed(1)+"° · national mesh spacing ~"+spacing.toFixed(1)+" km · source raster: "+cache.source+" · vertical display scale " + verticalScale + "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: "+boundaryResult.label+"; generalised administrative reference, not legal survey";output.appendChild(stats);
