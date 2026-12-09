@@ -35,7 +35,7 @@ test("topography metadata identifies the actual Esri hillshade service rather th
   assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
   assert.match(topography.display_note, /not a numeric DEM/);
   assert.match(topography.display_note, /Copernicus DEM raster processing is not part of this hillshade layer/);
-  assert.match(topography.display_note, /480 × 360 country-clipped mesh/);
+  assert.match(topography.display_note, /720 × 540 country-clipped mesh/);
   assert.match(topography.display_note, /not a 30 m display/);
 });
 
@@ -256,14 +256,14 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /new URL\("geography\/assets\/elevation-cache\.json", document\.baseURI\)/);
   assert.match(script, /cache:"no-store"/);
-  assert.match(script, /20261208-dem-compact-v4/);
+  assert.match(script, /20261209-dem-720x540-v5/);
   assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
   assert.match(builder, /copernicus-dem-30m/);
   assert.match(builder, /copernicus-dem-90m/);
   assert.match(builder, /rasterio.open/);
-  assert.match(builder, /WIDTH, HEIGHT = 480, 360/);
+  assert.match(builder, /WIDTH, HEIGHT = 720, 540/);
   assert.match(builder, /source_resolutions_m/);
   assert.doesNotMatch(builder, /api.opentopodata.org/);
   const deploy = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
@@ -368,8 +368,8 @@ test("catalogue reports the verified river publication and honest 3D terrain sam
   assert.doesNotMatch(JSON.stringify(terrain.datasets), /ASTER|OpenTopoData/);
   assert.match(rivers.display_note, /published in the Hugging Face dataset/);
   assert.match(rivers.display_note, /10.98 MB/);
-  assert.match(terrain.display_note, /480 × 360 vertices/);
-  assert.match(terrain.display_note, /roughly 2.5 km spacing/);
+  assert.match(terrain.display_note, /720 × 540 vertices/);
+  assert.match(terrain.display_note, /roughly 1.65 km spacing/);
   assert.match(terrain.display_note, /not a 30 m display/);
 });
 
@@ -409,8 +409,8 @@ test("climate tool supports a five-city shared-scale comparison without implying
   assert.match(script, /records\.length!==targets\.length/);
   assert.match(script, /Line patterns distinguish cities/);
   assert.match(catalogue.modules.find(item => item.id === "climate").display_note, /five cities/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /480 × 360 vertices/);
-  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /sampled at roughly 2.5 km spacing/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").display_note, /720 × 540 vertices/);
+  assert.match(catalogue.modules.find(item => item.id === "elevation-3d").datasets[0].limitations, /sampled at roughly 1.65 km spacing/);
 });
 
 
@@ -586,7 +586,7 @@ test("Darvaza published dataset map uses the published manifest without claiming
 });
 
 
-test("480x360 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
+test("720x540 national terrain grid accepts the real generalized Turkmenistan boundary overlap", () => {
   const boundary = JSON.parse(readFileSync(new URL("../geography/assets/turkmenistan-adm0.geojson", import.meta.url), "utf8"));
   const geometry = boundary.type === "Feature" ? boundary.geometry : boundary;
   const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
@@ -600,12 +600,12 @@ test("480x360 national terrain grid accepts the real generalized Turkmenistan bo
     return inside;
   };
   let insideCount = 0;
-  for (let row = 0; row < 360; row++) for (let col = 0; col < 480; col++) {
-    const lat = 35.14 + 7.65 * row / 359;
-    const lon = 52.44 + 15.06 * col / 479;
+  for (let row = 0; row < 540; row++) for (let col = 0; col < 720; col++) {
+    const lat = 35.14 + 7.65 * row / 539;
+    const lon = 52.44 + 15.06 * col / 719;
     if (polygons.some(rings => insideRing([lon, lat], rings[0]) && !rings.slice(1).some(hole => insideRing([lon, lat], hole)))) insideCount++;
   }
-  assert.ok(insideCount > 480 * 360 * 0.35, "the 480x360 grid should contain enough in-country samples");
+  assert.ok(insideCount > 720 * 540 * 0.35, "the 720x540 grid should contain enough in-country samples");
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /insideCount<5000/);
   assert.match(script, /cache\.mesh\.width/);
@@ -684,6 +684,6 @@ test("Turkmen locale covers the remaining groundwater, geology and catalogue met
     "The primary map uses JRC Global Surface Water v1.5",
     "BGR / UNESCO WHYMAP ArcGIS Groundwater layer 5",
     "Copernicus DEM free licence; attribution required",
-    "30 m source raster; national overview mesh ~2.5 km"
+    "30 m source raster; national overview mesh ~1.65 km"
   ]) assert.ok(translations.includes(phrase), "missing Turkmen translation for " + phrase);
 });
