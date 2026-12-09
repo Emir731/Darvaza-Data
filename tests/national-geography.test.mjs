@@ -303,7 +303,7 @@ test("groundwater explorer exposes a separately switchable WHYMAP regional groun
   assert.ok(layer.license.includes("cite WHYMAP"));
 });
 
-test("terrain viewer uses a compact raster-derived country-masked 480 by 360 grid with orbit and zoom controls", () => {
+test("terrain viewer uses a compact raster-derived country-masked 720 by 540 grid with north-up default orientation, orbit and zoom controls", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /cache\.schema_version !== "3\.0\.0"/);
   assert.match(script, /const width=cache\.mesh\.width,height=cache\.mesh\.height,total=width\*height,bounds=cache\.mesh\.bounds/);
@@ -319,6 +319,9 @@ test("terrain viewer uses a compact raster-derived country-masked 480 by 360 gri
   assert.match(script, /source\.toUpperCase\(\)/);
   assert.match(script, /aNormal/);
   assert.match(script, /terrain-reset-view/);
+  assert.match(script, /let yaw=0,pitch=-\.72,zoom=1/);
+  assert.match(script, /pitch=Math\.max\(-1\.35,Math\.min\(1\.35/);
+  assert.match(script, /yaw=0;pitch=-\.72;zoom=1;draw\(\)/);
   assert.match(script, /canvas\.addEventListener\("wheel"/);
   assert.match(script, /slopeSamples=\[\]/);
   assert.match(script, /mean sampled slope/);
