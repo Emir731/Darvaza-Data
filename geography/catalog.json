@@ -942,6 +942,14 @@
             "resolution": "~750 m class",
             "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-vnp21a1d-002",
             "integration_status": "candidate_not_yet_ingested_as_module_product"
+          },
+          {
+            "id": "MODIS_AQUA_LST",
+            "name": "NASA MODIS Aqua daily daytime land-surface temperature (MYD11A1)",
+            "provider": "NASA LP DAAC / Microsoft Planetary Computer",
+            "resolution": "~1 km daily",
+            "url": "https://lpdaac.usgs.gov/products/myd11a1v061/",
+            "integration_status": "pipeline_implemented_pending_first_success"
           }
         ],
         "context_sources": [],
