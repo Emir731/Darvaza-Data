@@ -854,6 +854,14 @@
             "resolution": "10–20 m optical observations",
             "url": "https://dataspace.copernicus.eu/",
             "integration_status": "candidate_not_yet_ingested_as_module_product"
+          },
+          {
+            "id": "MODIS_AQUA_NDVI",
+            "name": "NASA MODIS Aqua 16-day NDVI (MYD13Q1)",
+            "provider": "NASA LP DAAC / Microsoft Planetary Computer",
+            "resolution": "250 m, 16-day composite",
+            "url": "https://lpdaac.usgs.gov/products/myd13q1v061/",
+            "integration_status": "pipeline_implemented_pending_first_success"
           }
         ],
         "context_sources": [],
