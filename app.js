@@ -347,7 +347,9 @@ function bind(){ $("scene-search").addEventListener("input",e=>{filters.search=e
 async function fetchManifestWithRetry(){
  const sources=[
   {url:PAGES_DATA_URL,label:"GitHub Pages live snapshot",assetBase:HF_ASSET_BASE,timeout:15000},
-  {url:DATA_URL,label:"Hugging Face live dataset",assetBase:HF_ASSET_BASE,timeout:30000},
+  // Always render the checked-in snapshot before attempting the much larger
+  // Hugging Face manifest. This keeps the observatory useful when the live
+  // feed is slow or temporarily unavailable.
   {url:FALLBACK_DATA_URL,label:"Repository backup snapshot",assetBase:new URL("./",window.location.href).href,timeout:10000}
  ];
  let lastError;
@@ -374,6 +376,30 @@ async function fetchManifestWithRetry(){
  }
  throw lastError||new Error("No published manifest source is reachable");
 }
-async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{const m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live"}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';const count=$("table-count");if(count)count.textContent="CATALOGUE UNAVAILABLE";const pageLabel=$("page-label");if(pageLabel)pageLabel.textContent="—";const body=$("observations-body");if(body)body.innerHTML='<tr><td colspan="6"><div class="table-empty">Published catalogue unavailable. Refresh after the live feed is restored.</div></td></tr>';const sourceGrid=$("source-grid");if(sourceGrid)sourceGrid.innerHTML='<div class="source-empty">Source status unavailable because the published manifest could not be loaded.</div>';const activity=$("latest-list");if(activity)activity.innerHTML='<div class="empty-state"><strong>Published observation feed unavailable</strong><p>The catalogue is not confirmed empty; the live data source could not be reached.</p></div>';$("page-prev").disabled=true;$("page-next").disabled=true;document.documentElement.dataset.dataStatus="error"}}
+async function refreshCanonicalManifest(){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),60000);
+ try{
+  const liveUrl=new URL(DATA_URL,window.location.href);
+  liveUrl.searchParams.set("_",String(Date.now()));
+  const response=await fetch(liveUrl.href,{cache:"no-store",signal:controller.signal,headers:{"Cache-Control":"no-cache"}});
+  if(!response.ok)throw new Error("Manifest HTTP "+response.status+" from Hugging Face");
+  const body=await response.text();
+  if(!body.trim().startsWith("{"))throw new Error("Hugging Face manifest returned non-JSON content");
+  const manifest=JSON.parse(body);
+  if(!Array.isArray(manifest.observations)||!Array.isArray(manifest.sources))throw new Error("Manifest schema mismatch");
+  activeManifestUrl=HF_ASSET_BASE;
+  manifest._feedSource="Hugging Face live dataset";
+  all=manifest.observations;
+  metrics(manifest);latest();sources(manifest.sources);table();
+  renderRasterProducts(manifest);renderChangePairs(manifest);renderAnalysisPanels(manifest);
+  document.documentElement.dataset.dataStatus="live";
+ }catch(error){
+  console.warn("Canonical manifest refresh unavailable; keeping repository snapshot:",error);
+ }finally{
+  clearTimeout(timeout);
+ }
+}
+async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{const m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live";if(m._feedSource==="Repository backup snapshot")refreshCanonicalManifest()}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';const count=$("table-count");if(count)count.textContent="CATALOGUE UNAVAILABLE";const pageLabel=$("page-label");if(pageLabel)pageLabel.textContent="—";const body=$("observations-body");if(body)body.innerHTML='<tr><td colspan="6"><div class="table-empty">Published catalogue unavailable. Refresh after the live feed is restored.</div></td></tr>';const sourceGrid=$("source-grid");if(sourceGrid)sourceGrid.innerHTML='<div class="source-empty">Source status unavailable because the published manifest could not be loaded.</div>';const activity=$("latest-list");if(activity)activity.innerHTML='<div class="empty-state"><strong>Published observation feed unavailable</strong><p>The catalogue is not confirmed empty; the live data source could not be reached.</p></div>';$("page-prev").disabled=true;$("page-next").disabled=true;document.documentElement.dataset.dataStatus="error"}}
 const year=$("year");if(year)year.textContent=new Date().getUTCFullYear();nav();bind();globe().catch(e=>{console.error("Map initialisation failed; loading data feed anyway:",e);const earth=$("earth-globe");if(earth)showGlobeFallback(earth)});load();
 })();
