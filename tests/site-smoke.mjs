@@ -331,10 +331,10 @@ try {
       failures.push(`${viewport.name}: no satellite or fallback map tile loaded`);
     });
     await page.waitForFunction(() => {
-      const img = document.querySelector(".crater-photo img");
-      return img && img.complete && img.naturalWidth > 0;
-    }, null, { timeout: 20000 }).catch(() => {
-      failures.push(`${viewport.name}: Darvaza reference photograph did not load`);
+      const art = document.querySelector(".crater-photo-art");
+      return !!art && art.getBoundingClientRect().width > 0 && art.getBoundingClientRect().height > 0;
+    }, null, { timeout: 5000 }).catch(() => {
+      failures.push(`${viewport.name}: local Darvaza crater reference illustration did not render`);
     });
     await page.waitForFunction(() => document.documentElement.dataset.dataStatus === "live", null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: public manifest did not load`);
