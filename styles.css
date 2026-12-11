@@ -271,6 +271,8 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 #map #earth-globe{width:100%;height:100%;min-height:0}
 #map #earth-globe canvas{display:block;width:100%;height:100%}
 #map .crater-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 56%}
+#map .crater-photo-art{display:block;width:100%;height:100%;min-height:0;background:radial-gradient(ellipse at 50% 64%,#f5a342 0 3%,#c45b1d 4% 8%,#241a12 9% 15%,transparent 16%),radial-gradient(ellipse at 50% 63%,#5a3922 0 18%,#151713 19% 34%,transparent 35%),linear-gradient(180deg,#071019 0%,#182b32 44%,#32291e 70%,#090d0a 100%);position:relative}
+#map .crater-photo-art:after{content:"";position:absolute;left:15%;right:15%;bottom:18%;height:24%;border-radius:50%;background:radial-gradient(ellipse at center,#ffb34e 0%,#a84b1d 24%,#20150f 64%,transparent 70%);filter:blur(5px);opacity:.9}
 #map .crater-photo figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:8px 10px;background:linear-gradient(transparent,rgba(7,12,9,.96));color:#e8c77e;font:8px var(--mono);letter-spacing:.05em}
 #map .crater-photo figcaption a{color:#f4e6c6;text-decoration:underline;text-underline-offset:2px}
 #map .satellite-tag{max-width:calc(100% - 20px);flex-wrap:wrap;line-height:1.5}
