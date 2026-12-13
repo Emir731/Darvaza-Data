@@ -44,15 +44,16 @@ APP_STYLES = {
     "rivers": {
         "description": "Symbols used by the application for the downloaded OSM/HydroRIVERS features.",
         "entries": [
-            {"label": "River, canal or stream", "color": "#46a9d5", "shape": "line"},
-            {"label": "Water body or reservoir", "color": "#46a9d5", "shape": "area"},
+            {"label": "River, canal or stream", "color": "#176f9d", "shape": "line"},
+            {"label": "Water body or reservoir fill", "color": "#54b5d7", "shape": "area"},
+            {"label": "Water body or reservoir outline", "color": "#247fa8", "shape": "line"},
         ],
         "source_url": "https://www.openstreetmap.org/copyright",
     },
     "geology": {
         "description": "Symbol used by the application for GEM Global Active Faults features.",
         "entries": [
-            {"label": "Mapped fault trace", "color": "#e07868", "shape": "dashed-line"},
+            {"label": "Mapped fault trace", "color": "#d96858", "shape": "dashed-line"},
         ],
         "source_url": "https://github.com/GEMScienceTools/gem-global-active-faults",
     },
