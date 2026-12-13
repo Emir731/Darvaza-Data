@@ -354,9 +354,12 @@ try {
         failures.push("desktop: archived NASA MODIS NDVI legend did not load from Hugging Face");
       });
       const legendText = await page.locator("#country-active-legend").textContent();
-      if (await page.locator('[data-legend-archive-status="true"]').count() !== 1) {
-        failures.push("desktop: active legend did not identify the Hugging Face archive");
-      }
+      await page.waitForFunction(() => {
+        const slot = document.querySelector('[data-provider-legend="desertification"]');
+        return slot?.querySelectorAll('[data-legend-archive-status="true"]').length === 1;
+      }, null, { timeout: 10000 }).catch(() => {
+        failures.push("desktop: active desertification legend did not identify the Hugging Face archive");
+      });
       const archivedLayerIds = [
         "topography", "desertification", "rivers", "water",
         "water-groundwater-resources", "water-occurrence-jrc",
