@@ -363,7 +363,37 @@
   async function renderProviderLegend(record,slot){
     const index=await loadProviderLegendIndex();
     const item=index.legends?.[record.id];
-    if(!item)throw new Error(index.unavailable?.[record.id]||"No provider legend was discovered for this layer during deployment");
+    if(!item&&record.type==="wms"&&record.layers){
+      // If NASA GIBS times out during build-time caching, request its own legend
+      // directly. Never replace the provider's scale with locally guessed colours.
+      const legendUrl=new URL(record.url);
+      legendUrl.searchParams.set("SERVICE","WMS");
+      legendUrl.searchParams.set("VERSION","1.1.1");
+      legendUrl.searchParams.set("REQUEST","GetLegendGraphic");
+      legendUrl.searchParams.set("LAYER",record.layers);
+      legendUrl.searchParams.set("FORMAT","image/png");
+      legendUrl.searchParams.set("STYLE","default");
+      const image=document.createElement("img");
+      image.src=legendUrl.href;
+      image.alt="Official provider-published map legend";
+      image.style.maxWidth="100%";
+      image.style.height="auto";
+      image.style.display="block";
+      const link=document.createElement("a");
+      link.className="source-legend-link";
+      link.href=sourceLegendUrl(record)||record.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="OPEN WMS CAPABILITIES ↗";
+      image.addEventListener("error",()=>{
+        const note=document.createElement("small");
+        note.textContent="The NASA provider legend is temporarily unavailable. The map remains usable; NDVI ranges from −1 to +1. Do not infer numeric values from screen colour alone.";
+        slot.replaceChildren(note,link);
+      },{once:true});
+      slot.replaceChildren(image,link);
+      return;
+    }
+    if(!item)throw new Error(index.unavailable?.[record.id]||"Provider legend is temporarily unavailable");
     const fragment=document.createDocumentFragment();
     if(item.type==="wms"&&item.image){
       const image=document.createElement("img");
@@ -402,8 +432,18 @@
     root.querySelectorAll("[data-provider-legend]").forEach(slot=>{
       const record=layerRecords.find(item=>item.id===slot.dataset.providerLegend);
       if(!record)return;
-      renderProviderLegend(record,slot).catch(error=>{
-        if(slot.isConnected)slot.textContent="Source legend could not be loaded from the same-origin published cache: "+error.message;
+      renderProviderLegend(record,slot).catch(()=>{
+        if(slot.isConnected){
+          const note=document.createElement("small");
+          note.textContent="The provider legend is temporarily unavailable. The map remains usable; consult source metadata before interpreting colours.";
+          const link=document.createElement("a");
+          link.className="source-legend-link";
+          link.href=sourceLegendUrl(record)||record.url;
+          link.target="_blank";
+          link.rel="noopener noreferrer";
+          link.textContent=sourceLegendUrl(record)?"OPEN WMS CAPABILITIES ↗":"OPEN SOURCE ↗";
+          slot.replaceChildren(note,link);
+        }
       });
     });
   }
