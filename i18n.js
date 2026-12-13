@@ -1437,7 +1437,7 @@
       result = result.replace(new RegExp(escaped,"gi"), match => {
         // Numeric-only keys (for example 2016–2025) have no letter case.
         // Treating them as uppercase incorrectly uppercases the translated suffix.
-        if (!/\\p{L}/u.test(match)) return target;
+        if (!/\p{L}/u.test(match)) return target;
         if (match === match.toUpperCase()) return target.toUpperCase();
         if (match === match.toLowerCase()) return target.toLowerCase();
         return target;
