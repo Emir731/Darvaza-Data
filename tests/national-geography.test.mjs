@@ -233,8 +233,8 @@ test("west-east elevation profile uses a validated national boundary and exclude
  
 test("published raster legends use provider WMS classes instead of local guessed swatches", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
-  assert.match(script, /provider-published colour scale below/);
-  assert.match(script, /Terrascope WMS provider legend/);
+  assert.match(script, /NASA provider-published colour scale archived below/);
+  assert.match(script, /official ESA WorldCover 2021 class palette from the product manual/);
   assert.match(script, /function renderProviderLegend/);
   assert.match(script, /data-provider-legend=/);
   assert.doesNotMatch(script, /Green shades represent a stronger MODIS Terra NDVI vegetation signal/);
@@ -628,6 +628,24 @@ test("provider-rendered WMS legends use the service capabilities instead of inve
     const block = script.slice(start, end < 0 ? start + 1800 : end);
     assert.match(block, /keys:\[\]/, id + " must not invent a local colour ramp");
   }
+});
+
+test("all explorer map layers use the single Hugging Face legend archive", () => {
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  const builder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
+  assert.match(script, /HF_LEGEND_BASE="https:\/\/huggingface\.co\/datasets\/drake31\/darvaza-watch-data\/resolve\/main\/geography\/legends\//);
+  assert.match(script, /payload\.schema_version!=="3\.0\.0"/);
+  assert.match(script, /ARCHIVED ON HUGGING FACE/);
+  assert.match(builder, /expected_ids =/);
+  assert.match(builder, /"land-cover"/);
+  assert.match(builder, /"geology-lithology"/);
+  assert.match(builder, /"water-groundwater-resources"/);
+  assert.match(builder, /ESA_CLASSES/);
+  assert.match(builder, /build_jrc_occurrence_ramp/);
+  assert.match(builder, /APP_STYLES/);
+  assert.match(builder, /NO_FIXED_LEGEND/);
+  assert.doesNotMatch(script, /GetLegendGraphic/);
+  assert.doesNotMatch(script, /GetCapabilities/);
 });
 
 test("WHYMAP uses the ArcGIS layer's own class legend instead of guessed colours", () => {
