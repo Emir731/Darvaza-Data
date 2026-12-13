@@ -354,7 +354,7 @@ try {
         failures.push("desktop: archived NASA MODIS NDVI legend did not load from Hugging Face");
       });
       const legendText = await page.locator("#country-active-legend").textContent();
-      if (!legendText.includes("ARCHIVED ON HUGGING FACE")) {
+      if (await page.locator('[data-legend-archive-status="true"]').count() !== 1) {
         failures.push("desktop: active legend did not identify the Hugging Face archive");
       }
       const archivedLayerIds = [
@@ -373,7 +373,7 @@ try {
         await toggle.check({ force: true });
         await page.waitForFunction(id => {
           const slot = document.querySelector('[data-provider-legend="' + CSS.escape(id) + '"]');
-          if (!slot || !slot.textContent.includes("ARCHIVED ON HUGGING FACE")) return false;
+          if (!slot || !slot.querySelector('[data-legend-archive-status="true"]')) return false;
           return [...slot.querySelectorAll("img")].every(image => image.complete && image.naturalWidth > 0);
         }, layerId, { timeout: 20000 }).catch(() => {
           failures.push("desktop: " + layerId + " did not load its complete archived legend");
