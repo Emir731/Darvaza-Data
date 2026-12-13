@@ -433,6 +433,11 @@
     }else{
       throw new Error("Unsupported archived legend type for "+record.id);
     }
+    if(archived.source_type==="provider_native"&&["image","arcgis"].includes(archived.type)){
+      const original=document.createElement("small");
+      original.textContent="Provider legend artwork is preserved in its original form.";
+      fragment.appendChild(original);
+    }
     if(archived.note||archived.description){
       const note=document.createElement("small");
       note.textContent=archived.note||archived.description;
