@@ -12,6 +12,7 @@ import argparse
 import base64
 import io
 import json
+import hashlib
 import re
 import time
 import urllib.parse
@@ -21,7 +22,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-UA = "Darvaza-Watch-Legend-Archive/3.0"
+UA = "Darvaza-Watch-Legend-Archive/3.1"
+LEGEND_BUILDER_VERSION = "3.1"
 JRC_IMAGE_SERVER = "https://di-jrcglobaldata.img.arcgis.com/arcgis/rest/services/Water_Occurrence/ImageServer"
 HF_DATASET = "https://huggingface.co/datasets/drake31/darvaza-watch-data"
 ESA_WORLDCOVER_SOURCE = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf"
@@ -342,8 +344,8 @@ def main() -> int:
     parser.add_argument("--catalog", type=Path, default=Path("geography/catalog.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("geography/legends"))
     args = parser.parse_args()
-    root = catalog_path.parent.parent.resolve()
     catalog_path = args.catalog.resolve()
+    root = catalog_path.parent.parent.resolve()
     output = args.output_dir.resolve()
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     records, module_layers = collect_records(catalog)
@@ -384,8 +386,26 @@ def main() -> int:
         }
         if module_id == "elevation-3d":
             modules[module_id]["note"] = "Interactive terrain tool; not a separate checkbox map layer and has no categorical map legend."
+    legend_config = [
+        {"id": layer_id, "type": record.get("type"), "url": record.get("url"),
+         "layers": record.get("layers"), "version": record.get("version")}
+        for layer_id, record in sorted(records.items())
+    ]
+    fingerprint_payload = {
+        "builder_version": LEGEND_BUILDER_VERSION,
+        "records": legend_config,
+        "esa_classes": ESA_CLASSES,
+        "app_styles": APP_STYLES,
+        "no_fixed_legend": NO_FIXED_LEGEND,
+        "jrc_image_server": JRC_IMAGE_SERVER,
+    }
+    source_fingerprint = hashlib.sha256(
+        json.dumps(fingerprint_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
     manifest = {
         "schema_version": "3.0.0",
+        "builder_version": LEGEND_BUILDER_VERSION,
+        "source_fingerprint": source_fingerprint,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "dataset": "drake31/darvaza-watch-data",
         "module_count": len(modules),
