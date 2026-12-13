@@ -361,6 +361,32 @@
     return providerLegendIndexPromise;
   }
   async function renderProviderLegend(record,slot){
+    // The deployment build already mirrors NASA's provider-native NDVI legend
+    // to this same-origin asset. Load it directly so a slow index request or
+    // NASA timeout cannot leave the visible legend stuck or expose raw errors.
+    if(record.id==="desertification"){
+      const image=document.createElement("img");
+      image.src="./site-assets/provider-legends/desertification.png";
+      image.alt="NASA GIBS provider-published MODIS Terra NDVI colour legend";
+      image.loading="eager";
+      image.decoding="async";
+      image.style.maxWidth="100%";
+      image.style.height="auto";
+      image.style.display="block";
+      const link=document.createElement("a");
+      link.className="source-legend-link";
+      link.href=sourceLegendUrl(record)||record.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="OPEN NASA WMS CAPABILITIES ↗";
+      image.addEventListener("error",()=>{
+        const note=document.createElement("small");
+        note.textContent="The NASA provider-published legend is temporarily unavailable. The map remains usable; NDVI ranges from −1 to +1. Do not infer numeric values from screen colour alone.";
+        slot.replaceChildren(note,link);
+      },{once:true});
+      slot.replaceChildren(image,link);
+      return;
+    }
     const index=await loadProviderLegendIndex();
     const item=index.legends?.[record.id];
     if(!item&&record.type==="wms"&&record.layers){
