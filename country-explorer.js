@@ -329,7 +329,7 @@
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 assigns each 10 m pixel to a land-cover class.",keys:[],note:"The class colours and labels below are taken from the official ESA WorldCover 2021 class palette from the product manual. This is the 2021 reference map, not live land cover."};
     if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps historical Landsat-derived surface-water occurrence during 1984–2024. It is not a current water level or groundwater map.",keys:[],note:"The official JRC ImageServer colour ramp for the same occurrence product is archived on Hugging Face. The tile colours represent historical occurrence classes, not a dated shoreline-retreat measurement."};
     if(id==="water"||id==="caspian-coast")return {kind:"raster",description:"JRC Global Surface Water v1.5 shows Landsat-derived historical surface-water occurrence from 1984–2024 at 30 m.",keys:[],note:"The official JRC ImageServer colour ramp is archived on Hugging Face alongside the tile-layer metadata. This is historical frequency context, not groundwater depth, river discharge, current water level or a measured annual shoreline-retreat series."};
-    if(id==="water-groundwater-resources")return {kind:"generic",description:"WHYMAP Groundwater layer 5 is rendered as polygons by the BGR / UNESCO ArcGIS service. Its actual class symbols and colours must come from that service's layer-5 legend, not locally guessed swatches.",keys:[],note:"The provider legend below is fetched from the same ArcGIS MapServer layer that draws the map. These are regional hydrogeological classes, not measurements of local groundwater depth, well level, salinity or current recharge."};
+    if(id==="water-groundwater-resources")return {kind:"generic",description:"WHYMAP Groundwater layer 5 is rendered as polygons by the BGR / UNESCO ArcGIS service. Its actual class symbols and colours must come from that service's layer-5 legend, not locally guessed swatches.",keys:[],note:"The original legend from the same ArcGIS MapServer layer is archived in Hugging Face. These are regional hydrogeological classes, not measurements of local groundwater depth, well level, salinity or current recharge."};
     return {kind:"generic",description:record.display_note||record.summary||"Reference map layer.",keys:[],note:"Read the source metadata before interpreting this layer."};
   }
   function sourceLegendUrl(record){
@@ -457,7 +457,7 @@
     if(!active.length){root.innerHTML='<div class="active-legend-empty">Select a layer above to see what its lines, shapes and colours mean.</div>';return;}
     root.innerHTML='<div class="active-legend-heading"><strong>MAP LEGEND · WHAT YOU ARE SEEING</strong><span>'+active.length+' ACTIVE '+(active.length===1?"LAYER":"LAYERS")+'</span></div>'+active.map(record=>{
       const definition=legendDefinition(record);
-      const symbols=definition.keys.map(([color,label],index)=>{
+      const symbols=(["rivers","geology","darvaza"].includes(record.id)?[]:definition.keys).map(([color,label],index)=>{
         const shape=record.id==="rivers"?(index===0?"water-line":"water-area"):record.id==="geology"?"fault-line":record.id==="darvaza"?"point-swatch":definition.kind==="relief"?"relief-swatch":"raster-swatch";
         return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
       }).join("");
@@ -470,7 +470,7 @@
       renderProviderLegend(record,slot).catch(()=>{
         if(slot.isConnected){
           const note=document.createElement("small");
-          note.textContent="The provider legend is temporarily unavailable. The map remains usable; consult source metadata before interpreting colours.";
+          note.textContent="The archived legend is temporarily unavailable from Hugging Face. The map remains usable; the browser does not request a replacement from the provider.";
           const link=document.createElement("a");
           link.className="source-legend-link";
           link.href=sourceLegendUrl(record)||record.url;
