@@ -318,13 +318,13 @@
   function legendDefinition(record){
     const id=record.id;
     if(id==="topography")return {kind:"relief",description:"Esri World Hillshade is a rendered shaded-relief service. Its light and shadow encode terrain form, not numeric elevation.",keys:[],note:"The provider legend is discovered from the Esri MapServer at deployment. Use the elevation profile or 3D preview for sampled elevation values in metres."};
-    if(id==="rivers")return {kind:"vector",description:"Blue lines are mapped rivers, canals and streams. Blue filled shapes are mapped water bodies or reservoirs. These are not live flow measurements.",keys:[["#46a9d5","River / canal / stream line"],["#46a9d5","Water body / reservoir polygon"]]};
-    if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[["#e07868","Mapped fault trace"]],note:"Select a line to inspect its available attributes."};
+    if(id==="rivers")return {kind:"vector",description:"Blue lines and filled shapes use the application feature style. These are mapped water features, not live flow measurements.",keys:[]};
+    if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[],note:"Select a line to inspect its available attributes."};
     if(id==="geology-lithology")return {kind:"generic",description:"Macrostrat Carto is a pre-rendered global geological map. Its tile colours show compiled map units, but this tile endpoint does not publish a matching class legend or a single nationwide colour-to-rock key.",keys:[],note:"No colour swatches are shown here because the rendered tile service does not expose a verified class legend. Do not identify a rock type from tile colour alone; source-map units, scale and age vary by location. This is not a hazard map."};
     if(id==="desertification")return {kind:"raster",description:"NASA MODIS Terra NDVI 8-day vegetation-index layer. This is not a direct desertification measurement.",keys:[],note:"Use the provider-published colour scale below. NDVI ranges from −1 to +1; water, clouds, snow, soil brightness and season affect the signal."};
     if(id==="change-detection")return {kind:"raster",description:"This layer displays MODIS Terra NDVI, not a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.",keys:[],note:"Use the provider-published scale below. Compare matching seasons; a colour difference alone is not a validated environmental-change measurement."};
     if(id==="climate")return {kind:"raster",description:"NASA GPM IMERG Final daily precipitation-rate WMS. NASA GIBS renders the colour ramp; use the provider legend below. The dated layer represents precipitation rate in mm/h at approximately 0.1° (~11 km), not long-term climate normals or station totals.",keys:[],note:"The colour scale is supplied by NASA GIBS. Do not infer numeric rainfall values from a locally invented swatch or from screen colour alone."};
-    if(id==="darvaza")return {kind:"vector",description:"Published Darvaza manifest observation footprints and points plotted only where geographic metadata is supplied by the source dataset.",keys:[["#d9a441","Published observation footprint / point"]],note:"Missing coordinates remain unmapped; this layer does not imply nationwide coverage."};
+    if(id==="darvaza")return {kind:"vector",description:"Published Darvaza manifest observation footprints and points plotted only where geographic metadata is supplied by the source dataset.",keys:[],note:"Missing coordinates remain unmapped; this layer does not imply nationwide coverage."};
     if(id==="temperature")return {kind:"raster",description:"NASA MODIS Terra daily daytime land-surface temperature WMS. NASA GIBS renders the colour ramp; use the provider legend below for values. It is approximately 1 km and is not air temperature, crater-fire temperature or a 30 m measurement.",keys:[],note:"The colour scale is supplied by NASA GIBS. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone."};
     if(id==="land-cover")return {kind:"raster",description:"ESA WorldCover 2021 v200 assigns each 10 m pixel to a land-cover class.",keys:[],note:"The class colours and labels below are taken from the Terrascope WMS provider legend when published. This is the 2021 reference map, not live land cover."};
     if(id==="water-occurrence-jrc"||id==="caspian-water-occurrence-jrc")return {kind:"raster",description:"JRC Global Surface Water v1.5 maps historical Landsat-derived surface-water occurrence during 1984–2024. It is not a current water level or groundwater map.",keys:[],note:"The official JRC ImageServer legend for the same occurrence product is cached below. The tile colours represent historical occurrence classes, not a dated shoreline-retreat measurement."};
@@ -340,105 +340,116 @@
     url.searchParams.set("VERSION",record.version||"1.3.0");
     return url.href;
   }
+  const HF_LEGEND_BASE="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/legends/";
+  function archivedLegendUrl(path){
+    if(typeof path!=="string"||!path.startsWith("geography/legends/")||path.includes("..")||path.includes("\\"))return null;
+    return HF_LEGEND_BASE+path.slice("geography/legends/".length)+"?download=true";
+  }
   async function loadProviderLegendIndex(){
     if(!providerLegendIndexPromise){
       providerLegendIndexPromise=(async()=>{
         let lastError;
-        for(let attempt=0;attempt<2;attempt++){
+        for(let attempt=0;attempt<3;attempt++){
           try{
-            const response=await fetch("./site-assets/provider-legends.json",{cache:"no-store",signal:AbortSignal.timeout(45000)});
-            if(!response.ok)throw new Error("Same-origin provider legend index HTTP "+response.status);
+            const response=await fetch(HF_LEGEND_BASE+"manifest.json?download=true&v=3",{cache:"no-store",signal:AbortSignal.timeout(45000),headers:{Accept:"application/json"}});
+            if(!response.ok)throw new Error("Hugging Face legend archive HTTP "+response.status);
             const payload=await response.json();
-            return payload&&["1.0.0","2.0.0"].includes(payload.schema_version)&&payload.legends?payload:{schema_version:"2.0.0",legends:{},unavailable:{}};
+            if(payload?.schema_version!=="3.0.0"||!payload.layers||Object.keys(payload.layers).length<15||!payload.modules||Object.keys(payload.modules).length!==12){
+              throw new Error("Hugging Face legend archive failed completeness validation");
+            }
+            return payload;
           }catch(error){
             lastError=error;
-            if(attempt===0)await new Promise(resolve=>setTimeout(resolve,900));
+            if(attempt<2)await wait(1000*(attempt+1));
           }
         }
-        throw lastError||new Error("Provider legend index unavailable");
+        throw lastError||new Error("Hugging Face legend archive unavailable");
       })().catch(error=>{providerLegendIndexPromise=null;throw error;});
     }
     return providerLegendIndexPromise;
   }
   async function renderProviderLegend(record,slot){
-    // The deployment build already mirrors NASA's provider-native NDVI legend
-    // to this same-origin asset. Load it directly so a slow index request or
-    // NASA timeout cannot leave the visible legend stuck or expose raw errors.
-    if(record.id==="desertification"){
+    const index=await loadProviderLegendIndex();
+    const archived=index.layers?.[record.id]?.legend;
+    if(!archived)throw new Error("No archived legend record exists for "+record.id);
+    const fragment=document.createDocumentFragment();
+    const appendSourceImage=(path,alt)=>{
+      const url=archivedLegendUrl(path);
+      if(!url)throw new Error("Legend archive contains an unsafe image path");
       const image=document.createElement("img");
-      image.src="./site-assets/provider-legends/desertification.png";
-      image.alt="NASA GIBS provider-published MODIS Terra NDVI colour legend";
-      image.loading="eager";
+      image.src=url;
+      image.alt=alt||"Archived map legend";
+      image.loading="lazy";
       image.decoding="async";
       image.style.maxWidth="100%";
       image.style.height="auto";
       image.style.display="block";
-      const link=document.createElement("a");
-      link.className="source-legend-link";
-      link.href=sourceLegendUrl(record)||record.url;
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-      link.textContent="OPEN NASA WMS CAPABILITIES ↗";
       image.addEventListener("error",()=>{
         const note=document.createElement("small");
-        note.textContent="The NASA provider-published legend is temporarily unavailable. The map remains usable; NDVI ranges from −1 to +1. Do not infer numeric values from screen colour alone.";
-        slot.replaceChildren(note,link);
+        note.textContent="The archived legend image could not be loaded from Hugging Face. The map layer remains available; no replacement colours are guessed.";
+        slot.replaceChildren(note);
       },{once:true});
-      slot.replaceChildren(image,link);
-      return;
-    }
-    const index=await loadProviderLegendIndex();
-    const item=index.legends?.[record.id];
-    if(!item&&record.type==="wms"&&record.layers){
-      // If NASA GIBS times out during build-time caching, request its own legend
-      // directly. Never replace the provider's scale with locally guessed colours.
-      const legendUrl=new URL(record.url);
-      legendUrl.searchParams.set("SERVICE","WMS");
-      legendUrl.searchParams.set("VERSION","1.1.1");
-      legendUrl.searchParams.set("REQUEST","GetLegendGraphic");
-      legendUrl.searchParams.set("LAYER",record.layers);
-      legendUrl.searchParams.set("FORMAT","image/png");
-      legendUrl.searchParams.set("STYLE","default");
-      const image=document.createElement("img");
-      image.src=legendUrl.href;
-      image.alt="Official provider-published map legend";
-      image.style.maxWidth="100%";
-      image.style.height="auto";
-      image.style.display="block";
-      const link=document.createElement("a");
-      link.className="source-legend-link";
-      link.href=sourceLegendUrl(record)||record.url;
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-      link.textContent="OPEN WMS CAPABILITIES ↗";
-      image.addEventListener("error",()=>{
-        const note=document.createElement("small");
-        note.textContent="The NASA provider legend is temporarily unavailable. The map remains usable; NDVI ranges from −1 to +1. Do not infer numeric values from screen colour alone.";
-        slot.replaceChildren(note,link);
-      },{once:true});
-      slot.replaceChildren(image,link);
-      return;
-    }
-    if(!item)throw new Error(index.unavailable?.[record.id]||"Provider legend is temporarily unavailable");
-    const fragment=document.createDocumentFragment();
-    if(item.type==="wms"&&item.image){
-      const image=document.createElement("img");
-      image.src=item.image;image.alt=item.label||"Provider colour legend";
-      image.style.maxWidth="100%";image.style.height="auto";image.style.display="block";
       fragment.appendChild(image);
-    }else if(item.type==="arcgis"&&Array.isArray(item.entries)){
-      for(const entry of item.entries){
-        const row=document.createElement("div");row.className="active-legend-key provider-legend-key";
-        const image=document.createElement("img");image.src=entry.image;image.alt=entry.label||"Provider map symbol";
+    };
+    if(archived.type==="image"){
+      appendSourceImage(archived.image_path,archived.label||"Provider-published map legend");
+    }else if(archived.type==="arcgis"){
+      for(const entry of archived.entries||[]){
+        const row=document.createElement("div");
+        row.className="active-legend-key provider-legend-key";
+        const url=archivedLegendUrl(entry.image_path);
+        if(!url)throw new Error("ArcGIS legend archive contains an unsafe image path");
+        const image=document.createElement("img");
+        image.src=url;image.alt=entry.label||"Provider map symbol";
+        image.loading="lazy";image.decoding="async";
         image.style.width="28px";image.style.height="22px";image.style.objectFit="contain";image.style.flex="0 0 28px";
         const label=document.createElement("span");label.textContent=entry.label||"Map class";
         row.append(image,label);fragment.appendChild(row);
       }
-    }else throw new Error("Cached provider legend has an unsupported format");
-    const link=document.createElement("a");
-    link.className="source-legend-link";link.href=item.source_url||record.url;
-    link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN PROVIDER LEGEND ↗";
-    fragment.appendChild(link);slot.replaceChildren(fragment);
+    }else if(archived.type==="classes"){
+      for(const entry of archived.entries||[]){
+        const row=document.createElement("div");
+        row.className="active-legend-key";
+        const shape=["line","area","dashed-line","point"].includes(entry.shape)?entry.shape:"raster-swatch";
+        const color=/^#[0-9a-f]{6}$/i.test(entry.color||"")?entry.color:"#777777";
+        const swatch=document.createElement("span");
+        swatch.className="legend-symbol "+(shape==="line"?"water-line":shape==="area"?"water-area":shape==="dashed-line"?"fault-line":shape==="point"?"point-swatch":"raster-swatch");
+        swatch.style.setProperty("--legend-color",color);
+        const label=document.createElement("span");
+        label.textContent=(entry.value!==undefined?String(entry.value)+" · ":"")+(entry.label||"Map class");
+        row.append(swatch,label);fragment.appendChild(row);
+      }
+    }else if(archived.type==="ramp"){
+      appendSourceImage(archived.image_path,archived.label||"Provider-published continuous colour ramp");
+      const range=document.createElement("small");
+      range.textContent=String(archived.minimum??"")+"–"+String(archived.maximum??"")+" "+String(archived.unit||"");
+      fragment.appendChild(range);
+    }else if(archived.type==="notice"){
+      const note=document.createElement("small");
+      note.textContent=archived.message||"The source does not publish a fixed legend; no class colours are inferred.";
+      fragment.appendChild(note);
+    }else{
+      throw new Error("Unsupported archived legend type for "+record.id);
+    }
+    if(archived.note||archived.description){
+      const note=document.createElement("small");
+      note.textContent=archived.note||archived.description;
+      fragment.appendChild(note);
+    }
+    if(archived.source_url){
+      const link=document.createElement("a");
+      link.className="source-legend-link";
+      link.href=archived.source_url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent=archived.source_type==="application_style"?"OPEN STYLE SOURCE ↗":"OPEN ORIGINAL SOURCE ↗";
+      fragment.appendChild(link);
+    }
+    const stored=document.createElement("small");
+    stored.className="legend-archive-status";
+    stored.textContent="ARCHIVED ON HUGGING FACE · LOADED FROM DATASET";
+    fragment.appendChild(stored);
+    slot.replaceChildren(fragment);
   }
   function renderActiveLegend(){
     const root=$("country-active-legend");if(!root)return;
@@ -450,10 +461,8 @@
         const shape=record.id==="rivers"?(index===0?"water-line":"water-area"):record.id==="geology"?"fault-line":record.id==="darvaza"?"point-swatch":definition.kind==="relief"?"relief-swatch":"raster-swatch";
         return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
       }).join("");
-      const providerLegend=["wms","arcgis-export"].includes(record.type)||["topography","water","water-occurrence-jrc","caspian-coast","caspian-water-occurrence-jrc"].includes(record.id)?'<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Discovering provider legend…</small></div>':"";
-      const sourceUrl=sourceLegendUrl(record);
-      const capabilitiesLink=sourceUrl?'<a class="source-legend-link" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">OPEN WMS CAPABILITIES ↗</a>':"";
-      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+capabilitiesLink+'</article>';
+      const providerLegend='<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading archived map key from Hugging Face…</small></div>';
+      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+'</article>';
     }).join("");
     root.querySelectorAll("[data-provider-legend]").forEach(slot=>{
       const record=layerRecords.find(item=>item.id===slot.dataset.providerLegend);
