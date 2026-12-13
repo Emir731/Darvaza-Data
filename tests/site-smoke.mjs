@@ -357,8 +357,31 @@ try {
       if (!legendText.includes("ARCHIVED ON HUGGING FACE")) {
         failures.push("desktop: active legend did not identify the Hugging Face archive");
       }
+      const archivedLayerIds = [
+        "topography", "desertification", "rivers", "water",
+        "water-groundwater-resources", "water-occurrence-jrc",
+        "land-cover", "geology", "geology-lithology",
+        "caspian-coast", "caspian-water-occurrence-jrc",
+        "climate", "change-detection", "temperature", "darvaza"
+      ];
+      for (const layerId of archivedLayerIds) {
+        const toggle = page.locator('[data-layer-toggle="' + layerId + '"]');
+        if (await toggle.count() !== 1 || await toggle.isDisabled()) {
+          failures.push("desktop: expected enabled map checkbox for " + layerId);
+          continue;
+        }
+        await toggle.check({ force: true });
+        await page.waitForFunction(id => {
+          const slot = document.querySelector('[data-provider-legend="' + CSS.escape(id) + '"]');
+          if (!slot || !slot.textContent.includes("ARCHIVED ON HUGGING FACE")) return false;
+          return [...slot.querySelectorAll("img")].every(image => image.complete && image.naturalWidth > 0);
+        }, layerId, { timeout: 20000 }).catch(() => {
+          failures.push("desktop: " + layerId + " did not load its complete archived legend");
+        });
+        await toggle.uncheck({ force: true });
+      }
       if (legendProviderRequests !== 0) {
-        failures.push("desktop: selecting a layer made " + legendProviderRequests + " live provider legend requests");
+        failures.push("desktop: selecting map layers made " + legendProviderRequests + " live provider legend requests");
       }
     }
     await page.waitForFunction(() => document.documentElement.dataset.dataStatus === "live", null, { timeout: 20000 }).catch(() => {
