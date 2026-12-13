@@ -634,7 +634,7 @@ test("all explorer map layers use the single Hugging Face legend archive", () =>
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const builder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
   assert.match(script, /HF_LEGEND_BASE="https:\/\/huggingface\.co\/datasets\/drake31\/darvaza-watch-data\/resolve\/main\/geography\/legends\//);
-  assert.match(script, /payload\.schema_version!=="3\.0\.0"/);
+  assert.match(script, /payload\?\.schema_version!=="3\.0\.0"/);
   assert.match(script, /ARCHIVED ON HUGGING FACE/);
   assert.match(builder, /expected_ids =/);
   assert.match(builder, /"land-cover"/);
