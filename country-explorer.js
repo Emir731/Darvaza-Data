@@ -381,7 +381,7 @@
       const image=document.createElement("img");
       image.src=url;
       image.alt=alt||"Archived map legend";
-      image.loading="lazy";
+      image.loading="eager";
       image.decoding="async";
       image.style.maxWidth="100%";
       image.style.height="auto";
@@ -403,7 +403,7 @@
         if(!url)throw new Error("ArcGIS legend archive contains an unsafe image path");
         const image=document.createElement("img");
         image.src=url;image.alt=entry.label||"Provider map symbol";
-        image.loading="lazy";image.decoding="async";
+        image.loading="eager";image.decoding="async";
         image.style.width="28px";image.style.height="22px";image.style.objectFit="contain";image.style.flex="0 0 28px";
         const label=document.createElement("span");label.textContent=entry.label||"Map class";
         row.append(image,label);fragment.appendChild(row);
