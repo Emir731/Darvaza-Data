@@ -15,10 +15,8 @@ on:
       - "styles.css"
       - "mobile.css"
       - "country-explorer.css"
-      - "tests/site-smoke.mjs"
       - "tests/map-layer-review.mjs"
       - "tests/responsive-layout.mjs"
-      - ".github/workflows/verify-site.yml"
   push:
     branches:
       - feature/landsat-products-ui
