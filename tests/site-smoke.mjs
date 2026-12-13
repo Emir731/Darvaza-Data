@@ -331,11 +331,28 @@ try {
       failures.push(`${viewport.name}: no satellite or fallback map tile loaded`);
     });
     await page.waitForFunction(() => {
-      const art = document.querySelector(".crater-photo-art");
-      return !!art && art.getBoundingClientRect().width > 0 && art.getBoundingClientRect().height > 0;
-    }, null, { timeout: 5000 }).catch(() => {
-      failures.push(`${viewport.name}: local Darvaza crater reference illustration did not render`);
+      const photo = document.querySelector(".crater-photo img");
+      return !!photo &&
+        photo.getAttribute("src") === "./site-assets/darvaza-crater-reference.jpg" &&
+        photo.complete && photo.naturalWidth > 0 &&
+        photo.getBoundingClientRect().width > 0 && photo.getBoundingClientRect().height > 0;
+    }, null, { timeout: 15000 }).catch(() => {
+      failures.push(`${viewport.name}: same-origin Darvaza close-up reference photograph did not render`);
     });
+    if (viewport.name === "desktop") {
+      await page.locator('[data-layer-toggle="desertification"]').check({ force: true });
+      await page.waitForFunction(() => {
+        const image = document.querySelector('[data-provider-legend="desertification"] img');
+        return !!image && image.complete && image.naturalWidth > 0 &&
+          image.getAttribute("src")?.includes("/site-assets/provider-legends/desertification.png");
+      }, null, { timeout: 12000 }).catch(() => {
+        failures.push("desktop: cached NASA MODIS NDVI provider legend did not render");
+      });
+      const legendText = await page.locator("#country-active-legend").textContent();
+      if (/signal timed out|could not be loaded from the same-origin/i.test(legendText || "")) {
+        failures.push("desktop: provider legend exposed a raw timeout instead of its cached image");
+      }
+    }
     await page.waitForFunction(() => document.documentElement.dataset.dataStatus === "live", null, { timeout: 20000 }).catch(() => {
       failures.push(`${viewport.name}: public manifest did not load`);
     });
