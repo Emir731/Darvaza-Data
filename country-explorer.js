@@ -31,6 +31,7 @@
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
   let providerLegendIndexPromise=null;
+  let providerLegendRevision="3";
   const statusLabel = item => {
     const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson","manifest"].includes(item.type) && isHttps(item.url);
     if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
@@ -343,7 +344,7 @@
   const HF_LEGEND_BASE="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/legends/";
   function archivedLegendUrl(path){
     if(typeof path!=="string"||!path.startsWith("geography/legends/")||path.includes("..")||path.includes("\\"))return null;
-    return HF_LEGEND_BASE+path.slice("geography/legends/".length)+"?download=true";
+    return HF_LEGEND_BASE+path.slice("geography/legends/".length)+"?download=true&v="+encodeURIComponent(providerLegendRevision);
   }
   async function loadProviderLegendIndex(){
     if(!providerLegendIndexPromise){
@@ -351,9 +352,10 @@
         let lastError;
         for(let attempt=0;attempt<3;attempt++){
           try{
-            const response=await fetch(HF_LEGEND_BASE+"manifest.json?download=true&v=3",{cache:"no-store",signal:AbortSignal.timeout(45000),headers:{Accept:"application/json"}});
+            const response=await fetch(HF_LEGEND_BASE+"manifest.json?download=true&v=3&_="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(45000),headers:{Accept:"application/json"}});
             if(!response.ok)throw new Error("Hugging Face legend archive HTTP "+response.status);
             const payload=await response.json();
+            providerLegendRevision=String(payload.generated_at||"3");
             if(payload?.schema_version!=="3.0.0"||!payload.layers||Object.keys(payload.layers).length<15||!payload.modules||Object.keys(payload.modules).length!==12){
               throw new Error("Hugging Face legend archive failed completeness validation");
             }
