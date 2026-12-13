@@ -341,7 +341,7 @@ def main() -> int:
     parser.add_argument("--catalog", type=Path, default=Path("geography/catalog.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("geography/legends"))
     args = parser.parse_args()
-    root = Path(".").resolve()
+    root = catalog_path.parent.parent.resolve()
     catalog_path = args.catalog.resolve()
     output = args.output_dir.resolve()
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
