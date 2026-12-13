@@ -1418,7 +1418,36 @@
     "Compare monthly totals and account for different retrieval/reanalysis error structures. The existing five-city climate series remains ERA5-Land, distinct from the GPM map layer.": "Aýlyk jemleri deňeşdirip, hemra ölçegleriniň we reanaliziň ýalňyşlyk aýratynlyklaryny göz öňünde tutuň. Bäş şäheriň howa maglumat hatary ERA5-Land bolup galýar; ol GPM kartasyndan aýratyn çeşmedir.",
     "Only compare co-registered, season-matched vegetation-index observations with sensor-specific QA; differences are screening signals, not proof of physical land change.": "Diňe koordinatlary deňleşdirilen, pasly gabat gelýän we her hemranyň hil barlagyndan geçen ösümlik indekslerini deňeşdiriň. Tapawutlar gözden geçirmek üçin alamatdyr, ýer üýtgemesiniň subutnamasy däldir.",
     "Compare clear-sky overpass-time and emissivity conditions. Land-surface temperature is not air temperature or crater flame temperature.": "Bulutsuz şertleri, hemranyň geçiş wagtyny we emissiwligi deňeşdiriň. Ýerüsti temperatura howanyň ýa-da krater alawynyň temperaturasy däldir.",
-    "Optical reflectance, SAR backscatter, thermal products and active-fire detections are separate signals. They must remain separate evidence streams; FIRMS points are not crater-temperature rasters.": "Optiki şöhlelenme, SAR yzyna serpikmesi, termiki önümler we işjeň ot anyklaýyşlary dürli signallardyr. Olary aýratyn maglumat akymlary hökmünde saklaň; FIRMS nokatlary krater temperaturasynyň rasteri däldir."
+    "Optical reflectance, SAR backscatter, thermal products and active-fire detections are separate signals. They must remain separate evidence streams; FIRMS points are not crater-temperature rasters.": "Optiki şöhlelenme, SAR yzyna serpikmesi, termiki önümler we işjeň ot anyklaýyşlary dürli signallardyr. Olary aýratyn maglumat akymlary hökmünde saklaň; FIRMS nokatlary krater temperaturasynyň rasteri däldir.",
+
+    "Loading archived map key from Hugging Face…":"Hugging Face maglumat toplumyndan arhiwlenen karta şertli belgileri ýüklenýär…",
+    "The archived legend image could not be loaded from Hugging Face. The map layer remains available; no replacement colours are guessed.":"Arhiwlenen şertli belginiň şekilini Hugging Face-den ýükläp bolmady. Karta gatlagy elýeterli bolmagynda galýar; onuň ýerine çaklama reňkler ulanylmaýar.",
+    "ARCHIVED ON HUGGING FACE · LOADED FROM DATASET":"HUGGING FACE-DE ARHIWLEŞDIRILDI · MAGLUMAT TOPLUMYNDAN ÝÜKLENDI",
+    "OPEN STYLE SOURCE ↗":"STIL ÇEŞMESINI AÇ ↗",
+    "OPEN ORIGINAL SOURCE ↗":"ASL ÇEŞMESINI AÇ ↗",
+    "The source does not publish a fixed legend; no class colours are inferred.":"Bu çeşme hemişelik şertli belgiler açaryny çap etmeýär; klass reňkleri çaklama arkaly kesgitlenmeýär.",
+    "Macrostrat Carto is a multiscale compiled geological tile mosaic. Its unit colours and classes vary by source map, location and zoom; the tile endpoint publishes no single nationwide class key. No colour-to-rock interpretation is provided.":"Macrostrat Carto dürli masştablardaky geologik kartalaryň jemidir. Gatlaklaryň reňkleri we klasslary çeşmä, ýere hem-de masştaba görä üýtgeýär; hyzmat tutuş ýurt üçin ýeke-täk klass açaryny çap etmeýär. Şonuň üçin reňklerden dag jynslary barada netije çykarylmaýar.",
+    "Colour ramp sampled from the official JRC ImageServer legend classes; the map layer itself is the JRC 1984–2024 occurrence tile product.":"Reňk geçişi JRC ImageServer-iň resmi şertli belgilerinden alyndy; kartanyň özi JRC-niň 1984–2024-nji ýyllardaky suw ýüze çykma plitkalarydyr.",
+    "ESA WorldCover 2021 v200 official class codes and palette":"ESA WorldCover 2021 v200 resmi klass kodlary we reňk palitrasy",
+    "The colours and class codes are the official ESA WorldCover product palette. Class 0 is no data.":"Reňkler we klass kodlary ESA WorldCover önüminiň resmi palitrasydyr. 0-njy klass maglumat ýok diýmekdir.",
+    "River, canal or stream":"Derýa, kanal ýa-da akym",
+    "Water body or reservoir fill":"Suw meýdanynyň ýa-da howdanyň içki reňki",
+    "Water body or reservoir outline":"Suw meýdanynyň ýa-da howdanyň daşky çyzygy",
+    "Mapped fault trace":"Kartalaşdyrylan tektonik jaýryk çyzygy",
+    "Published observation point or footprint":"Çap edilen gözegçilik nokady ýa-da meýdany",
+    "Tree cover":"Agaç örtügi",
+    "Shrubland":"Gyrymsy agaçly ýer",
+    "Grassland":"Ot örtükli ýer",
+    "Cropland":"Ekin meýdanlary",
+    "Built-up":"Gurlan ýerler",
+    "Bare / sparse vegetation":"Ýalaňaç ýa-da seýrek ösümlikli ýer",
+    "Snow and ice":"Gar we buz",
+    "Permanent water bodies":"Hemişelik suw meýdanlary",
+    "Herbaceous wetland":"Otjumak batgalyk",
+    "Mangroves":"Mangr tokaýlary",
+    "Moss and lichen":"Moh we lişaýnik",
+    "Provider-published ArcGIS legend":"Üpjün ediji tarapyndan çap edilen ArcGIS şertli belgileri",
+    "Provider-published WMS legend":"Üpjün ediji tarapyndan çap edilen WMS şertli belgileri"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
