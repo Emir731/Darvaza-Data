@@ -342,9 +342,21 @@
   }
   async function loadProviderLegendIndex(){
     if(!providerLegendIndexPromise){
-      providerLegendIndexPromise=fetch("./site-assets/provider-legends.json",{cache:"no-store",signal:AbortSignal.timeout(15000)})
-        .then(response=>{if(!response.ok)throw new Error("Same-origin provider legend index HTTP "+response.status);return response.json();})
-        .then(payload=>payload&&["1.0.0","2.0.0"].includes(payload.schema_version)&&payload.legends?payload:{schema_version:"2.0.0",legends:{},unavailable:{}});
+      providerLegendIndexPromise=(async()=>{
+        let lastError;
+        for(let attempt=0;attempt<2;attempt++){
+          try{
+            const response=await fetch("./site-assets/provider-legends.json",{cache:"no-store",signal:AbortSignal.timeout(45000)});
+            if(!response.ok)throw new Error("Same-origin provider legend index HTTP "+response.status);
+            const payload=await response.json();
+            return payload&&["1.0.0","2.0.0"].includes(payload.schema_version)&&payload.legends?payload:{schema_version:"2.0.0",legends:{},unavailable:{}};
+          }catch(error){
+            lastError=error;
+            if(attempt===0)await new Promise(resolve=>setTimeout(resolve,900));
+          }
+        }
+        throw lastError||new Error("Provider legend index unavailable");
+      })().catch(error=>{providerLegendIndexPromise=null;throw error;});
     }
     return providerLegendIndexPromise;
   }
@@ -495,7 +507,7 @@
     list.innerHTML=layerRecords.map(item=>{
       const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","arcgis-export","geojson","manifest"].includes(item.type);
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
-      return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'" aria-label="Toggle '+esc(item.name)+' map layer"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(item.source||item.attribution||"Source metadata unavailable")+(item.display_note? " · "+esc(item.display_note):"") +'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
+      return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'" aria-label="Toggle '+esc(item.name)+' map layer"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small><span>'+esc(item.source||item.attribution||"Source metadata unavailable")+'</span>'+(item.display_note?'<span>'+esc(item.display_note)+'</span>':"")+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
     }).join("");
     cards.innerHTML='<div class="country-module-status-note"><strong>HOW TO USE THIS EXPLORER</strong><span>1. Choose a topic or tick its map-layer checkbox.</span><span>2. LIVE MAP means tiles loaded; PARTIAL COVERAGE means some tiles failed; SERVICE ERROR means no map tiles loaded.</span><span>3. INTERACTIVE TOOL opens a separate analysis. REFERENCE DATA is useful context, not a complete national measurement.</span><span>4. Read the active map legend to identify every line, shape and colour.</span></div>'+merged.map(item=>{
       const note=item.display_note||"";
