@@ -449,6 +449,7 @@
     }
     const stored=document.createElement("small");
     stored.className="legend-archive-status";
+    stored.dataset.legendArchiveStatus="true";
     stored.textContent="ARCHIVED ON HUGGING FACE · LOADED FROM DATASET";
     fragment.appendChild(stored);
     slot.replaceChildren(fragment);
