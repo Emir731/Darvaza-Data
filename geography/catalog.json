@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T12:31:44Z",
+  "generated_at": "2026-12-13T11:52:26Z",
   "project": "Darvaza Watch — Turkmenistan Geographic Explorer",
   "country": "Turkmenistan",
   "crs": "EPSG:4326",
@@ -1056,5 +1056,14 @@
       "schedule": "Weekly and manual",
       "meaning": "Checks registered metadata/service URL reachability only; does not prove product availability, data freshness, scientific validity or ingestion."
     }
+  },
+  "latest_publication": {
+    "published_at": "2026-12-13T11:52:26Z",
+    "dataset": "drake31/darvaza-watch-data",
+    "dataset_revision": "d5154e07",
+    "pipeline_run_id": 49105142682,
+    "pipeline_commit": "06a47674960d611b09956c41f386dbb85c0800a7",
+    "module_reports": "geography/backups/{module}/report.json",
+    "scientific_status_note": "Processing reports are published for review. Modules remain partial unless their public catalogue status and validation criteria establish availability; successful processing is not equivalent to independent scientific validation."
   }
 }
