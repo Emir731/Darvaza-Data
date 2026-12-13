@@ -21,6 +21,11 @@ try {
     const climateNormalRequestLocationCounts = [];
     const climateNormalRequestModels = [];
     let climateNormalPeriod = false;
+    let legendProviderRequests = 0;
+    page.on("request", request => {
+      const url = request.url().toLowerCase();
+      if (/request=getlegendgraphic|request=getcapabilities|\/legend\?f=pjson/.test(url)) legendProviderRequests++;
+    });
     page.on("pageerror", error => pageErrors.push(error.message));
     if (viewport.name === "desktop") {
       await page.route("https://archive-api.open-meteo.com/v1/archive**", async route => {
@@ -344,13 +349,16 @@ try {
       await page.waitForFunction(() => {
         const image = document.querySelector('[data-provider-legend="desertification"] img');
         return !!image && image.complete && image.naturalWidth > 0 &&
-          image.getAttribute("src")?.includes("/site-assets/provider-legends/desertification.png");
-      }, null, { timeout: 12000 }).catch(() => {
-        failures.push("desktop: cached NASA MODIS NDVI provider legend did not render");
+          image.src.includes("huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/legends/desertification.png");
+      }, null, { timeout: 20000 }).catch(() => {
+        failures.push("desktop: archived NASA MODIS NDVI legend did not load from Hugging Face");
       });
       const legendText = await page.locator("#country-active-legend").textContent();
-      if (/signal timed out|could not be loaded from the same-origin/i.test(legendText || "")) {
-        failures.push("desktop: provider legend exposed a raw timeout instead of its cached image");
+      if (!legendText.includes("ARCHIVED ON HUGGING FACE")) {
+        failures.push("desktop: active legend did not identify the Hugging Face archive");
+      }
+      if (legendProviderRequests !== 0) {
+        failures.push("desktop: selecting a layer made " + legendProviderRequests + " live provider legend requests");
       }
     }
     await page.waitForFunction(() => document.documentElement.dataset.dataStatus === "live", null, { timeout: 20000 }).catch(() => {
