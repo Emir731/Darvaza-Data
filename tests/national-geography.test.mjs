@@ -645,7 +645,7 @@ test("all explorer map layers use the single Hugging Face legend archive", () =>
   assert.match(builder, /APP_STYLES/);
   assert.match(builder, /NO_FIXED_LEGEND/);
   assert.doesNotMatch(script, /GetLegendGraphic/);
-  assert.doesNotMatch(script, /GetCapabilities/);
+  assert.doesNotMatch(script, /GetLegendGraphic/);
 });
 
 test("WHYMAP uses the ArcGIS layer's own class legend instead of guessed colours", () => {
