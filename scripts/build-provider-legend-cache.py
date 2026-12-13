@@ -217,7 +217,7 @@ def build_jrc_occurrence_ramp(items: list[dict], output: Path, root: Path) -> di
     except OSError:
         font = ImageFont.load_default()
     min_value, max_value = classes[0][0], classes[-1][0]
-    for value, anchor in ((min_value, "left"), ((min_value + max_value) / 2, "center"), (max_value, "right")):
+    for value, anchor in ((min_value, "lm"), ((min_value + max_value) / 2, "mm"), (max_value, "rm")):
         x = left + (value - min_value) / (max_value - min_value or 1) * bar_width
         label = f"{value:g}%"
         draw.text((x, top + bar_height + 8), label, fill="#20252a", font=font, anchor=anchor)
