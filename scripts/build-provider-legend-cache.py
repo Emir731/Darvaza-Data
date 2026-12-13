@@ -294,6 +294,25 @@ def collect_records(catalog: dict) -> tuple[dict, dict]:
         module_layers[module_id] = ids
     return records, module_layers
 
+
+def compute_source_fingerprint(records: dict) -> str:
+    legend_config = [
+        {"id": layer_id, "type": record.get("type"), "url": record.get("url"),
+         "layers": record.get("layers"), "version": record.get("version")}
+        for layer_id, record in sorted(records.items())
+    ]
+    payload = {
+        "builder_version": LEGEND_BUILDER_VERSION,
+        "records": legend_config,
+        "esa_classes": ESA_CLASSES,
+        "app_styles": APP_STYLES,
+        "no_fixed_legend": NO_FIXED_LEGEND,
+        "jrc_image_server": JRC_IMAGE_SERVER,
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+
 def build_legend(record: dict, output: Path, root: Path) -> dict:
     layer_id = record["id"]
     if layer_id in APP_STYLES:
@@ -343,12 +362,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--catalog", type=Path, default=Path("geography/catalog.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("geography/legends"))
+    parser.add_argument("--fingerprint-only", action="store_true", help="Print the legend source fingerprint without contacting providers")
     args = parser.parse_args()
     catalog_path = args.catalog.resolve()
     root = catalog_path.parent.parent.resolve()
     output = args.output_dir.resolve()
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     records, module_layers = collect_records(catalog)
+    if args.fingerprint_only:
+        print(compute_source_fingerprint(records))
+        return 0
     expected_ids = {
         "topography", "desertification", "rivers", "water", "water-groundwater-resources",
         "water-occurrence-jrc", "land-cover", "geology", "geology-lithology",
@@ -386,22 +409,7 @@ def main() -> int:
         }
         if module_id == "elevation-3d":
             modules[module_id]["note"] = "Interactive terrain tool; not a separate checkbox map layer and has no categorical map legend."
-    legend_config = [
-        {"id": layer_id, "type": record.get("type"), "url": record.get("url"),
-         "layers": record.get("layers"), "version": record.get("version")}
-        for layer_id, record in sorted(records.items())
-    ]
-    fingerprint_payload = {
-        "builder_version": LEGEND_BUILDER_VERSION,
-        "records": legend_config,
-        "esa_classes": ESA_CLASSES,
-        "app_styles": APP_STYLES,
-        "no_fixed_legend": NO_FIXED_LEGEND,
-        "jrc_image_server": JRC_IMAGE_SERVER,
-    }
-    source_fingerprint = hashlib.sha256(
-        json.dumps(fingerprint_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
-    ).hexdigest()
+    source_fingerprint = compute_source_fingerprint(records)
     manifest = {
         "schema_version": "3.0.0",
         "builder_version": LEGEND_BUILDER_VERSION,
