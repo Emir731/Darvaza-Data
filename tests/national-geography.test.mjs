@@ -617,7 +617,7 @@ test("720x540 national terrain grid accepts the real generalized Turkmenistan bo
 test("provider-rendered WMS legends use the service capabilities instead of invented raster swatches", () => {
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /data-provider-legend/);
-  assert.match(script, /site-assets\/provider-legends\.json/);
+  assert.match(script, /HF_LEGEND_BASE\+"manifest\.json/);
   assert.match(script, /renderProviderLegend/);
   const cacheBuilder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
   assert.match(cacheBuilder, /GetCapabilities/);
