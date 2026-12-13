@@ -461,12 +461,12 @@ test("active map legend explains terrain, water, faults and satellite raster sem
   assert.match(script, /function legendDefinition/);
   assert.match(script, /function renderActiveLegend/);
   assert.match(script, /Esri World Hillshade is a rendered shaded-relief service/);
-  assert.match(script, /Blue lines are mapped rivers, canals and streams/);
-  assert.match(script, /Red dashed lines are fault traces/);
+  assert.match(script, /Blue lines and filled shapes use the application feature style/);
+  assert.match(script, /Red dashed lines are fault traces recorded in the GEM global reference database/);
   assert.match(script, /NDVI ranges from −1 to \+1/);
   assert.match(script, /NASA MODIS Terra daily daytime land-surface temperature WMS/);
   assert.match(script, /NASA GPM IMERG Final daily precipitation-rate WMS/);
-  assert.match(script, /provider legend below/);
+  assert.match(script, /archived below/);
 });
 
 test("tile errors are distinguished from partial tile coverage instead of failing on one tile", () => {
