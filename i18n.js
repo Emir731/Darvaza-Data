@@ -1447,7 +1447,13 @@
     "Mangroves":"Mangr tokaýlary",
     "Moss and lichen":"Moh we lişaýnik",
     "Provider-published ArcGIS legend":"Üpjün ediji tarapyndan çap edilen ArcGIS şertli belgileri",
-    "Provider-published WMS legend":"Üpjün ediji tarapyndan çap edilen WMS şertli belgileri"
+    "Provider-published WMS legend":"Üpjün ediji tarapyndan çap edilen WMS şertli belgileri",
+
+    "Symbols used by the application for the downloaded OSM/HydroRIVERS features.":"Ýüklenen OSM/HydroRIVERS aýratynlyklary üçin programmada ulanylýan şertli belgiler.",
+    "Symbol used by the application for GEM Global Active Faults features.":"GEM Global Active Faults maglumatlarynyň aýratynlyklary üçin programmada ulanylýan şertli belgi.",
+    "Symbol used by the application for georeferenced observations in the published manifest.":"Çap edilen manifestde koordinatlary görkezilen gözegçilikler üçin programmada ulanylýan şertli belgi.",
+    "valid Landsat observations":"ygtybarly Landsat synlary",
+    "Provider legend artwork is preserved in its original form.":"Üpjün edijiniň şertli belgiler şekili çap edilen asyl görnüşinde saklanýar."
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
