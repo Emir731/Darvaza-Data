@@ -1478,9 +1478,9 @@
   const translationByKey = new Map(entries.map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationPattern = new RegExp(
     entries.map(([source]) => {
-      const escaped = source.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
-      const left = /^[\\p{L}\\p{N}]/u.test(source) ? "(?<![\\p{L}\\p{N}])" : "";
-      const right = /[\\p{L}\\p{N}]$/u.test(source) ? "(?![\\p{L}\\p{N}])" : "";
+      const escaped = [...source].map(char => ".*+?^${}()|[]\\\\".includes(char) ? "\\\" + char : char).join("");
+      const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
+      const right = /[A-Za-z0-9]$/.test(source) ? "(?![A-Za-z0-9])" : "";
       return left + escaped + right;
     }).join("|"),
     "giu"
