@@ -1469,7 +1469,18 @@
     "Symbol used by the application for GEM Global Active Faults features.":"GEM Global Active Faults maglumatlarynyň aýratynlyklary üçin programmada ulanylýan şertli belgi.",
     "Symbol used by the application for georeferenced observations in the published manifest.":"Çap edilen manifestde koordinatlary görkezilen gözegçilikler üçin programmada ulanylýan şertli belgi.",
     "valid Landsat observations":"ygtybarly Landsat synlary",
-    "Provider legend artwork is preserved in its original form.":"Üpjün edijiniň şertli belgiler şekili çap edilen asyl görnüşinde saklanýar."
+    "Provider legend artwork is preserved in its original form.":"Üpjün edijiniň şertli belgiler şekili çap edilen asyl görnüşinde saklanýar.",
+
+    "3D ELEVATION SURFACE":"3D BEÝIKLIK RELÝEFI",
+    "GRID POINTS":"TOR NOKATLARY",
+    "RESET VIEW":"GÖRNÜŞI GAÝTADAN DÜZ",
+    "LOWER GROUND":"PES ÝERLER",
+    "HIGHER GROUND":"BEÝIK ÝERLER",
+    "One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.":"Türkmenistanyň bitewi ýer üsti: daşky görnüşi ýurduň araçägidir; beýiklikler Copernicus raster maglumatlaryndan alynýar. Merkezi Garagum esasan pes we ýapgytlygy az; Köpetdag serhedi hem-de Köýtendag sebiti has beýikdir.",
+    "ARCHIVED ON HUGGING FACE · HUGGING FACE ARCHIVE · LOADED FROM DATASET":"HUGGING FACE-DE ARHIWLEŞDIRILDI · DATASET ARHIWINDEN ÝÜKLENDI",
+    "OPEN ORIGINAL SOURCE ↗":"ASL ÇEŞMESINI AÇ ↗",
+    "OPEN STYLE SOURCE ↗":"DIZAÝN ÇEŞMESINI AÇ ↗",
+    "Vegetation Indices":"Ösümlik indeksleri"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
