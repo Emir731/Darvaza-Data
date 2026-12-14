@@ -1480,7 +1480,21 @@
     "ARCHIVED ON HUGGING FACE · HUGGING FACE ARCHIVE · LOADED FROM DATASET":"HUGGING FACE-DE ARHIWLEŞDIRILDI · DATASET ARHIWINDEN ÝÜKLENDI",
     "OPEN ORIGINAL SOURCE ↗":"ASL ÇEŞMESINI AÇ ↗",
     "OPEN STYLE SOURCE ↗":"DIZAÝN ÇEŞMESINI AÇ ↗",
-    "Vegetation Indices":"Ösümlik indeksleri"
+    "Vegetation Indices":"Ösümlik indeksleri",
+
+    "in-country raster samples":"ýurt çägindäki raster nusgalary",
+    "mean sampled slope":"nusgalanan eňňidiň ortaça bahasy",
+    "max":"iň ýokary",
+    "national mesh spacing":"milli toruň aralygy",
+    "source raster":"çeşme rasteri",
+    "vertical display scale":"dik görkeziliş masştaby",
+    "metres converted to kilometres":"metrden kilometre öwrüldi",
+    "drag to rotate":"aýlamak üçin süýşüriň",
+    "scroll to zoom":"ýakynlaşdyrmak üçin aýlaň",
+    "boundary":"serhet",
+    "generalised administrative reference, not legal survey":"umumylaşdyrylan administratiw salgylanma, hukuk taýdan resmi ölçeg däl",
+    "Loading the published Copernicus raster-derived terrain mesh…":"Çap edilen Copernicus raster maglumatlaryndan döredilen relýef modeli ýüklenýär…",
+    "3D terrain unavailable:":"3D relýef elýeterli däl:"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
