@@ -69,14 +69,25 @@ async function reviewLayer(page, persona, pass, spec) {
     if ((requiredProviderLegend && !providerLegendState.loaded) || (!providerLegendState.loaded && providerLegendState.text.trim().length <= 20)) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " provider legend was neither loaded nor given a clear source limitation (" + providerLegendState.text + ")");
     }
+    // Validate the same Hugging Face archive manifest used by the live
+    // renderer. There is no separate site-assets/provider-legends.json index.
     const discovered = await page.evaluate(async id => {
-      const response = await fetch("./site-assets/provider-legends.json");
-      if (!response.ok) return false;
+      const url = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/legends/manifest.json?download=true";
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) return { ok: false, reason: "archive HTTP " + response.status };
       const index = await response.json();
-      return Array.isArray(index.discovered_layers) && index.discovered_layers.includes(id) &&
-        (Boolean(index.legends?.[id]) || Boolean(index.unavailable?.[id]));
-    }, spec.id).catch(() => false);
-    if (!discovered) failures.push(persona + " pass " + pass + ": " + spec.id + " is missing from the automated provider-legend discovery index");
+      const entry = index.layers?.[id];
+      return {
+        ok: index.schema_version === "3.0.0" &&
+          Number(index.module_count) === 12 &&
+          Number(index.map_layer_count) >= 15 &&
+          Boolean(entry?.legend) &&
+          Boolean(entry.legend.type),
+        reason: "schema=" + index.schema_version + ", modules=" + index.module_count +
+          ", layers=" + index.map_layer_count + ", legend=" + Boolean(entry?.legend)
+      };
+    }, spec.id).catch(error => ({ ok: false, reason: error.message }));
+    if (!discovered.ok) failures.push(persona + " pass " + pass + ": " + spec.id + " is missing from the runtime provider-legend archive manifest (" + discovered.reason + ")");
   }
   if (spec.kind === "image") {
     await page.waitForFunction(id => {
