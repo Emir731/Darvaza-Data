@@ -375,6 +375,44 @@
     const archived=index.layers?.[record.id]?.legend;
     if(!archived)throw new Error("No archived legend record exists for "+record.id);
     const fragment=document.createDocumentFragment();
+    const legendTitles={
+      topography:"RELIEF SHADE KEY",
+      desertification:"VEGETATION INDEX KEY",
+      "change-detection":"VEGETATION CHANGE CONTEXT KEY",
+      climate:"PRECIPITATION RATE KEY",
+      temperature:"LAND SURFACE TEMPERATURE KEY",
+      "water":"SURFACE WATER OCCURRENCE KEY",
+      "water-occurrence-jrc":"SURFACE WATER OCCURRENCE KEY",
+      "caspian-coast":"CASPIAN SURFACE WATER OCCURRENCE KEY",
+      "caspian-water-occurrence-jrc":"CASPIAN SURFACE WATER OCCURRENCE KEY",
+      "water-groundwater-resources":"GROUNDWATER REGION KEY",
+      "land-cover":"LAND COVER CLASS KEY",
+      rivers:"RIVER AND WATER FEATURE KEY",
+      geology:"MAPPED FAULT SYMBOL KEY",
+      "geology-lithology":"GEOLOGY MAP NOTE",
+      darvaza:"PUBLISHED OBSERVATION KEY"
+    };
+    const legendMeanings={
+      topography:"Hillshade uses light and shadow to show slopes and landforms. It is not a height scale: a dark area does not automatically mean low elevation.",
+      desertification:"Read the vegetation scale from left to right: lower NDVI (pale or brown tones) means little green vegetation; higher NDVI (green tones) means more abundant green vegetation. NDVI alone does not prove desertification.",
+      "change-detection":"This is a vegetation-index context layer, not a measured change map. Lower NDVI means less green vegetation; higher NDVI means more green vegetation. Compare the same season across dates.",
+      climate:"Read the provider scale from lower to higher precipitation rate. The unit is millimetres per hour (mm/h): lower values mean less rain falling per hour; higher values mean more. This is not a long-term climate average.",
+      temperature:"Read the provider scale from lower to higher land-surface temperature: lower values mean a cooler surface; higher values mean a warmer surface. This is ground-surface temperature, not air temperature.",
+      water:"The scale is the percentage of valid Landsat observations in which surface water was detected. Lower percentages mean water was seen less often; higher percentages mean it was seen more often. This is historical occurrence, not today's water level.",
+      "water-occurrence-jrc":"The scale is the percentage of valid Landsat observations in which surface water was detected. Lower percentages mean water was seen less often; higher percentages mean it was seen more often. This is historical occurrence, not today's water level.",
+      "caspian-coast":"The scale is the percentage of valid Landsat observations in which surface water was detected. Lower percentages mean water was seen less often; higher percentages mean it was seen more often. It does not by itself measure yearly shoreline retreat.",
+      "caspian-water-occurrence-jrc":"The scale is the percentage of valid Landsat observations in which surface water was detected. Lower percentages mean water was seen less often; higher percentages mean it was seen more often. It does not by itself measure yearly shoreline retreat.",
+      "water-groundwater-resources":"Each provider symbol and colour identifies a mapped hydrogeological region or class. These classes do not give the depth, level, salinity or current recharge of a particular well.",
+      "land-cover":"Each coloured square is a land-cover category. The category name beside the square tells what that colour represents; the number is ESA's official class code.",
+      rivers:"Blue lines show mapped rivers, canals or streams. Blue filled shapes show mapped water bodies or reservoirs. They do not show live water flow.",
+      geology:"The dashed red line marks a fault trace included in the GEM reference dataset. It is not a complete map of every fault and does not predict earthquakes.",
+      "geology-lithology":"There is no single verified colour key for this compiled geology map. Colours can represent different source-map units at different locations and zoom levels, so they are not translated into rock types.",
+      darvaza:"The marker identifies a published observation with geographic coordinates. It does not imply that every part of the country has been observed."
+    };
+    const heading=document.createElement("strong");
+    heading.className="provider-legend-local-title";
+    heading.textContent=legendTitles[record.id]||"MAP KEY";
+    fragment.appendChild(heading);
     const appendSourceImage=(path,alt)=>{
       const url=archivedLegendUrl(path);
       if(!url)throw new Error("Legend archive contains an unsafe image path");
@@ -386,18 +424,7 @@
       image.style.maxWidth="100%";
       image.style.height="auto";
       image.style.display="block";
-      if(slot.dataset.providerLegend==="desertification"){
-        const heading=document.createElement("strong");
-        heading.className="provider-legend-local-title";
-        heading.textContent="Ösümlik indeksleri";
-        const crop=document.createElement("div");
-        crop.className="provider-legend-image-crop";
-        image.className="provider-legend-vegetation-image";
-        crop.appendChild(image);
-        fragment.append(heading,crop);
-      }else{
-        fragment.appendChild(image);
-      }
+      fragment.appendChild(image);
       image.addEventListener("error",()=>{
         const note=document.createElement("small");
         note.textContent="The archived legend image could not be loaded from Hugging Face. The map layer remains available; no replacement colours are guessed.";
@@ -417,7 +444,8 @@
         image.loading="eager";image.decoding="async";
         image.style.width="28px";image.style.height="22px";image.style.objectFit="contain";image.style.flex="0 0 28px";
         const label=document.createElement("span");label.textContent=entry.label||"Map class";
-        row.append(image,label);fragment.appendChild(row);
+        const meaning=document.createElement("small");meaning.className="provider-legend-entry-meaning";meaning.textContent="This symbol identifies: "+(entry.label||"a mapped class")+".";
+        row.append(image,label);fragment.appendChild(row);fragment.appendChild(meaning);
       }
     }else if(archived.type==="classes"){
       for(const entry of archived.entries||[]){
@@ -430,7 +458,8 @@
         swatch.style.setProperty("--legend-color",color);
         const label=document.createElement("span");
         label.textContent=(entry.value!==undefined?String(entry.value)+" · ":"")+(entry.label||"Map class");
-        row.append(swatch,label);fragment.appendChild(row);
+        const meaning=document.createElement("small");meaning.className="provider-legend-entry-meaning";meaning.textContent="This colour means: "+(entry.label||"the mapped class")+".";
+        row.append(swatch,label);fragment.appendChild(row);fragment.appendChild(meaning);
       }
     }else if(archived.type==="ramp"){
       appendSourceImage(archived.image_path,archived.label||"Provider-published continuous colour ramp");
@@ -443,6 +472,13 @@
       fragment.appendChild(note);
     }else{
       throw new Error("Unsupported archived legend type for "+record.id);
+    }
+    const meaningText=legendMeanings[record.id];
+    if(meaningText){
+      const meaning=document.createElement("p");
+      meaning.className="provider-legend-meaning";
+      meaning.textContent=meaningText;
+      fragment.appendChild(meaning);
     }
     if(archived.source_type==="provider_native"&&["image","arcgis"].includes(archived.type)){
       const original=document.createElement("small");
