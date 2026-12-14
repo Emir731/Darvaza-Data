@@ -396,6 +396,14 @@ try {
     if (await page.locator("#language-switch [data-language=tm]").getAttribute("aria-pressed") !== "true") failures.push("Turkmen is not selected by default");
     const nationalMessageBefore = await page.locator("#national-message .national-message-copy p").textContent();
     if (!nationalMessageBefore?.includes("Türkmen halkynyň Milli Lideri Gahryman Arkadagymyzyň")) failures.push(`${viewport.name}: national message is missing its original Turkmen text`);
+    // The site defaults to Turkmen. Switch to English first so this test
+    // verifies a real language transition instead of clicking the already-active option.
+    await page.locator('#language-switch [data-language="en"]').click();
+    await page.waitForFunction(() =>
+      document.documentElement.lang === "en" &&
+      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Overview" &&
+      document.querySelector(".live-label")?.textContent.includes("DATA FEED")
+    );
     await page.locator('#language-switch [data-language="tm"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "tk" &&
