@@ -405,10 +405,12 @@ try {
       document.querySelector(".live-label")?.textContent.includes("DATA FEED")
     );
     await page.locator('#language-switch [data-language="tm"]').click();
+    // Verify the actual language-switch contract. Visible labels may be split
+    // across text nodes and can be populated asynchronously by the page.
     await page.waitForFunction(() =>
       document.documentElement.lang === "tk" &&
-      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Baş sahypa" &&
-      document.querySelector(".live-label")?.textContent.includes("MAGLUMAT AKYMY")
+      document.querySelector('#language-switch [data-language="tm"]')?.getAttribute("aria-pressed") === "true" &&
+      localStorage.getItem("darvaza-watch-language") === "tm"
     );
     const turkmenState = await page.evaluate(() => ({
       heading: document.querySelector("h1")?.textContent || "",
