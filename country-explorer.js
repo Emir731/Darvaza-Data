@@ -386,12 +386,23 @@
       image.style.maxWidth="100%";
       image.style.height="auto";
       image.style.display="block";
+      if(slot.dataset.providerLegend==="desertification"){
+        const heading=document.createElement("strong");
+        heading.className="provider-legend-local-title";
+        heading.textContent="Ösümlik indeksleri";
+        const crop=document.createElement("div");
+        crop.className="provider-legend-image-crop";
+        image.className="provider-legend-vegetation-image";
+        crop.appendChild(image);
+        fragment.append(heading,crop);
+      }else{
+        fragment.appendChild(image);
+      }
       image.addEventListener("error",()=>{
         const note=document.createElement("small");
         note.textContent="The archived legend image could not be loaded from Hugging Face. The map layer remains available; no replacement colours are guessed.";
         slot.replaceChildren(note);
       },{once:true});
-      fragment.appendChild(image);
     };
     if(archived.type==="image"){
       appendSourceImage(archived.image_path,archived.label||"Provider-published map legend");
@@ -1073,7 +1084,7 @@
         positions.push(...p);colors.push(...colorAt((values[index]-min)/span));normals.push(nx/nl,ny/nl,nz/nl);
         if(row<height-1&&col<width-1){
           const a=index,b=index+width,cellInside=inside[a]&&inside[b]&&inside[a+1]&&inside[b+1]&&isInsideCountry((coords[a].lon+coords[b+1].lon)/2,(coords[a].lat+coords[b+1].lat)/2);
-          if(cellInside)indices.push(a,b,a+1,a+1,b,b+1);
+          if(cellInside)indices.push(a,a+1,b,a+1,b+1,b);
         }
       }
       if(indices.length<3000)throw new Error("Too few in-country DEM triangles were generated");
