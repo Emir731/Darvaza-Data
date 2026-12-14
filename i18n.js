@@ -1541,7 +1541,21 @@
     "Water body or reservoir outline":"Suw meýdanynyň ýa-da suw howdanynyň araçägi",
     "Mapped fault trace":"Kartalaşdyrylan jaýryk çyzygy",
     "Published observation point or footprint":"Çap edilen gözegçilik nokady ýa-da çägi",
-    "Provider legend artwork is preserved in its original form.":"Üpjün edijiniň resmi şertli belgileri asyl görnüşinde saklandy."
+    "Provider legend artwork is preserved in its original form.":"Üpjün edijiniň resmi şertli belgileri asyl görnüşinde saklandy.",
+
+    "LOW NDVI · little vegetation":"PES NDVI · ösümlik az",
+    "MID NDVI · mixed vegetation":"ORTA NDVI · ösümlik ortaça",
+    "HIGH NDVI · dense vegetation":"ÝOKARY NDVI · ösümlik köp",
+    "LOW RATE · less rain per hour":"PES DEPGIN · bir sagatda az ýagyş",
+    "MID RATE":"ORTA DEPGIN",
+    "HIGH RATE · more rain per hour":"ÝOKARY DEPGIN · bir sagatda köp ýagyş",
+    "COOLER SURFACE":"SALKYN ÝER ÜSTI",
+    "MID SURFACE TEMPERATURE":"ÝER ÜSTÜNIŇ ORTAÇA TEMPERATURASY",
+    "WARMER SURFACE":"GYZGYN ÝER ÜSTI",
+    "LOW OCCURRENCE · rarely detected":"PES DUŞ GELIŞ · suw seýrek ýüze çykaryldy",
+    "MID OCCURRENCE":"ORTA DUŞ GELIŞ",
+    "HIGH OCCURRENCE · often detected":"ÝOKARY DUŞ GELIŞ · suw ýygy ýüze çykaryldy",
+    "Reading exact colours from the archived provider scale…":"Arhiwdäki üpjün ediji şkalasyndan takyk reňkler alynýar…"
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
