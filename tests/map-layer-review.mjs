@@ -361,6 +361,8 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   assert.match(macrostrat, /keys:\[\]/, "Macrostrat tiles must not get invented colour keys");
   assert.match(macrostrat, /does not publish a matching class legend/);
   assert.match(source, /data-provider-legend/);
-  assert.match(source, /provider-legends/);
+  assert.match(source, /HF_LEGEND_BASE="https:\/\/huggingface\.co\/datasets\/drake31\/darvaza-watch-data\/resolve\/main\/geography\/legends\//, "Provider legend archive must use the published geography/legends directory");
+  assert.match(source, /path\.startsWith\("geography\/legends\/"\)/, "Archived legend paths must be constrained to the published legend directory");
+  assert.match(source, /HF_LEGEND_BASE\+"manifest\.json/, "Provider legend manifest must be loaded from the archive");
   assert.match(source, /renderProviderLegend/);
 }
