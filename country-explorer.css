@@ -181,3 +181,6 @@
 .terrain-compass{display:grid;justify-items:center;align-content:center;color:var(--text);font:11px var(--mono);line-height:1.05}.terrain-compass strong{font-size:10px}.terrain-compass span{font-size:21px;color:var(--accent)}
 .terrain-height-key{min-width:0}.terrain-height-key>div{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:8px var(--mono);letter-spacing:.04em}.terrain-height-key i{display:block;height:9px;margin-top:5px;border-radius:2px;background:linear-gradient(90deg,#536044 0%,#89906a 48%,#b8b4a2 100%)}
 .terrain-legend p{grid-column:1/-1;margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+
+/* Turkmen heading replaces the English title embedded in the archived NASA legend artwork. */
+.provider-legend-local-title{display:block;margin:10px 0 6px;color:var(--text);font-size:14px;font-weight:700}.provider-legend-image-crop{width:100%;aspect-ratio:5.45/1;overflow:hidden;border-radius:4px;background:var(--surface-2)}.provider-legend-vegetation-image{width:100%;max-width:none!important;height:auto;transform:translateY(-17%)}
