@@ -350,8 +350,9 @@ console.log("PASS: geography professor, beginner-friendly teacher and student re
   const source = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   const groundwater = source.slice(source.indexOf('if(id==="water-groundwater-resources")'), source.indexOf('\n    return {kind:"generic"', source.indexOf('if(id==="water-groundwater-resources")')));
   assert.match(groundwater, /keys:\[\]/, "WHYMAP must not use guessed local colour swatches");
-  assert.match(source, /Array\.isArray\(item\.entries\)/, "WHYMAP must render cached provider legend entries");
-  assert.match(source, /image\.src=entry\.image/, "WHYMAP legend symbols must use the cached provider image files");
+  assert.match(source, /else if\(archived\.type==="arcgis"\)\{[\s\S]*?for\(const entry of archived\.entries\|\|\[\]\)/, "WHYMAP must render the archived ArcGIS legend entries");
+  assert.match(source, /archivedLegendUrl\(entry\.image_path\)/, "WHYMAP symbols must resolve archived provider image paths");
+  assert.match(source, /image\.src=url/, "WHYMAP legend symbols must load the archived provider image URLs");
   const providerCacheBuilder = readFileSync(new URL("../scripts/build-provider-legend-cache.py", import.meta.url), "utf8");
   assert.match(providerCacheBuilder, /item\.get\("imageData"\)/, "ArcGIS provider legend images must be decoded from the source imageData");
   assert.match(source, /record\.id==="geology"\?"fault-line"/);
