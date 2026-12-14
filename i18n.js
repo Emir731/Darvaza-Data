@@ -1478,7 +1478,8 @@
   const translationByKey = new Map(entries.map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationPattern = new RegExp(
     entries.map(([source]) => {
-      const escaped = [...source].map(char => ".*+?^${}()|[]\\\\".includes(char) ? "\\\" + char : char).join("");
+      let escaped = source;
+      for (const special of ["\\", ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]"]) escaped = escaped.split(special).join("\\" + special);
       const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
       const right = /[A-Za-z0-9]$/.test(source) ? "(?![A-Za-z0-9])" : "";
       return left + escaped + right;
@@ -1498,7 +1499,7 @@
     return String(value).replace(translationPattern, match => {
       const target = translationByKey.get(match.toLocaleLowerCase("en"));
       if (target == null) return match;
-      if (!/\\p{L}/u.test(match)) return target;
+      if (match.toUpperCase() === match.toLowerCase()) return target;
       if (match === match.toUpperCase()) return target.toUpperCase();
       if (match === match.toLowerCase()) return target.toLowerCase();
       return target;
