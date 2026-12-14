@@ -1473,6 +1473,18 @@
   };
 
   const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+  // Translate only the original source text in one pass. Repeated replacements
+  // used to translate parts of already-translated Turkmen words, corrupting phrases.
+  const translationByKey = new Map(entries.map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
+  const translationPattern = new RegExp(
+    entries.map(([source]) => {
+      const escaped = source.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
+      const left = /^[\\p{L}\\p{N}]/u.test(source) ? "(?<![\\p{L}\\p{N}])" : "";
+      const right = /[\\p{L}\\p{N}]$/u.test(source) ? "(?![\\p{L}\\p{N}])" : "";
+      return left + escaped + right;
+    }).join("|"),
+    "giu"
+  );
   const originals = new WeakMap();
   const lastApplied = new WeakMap();
   const attrOriginals = new WeakMap();
@@ -1482,21 +1494,16 @@
 
   function convert(value) {
     if (language === "en" || !value) return value;
-    let result = value;
-    for (const [source,target] of entries) {
-      const escaped = source.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-      result = result.replace(new RegExp(escaped,"gi"), match => {
-        // Numeric-only keys (for example 2016–2025) have no letter case.
-        // Treating them as uppercase incorrectly uppercases the translated suffix.
-        if (!/\p{L}/u.test(match)) return target;
-        if (match === match.toUpperCase()) return target.toUpperCase();
-        if (match === match.toLowerCase()) return target.toLowerCase();
-        return target;
-      });
-    }
-    return result;
+    // A single pass prevents dictionary keys from matching inside translated output.
+    return String(value).replace(translationPattern, match => {
+      const target = translationByKey.get(match.toLocaleLowerCase("en"));
+      if (target == null) return match;
+      if (!/\\p{L}/u.test(match)) return target;
+      if (match === match.toUpperCase()) return target.toUpperCase();
+      if (match === match.toLowerCase()) return target.toLowerCase();
+      return target;
+    });
   }
-
   function translateText(node) {
     // Keep explicitly protected national-message content unchanged in every language.
     if (node.parentElement && node.parentElement.closest("[data-no-translate]")) return;
