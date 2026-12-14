@@ -413,6 +413,63 @@
     heading.className="provider-legend-local-title";
     heading.textContent=legendTitles[record.id]||"MAP KEY";
     fragment.appendChild(heading);
+    const rampLabels={
+      desertification:["LOW NDVI · little vegetation","MID NDVI · mixed vegetation","HIGH NDVI · dense vegetation"],
+      climate:["LOW RATE · less rain per hour","MID RATE","HIGH RATE · more rain per hour"],
+      temperature:["COOLER SURFACE","MID SURFACE TEMPERATURE","WARMER SURFACE"],
+      water:["LOW OCCURRENCE · rarely detected","MID OCCURRENCE","HIGH OCCURRENCE · often detected"],
+      "water-occurrence-jrc":["LOW OCCURRENCE · rarely detected","MID OCCURRENCE","HIGH OCCURRENCE · often detected"],
+      "caspian-coast":["LOW OCCURRENCE · rarely detected","MID OCCURRENCE","HIGH OCCURRENCE · often detected"],
+      "caspian-water-occurrence-jrc":["LOW OCCURRENCE · rarely detected","MID OCCURRENCE","HIGH OCCURRENCE · often detected"]
+    };
+    const appendSampledRamp=(url)=>{
+      const labels=rampLabels[record.id];
+      if(!labels)return;
+      const palette=document.createElement("div");
+      palette.className="provider-legend-sampled-palette";
+      palette.textContent="Reading exact colours from the archived provider scale…";
+      fragment.appendChild(palette);
+      fetch(url,{mode:"cors",cache:"force-cache"}).then(response=>{
+        if(!response.ok)throw new Error("Provider legend image unavailable for palette sampling");
+        return response.blob();
+      }).then(blob=>createImageBitmap(blob)).then(bitmap=>{
+        const canvas=document.createElement("canvas");
+        canvas.width=bitmap.width;canvas.height=bitmap.height;
+        const context=canvas.getContext("2d",{willReadFrequently:true});
+        context.drawImage(bitmap,0,0);
+        const pixels=context.getImageData(0,0,canvas.width,canvas.height).data;
+        let bestY=Math.floor(canvas.height/2),bestScore=-1;
+        for(let y=Math.floor(canvas.height*.12);y<Math.ceil(canvas.height*.88);y++){
+          const bins=new Set();let chromatic=0;
+          for(let x=Math.floor(canvas.width*.05);x<Math.ceil(canvas.width*.95);x+=2){
+            const at=(y*canvas.width+x)*4,red=pixels[at],green=pixels[at+1],blue=pixels[at+2];
+            bins.add((red>>3)+":"+(green>>3)+":"+(blue>>3));
+            if(Math.max(red,green,blue)-Math.min(red,green,blue)>28)chromatic++;
+          }
+          const score=bins.size+chromatic*.03;
+          if(score>bestScore){bestScore=score;bestY=y;}
+        }
+        const samples=[.08,.5,.92].map(position=>{
+          const x=Math.max(0,Math.min(canvas.width-1,Math.round((canvas.width-1)*position)));
+          let rr=0,gg=0,bb=0,count=0;
+          for(let yy=Math.max(0,bestY-2);yy<=Math.min(canvas.height-1,bestY+2);yy++)
+            for(let xx=Math.max(0,x-2);xx<=Math.min(canvas.width-1,x+2);xx++){
+              const at=(yy*canvas.width+xx)*4;
+              if(pixels[at+3]<32)continue;
+              rr+=pixels[at];gg+=pixels[at+1];bb+=pixels[at+2];count++;
+            }
+          return count?"rgb("+Math.round(rr/count)+", "+Math.round(gg/count)+", "+Math.round(bb/count)+")":"transparent";
+        });
+        const rows=labels.map((label,index)=>{
+          const item=document.createElement("div");item.className="provider-legend-palette-stop";
+          const swatch=document.createElement("span");swatch.className="provider-legend-palette-swatch";swatch.style.backgroundColor=samples[index];
+          const textNode=document.createElement("span");textNode.textContent=label;
+          item.append(swatch,textNode);return item;
+        });
+        palette.replaceChildren(...rows);
+        bitmap.close();
+      }).catch(()=>{palette.remove();});
+    };
     const appendSourceImage=(path,alt)=>{
       const url=archivedLegendUrl(path);
       if(!url)throw new Error("Legend archive contains an unsafe image path");
@@ -425,6 +482,7 @@
       image.style.height="auto";
       image.style.display="block";
       fragment.appendChild(image);
+      appendSampledRamp(url);
       image.addEventListener("error",()=>{
         const note=document.createElement("small");
         note.textContent="The archived legend image could not be loaded from Hugging Face. The map layer remains available; no replacement colours are guessed.";
