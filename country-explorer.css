@@ -185,3 +185,5 @@
 
 /* Local-language headings and plain-language explanations for every archived map key. */
 .provider-legend-local-title{display:block;margin:10px 0 7px;color:var(--text);font-size:13px;font-weight:700;letter-spacing:.025em}.provider-legend-meaning{margin:8px 0 10px;padding:9px 10px;border-left:2px solid var(--accent);background:var(--surface-2);color:var(--text);font-size:12px;line-height:1.55}.provider-legend-entry-meaning{display:block;margin:0 0 8px 38px;color:var(--muted);font-size:11px;line-height:1.45}.provider-legend-key{margin-bottom:3px}
+
+.provider-legend-sampled-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 12px}.provider-legend-palette-stop{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:6px;color:var(--muted);font-size:10px;line-height:1.4}.provider-legend-palette-swatch{display:block;width:22px;height:22px;border:1px solid var(--line);border-radius:4px}
