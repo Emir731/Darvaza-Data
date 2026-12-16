@@ -741,3 +741,16 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 
 .source-health-state.online{color:var(--green)}
 .source-health-state.no-observations{color:var(--accent)}
+
+
+/* Laptop-width fix: keep the four thermal statistics readable inside the
+   narrow details column beside each Landsat preview. No module/data changes. */
+@media (min-width: 901px) {
+  #thermal-panel .temperature-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #thermal-panel .temperature-summary > span {
+    width: 100%;
+    min-width: 0;
+  }
+}
