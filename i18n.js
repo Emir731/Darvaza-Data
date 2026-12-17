@@ -2982,6 +2982,39 @@
 "Optical reflectance, SAR backscatter, thermal products and active-fire detections are separate signals. They must remain separate evidence streams; FIRMS points are not crater-temperature rasters.": "Оптическое отражение, обратное рассеяние SAR, тепловые продукты и обнаружения активного огня — разные сигналы. Они должны оставаться отдельными потоками доказательств; точки FIRMS не являются растрами температуры кратера."
   });
 
+  Object.assign(translationsTR, {
+"DEM asset request returned HTTP": "DEM verisi isteği HTTP hatası döndürdü",
+"Unknown DEM asset loading error": "Bilinmeyen DEM verisi yükleme hatası",
+"The provider returned no usable tiles. Retrying the same source (attempt": "Sağlayıcı kullanılabilir harita karosu döndürmedi. Aynı kaynak yeniden deneniyor (deneme",
+"Boundary geometry is unavailable": "Sınır geometrisi kullanılamıyor",
+"Boundary HTTP": "Sınır verisi HTTP",
+"Published dataset AOI": "Yayımlanmış veri kümesi inceleme alanı",
+"Published observation": "Yayımlanmış gözlem",
+"Date not supplied": "Tarih belirtilmedi",
+"Clear-pixel coverage is too low for an exploratory area summary.": "Keşif amaçlı alan özeti için geçerli piksel kapsamı çok düşük.",
+"Independent reference polygon and two-person annotation review are still missing. No validated boundary or true crater area is published.": "Bağımsız referans poligonu ve iki kişi tarafından yapılan açıklama incelemesi henüz yoktur. Doğrulanmış sınır veya gerçek krater alanı yayımlanmamıştır.",
+"Catalogue records are available, but no processed raster previews are currently linked to the public manifest.": "Katalog kayıtları mevcut, ancak şu anda herkese açık manifestte işlenmiş raster önizlemeleri bağlantısı bulunmuyor.",
+"Products are sensor-specific. Landsat ST_B10 (Landsat 8/9) or ST_B6 (Landsat 4-7) is land-surface temperature, not flame or crater-core temperature; Sentinel-1 backscatter is not a temperature measurement; Sentinel-2 candidate masks are not independently verified crater boundaries. Products alone do not establish crater-boundary change.": "Ürünler sensöre özgüdür. Landsat ST_B10 (Landsat 8/9) veya ST_B6 (Landsat 4–7) yer yüzeyi sıcaklığıdır; alev ya da krater çekirdeği sıcaklığı değildir. Sentinel-1 geri saçılımı sıcaklık ölçümü değildir; Sentinel-2 aday maskeleri bağımsız olarak doğrulanmış krater sınırları değildir. Ürünler tek başına krater sınırındaki değişimi kanıtlamaz.",
+"Repository backup snapshot": "Depo yedek anlık görüntüsü",
+"The provider returned no usable tiles. Retrying the same source (attempt": "Sağlayıcı kullanılabilir karo döndürmedi. Aynı kaynak yeniden deneniyor (deneme"
+  });
+  Object.assign(translationsRU, {
+"DEM asset request returned HTTP": "Запрос ресурса DEM вернул HTTP-ошибку",
+"Unknown DEM asset loading error": "Неизвестная ошибка загрузки ресурса DEM",
+"The provider returned no usable tiles. Retrying the same source (attempt": "Поставщик не вернул пригодные фрагменты карты. Повторный запрос того же источника (попытка",
+"Boundary geometry is unavailable": "Геометрия границы недоступна",
+"Boundary HTTP": "HTTP границы",
+"Published dataset AOI": "Область интереса опубликованного набора данных",
+"Published observation": "Опубликованное наблюдение",
+"Date not supplied": "Дата не указана",
+"Clear-pixel coverage is too low for an exploratory area summary.": "Покрытие чистыми пикселями слишком мало для предварительной оценки площади.",
+"Independent reference polygon and two-person annotation review are still missing. No validated boundary or true crater area is published.": "Независимый эталонный полигон и проверка разметки двумя специалистами пока отсутствуют. Подтверждённая граница или фактическая площадь кратера не опубликованы.",
+"Catalogue records are available, but no processed raster previews are currently linked to the public manifest.": "Записи каталога доступны, но в открытом манифесте пока нет ссылок на предпросмотры обработанных растров.",
+"Products are sensor-specific. Landsat ST_B10 (Landsat 8/9) or ST_B6 (Landsat 4-7) is land-surface temperature, not flame or crater-core temperature; Sentinel-1 backscatter is not a temperature measurement; Sentinel-2 candidate masks are not independently verified crater boundaries. Products alone do not establish crater-boundary change.": "Продукты зависят от сенсора. Landsat ST_B10 (Landsat 8/9) или ST_B6 (Landsat 4–7) измеряет температуру поверхности земли, а не пламени или ядра кратера; обратное рассеяние Sentinel-1 не является измерением температуры; кандидатные маски Sentinel-2 не являются независимо проверенными границами кратера. Сами по себе продукты не доказывают изменение границы кратера.",
+"Repository backup snapshot": "Резервный снимок репозитория",
+"The provider returned no usable tiles. Retrying the same source (attempt": "Поставщик не вернул пригодные тайлы. Повторный запрос того же источника (попытка"
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
