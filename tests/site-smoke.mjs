@@ -391,7 +391,7 @@ try {
       failures.push(`${viewport.name}: public manifest did not load`);
     });
     const languageButtons = page.locator("#language-switch [data-language]");
-    if (await languageButtons.count() !== 2) failures.push(`${viewport.name}: English/Turkmen language switch is missing`);
+    if (await languageButtons.count() !== 4) failures.push(`${viewport.name}: EN/TM/TR/RU language switch is incomplete`);
     if (await page.locator("html").getAttribute("lang") !== "tk") failures.push(`${viewport.name}: Turkmen is not the default language`);
     if (await page.locator("#language-switch [data-language=tm]").getAttribute("aria-pressed") !== "true") failures.push("Turkmen is not selected by default");
     const nationalMessageBefore = await page.locator("#national-message .national-message-copy p").textContent();
@@ -425,6 +425,35 @@ try {
       document.documentElement.lang === "en" &&
       document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Overview" &&
       document.querySelector(".live-label")?.textContent.includes("DATA FEED")
+    );
+    await page.locator('#language-switch [data-language="tr"]').click();
+    await page.waitForFunction(() =>
+      document.documentElement.lang === "tr" &&
+      document.querySelector('#language-switch [data-language="tr"]')?.getAttribute("aria-pressed") === "true" &&
+      localStorage.getItem("darvaza-watch-language") === "tr" &&
+      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() !== "Overview"
+    );
+    const turkishState = await page.evaluate(() => ({
+      heading: document.querySelector("h1")?.textContent || "",
+      nav: document.querySelector('.nav-link[href="#overview"] span')?.textContent || ""
+    }));
+    if (!turkishState.heading.includes("Çevresel") || !turkishState.nav) failures.push(`${viewport.name}: Turkish page content did not translate`);
+    await page.locator('#language-switch [data-language="ru"]').click();
+    await page.waitForFunction(() =>
+      document.documentElement.lang === "ru" &&
+      document.querySelector('#language-switch [data-language="ru"]')?.getAttribute("aria-pressed") === "true" &&
+      localStorage.getItem("darvaza-watch-language") === "ru" &&
+      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() !== "Overview"
+    );
+    const russianState = await page.evaluate(() => ({
+      heading: document.querySelector("h1")?.textContent || "",
+      nav: document.querySelector('.nav-link[href="#overview"] span')?.textContent || ""
+    }));
+    if (!russianState.heading.includes("Эколог") || !russianState.nav) failures.push(`${viewport.name}: Russian page content did not translate`);
+    await page.locator('#language-switch [data-language="en"]').click();
+    await page.waitForFunction(() =>
+      document.documentElement.lang === "en" &&
+      document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Overview"
     );
     const nationalMessageAfter = await page.locator("#national-message .national-message-copy p").textContent();
     if (nationalMessageAfter !== nationalMessageBefore) failures.push(`${viewport.name}: national message changed during English language selection`);
