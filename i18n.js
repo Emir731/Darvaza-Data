@@ -1999,6 +1999,44 @@
     "Provider-published map legend":"Легенда карты, опубликованная поставщиком данных",
     "The source does not publish a fixed legend; no class colours are inferred.":"Источник не публикует фиксированную легенду; цвета классов не предполагаются."
   });
+  Object.assign(translationsTR, {
+    "OBSERVATORY":"GÖZLEMEVİ",
+    "OVERVIEW":"GENEL BAKIŞ",
+    "OBSERVATIONS":"GÖZLEMLER",
+    "AREA OF INTEREST":"İNCELEME ALANI",
+    "GEOGRAPHIC CONTEXT":"COĞRAFİ BAĞLAM",
+    "OBSERVATION RECORD":"GÖZLEM KAYDI",
+    "LATEST ACTIVITY":"SON ETKİNLİK",
+    "DATA FEED":"VERİ AKIŞI",
+    "PUBLIC DATA VIEW":"AÇIK VERİ GÖRÜNÜMÜ",
+    "MAP LAYERS":"HARİTA KATMANLARI",
+    "MAP LEGEND":"HARİTA LEJANTI",
+    "SATELLITE CATALOGUE":"UYDU KATALOĞU",
+    "DATA SOURCES":"VERİ KAYNAKLARI",
+    "SCIENTIFIC INTEGRITY":"BİLİMSEL DÜRÜSTLÜK",
+    "PROJECT WORKSPACE":"PROJE ALANI",
+    "FIELD GUIDE":"SAHA REHBERİ",
+    "RESEARCH & SOURCES":"ARAŞTIRMA VE KAYNAKLAR"
+  });
+  Object.assign(translationsRU, {
+    "OBSERVATORY":"ОБСЕРВАТОРИЯ",
+    "OVERVIEW":"ОБЗОР",
+    "OBSERVATIONS":"НАБЛЮДЕНИЯ",
+    "AREA OF INTEREST":"ОБЛАСТЬ ИССЛЕДОВАНИЯ",
+    "GEOGRAPHIC CONTEXT":"ГЕОГРАФИЧЕСКИЙ КОНТЕКСТ",
+    "OBSERVATION RECORD":"ЗАПИСЬ НАБЛЮДЕНИЯ",
+    "LATEST ACTIVITY":"ПОСЛЕДНЯЯ АКТИВНОСТЬ",
+    "DATA FEED":"ПОТОК ДАННЫХ",
+    "PUBLIC DATA VIEW":"ПУБЛИЧНЫЙ ПРОСМОТР ДАННЫХ",
+    "MAP LAYERS":"СЛОИ КАРТЫ",
+    "MAP LEGEND":"ЛЕГЕНДА КАРТЫ",
+    "SATELLITE CATALOGUE":"СПУТНИКОВЫЙ КАТАЛОГ",
+    "DATA SOURCES":"ИСТОЧНИКИ ДАННЫХ",
+    "SCIENTIFIC INTEGRITY":"НАУЧНАЯ ДОБРОСОВЕСТНОСТЬ",
+    "PROJECT WORKSPACE":"РАБОЧАЯ ОБЛАСТЬ ПРОЕКТА",
+    "FIELD GUIDE":"ПОЛЕВОЙ СПРАВОЧНИК",
+    "RESEARCH & SOURCES":"ИССЛЕДОВАНИЯ И ИСТОЧНИКИ"
+  });
   const translationsTMExtra = {
     "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"MEÝDANÇYLYK GOLLANMASY · GEOLOGIÝA WE ATMOSFERA",
     "The Darvaza Gas Crater":"Derweze gaz krateri",
@@ -2115,7 +2153,7 @@
     language = ["en","tm","tr","ru"].includes(next) ? next : "en";
     document.documentElement.lang = language === "tm" ? "tk" : language;
     document.documentElement.dataset.language = language;
-    document.title = "Darvaza Watch — Environmental Observatory";
+    document.title = ({en:"Darvaza Watch — Environmental Observatory",tm:"Derweze Watch — Daşky gurşaw gözegçiligi",tr:"Derveze Watch — Çevresel Gözlemevi",ru:"Darvaza Watch — Экологическая обсерватория"})[language];
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = ({tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",tr:"Derveze gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan."})[language];
     walk(document.body);
