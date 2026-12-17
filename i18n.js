@@ -1558,12 +1558,256 @@
     "Reading exact colours from the archived provider scale…":"Arhiwdäki üpjün ediji şkalasyndan takyk reňkler alynýar…"
   };
 
-  const entries = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+
+  const translationsTR = {
+    "OBSERVATORY":"GÖZLEMEVİ",
+    "OVERVIEW":"GENEL BAKIŞ",
+    "Observations":"Gözlemler",
+    "Map & area":"Harita ve bölge",
+    "Turkmenistan Explorer":"Türkmenistan Coğrafya Kaşifi",
+    "Data sources":"Veri kaynakları",
+    "Analysis":"Analiz",
+    "Methodology":"Yöntem",
+    "Design lab":"Tasarım atölyesi",
+    "Darvaza gas crater":"Derveze gaz krateri",
+    "PUBLIC DATA VIEW":"AÇIK VERİ GÖRÜNÜMÜ",
+    "Independent environmental monitoring":"Bağımsız çevresel izleme",
+    "Darvaza, Turkmenistan":"Derveze, Türkmenistan",
+    "Pipeline repository":"Veri hattı deposu",
+    "DATA FEED":"VERİ AKIŞI",
+    "ENVIRONMENTAL INTELLIGENCE / 01":"ÇEVRESEL GÖZLEM / 01",
+    "Environmental Watch":"Çevresel Gözlem",
+    "A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.":"Karakum Çölü'ndeki Derveze gaz kraterinin çevresindeki çevresel değişimleri uydu verileriyle inceleyin.",
+    "CATALOGUE OBSERVATIONS":"KATALOG GÖZLEMLERİ",
+    "PROCESSED SCENES":"İŞLENEN SAHNELER",
+    "PUBLISHED RASTER ASSETS":"YAYIMLANAN RASTER DOSYALARI",
+    "ACTIVE DATA SOURCES":"ETKİN VERİ KAYNAKLARI",
+    "PIPELINE RUNS":"VERİ HATTI ÇALIŞMALARI",
+    "GEOGRAPHIC CONTEXT":"COĞRAFİ BAĞLAM",
+    "Area of interest":"İnceleme alanı",
+    "OBSERVATION RECORD":"GÖZLEM KAYDI",
+    "Latest activity":"Son etkinlik",
+    "Data feed not connected":"Veri akışına bağlanılamadı",
+    "View observation catalogue":"Gözlem kataloğunu görüntüle",
+    "Explore Turkmenistan through 12 geography topics. No mapping experience is needed: choose a topic, press its button and follow the simple explanation.":"Türkmenistan'ı 12 coğrafya başlığı altında keşfedin. Harita deneyimi gerekmez: bir konu seçin, düğmesine basın ve açıklamayı takip edin.",
+    "12 MODULES":"12 BAŞLIK",
+    "Choose a topic":"Bir konu seçin",
+    "Press the action button":"İşlem düğmesine basın",
+    "Understand the result":"Sonucu anlayın",
+    "Where is mapped water?":"Haritalanmış sular nerede?",
+    "Explore mapped rivers and canals":"Haritalanmış nehirleri ve kanalları inceleyin",
+    "How does climate differ?":"İklim nasıl farklılaşıyor?",
+    "Compare five city climate series":"Beş şehrin iklim verilerini karşılaştırın",
+    "What does the land look like?":"Arazi nasıl görünüyor?",
+    "Rotate the sampled 3D terrain":"Örneklenmiş 3B araziyi döndürün",
+    "What do satellites see at Darvaza?":"Uydular Derveze'de ne görüyor?",
+    "Open the crater observation analysis":"Krater gözlem analizini açın",
+    "MAP LAYERS":"HARİTA KATMANLARI",
+    "Explore the country":"Ülkeyi keşfedin",
+    "SATELLITE CATALOGUE":"UYDU KATALOĞU",
+    "Observation catalogue":"Gözlem kataloğu",
+    "Search and filter the published scene metadata. Catalogue records are not processed imagery.":"Yayımlanmış sahne üstverilerini arayın ve filtreleyin. Katalog kayıtları işlenmiş görüntü değildir.",
+    "All sources":"Tüm kaynaklar",
+    "Any cloud cover":"Herhangi bir bulutluluk",
+    "ACQUISITION":"ALIM TARİHİ",
+    "SOURCE":"KAYNAK",
+    "SCENE ID":"SAHNE KİMLİĞİ",
+    "CLOUD":"BULUT",
+    "RESOLUTION":"ÇÖZÜNÜRLÜK",
+    "STATUS":"DURUM",
+    "No published observation records yet.":"Henüz yayımlanmış gözlem kaydı yok.",
+    "Times shown in UTC":"Saatler UTC olarak gösterilir",
+    "CHANGE DETECTION WORKSPACE":"DEĞİŞİM İNCELEME ALANI",
+    "Environmental analysis":"Çevresel analiz",
+    "Discovery is not analysis.":"Keşif, analiz demek değildir.",
+    "Hotspot detections are not crater temperature.":"Sıcak nokta tespitleri krater sıcaklığı değildir.",
+    "DATA INFRASTRUCTURE":"VERİ ALTYAPISI",
+    "Source network":"Kaynak ağı",
+    "PROJECT WORKSPACE":"PROJE ALANI",
+    "Design lab & project resources":"Tasarım atölyesi ve proje kaynakları",
+    "VISUAL DESIGN":"GÖRSEL TASARIM",
+    "Canva design":"Canva tasarımı",
+    "Miro design board":"Miro tasarım panosu",
+    "Gamma presentation":"Gamma sunumu",
+    "Open Canva":"Canva'yı aç",
+    "Open Miro":"Miro'yu aç",
+    "Open Gamma":"Gamma'yı aç",
+    "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"SAHA REHBERİ · JEOLOJİ VE ATMOSFER",
+    "The Darvaza Gas Crater":"Derveze Gaz Krateri",
+    "A natural-gas release site shaped by drilling, subsurface geology and decades of combustion.":"Sondaj, yer altı jeolojisi ve onlarca yıllık yanmayla şekillenmiş bir doğal gaz çıkış alanı.",
+    "LOCATION":"KONUM",
+    "Central Karakum Desert, Turkmenistan":"Türkmenistan, Orta Karakum Çölü",
+    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Derveze gaz krateri, Karakum Çölü'nde gaz bulunan bir alanda meydana gelmiş büyük bir yer çökmesidir. Halk arasında “Cehennem Kapısı” olarak bilinir. Dairesel görünümü volkanik bir oluşumdan değil, yer altındaki çökme ve devam eden gaz çıkışından kaynaklanır.",
+    "HOW IT FORMED":"NASIL OLUŞTU",
+    "A collapse above a gas-bearing formation":"Gaz içeren jeolojik yapının üzerindeki çökme",
+    "Accounts differ on whether the collapse occurred in 1963 or 1971. A 2026 peer-reviewed satellite study confirms that the crater was already visible in Landsat imagery on 25 October 1972, but cannot establish the exact formation year. The commonly repeated story describes a drilling-related collapse into an underground cavity.":"Çöküşün 1963'te mi yoksa 1971'de mi gerçekleştiği konusunda kaynaklar farklı bilgiler verir. 2026 tarihli hakemli bir uydu araştırması, kraterin 25 Ekim 1972 tarihli Landsat görüntüsünde zaten bulunduğunu doğrular; ancak kesin oluşum yılını belirleyemez. Yaygın anlatı, sondaj sırasında yer altındaki bir boşluğun çökmesini tarif eder.",
+    "WHY IT BURNS":"NEDEN YANIYOR",
+    "Fuel continues to reach the surface":"Gaz yüzeye ulaşmaya devam ediyor",
+    "The flames are sustained by methane-rich natural gas migrating upward through the subsurface and escaping through openings in the crater. Methane burns when it mixes with oxygen and an ignition source is present. The visible flame is not the gas reservoir itself; it is combustion of gas reaching the surface.":"Alevler, yer altından yukarı hareket ederek krater açıklıklarından çıkan metan bakımından zengin doğal gazla beslenir. Metan, oksijenle karışıp bir tutuşturma kaynağı bulunduğunda yanar. Görülen alev gaz rezervuarının kendisi değil, yüzeye ulaşan gazın yanmasıdır.",
+    "WHEN THE FIRE STARTED":"YANGIN NE ZAMAN BAŞLADI",
+    "The ignition date is not the formation date":"Ateşin başlaması, kraterin oluşma tarihi değildir",
+    "Historical Landsat observations indicate no persistent thermal signature in the examined images through 20 September 1987, while an image from 27 February 1988 shows active flaring. This constrains the start of sustained burning to between those dates. It does not prove the exact day or who lit it.":"Tarihî Landsat gözlemlerinde 20 Eylül 1987'ye kadar incelenen görüntülerde sürekli bir ısıl iz görülmezken, 27 Şubat 1988 tarihli görüntüde aktif yanma görülür. Bu bulgu, sürekli yanmanın başlangıcını bu iki tarih arasına sınırlar; kesin günü veya ateşi kimin yaktığını kanıtlamaz.",
+    "WHY IT HAS LASTED":"NEDEN ONCA YILDIR SÜRÜYOR",
+    "Ongoing gas supply, not a single stored flame":"Tek seferlik bir alev değil, sürekli gaz beslemesi",
+    "The fire can continue as long as enough combustible gas reaches the surface and mixes with air. The subsurface geology appears to permit gas migration from more than one contributing zone. Simply extinguishing the visible flame would not stop the gas from escaping; unburned methane could then enter the atmosphere.":"Yeterli miktarda yanıcı gaz yüzeye ulaşıp havayla karıştığı sürece yangın devam edebilir. Yer altı jeolojisi, gazın birden fazla bölgeden göç etmesine izin veriyor olabilir. Görünen alevi söndürmek gaz çıkışını durdurmaz; yanmamış metan atmosfere karışabilir.",
+    "COULD IT BE STOPPED?":"DURDURULABİLİR Mİ?",
+    "In principle, yes—but extinguishing is not the same as controlling emissions":"Teorik olarak evet; ancak alevi söndürmek emisyonu kontrol etmekle aynı şey değildir",
+    "At a high level, a safe engineering programme would first characterise the gas pathways, pressure, composition and subsurface structure. Specialists could then assess whether the gas flow can be isolated, redirected into controlled collection, or reduced through engineered wells and pressure management. These are conceptual approaches, not a proven design for this site. An uncontrolled attempt to cap or smother the crater could redirect gas, increase pressure or create new hazards.":"Genel olarak güvenli bir mühendislik programı önce gaz yollarını, basıncı, bileşimi ve yer altı yapısını tanımlamalıdır. Uzmanlar daha sonra gaz akışının yalıtılıp yalıtılamayacağını, kontrollü toplama sistemine yönlendirilip yönlendirilemeyeceğini veya mühendislik kuyuları ve basınç yönetimiyle azaltılıp azaltılamayacağını değerlendirir. Bunlar kavramsal yaklaşımlardır; bu saha için kanıtlanmış bir tasarım değildir. Kontrolsüz biçimde krateri kapatmaya çalışmak gazı başka yöne yönlendirebilir, basıncı artırabilir veya yeni tehlikeler oluşturabilir.",
+    "ENVIRONMENTAL EFFECT":"ÇEVRESEL ETKİ",
+    "Combustion does not remove all methane":"Yanma tüm metanı ortadan kaldırmaz",
+    "Burning methane converts much of the methane that actually combusts into carbon dioxide and water, but incomplete combustion and unburned gas can remain. A 2026 satellite study detected methane plumes during 2020–2025 and estimated substantial emissions. Satellite plume estimates are observations with uncertainty, not continuous ground measurements.":"Metanın yanması, gerçekten yanan kısmın büyük bölümünü karbondioksit ve suya dönüştürür; ancak eksik yanma ve yanmadan kalan gaz olabilir. 2026 tarihli bir uydu araştırması 2020–2025 arasında metan bulutları tespit etmiş ve kayda değer emisyonlar tahmin etmiştir. Uydu tahminleri belirsizlik içeren gözlemlerdir; sürekli yer ölçümü değildir.",
+    "WHAT IS KNOWN / UNKNOWN":"BİLİNENLER / BİLİNMEYENLER",
+    "Separate observations from popular stories":"Gözlemleri yaygın anlatılardan ayırın",
+    "Satellite images can constrain when the crater was present and when sustained flaring became visible. They cannot by themselves reveal every drilling decision, the exact underground geometry, or a safe intervention plan. Formation year, detailed reservoir connectivity and the feasibility of permanently stopping the gas flow remain uncertain.":"Uydu görüntüleri kraterin ne zaman mevcut olduğunu ve sürekli yanmanın ne zaman görünür hâle geldiğini sınırlandırabilir. Ancak sondaj kararlarının tümünü, yer altı geometrisinin kesin şeklini veya güvenli müdahale planını tek başına ortaya çıkaramaz. Oluşum yılı, rezervuarların ayrıntılı bağlantısı ve gaz akışını kalıcı olarak durdurmanın uygulanabilirliği belirsizliğini korur.",
+    "Scientific note:":"Bilimsel not:",
+    "This guide distinguishes satellite observations from historical accounts and engineering hypotheses. It does not provide operational instructions for approaching or intervening at the crater.":"Bu rehber uydu gözlemlerini tarihî anlatılardan ve mühendislik varsayımlarından ayırır. Kratere yaklaşma veya müdahale etme talimatı vermez.",
+    "RESEARCH & SOURCES":"ARAŞTIRMA VE KAYNAKLAR",
+    "City":"Şehir"
+  };
+  const translationsRU = {
+    "OBSERVATORY":"ОБСЕРВАТОРИЯ",
+    "OVERVIEW":"ОБЗОР",
+    "Observations":"Наблюдения",
+    "Map & area":"Карта и район",
+    "Turkmenistan Explorer":"Географический обозреватель Туркменистана",
+    "Data sources":"Источники данных",
+    "Analysis":"Анализ",
+    "Methodology":"Методология",
+    "Design lab":"Дизайн-лаборатория",
+    "Darvaza gas crater":"Газовый кратер Дарваза",
+    "PUBLIC DATA VIEW":"ПУБЛИЧНЫЙ ПРОСМОТР ДАННЫХ",
+    "Independent environmental monitoring":"Независимый экологический мониторинг",
+    "Darvaza, Turkmenistan":"Дарваза, Туркменистан",
+    "Pipeline repository":"Репозиторий конвейера",
+    "DATA FEED":"ПОТОК ДАННЫХ",
+    "ENVIRONMENTAL INTELLIGENCE / 01":"ЭКОЛОГИЧЕСКИЙ МОНИТОРИНГ / 01",
+    "Environmental Watch":"Экологический мониторинг",
+    "A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.":"Спутниковое наблюдение за изменениями окружающей среды вокруг газового кратера Дарваза в пустыне Каракумы.",
+    "CATALOGUE OBSERVATIONS":"НАБЛЮДЕНИЯ В КАТАЛОГЕ",
+    "PROCESSED SCENES":"ОБРАБОТАННЫЕ СЦЕНЫ",
+    "PUBLISHED RASTER ASSETS":"ОПУБЛИКОВАННЫЕ РАСТРОВЫЕ ФАЙЛЫ",
+    "ACTIVE DATA SOURCES":"АКТИВНЫЕ ИСТОЧНИКИ ДАННЫХ",
+    "PIPELINE RUNS":"ЗАПУСКИ КОНВЕЙЕРА",
+    "GEOGRAPHIC CONTEXT":"ГЕОГРАФИЧЕСКИЙ КОНТЕКСТ",
+    "Area of interest":"Область исследования",
+    "OBSERVATION RECORD":"ЗАПИСЬ НАБЛЮДЕНИЯ",
+    "Latest activity":"Последняя активность",
+    "Data feed not connected":"Поток данных не подключён",
+    "View observation catalogue":"Открыть каталог наблюдений",
+    "Explore Turkmenistan through 12 geography topics. No mapping experience is needed: choose a topic, press its button and follow the simple explanation.":"Изучайте географию Туркменистана по 12 темам. Навыки работы с картами не нужны: выберите тему, нажмите кнопку и прочитайте пояснение.",
+    "12 MODULES":"12 ТЕМ",
+    "Choose a topic":"Выберите тему",
+    "Press the action button":"Нажмите кнопку действия",
+    "Understand the result":"Поймите результат",
+    "Where is mapped water?":"Где на карте показаны водные объекты?",
+    "Explore mapped rivers and canals":"Изучите нанесённые на карту реки и каналы",
+    "How does climate differ?":"Чем различается климат?",
+    "Compare five city climate series":"Сравните климатические ряды пяти городов",
+    "What does the land look like?":"Как выглядит рельеф?",
+    "Rotate the sampled 3D terrain":"Поверните выборочную 3D-модель рельефа",
+    "What do satellites see at Darvaza?":"Что спутники видят в Дарвазе?",
+    "Open the crater observation analysis":"Откройте анализ наблюдений кратера",
+    "MAP LAYERS":"СЛОИ КАРТЫ",
+    "Explore the country":"Изучайте страну",
+    "SATELLITE CATALOGUE":"СПУТНИКОВЫЙ КАТАЛОГ",
+    "Observation catalogue":"Каталог наблюдений",
+    "Search and filter the published scene metadata. Catalogue records are not processed imagery.":"Ищите и фильтруйте опубликованные метаданные спутниковых сцен. Записи каталога — не обработанные изображения.",
+    "All sources":"Все источники",
+    "Any cloud cover":"Любая облачность",
+    "ACQUISITION":"ДАТА СЪЁМКИ",
+    "SOURCE":"ИСТОЧНИК",
+    "SCENE ID":"ID СЦЕНЫ",
+    "CLOUD":"ОБЛАЧНОСТЬ",
+    "RESOLUTION":"РАЗРЕШЕНИЕ",
+    "STATUS":"СТАТУС",
+    "No published observation records yet.":"Опубликованных записей наблюдений пока нет.",
+    "Times shown in UTC":"Время указано в UTC",
+    "CHANGE DETECTION WORKSPACE":"РАБОЧАЯ ОБЛАСТЬ АНАЛИЗА ИЗМЕНЕНИЙ",
+    "Environmental analysis":"Экологический анализ",
+    "Discovery is not analysis.":"Обнаружение — ещё не анализ.",
+    "Hotspot detections are not crater temperature.":"Обнаружение тепловых точек не является измерением температуры кратера.",
+    "DATA INFRASTRUCTURE":"ИНФРАСТРУКТУРА ДАННЫХ",
+    "Source network":"Сеть источников",
+    "PROJECT WORKSPACE":"РАБОЧАЯ ОБЛАСТЬ ПРОЕКТА",
+    "Design lab & project resources":"Дизайн-лаборатория и ресурсы проекта",
+    "VISUAL DESIGN":"ВИЗУАЛЬНЫЙ ДИЗАЙН",
+    "Canva design":"Дизайн Canva",
+    "Miro design board":"Доска Miro",
+    "Gamma presentation":"Презентация Gamma",
+    "Open Canva":"Открыть Canva",
+    "Open Miro":"Открыть Miro",
+    "Open Gamma":"Открыть Gamma",
+    "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"ПОЛЕВОЙ СПРАВОЧНИК · ГЕОЛОГИЯ И АТМОСФЕРА",
+    "The Darvaza Gas Crater":"Газовый кратер Дарваза",
+    "A natural-gas release site shaped by drilling, subsurface geology and decades of combustion.":"Место выхода природного газа, сформированное бурением, подземной геологией и десятилетиями горения.",
+    "LOCATION":"РАСПОЛОЖЕНИЕ",
+    "Central Karakum Desert, Turkmenistan":"Центральная пустыня Каракумы, Туркменистан",
+    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Газовый кратер Дарваза — крупный провал грунта в газоносной части пустыни Каракумы. Его часто называют «Вратами ада». Его округлая форма возникла из-за подземного обрушения и продолжающегося выхода газа, а не в результате вулканической активности.",
+    "HOW IT FORMED":"КАК ОН ОБРАЗОВАЛСЯ",
+    "A collapse above a gas-bearing formation":"Обрушение над газоносной породой",
+    "Accounts differ on whether the collapse occurred in 1963 or 1971. A 2026 peer-reviewed satellite study confirms that the crater was already visible in Landsat imagery on 25 October 1972, but cannot establish the exact formation year. The commonly repeated story describes a drilling-related collapse into an underground cavity.":"Источники расходятся во мнении, произошло ли обрушение в 1963 или 1971 году. Рецензируемое спутниковое исследование 2026 года подтверждает, что кратер уже виден на снимке Landsat от 25 октября 1972 года, но не устанавливает точный год образования. Распространённая версия связывает обрушение с бурением и подземной полостью.",
+    "WHY IT BURNS":"ПОЧЕМУ ОН ГОРИТ",
+    "Fuel continues to reach the surface":"Газ продолжает поступать к поверхности",
+    "The flames are sustained by methane-rich natural gas migrating upward through the subsurface and escaping through openings in the crater. Methane burns when it mixes with oxygen and an ignition source is present. The visible flame is not the gas reservoir itself; it is combustion of gas reaching the surface.":"Пламя поддерживается природным газом с высоким содержанием метана, который поднимается из недр и выходит через отверстия в кратере. Метан горит при смешении с кислородом и наличии источника воспламенения. Видимое пламя — это не само подземное месторождение, а горение газа, достигшего поверхности.",
+    "WHEN THE FIRE STARTED":"КОГДА НАЧАЛСЯ ПОЖАР",
+    "The ignition date is not the formation date":"Дата возгорания — не дата образования кратера",
+    "Historical Landsat observations indicate no persistent thermal signature in the examined images through 20 September 1987, while an image from 27 February 1988 shows active flaring. This constrains the start of sustained burning to between those dates. It does not prove the exact day or who lit it.":"В изученных исторических снимках Landsat до 20 сентября 1987 года не обнаружено устойчивого теплового сигнала, тогда как снимок от 27 февраля 1988 года показывает активное горение. Это ограничивает начало устойчивого горения указанным промежутком, но не доказывает точный день или то, кто зажёг газ.",
+    "WHY IT HAS LASTED":"ПОЧЕМУ ГОРЕНИЕ ДЛИТСЯ ТАК ДОЛГО",
+    "Ongoing gas supply, not a single stored flame":"Постоянная подача газа, а не разовый запас топлива",
+    "The fire can continue as long as enough combustible gas reaches the surface and mixes with air. The subsurface geology appears to permit gas migration from more than one contributing zone. Simply extinguishing the visible flame would not stop the gas from escaping; unburned methane could then enter the atmosphere.":"Пламя может гореть, пока достаточное количество горючего газа поступает на поверхность и смешивается с воздухом. Геологическое строение недр, вероятно, допускает миграцию газа из нескольких зон. Простое тушение видимого пламени не остановит выход газа: несгоревший метан может попасть в атмосферу.",
+    "COULD IT BE STOPPED?":"МОЖНО ЛИ ЕГО ОСТАНОВИТЬ?",
+    "In principle, yes—but extinguishing is not the same as controlling emissions":"Теоретически да, но тушение пламени — не то же самое, что контроль выбросов",
+    "At a high level, a safe engineering programme would first characterise the gas pathways, pressure, composition and subsurface structure. Specialists could then assess whether the gas flow can be isolated, redirected into controlled collection, or reduced through engineered wells and pressure management. These are conceptual approaches, not a proven design for this site. An uncontrolled attempt to cap or smother the crater could redirect gas, increase pressure or create new hazards.":"В общих чертах безопасная инженерная программа должна сначала изучить пути движения газа, давление, состав и строение недр. Затем специалисты могут оценить возможность изоляции потока, его перенаправления в систему контролируемого сбора или сокращения с помощью инженерных скважин и управления давлением. Это концептуальные подходы, а не проверенный проект для данного объекта. Неконтролируемая попытка закрыть кратер может перенаправить газ, повысить давление или создать новые опасности.",
+    "ENVIRONMENTAL EFFECT":"ВОЗДЕЙСТВИЕ НА ОКРУЖАЮЩУЮ СРЕДУ",
+    "Combustion does not remove all methane":"Сгорание не устраняет весь метан",
+    "Burning methane converts much of the methane that actually combusts into carbon dioxide and water, but incomplete combustion and unburned gas can remain. A 2026 satellite study detected methane plumes during 2020–2025 and estimated substantial emissions. Satellite plume estimates are observations with uncertainty, not continuous ground measurements.":"При сгорании большая часть прореагировавшего метана превращается в углекислый газ и воду, однако возможно неполное сгорание и утечка несгоревшего газа. Спутниковое исследование 2026 года обнаружило шлейфы метана в 2020–2025 годах и оценило значительные выбросы. Спутниковые оценки имеют неопределённость и не являются непрерывными наземными измерениями.",
+    "WHAT IS KNOWN / UNKNOWN":"ЧТО ИЗВЕСТНО / НЕИЗВЕСТНО",
+    "Separate observations from popular stories":"Отделяйте наблюдения от популярных историй",
+    "Satellite images can constrain when the crater was present and when sustained flaring became visible. They cannot by themselves reveal every drilling decision, the exact underground geometry, or a safe intervention plan. Formation year, detailed reservoir connectivity and the feasibility of permanently stopping the gas flow remain uncertain.":"Спутниковые снимки помогают определить, когда кратер уже существовал и когда стало заметно устойчивое горение. Сами по себе они не раскрывают все решения при бурении, точную геометрию недр или безопасный план вмешательства. Год образования, связь подземных резервуаров и возможность навсегда остановить поток газа остаются неопределёнными.",
+    "Scientific note:":"Научное примечание:",
+    "This guide distinguishes satellite observations from historical accounts and engineering hypotheses. It does not provide operational instructions for approaching or intervening at the crater.":"В этом справочнике спутниковые наблюдения отделены от исторических рассказов и инженерных гипотез. Здесь нет практических инструкций по приближению к кратеру или вмешательству в его работу.",
+    "RESEARCH & SOURCES":"ИССЛЕДОВАНИЯ И ИСТОЧНИКИ",
+    "City":"Город"
+  };
+  const translationsTMExtra = {
+    "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"MEÝDANÇYLYK GOLLANMASY · GEOLOGIÝA WE ATMOSFERA",
+    "The Darvaza Gas Crater":"Derweze gaz krateri",
+    "A natural-gas release site shaped by drilling, subsurface geology and decades of combustion.":"Buraw işleri, ýerasty geologiýa we onlarça ýyllyk ýanma bilen bagly tebigy gaz çykýan ýer.",
+    "LOCATION":"ÝERLEŞÝÄN ÝERI",
+    "Central Karakum Desert, Turkmenistan":"Türkmenistan, Merkezi Garagum çöli",
+    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Derweze gaz krateri Garagum çölüniň gazly böleginde emele gelen uly ýer çöken ýeridir. Ol köplenç «Jähennemiň gapysy» diýlip atlandyrylýar. Onuň tegelek görnüşi wulkandan däl-de, ýerasty çökmekden we gazyň dowamly çykmagyndan döreýär.",
+    "HOW IT FORMED":"NÄDIP EMELE GELDI",
+    "A collapse above a gas-bearing formation":"Gazly geologik gatlagyň üstündäki çökme",
+    "Accounts differ on whether the collapse occurred in 1963 or 1971. A 2026 peer-reviewed satellite study confirms that the crater was already visible in Landsat imagery on 25 October 1972, but cannot establish the exact formation year. The commonly repeated story describes a drilling-related collapse into an underground cavity.":"Çökmäniň 1963-nji ýa-da 1971-nji ýylda bolandygy barada çeşmelerde tapawut bar. 2026-njy ýyldaky ylmy barlag krateriň 1972-nji ýylyň 25-nji oktýabryndaky Landsat suratynda eýýäm görünýändigini tassyklaýar, ýöne onuň anyk emele gelen ýylyny kesgitläp bilmeýär. Giňden ýaýran düşündiriş buraw işleri wagtynda ýerasty boşlugyň çökmegi bilen baglanyşyklydyr.",
+    "WHY IT BURNS":"NÄME ÜÇIN ÝANÝAR",
+    "Fuel continues to reach the surface":"Gaz ýeriň ýüzüne çykmagyny dowam etdirýär",
+    "The flames are sustained by methane-rich natural gas migrating upward through the subsurface and escaping through openings in the crater. Methane burns when it mixes with oxygen and an ignition source is present. The visible flame is not the gas reservoir itself; it is combustion of gas reaching the surface.":"Alawlar ýerastyndan ýokary galyp, krateriň açyk ýerlerinden çykýan metana baý tebigy gaz bilen dowam edýär. Metan kislorod bilen garyşyp, ot alyş çeşmesi bolanda ýanýar. Görünýän alaw gaz gorunyň özi däl, ýeriň ýüzüne çykýan gazyň ýanmagydyr.",
+    "WHEN THE FIRE STARTED":"OT HAÇAN BAŞLANDY",
+    "The ignition date is not the formation date":"Otuň başlanan senesi krateriň emele gelen senesi däldir",
+    "Historical Landsat observations indicate no persistent thermal signature in the examined images through 20 September 1987, while an image from 27 February 1988 shows active flaring. This constrains the start of sustained burning to between those dates. It does not prove the exact day or who lit it.":"Taryhy Landsat gözegçiliklerinde 1987-nji ýylyň 20-nji sentýabryna çenli dowamly ýylylyk alamaty görünmeýär, 1988-nji ýylyň 27-nji fewralyndaky suratda bolsa işjeň ýanma görünýär. Bu dowamly ýanmagyň başlan wagtyny şol seneleriň aralygy bilen çäklendirýär. Ýöne anyk güni ýa-da ony kimiň ýakandygyny subut etmeýär.",
+    "WHY IT HAS LASTED":"NÄME ÜÇIN UZAK WAGT ÝANÝAR",
+    "Ongoing gas supply, not a single stored flame":"Bir gezeklik ýangyç däl, üznüksiz gaz akymy",
+    "The fire can continue as long as enough combustible gas reaches the surface and mixes with air. The subsurface geology appears to permit gas migration from more than one contributing zone. Simply extinguishing the visible flame would not stop the gas from escaping; unburned methane could then enter the atmosphere.":"Ýeterlik ýanýan gaz ýeriň ýüzüne çykyp, howa bilen garyşýança ot dowam edip biler. Ýerasty geologiýa gazyň birnäçe gatlakdan hereket etmegine mümkinçilik berýän ýaly. Diňe görünýän alawy öçürmek gazyň çykmagyny togtatmaýar; ýanmadyk metan atmosfera düşüp biler.",
+    "COULD IT BE STOPPED?":"ONY DURUZMAK BOLÝARMY?",
+    "In principle, yes—but extinguishing is not the same as controlling emissions":"Nazary taýdan hawa, ýöne ody öçürmek zyňyndylary dolandyrmak bilen deň däldir",
+    "At a high level, a safe engineering programme would first characterise the gas pathways, pressure, composition and subsurface structure. Specialists could then assess whether the gas flow can be isolated, redirected into controlled collection, or reduced through engineered wells and pressure management. These are conceptual approaches, not a proven design for this site. An uncontrolled attempt to cap or smother the crater could redirect gas, increase pressure or create new hazards.":"Umumy derejede howpsuz inženerçilik maksatnamasy ilki bilen gazyň hereket ýoluny, basyşyny, düzümini we ýerasty gurluşy öwrenmelidir. Soňra hünärmenler gaz akymyny üzňeleşdirmek, gözegçilikli ýygnamak ulgamyna gönükdirmek ýa-da ýöriteleşdirilen guýular we basyşy dolandyrmak arkaly azaltmak mümkinçiligine baha berip bilerler. Bular nazary çemeleşmelerdir, bu ýer üçin subut edilen taslama däldir. Krateri gözegçiliksiz ýapmaga synanyşmak gazy başga tarapa gönükdirip, basyşy ýokarlandyryp ýa-da täze howplary döredip biler.",
+    "ENVIRONMENTAL EFFECT":"DAŞKY GURŞAWA TÄSIRI",
+    "Combustion does not remove all methane":"Ýanma metanyň hemmesini ýok etmeýär",
+    "Burning methane converts much of the methane that actually combusts into carbon dioxide and water, but incomplete combustion and unburned gas can remain. A 2026 satellite study detected methane plumes during 2020–2025 and estimated substantial emissions. Satellite plume estimates are observations with uncertainty, not continuous ground measurements.":"Metan ýananda onuň ýanan böleginiň köpüsi kömürturşy gazyna we suwa öwrülýär, emma doly ýanmadyk gaz galyp biler. 2026-njy ýyldaky hemra barlagy 2020–2025-nji ýyllarda metan bulutlaryny ýüze çykaryp, ep-esli zyňyndylary bahalandyrdy. Hemra bahalary näbellilikli gözegçiliklerdir, üznüksiz ýerüsti ölçegler däldir.",
+    "WHAT IS KNOWN / UNKNOWN":"NÄME BELLİ / NÄME NÄBELLI",
+    "Separate observations from popular stories":"Gözegçilikleri giňden ýaýran gürrüňlerden tapawutlandyryň",
+    "Satellite images can constrain when the crater was present and when sustained flaring became visible. They cannot by themselves reveal every drilling decision, the exact underground geometry, or a safe intervention plan. Formation year, detailed reservoir connectivity and the feasibility of permanently stopping the gas flow remain uncertain.":"Hemra suratlary krateriň haçan bolandygyny we dowamly ýanmagyň haçan görünendigini çäklendirip biler. Ýöne olar buraw işleri baradaky ähli kararlary, ýerasty gurluşyň takyk görnüşini ýa-da howpsuz çäre meýilnamasyny özbaşdak açyp görkezmeýär. Emele gelen ýyly, ýerasty gaz gorlarynyň baglanyşygy we gaz akymyny hemişelik duruzmagyň mümkinçiligi näbelliligini saklaýar.",
+    "Scientific note:":"Ylmy bellik:",
+    "This guide distinguishes satellite observations from historical accounts and engineering hypotheses. It does not provide operational instructions for approaching or intervening at the crater.":"Bu gollanma hemra gözegçiliklerini taryhy gürrüňlerden we inženerçilik çaklamalaryndan tapawutlandyrýar. Ol kratera ýakynlaşmak ýa-da oňa täsir etmek boýunça amaly görkezmeleri bermeýär.",
+    "RESEARCH & SOURCES":"YLmy BARLAGLAR WE ÇEŞMELER"
+  };
+  Object.assign(translations, translationsTMExtra);
+  const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
-  const translationByKey = new Map(entries.map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
+  const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationPattern = new RegExp(
-    entries.map(([source]) => {
+    sourceKeys.map(source => {
       let escaped = source;
       for (const special of ["\\", ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]"]) escaped = escaped.split(special).join("\\" + special);
       const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
@@ -1581,9 +1825,10 @@
 
   function convert(value) {
     if (language === "en" || !value) return value;
+    const activeDictionary = language === "tm" ? translations : language === "tr" ? translationsTR : translationsRU;
     // A single pass prevents dictionary keys from matching inside translated output.
     return String(value).replace(translationPattern, match => {
-      const target = translationByKey.get(match.toLocaleLowerCase("en"));
+      const target = activeDictionary[match] ?? (language === "tm" ? translationByKey.get(match.toLocaleLowerCase("en")) : undefined);
       if (target == null) return match;
       if (match.toUpperCase() === match.toLowerCase()) return target;
       if (match === match.toUpperCase()) return target.toUpperCase();
@@ -1636,14 +1881,12 @@
   }
 
   function setLanguage(next) {
-    language = next === "tm" ? "tm" : "en";
-    document.documentElement.lang = language === "tm" ? "tk" : "en";
+    language = ["en","tm","tr","ru"].includes(next) ? next : "en";
+    document.documentElement.lang = language === "tm" ? "tk" : language;
     document.documentElement.dataset.language = language;
-    document.title = language === "tm" ? translations["Darvaza Watch — Environmental Observatory"] : "Darvaza Watch — Environmental Observatory";
+    document.title = "Darvaza Watch — Environmental Observatory";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = language === "tm"
-      ? "Darwaza gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi."
-      : "Darvaza Watch — satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan.";
+    if (meta) meta.content = ({tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",tr:"Derveze gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan."})[language];
     walk(document.body);
     // Dynamic analysis panels can finish rendering in the same task as a language click.
     // Repeat the translation walk after the DOM mutation queue settles so generated tables
@@ -1651,7 +1894,7 @@
     queueMicrotask(() => {
       walk(document.body);
       const climateHeader = document.querySelector("#climate-normals-result .climate-rainfall-table thead th");
-      if (climateHeader) climateHeader.textContent = language === "tm" ? translations["City"] : "City";
+      if (climateHeader) climateHeader.textContent = ({tm:"Şäher",tr:"Şehir",ru:"Город",en:"City"})[language];
     });
     document.querySelectorAll("[data-language]").forEach(button => {
       const active = button.dataset.language === language;
@@ -1681,6 +1924,7 @@
       }
     } catch (_) {}
     if (saved === "tk") saved = "tm";
+    if (!["en","tm","tr","ru"].includes(saved)) saved = "tm";
     setLanguage(saved);
     const observer = new MutationObserver(records => {
       if (translating) return;
