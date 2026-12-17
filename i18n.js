@@ -4934,7 +4934,7 @@
     "John Pavelka · CC BY 2.0":"John Pavelka · CC BY 2.0"
   });
 
-  const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
+  // Build the source matcher only after every language dictionary has been populated.
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
 
@@ -5044,6 +5044,7 @@
     "Continuous after minus before spectral difference":"Непрерывная спектральная разница: более позднее наблюдение минус более раннее"
   });
 
+  const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
     tm: translationByKey,
