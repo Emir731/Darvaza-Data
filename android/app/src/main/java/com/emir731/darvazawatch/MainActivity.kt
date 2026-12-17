@@ -7,6 +7,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.runtime.DisposableEffect
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -115,13 +122,14 @@ class MainActivity : ComponentActivity() {
                             TopBar(language, { language=it; prefs.edit().putString("language",it).apply() }, loading) { scope.launch { sync() } }
                             when(tab) {
                                 0 -> OverviewScreen(data,c,loading,Modifier.weight(1f),{ scope.launch { sync() } },{ tab=1 })
-                                1 -> ExplorerScreen(c,Modifier.weight(1f),{ selected=it })
-                                2 -> GuideScreen(c,Modifier.weight(1f))
+                                1 -> MapScreen(c,Modifier.weight(1f))
+                                2 -> ExplorerScreen(c,Modifier.weight(1f),{ selected=it })
+                                3 -> GuideScreen(c,Modifier.weight(1f))
                                 else -> AboutScreen(c,Modifier.weight(1f))
                             }
                             NavigationBar(containerColor=SurfaceA, contentColor=Gold, tonalElevation=0.dp) {
-                                listOf(c.overview,c.modules,c.guide,c.about).forEachIndexed { i,label ->
-                                    NavigationBarItem(selected=tab==i,onClick={tab=i},icon={ Icon(when(i){0->Icons.Default.Dashboard;1->Icons.Default.Public;2->Icons.Default.LocalFireDepartment;else->Icons.Default.Info},null) },label={Text(label,maxLines=1,fontSize=10.sp)},colors=NavigationBarItemDefaults.colors(selectedIconColor=Gold,selectedTextColor=Gold,indicatorColor=SurfaceB,unselectedIconColor=Dim,unselectedTextColor=Dim))
+                                listOf(c.overview,"Field map",c.modules,c.guide,c.about).forEachIndexed { i,label ->
+                                    NavigationBarItem(selected=tab==i,onClick={tab=i},icon={ Icon(when(i){0->Icons.Default.Dashboard;1->Icons.Default.Map;2->Icons.Default.Public;3->Icons.Default.LocalFireDepartment;else->Icons.Default.Info},null) },label={Text(label,maxLines=1,fontSize=10.sp)},colors=NavigationBarItemDefaults.colors(selectedIconColor=Gold,selectedTextColor=Gold,indicatorColor=SurfaceB,unselectedIconColor=Dim,unselectedTextColor=Dim))
                                 }
                             }
                         }
@@ -391,6 +399,58 @@ class MainActivity : ComponentActivity() {
         item { DetailPanel("SOURCE CODE","github.com/Emir731/Darvaza-Data",Icons.Default.Code) }
         item {
             OutlinedButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/Emir731/Darvaza-Data")))},modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) { Text("OPEN SOURCE REPOSITORY ↗") }
+        }
+    }
+}
+
+@Composable private fun MapScreen(c:LocaleCopy,modifier:Modifier) {
+    val context=LocalContext.current
+    val mapView=remember {
+        Configuration.getInstance().userAgentValue=context.packageName
+        MapView(context).apply {
+            setTileSource(TileSourceFactory.MAPNIK)
+            setMultiTouchControls(true)
+            controller.setZoom(10.5)
+            controller.setCenter(GeoPoint(40.2524,58.4393))
+            overlays.add(Marker(this).apply {
+                position=GeoPoint(40.2524,58.4393)
+                setAnchor(Marker.ANCHOR_CENTER,Marker.ANCHOR_BOTTOM)
+                title="Darvaza Gas Crater"
+                snippet="40.2524° N · 58.4393° E · Turkmenistan"
+            })
+        }
+    }
+    DisposableEffect(mapView) { onDispose { mapView.onPause(); mapView.onDetach() } }
+    val ctx=LocalContext.current
+    LazyColumn(modifier,contentPadding=PaddingValues(bottom=22.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
+        item {
+            Column(Modifier.padding(start=18.dp,end=18.dp,top=22.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text("FIELD LOCATION / WGS84",color=Gold,fontSize=9.sp,letterSpacing=1.4.sp,fontWeight=FontWeight.Bold)
+                Text("Darvaza field map",color=TextMain,fontSize=27.sp,fontWeight=FontWeight.Bold)
+                Text("Explore the crater location on an interactive OpenStreetMap base map. The pin marks the project area; it is not a measurement layer.",color=Muted,fontSize=12.sp,lineHeight=18.sp)
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth().padding(horizontal=14.dp),shape=RoundedCornerShape(14.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column {
+                    AndroidView(factory={mapView},modifier=Modifier.fillMaxWidth().height(390.dp),update={it.invalidate()})
+                    Row(Modifier.fillMaxWidth().padding(13.dp),verticalAlignment=Alignment.CenterVertically) {
+                        Icon(Icons.Default.LocationOn,null,tint=Gold)
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("DARVAZA GAS CRATER",color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
+                            Text("40.2524° N · 58.4393° E",color=Muted,fontSize=10.sp)
+                        }
+                        Text("OSM",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold)
+                    }
+                }
+            }
+        }
+        item { DetailPanel("MAP DATA & LIMITS","Base map © OpenStreetMap contributors. Internet access is required to load map tiles. The marker identifies the project location only; it is not a surveyed crater boundary and does not show live environmental measurements.",Icons.Default.Info) }
+        item {
+            Button(onClick={ctx.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) {
+                Text("OPEN FULL INTERACTIVE EXPLORER",fontWeight=FontWeight.Bold,fontSize=11.sp);Spacer(Modifier.width(7.dp));Icon(Icons.Default.OpenInNew,null,modifier=Modifier.size(16.dp))
+            }
         }
     }
 }
