@@ -2,7 +2,7 @@ name: Build Darvaza Watch Android app
 
 on:
   push:
-    branches: [main]
+    branches: [main, android]
     paths:
       - "android/**"
       - ".github/workflows/android-build.yml"
