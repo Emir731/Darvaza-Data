@@ -788,3 +788,66 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 .crater-guide-card{overflow-wrap:anywhere}
 .crater-guide-sources a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:520px){.crater-guide-card{padding:15px}.crater-guide-card h3{font-size:15px}.crater-guide-card p,.crater-guide-list{font-size:13px;line-height:1.7}}
+
+
+/* Four-language sliding selector: EN / TM / TR / RU */
+.language-switch{
+  padding:3px;
+  border-radius:9px;
+  background:#111916;
+  border:1px solid rgba(217,164,65,.28);
+}
+.language-switch-track{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  isolation:isolate;
+}
+.language-switch-track::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:0;
+  top:0;
+  width:32px;
+  height:25px;
+  border-radius:6px;
+  background:#d9a441;
+  box-shadow:0 2px 9px rgba(217,164,65,.24);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.language-switch-track:has(.language-option[data-language="en"].is-active)::before{transform:translateX(0)}
+.language-switch-track:has(.language-option[data-language="tm"].is-active)::before{transform:translateX(34px)}
+.language-switch-track:has(.language-option[data-language="tr"].is-active)::before{transform:translateX(68px)}
+.language-switch-track:has(.language-option[data-language="ru"].is-active)::before{transform:translateX(102px)}
+.language-switch .language-option{
+  position:relative;
+  z-index:1;
+  width:32px;
+  min-width:32px;
+  height:25px;
+  padding:0;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:#a8b1a9;
+  font:700 9px var(--mono);
+  letter-spacing:.04em;
+  transition:color .2s ease,transform .2s ease;
+}
+.language-switch .language-option:hover{
+  color:#f5e7c5;
+  background:transparent;
+  transform:translateY(-1px);
+}
+.language-switch .language-option.is-active{
+  color:#171b15;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  animation:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .language-switch-track::before,.language-switch .language-option{transition:none}
+}
