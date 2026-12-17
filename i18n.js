@@ -2553,6 +2553,25 @@
 "OPEN DATA · REPRODUCIBLE METHODS · TURKMENISTAN": "ОТКРЫТЫЕ ДАННЫЕ · ВОСПРОИЗВОДИМЫЕ МЕТОДЫ · ТУРКМЕНИСТАН"
   });
 
+  Object.assign(translations, {
+"Darvaza gas crater": "Derweze gaz krateri",
+"MILLI GEOGRAFIK IŞ MEÝDANY / 02": "MILLI GEOGRAFIK IŞ MEÝDANY / 02",
+"40.252° N": "40.252° D",
+"58.439° E · TURKMENISTAN": "58.439° G · TÜRKMENISTAN"
+  });
+  Object.assign(translationsTR, {
+"Darvaza gas crater": "Darvaza gaz krateri",
+"MILLI GEOGRAFIK IŞ MEÝDANY / 02": "ULUSAL COĞRAFYA ÇALIŞMA ALANI / 02",
+"40.252° N": "40.252° K",
+"58.439° E · TURKMENISTAN": "58.439° D · TÜRKMENİSTAN"
+  });
+  Object.assign(translationsRU, {
+"Darvaza gas crater": "Газовый кратер Дарваза",
+"MILLI GEOGRAFIK IŞ MEÝDANY / 02": "НАЦИОНАЛЬНАЯ ГЕОГРАФИЧЕСКАЯ СРЕДА / 02",
+"40.252° N": "40.252° с. ш.",
+"58.439° E · TURKMENISTAN": "58.439° в. д. · ТУРКМЕНИСТАН"
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
