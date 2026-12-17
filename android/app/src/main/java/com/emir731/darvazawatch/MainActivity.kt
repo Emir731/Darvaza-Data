@@ -235,6 +235,11 @@ private val translations = mapOf(
         "COLOUR READING GUIDE · COMMON CONVENTION" to Triple("RENK OKUMA KILAVUZU · YAYGIN KULLANIM", "REŇKLERI OKAMAK BOÝUNÇA GOLLANMA · KÖP ULANYLÝAN DÜZGÜN", "РУКОВОДСТВО ПО ЦВЕТАМ · ОБЩЕПРИНЯТАЯ СХЕМА"),
         "Illustrative interpretation only. The published raster's own colour bar, units and processing notes take priority; palettes may differ." to Triple("Bu yalnızca örnek bir yorumdur. Yayımlanan rasterın kendi renk skalası, birimleri ve işleme notları önceliklidir; renk paletleri farklı olabilir.", "Bu diňe düşündiriş üçin mysaldyr. Çap edilen rasteriň öz reňk şkalasy, ölçeg birlikleri we işleniş bellikleri esasy bolup durýar; reňkler tapawutlanyp biler.", "Это только пример интерпретации. Приоритет имеют собственная цветовая шкала, единицы измерения и примечания к обработке опубликованного растра; палитры могут различаться."),
         "MAP DATA & LIMITS" to Triple("HARİTA VERİSİ VE SINIRLAMALAR", "KARTA MAGLUMATLARY WE ÇÄKLENDIRMELER", "ДАННЫЕ КАРТЫ И ОГРАНИЧЕНИЯ")
+,
+        "TURKMENISTAN" to Triple("TÜRKMENİSTAN", "TÜRKMENISTAN", "ТУРКМЕНИСТАН"),
+        "Turkmenistan" to Triple("Türkmenistan", "Türkmenistan", "Туркменистан"),
+        "© OpenStreetMap contributors" to Triple("© OpenStreetMap katkıda bulunanları", "© OpenStreetMap goşant goşanlar", "© участники OpenStreetMap"),
+        "Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements." to Triple("Discovery is not analysis. Uydu kataloğu kayıtları mevcut görüntüleri belirler; çevresel ölçümleri yayımlamadan önce işleme, kalite kontrolü, belirsizlik tahmini ve bağımsız doğrulama gerekir.", "Discovery is not analysis. Hemra katalog ýazgylary elýeterli şekilleri görkezýär; daşky gurşaw ölçeglerini çap etmezden öň işlemek, hil gözegçiligi, näbelliligi bahalandyrmak we garaşsyz tassyklamak zerurdyr.", "Discovery is not analysis. Записи спутникового каталога указывают доступные снимки; перед публикацией экологических измерений необходимы обработка, контроль качества, оценка неопределённости и независимая проверка.")
 )
 private fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
@@ -360,7 +365,7 @@ class MainActivity : ComponentActivity() {
                 Spacer(Modifier.height(14.dp))
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     Icon(Icons.Default.LocationOn,null,tint=Gold,modifier=Modifier.size(17.dp))
-                    Text(c.location+"  ·  TURKMENISTAN",color=Muted,fontSize=9.sp,letterSpacing=.7.sp)
+                    Text(c.location+"  ·  "+tx(language,"TURKMENISTAN"),color=Muted,fontSize=9.sp,letterSpacing=.7.sp)
                 }
             }
         }
@@ -488,7 +493,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                             Text(module.source,color=Dim,fontSize=9.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
                         }
                         Column(horizontalAlignment=Alignment.End,verticalArrangement=Arrangement.spacedBy(7.dp)) {
-                            Text(module.status,color=if(module.status=="PUBLISHED") Sage else Gold,fontSize=8.sp,fontWeight=FontWeight.Bold)
+                            Text(module.status,color=if(module.status==tx(language,"PUBLISHED")) Sage else Gold,fontSize=8.sp,fontWeight=FontWeight.Bold)
                             Icon(Icons.Default.ArrowForward,null,tint=Gold)
                         }
                     }
@@ -630,7 +635,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                 position=GeoPoint(40.2524,58.4393)
                 setAnchor(Marker.ANCHOR_CENTER,Marker.ANCHOR_BOTTOM)
                 title=tx(language,"The Darvaza Gas Crater")
-                snippet="40.2524° N · 58.4393° E · Turkmenistan"
+                snippet="40.2524° N · 58.4393° E · "+tx(language,"Turkmenistan")
             })
         }
     }
@@ -663,10 +668,10 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                         Icon(Icons.Default.LocationOn,null,tint=Gold)
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("DARVAZA GAS CRATER",color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
+                            Text(tx(language,"The Darvaza Gas Crater").uppercase(),color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
                             Text("40.2524° N · 58.4393° E",color=Muted,fontSize=10.sp)
                         }
-                        Text("© OpenStreetMap contributors",color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
+                        Text(tx(language,"© OpenStreetMap contributors"),color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
                     }
                 }
             }
