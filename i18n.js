@@ -3738,6 +3738,20 @@
     "Türkçe":"Турецкий"
   });
 
+
+  Object.assign(translations, {
+    "OPEN TEMPERATURE COG ↗":"TEMPERATURA COG FAÝLYNY AÇ ↗",
+    "Loading ERA5-Land daily series…":"ERA5-Land boýunça gündelik hatar ýüklenýär…"
+  });
+  Object.assign(translationsTR, {
+    "OPEN TEMPERATURE COG ↗":"SICAKLIK COG DOSYASINI AÇ ↗",
+    "Loading ERA5-Land daily series…":"ERA5-Land günlük veri dizisi yükleniyor…"
+  });
+  Object.assign(translationsRU, {
+    "OPEN TEMPERATURE COG ↗":"ОТКРЫТЬ ФАЙЛ COG С ТЕМПЕРАТУРОЙ ↗",
+    "Loading ERA5-Land daily series…":"Загрузка ежедневного ряда ERA5-Land…"
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
