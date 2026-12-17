@@ -1,32 +1,34 @@
 package com.emir731.darvazawatch
 
-import android.os.Bundle
 import android.content.Intent
 import android.net.Uri
+import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CloudSync
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -34,92 +36,93 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-private val Ink = Color(0xFF101915)
-private val Panel = Color(0xFF19251F)
-private val Amber = Color(0xFFE4B35B)
-private val Muted = Color(0xFFA8B4AA)
-private val Green = Color(0xFF82B58A)
+private val Ink = Color(0xFF111916)
+private val SurfaceA = Color(0xFF19221E)
+private val SurfaceB = Color(0xFF202B25)
+private val Line = Color(0xFF334039)
+private val TextMain = Color(0xFFEDF1E9)
+private val Muted = Color(0xFF9BA79D)
+private val Dim = Color(0xFF718078)
+private val Gold = Color(0xFFD9A441)
+private val Sage = Color(0xFF9CBD9B)
+private const val SITE = "https://emir731.github.io/Darvaza-Data/"
+private const val RAW = "https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/"
 
 private data class WatchData(
-    val observations: Int = 0,
-    val processed: Int = 0,
-    val assets: Int = 0,
-    val sources: Int = 0,
-    val generatedAt: String = "Not synced",
+    val observations: Int = 0, val processed: Int = 0, val assets: Int = 0,
+    val sources: Int = 0, val generatedAt: String = "Not synced",
     val sourceNames: List<String> = emptyList(),
     val note: String = "Connect to the internet to load the published catalogue."
 )
 
 private data class WatchModule(
-    val id: String,
-    val title: String,
-    val summary: String,
-    val source: String,
-    val detail: String,
-    val status: String
+    val id: String, val title: String, val subtitle: String, val source: String,
+    val explanation: String, val limitation: String, val status: String,
+    val image: String? = null, val imageCaption: String = ""
 )
 
 private val modules = listOf(
-    WatchModule("topography","Topographic Explorer","Explore mountains, plateaus and plains.","Esri World Hillshade · multi-source","Hillshade shows terrain shape through light and shadow. It is not an elevation-value map; dark does not automatically mean low.","PARTIAL"),
-    WatchModule("desertification","Desertification Mapping","Compare satellite vegetation conditions.","NASA MODIS Terra NDVI · about 250 m","NDVI is a vegetation-greenness index, not a direct desertification measurement. Season, water, cloud and soil can affect the signal.","PARTIAL"),
-    WatchModule("rivers","River & Water Network","Explore mapped rivers, canals and streams.","OpenStreetMap contributors · ODbL","Mapped river lines are geographic records, not live measurements of water flow.","PARTIAL"),
-    WatchModule("water","Groundwater & Surface Water","Explore surface-water history and regional groundwater context.","JRC Global Surface Water · 1984–2024; WHYMAP","Historical surface-water occurrence is not a current water level. Regional groundwater basins do not measure local well depth.","PARTIAL"),
-    WatchModule("land-cover","Land Cover Map","Explore satellite land-cover classes.","ESA WorldCover · 10 m · 2021","This is a 2021 reference classification, not live land cover. Differences between product versions may reflect classification updates.","PARTIAL"),
-    WatchModule("geology","Geological Explorer","Inspect mapped faults and geological units.","GEM Global Active Faults · Macrostrat","The fault layer is not a complete geological map and does not forecast earthquakes. Geological map scales vary by location.","PARTIAL"),
-    WatchModule("elevation-3d","Elevation 3D Map","Explore a sampled three-dimensional terrain model.","Copernicus DEM GLO-30; GLO-90 fallback","The national mesh is simplified. Copernicus DEM is a surface model, not a bare-earth engineering terrain model.","PARTIAL"),
-    WatchModule("caspian-coast","Caspian Coastal Geography","Inspect historical surface-water patterns on the Caspian coast.","JRC Global Surface Water · 1984–2024","Historical water occurrence is not a survey-grade, dated shoreline-retreat measurement.","PARTIAL"),
-    WatchModule("climate","Climate Geography","Explore precipitation and compare city climate series.","NASA GPM IMERG; ERA5-Land","Reanalysis and satellite estimates are not the same as direct weather-station measurements.","PARTIAL"),
-    WatchModule("change-detection","Geographic Change Detection","Compare satellite vegetation observations across dates.","NASA MODIS Terra NDVI · 250 m","Visual differences can help identify areas for investigation, but NDVI alone does not prove environmental change or its cause.","PARTIAL"),
-    WatchModule("temperature","Temperature Explorer","Explore daytime land-surface temperature.","NASA MODIS Terra daily daytime LST · about 1 km","Land-surface temperature is not air temperature and is not the temperature of the Darvaza fire.","PARTIAL"),
-    WatchModule("darvaza","Darvaza Watch","Explore satellite observations focused on the gas crater.","Landsat · Sentinel · VIIRS / MODIS","Satellite observations provide evidence about the area, but hotspot detections are not a direct crater-temperature measurement. Some boundaries remain experimental.","PROJECT CORE")
+    WatchModule("topography","Topography & Relief","Mountains, plateaus and plains","Esri World Hillshade · multi-source","Hillshade uses light and shadow to reveal the shape of terrain. It helps identify ridges, valleys and broad landforms.","Hillshade is not an elevation-value map. A dark pixel does not automatically mean low elevation.","PARTIAL"),
+    WatchModule("desertification","Vegetation & Desertification","Satellite vegetation conditions","Landsat 8/9 · NDVI · 30 m","NDVI compares red and near-infrared reflectance to describe vegetation greenness. Higher values often indicate denser green vegetation.","NDVI is not a direct desertification measurement. Season, soil, water, cloud and sensor differences affect the signal.","PUBLISHED",RAW+"assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_ndvi_preview.png","LANDSAT 8 · NDVI · 26 OCT 2026"),
+    WatchModule("rivers","Rivers & Water Network","Mapped rivers, canals and streams","OpenStreetMap contributors · ODbL","Mapped river and canal lines provide geographic context for the Amu Darya, Murgap, Tejen and connected water networks.","Mapped lines are not live water-flow measurements and may be incomplete or outdated.","PARTIAL"),
+    WatchModule("water","Groundwater & Surface Water","Historical surface-water patterns","JRC Global Surface Water · 1984–2024; WHYMAP","Surface-water occurrence shows where water was detected over a long historical record. Groundwater basin maps add regional hydrogeological context.","Historical occurrence is not today's water level. Regional groundwater maps do not measure local well depth.","PUBLISHED",RAW+"assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_mndwi_preview.png","LANDSAT 8 · MNDWI · 26 OCT 2026"),
+    WatchModule("land-cover","Land Cover","Satellite land-cover classes","ESA WorldCover · 10 m · 2021","Land-cover classes distinguish broad surface types such as trees, grassland, cropland, built-up areas, bare ground and water.","This is a 2021 reference product, not a live land-cover map. Classification errors are possible.","PARTIAL"),
+    WatchModule("geology","Geology & Fault Context","Geological units and mapped faults","GEM Global Active Faults · Macrostrat","Geological layers provide regional context about mapped rock units and known fault traces.","The fault layer is not a complete geological map and cannot forecast earthquakes. Map scales vary by location.","PARTIAL"),
+    WatchModule("elevation-3d","3D Elevation","A sampled three-dimensional terrain model","Copernicus DEM GLO-30; GLO-90 fallback","A digital elevation model can reveal regional relief and the contrast between the Karakum lowlands and mountain regions.","The national mesh is simplified. Copernicus DEM is a surface model, not a bare-earth engineering survey.","PARTIAL"),
+    WatchModule("caspian-coast","Caspian Coast","Historical coastal-water patterns","JRC Global Surface Water · 1984–2024","Long-term surface-water records can help explore where the Caspian shoreline and coastal wetlands have changed.","This is not a survey-grade, dated shoreline-retreat measurement. Tides, seasonality and water-level changes matter.","PARTIAL"),
+    WatchModule("climate","Climate & Precipitation","Regional climate patterns","NASA GPM IMERG · ERA5-Land","Satellite precipitation estimates and reanalysis provide a regional view of rainfall and climate variability.","Reanalysis and satellite estimates are not the same as direct weather-station measurements.","PARTIAL"),
+    WatchModule("change-detection","Geographic Change","Compare satellite observations over time","Landsat 8/9 · NDVI, NDMI, MNDWI and LST","Before-and-after products can reveal spectral differences across dates when images are co-registered and comparable.","A visual difference alone does not prove environmental change or its cause. Cloud and valid-pixel coverage matter.","PUBLISHED",RAW+"assets/landsat-processing/change/2026-09-24_2026-10-26_ndvi_comparison.png","LANDSAT DATE-PAIR · NDVI COMPARISON"),
+    WatchModule("temperature","Land Surface Temperature","Daytime thermal patterns","Landsat ST_B10 · 30 m","Thermal imagery estimates the temperature of the land surface and can show spatial patterns across a scene.","Land-surface temperature is not air temperature and is not the temperature of the Darvaza fire.","PUBLISHED",RAW+"assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_lst_preview.png","LANDSAT 8 · SURFACE TEMPERATURE"),
+    WatchModule("darvaza","Darvaza Crater Observatory","Satellite evidence around the gas crater","Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS","The project combines satellite observations, published raster products and a scientific field guide focused on the Darvaza gas crater.","Hotspot detections are not direct crater-temperature measurements. Candidate segmentation is not a validated crater boundary.","PROJECT CORE",RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png","SENTINEL-2 · CANDIDATE PREVIEW · NOT A VALIDATED BOUNDARY")
+)
+
+private data class LocaleCopy(val overview:String,val modules:String,val guide:String,val about:String,val eyebrow:String,val headline:String,val intro:String,val location:String,val observations:String,val processed:String,val rasters:String,val sources:String,val refresh:String,val explorer:String,val featured:String,val fieldGuide:String,val source:String,val meaning:String,val limitation:String,val openSite:String,val search:String,val all:String,val noImage:String)
+private val copy = mapOf(
+    "EN" to LocaleCopy("Overview","Explorer","Crater guide","About","ENVIRONMENTAL INTELLIGENCE / 01","Darvaza\nEnvironmental Watch","A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.","40.252° N  ·  58.439° E","OBSERVATIONS","PROCESSED SCENES","RASTER ASSETS","DATA SOURCES","Refresh data","12 GEOGRAPHY MODULES","FEATURED EVIDENCE","FIELD GUIDE · GEOLOGY & ATMOSPHERE","DATA SOURCE","WHAT THE DATA SHOWS","SCIENTIFIC LIMIT","Open full observatory","Search modules…","All topics","No published raster preview for this topic yet."),
+    "TR" to LocaleCopy("Genel Bakış","Keşfet","Krater rehberi","Hakkında","ÇEVRESEL İSTİHBARAT / 01","Darvaza\nÇevre Gözlemevi","Karakum Çölü'ndeki Darvaza gaz krateri çevresindeki çevresel değişimin uydu verileriyle incelenmesi.","40.252° K  ·  58.439° D","GÖZLEM","İŞLENEN SAHNELER","RASTER DOSYALARI","VERİ KAYNAĞI","Verileri yenile","12 COĞRAFYA MODÜLÜ","ÖNE ÇIKAN KANIT","SAHA REHBERİ · JEOLOJİ VE ATMOSFER","VERİ KAYNAĞI","VERİ NE GÖSTERİYOR?","BİLİMSEL SINIRLAMA","Tam gözlemevini aç","Modüllerde ara…","Tüm konular","Bu konu için yayımlanmış raster önizlemesi yok."),
+    "TM" to LocaleCopy("Syn","Gözleg","Krater gollanmasy","Taslama barada","DAŞKY GURŞAW BARLAGY / 01","Derweze\nDaşky Gurşaw Gözegçiligi","Garagum çölündäki Derweze gaz krateriniň töweregindäki üýtgeşmeleri hemra maglumatlary arkaly öwreniň.","40.252° G  ·  58.439° G","GÖZEGÇILIK","IŞLENEN SAHNALAR","RASTER FAÝLLARY","MAGLUMAT ÇEŞMELERI","Maglumaty täzele","12 GEOGRAFIK MODUL","ESASY SUBUTNAMA","MEÝDAN GOLLANMASY · GEOLOGIÝA WE ATMOSFERA","MAGLUMAT ÇEŞMESI","MAGLUMAT NÄME GÖRKEZÝÄR?","YLMA TAÝDAN ÇÄKLENME","Doly gözegçilik merkezini aç","Modullary gözle…","Ähli temalar","Bu tema üçin çap edilen raster deslapky şekili ýok."),
+    "RU" to LocaleCopy("Обзор","Исследовать","Гид по кратеру","О проекте","ЭКОЛОГИЧЕСКИЙ МОНИТОРИНГ / 01","Дарваза\nЭкологическая обсерватория","Спутниковое наблюдение за изменениями окружающей среды вокруг газового кратера Дарваза в пустыне Каракумы.","40.252° с. ш. · 58.439° в. д.","НАБЛЮДЕНИЯ","ОБРАБОТАННЫЕ СЦЕНЫ","РАСТРОВЫЕ ФАЙЛЫ","ИСТОЧНИКИ ДАННЫХ","Обновить данные","12 ГЕОГРАФИЧЕСКИХ МОДУЛЕЙ","КЛЮЧЕВЫЕ ДАННЫЕ","ПОЛЕВОЙ СПРАВОЧНИК · ГЕОЛОГИЯ И АТМОСФЕРА","ИСТОЧНИК ДАННЫХ","ЧТО ПОКАЗЫВАЮТ ДАННЫЕ","НАУЧНЫЕ ОГРАНИЧЕНИЯ","Открыть обсерваторию","Поиск модулей…","Все темы","Для этой темы пока нет опубликованного растрового изображения.")
 )
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.rgb(16,25,21)
-        window.navigationBarColor = android.graphics.Color.rgb(16,25,21)
+        window.statusBarColor = android.graphics.Color.rgb(17,25,22)
+        window.navigationBarColor = android.graphics.Color.rgb(17,25,22)
         val prefs = getSharedPreferences("darvaza_native", MODE_PRIVATE)
         val cached = prefs.getString("manifest", null)
         setContent {
             var data by remember { mutableStateOf(cached?.let(::parseManifest) ?: WatchData()) }
             var loading by remember { mutableStateOf(false) }
-            var selectedTab by remember { mutableStateOf(0) }
-            var selectedModule by remember { mutableStateOf<WatchModule?>(null) }
+            var tab by remember { mutableIntStateOf(0) }
+            var selected by remember { mutableStateOf<WatchModule?>(null) }
+            var language by remember { mutableStateOf(prefs.getString("language","EN") ?: "EN") }
             val scope = rememberCoroutineScope()
+            val c = copy[language] ?: copy.getValue("EN")
             suspend fun sync() {
                 loading = true
                 val result = withContext(Dispatchers.IO) { fetchManifest() }
-                if (result != null) {
-                    prefs.edit().putString("manifest", result).apply()
-                    data = parseManifest(result)
-                } else if (data.observations == 0) {
-                    data = data.copy(note = "Could not reach the published catalogue. Check your connection and retry.")
-                }
+                if (result != null) { prefs.edit().putString("manifest",result).apply(); data = parseManifest(result) }
+                else if (data.observations == 0) data = data.copy(note="Could not reach the published catalogue. The last saved snapshot is kept on this device.")
                 loading = false
             }
             LaunchedEffect(Unit) { if (cached == null) sync() }
-            MaterialTheme(colorScheme = darkColorScheme(
-                primary = Amber, secondary = Green, background = Ink, surface = Panel,
-                onBackground = Color(0xFFF2F3ED), onSurface = Color(0xFFF2F3ED)
-            )) {
-                Surface(Modifier.fillMaxSize(), color = Ink) {
+            MaterialTheme(colorScheme = darkColorScheme(primary=Gold, secondary=Sage, background=Ink, surface=SurfaceA, onBackground=TextMain, onSurface=TextMain)) {
+                Surface(Modifier.fillMaxSize(), color=Ink) {
                     Column {
-                        if (selectedModule != null) {
-                            ModuleDetail(selectedModule!!, onBack = { selectedModule = null })
-                        } else {
-                            Header(loading, onSync = { scope.launch { sync() } })
-                            when (selectedTab) {
-                                0 -> Overview(data, loading, modifier = Modifier.weight(1f), onSync = { scope.launch { sync() } }, onModules = { selectedTab = 1 })
-                                1 -> ModuleList(modifier = Modifier.weight(1f), onSelect = { selectedModule = it })
-                                2 -> GuideScreen()
-                                else -> AboutScreen()
+                        if (selected != null) ModuleDetail(selected!!, c, { selected=null })
+                        else {
+                            TopBar(language, { language=it; prefs.edit().putString("language",it).apply() }, loading) { scope.launch { sync() } }
+                            when(tab) {
+                                0 -> OverviewScreen(data,c,loading,Modifier.weight(1f),{ scope.launch { sync() } },{ tab=1 })
+                                1 -> ExplorerScreen(c,Modifier.weight(1f),{ selected=it })
+                                2 -> GuideScreen(c,Modifier.weight(1f))
+                                else -> AboutScreen(c,Modifier.weight(1f))
                             }
-                            NavigationBar(containerColor = Panel, contentColor = Amber) {
-                                NavigationBarItem(selected = selectedTab == 0, onClick = { selectedTab = 0 }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Overview") })
-                                NavigationBarItem(selected = selectedTab == 1, onClick = { selectedTab = 1 }, icon = { Icon(Icons.Default.Explore, null) }, label = { Text("Modules") })
-                                NavigationBarItem(selected = selectedTab == 2, onClick = { selectedTab = 2 }, icon = { Icon(Icons.Default.Info, null) }, label = { Text("Crater guide") })
-                                NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("About") })
+                            NavigationBar(containerColor=SurfaceA, contentColor=Gold, tonalElevation=0.dp) {
+                                listOf(c.overview,c.modules,c.guide,c.about).forEachIndexed { i,label ->
+                                    NavigationBarItem(selected=tab==i,onClick={tab=i},icon={ Icon(when(i){0->Icons.Default.Dashboard;1->Icons.Default.Public;2->Icons.Default.LocalFireDepartment;else->Icons.Default.Info},null) },label={Text(label,maxLines=1,fontSize=10.sp)},colors=NavigationBarItemDefaults.colors(selectedIconColor=Gold,selectedTextColor=Gold,indicatorColor=SurfaceB,unselectedIconColor=Dim,unselectedTextColor=Dim))
+                                }
                             }
                         }
                     }
@@ -129,224 +132,301 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable private fun Header(loading: Boolean, onSync: () -> Unit) {
-    Row(Modifier.fillMaxWidth().background(Panel).padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text("DARVAZA WATCH", color = Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-            Text("Environmental Observatory", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+@Composable private fun TopBar(language:String,onLanguage:(String)->Unit,loading:Boolean,onRefresh:()->Unit) {
+    Row(Modifier.fillMaxWidth().background(SurfaceA).padding(horizontal=16.dp, vertical=12.dp),verticalAlignment=Alignment.CenterVertically) {
+        Box(Modifier.size(38.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF21352A)),contentAlignment=Alignment.Center) {
+            Icon(Icons.Default.Public,contentDescription=null,tint=Gold,modifier=Modifier.size(23.dp))
         }
-        IconButton(onClick = onSync, enabled = !loading) { if (loading) CircularProgressIndicator(Modifier.size(22.dp), color = Amber, strokeWidth = 2.dp) else Icon(Icons.Default.CloudSync, "Sync catalogue", tint = Amber) }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(1.dp)) {
+            Text("DARVAZA WATCH",fontSize=12.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=2.sp,color=TextMain)
+            Text("ENVIRONMENTAL OBSERVATORY",fontSize=8.sp,letterSpacing=1.1.sp,color=Dim)
+        }
+        Row(horizontalArrangement=Arrangement.spacedBy(2.dp),modifier=Modifier.clip(RoundedCornerShape(8.dp)).background(Ink).padding(3.dp)) {
+            listOf("EN","TM","TR","RU").forEach { code ->
+                Text(code,Modifier.clip(RoundedCornerShape(5.dp)).background(if(language==code) SurfaceB else Color.Transparent).clickable{onLanguage(code)}.padding(horizontal=6.dp,vertical=7.dp),fontSize=9.sp,fontWeight=FontWeight.Bold,color=if(language==code) Gold else Muted)
+            }
+        }
+        IconButton(onClick=onRefresh,enabled=!loading) {
+            if(loading) CircularProgressIndicator(Modifier.size(19.dp),color=Gold,strokeWidth=2.dp) else Icon(Icons.Default.Sync,null,tint=Gold)
+        }
     }
 }
 
-@Composable private fun Overview(data: WatchData, loading: Boolean, modifier: Modifier = Modifier, onSync: () -> Unit, onModules: () -> Unit) {
-    val context = LocalContext.current
-    LazyColumn(modifier, contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+@Composable private fun OverviewScreen(data:WatchData,c:LocaleCopy,loading:Boolean,modifier:Modifier,onRefresh:()->Unit,onExplore:()->Unit) {
+    val context= LocalContext.current
+    LazyColumn(modifier,contentPadding=PaddingValues(bottom=22.dp),verticalArrangement=Arrangement.spacedBy(15.dp)) {
         item {
-            Text("DARVAZA, TURKMENISTAN", color = Amber, fontSize = 11.sp, letterSpacing = 1.8.sp)
-            Text("Environmental\nWatch", color = Color.White, fontSize = 32.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
-            Text("Satellite-based environmental monitoring and geographic exploration.", color = Muted, fontSize = 14.sp)
-        }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MetricCard("OBSERVATIONS", data.observations.toString(), Modifier.weight(1f))
-                MetricCard("PROCESSED", data.processed.toString(), Modifier.weight(1f))
-            }
-            Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MetricCard("RASTER ASSETS", data.assets.toString(), Modifier.weight(1f))
-                MetricCard("DATA SOURCES", data.sources.toString(), Modifier.weight(1f))
+            Column(Modifier.padding(start=18.dp,end=18.dp,top=24.dp)) {
+                Text(c.eyebrow,color=Gold,fontSize=9.sp,letterSpacing=1.4.sp,fontWeight=FontWeight.SemiBold)
+                Spacer(Modifier.height(12.dp))
+                Text(c.headline,color=TextMain,fontSize=34.sp,lineHeight=38.sp,fontWeight=FontWeight.Bold,letterSpacing=(-1.2).sp)
+                Spacer(Modifier.height(10.dp))
+                Text(c.intro,color=Muted,fontSize=13.sp,lineHeight=20.sp)
+                Spacer(Modifier.height(14.dp))
+                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Default.LocationOn,null,tint=Gold,modifier=Modifier.size(17.dp))
+                    Text(c.location+"  ·  TURKMENISTAN",color=Muted,fontSize=9.sp,letterSpacing=.7.sp)
+                }
             }
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("PUBLISHED DATA CATALOGUE", color = Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text(data.note, color = Muted, fontSize = 13.sp)
-                    Text("Catalogue snapshot: ${data.generatedAt}", color = Muted, fontSize = 11.sp)
-                    Button(onClick = onSync, enabled = !loading, colors = ButtonDefaults.buttonColors(containerColor = Amber, contentColor = Ink)) {
-                        Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(if (loading) "Updating…" else "Refresh published data")
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(14.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column {
+                    AsyncImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",contentDescription="Sentinel-2 candidate preview from the Darvaza project",modifier=Modifier.fillMaxWidth().height(190.dp),contentScale=ContentScale.Crop)
+                    Row(Modifier.fillMaxWidth().padding(horizontal=13.dp,vertical=11.dp),verticalAlignment=Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("DARVAZA · SENTINEL-2",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                            Text("Candidate scene preview · not a validated crater boundary",color=Muted,fontSize=10.sp)
+                        }
+                        Icon(Icons.Default.SatelliteAlt,null,tint=Gold)
                     }
                 }
             }
         }
         item {
-            Text("OBSERVATION SOURCES", color = Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
-            Text(if (data.sourceNames.isEmpty()) "Source metadata appears after the first successful sync." else data.sourceNames.joinToString("  ·  "), color = Muted, fontSize = 12.sp)
-        }
-        item {
-            Card(Modifier.fillMaxWidth().clickable(onClick = onModules), colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp)) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) { Text("12 GEOGRAPHY MODULES", color = Amber, fontWeight = FontWeight.Bold); Text("Open native module catalogue", color = Muted, fontSize = 12.sp) }
-                    Text("→", color = Amber, fontSize = 24.sp)
+            Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text("OBSERVATORY SNAPSHOT",color=Dim,fontSize=9.sp,letterSpacing=1.5.sp,fontWeight=FontWeight.Bold)
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    MetricTile(c.observations,data.observations.toString(),Icons.Default.Satellite,Modifier.weight(1f))
+                    MetricTile(c.processed,data.processed.toString(),Icons.Default.TaskAlt,Modifier.weight(1f))
+                }
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    MetricTile(c.rasters,data.assets.toString(),Icons.Default.Layers,Modifier.weight(1f))
+                    MetricTile(c.sources,data.sources.toString(),Icons.Default.Storage,Modifier.weight(1f))
                 }
             }
         }
         item {
-            Card(Modifier.fillMaxWidth().clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://emir731.github.io/Darvaza-Data/"))) }, colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("FULL INTERACTIVE OBSERVATORY", color = Amber, fontWeight = FontWeight.Bold)
-                    Text("Open the website for interactive maps, satellite imagery, raster comparisons and the full analysis workspace.", color = Muted, fontSize = 12.sp)
-                    Text("OPEN WEBSITE ↗", color = Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
-            }
-        }
-        item { Text("Data is presented with source limitations. A published catalogue record is not proof that its raster was processed or independently validated.", color = Muted, fontSize = 11.sp) }
-    }
-}
-
-@Composable private fun MetricCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Card(modifier, colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(14.dp)) {
-        Column(Modifier.padding(14.dp)) {
-            Text(label, color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = .7.sp)
-            Text(value, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        }
-    }
-}
-
-@Composable private fun ModuleList(modifier: Modifier = Modifier, onSelect: (WatchModule) -> Unit) {
-    LazyColumn(modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item { Text("TURKMENISTAN EXPLORER", color = Amber, fontSize = 11.sp, letterSpacing = 1.5.sp); Text("Geography modules", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold); Text("Choose a module to inspect its source and scientific limits.", color = Muted, fontSize = 13.sp) }
-        items(modules) { module ->
-            Card(Modifier.fillMaxWidth().clickable { onSelect(module) }, colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(14.dp)) {
-                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(module.title, Modifier.weight(1f), color = Color.White, fontWeight = FontWeight.SemiBold)
-                        Text(module.status, color = Amber, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment=Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(if(data.observations>0) Sage else Gold))
+                        Spacer(Modifier.width(8.dp))
+                        Text(if(data.observations>0) "PUBLISHED CATALOGUE CONNECTED" else "CATALOGUE SNAPSHOT",color=if(data.observations>0) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
-                    Text(module.summary, color = Muted, fontSize = 12.sp)
+                    Text(data.note,color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                    Text("LAST SNAPSHOT  ·  "+data.generatedAt,color=Dim,fontSize=9.sp)
+                    OutlinedButton(onClick=onRefresh,enabled=!loading,modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) {
+                        Icon(Icons.Default.Refresh,null,modifier=Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)); Text(c.refresh,fontSize=11.sp)
+                    }
+                }
+            }
+        }
+        item {
+            Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),verticalAlignment=Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(c.featured,color=Gold,fontSize=9.sp,letterSpacing=1.3.sp,fontWeight=FontWeight.Bold)
+                    Text("12 geographic themes · one observatory",color=TextMain,fontSize=17.sp,fontWeight=FontWeight.SemiBold)
+                }
+                TextButton(onClick=onExplore){Text("EXPLORE  →",color=Gold,fontSize=10.sp)}
+            }
+        }
+        item {
+            Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(9.dp)) {
+                QuickFeature("12","Geography topics",Icons.Default.Public,Modifier.weight(1f))
+                QuickFeature("4","Languages",Icons.Default.Translate,Modifier.weight(1f))
+                QuickFeature("LIVE","Data catalogue",Icons.Default.CloudSync,Modifier.weight(1f))
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp).clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer"))) },shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Line)) {
+                Row(Modifier.padding(15.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("FULL INTERACTIVE OBSERVATORY",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                        Text("Open the live maps, 3D terrain and analysis workspace.",color=TextMain,fontSize=12.sp)
+                    }
+                    Icon(Icons.Default.OpenInNew,null,tint=Gold)
                 }
             }
         }
     }
 }
 
-@Composable private fun ModuleDetail(module: WatchModule, onBack: () -> Unit) {
-    val context = LocalContext.current
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { TextButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null); Spacer(Modifier.width(6.dp)); Text("All modules") } }
-        item { Text(module.id.uppercase(), color = Amber, fontSize = 11.sp, letterSpacing = 1.5.sp) }
-        item { Text(module.title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, lineHeight = 34.sp) }
-        item { Text(module.summary, color = Muted) }
-        item { InfoPanel("DATA SOURCE", module.source) }
-        item { InfoPanel("WHAT THE DATA MEANS", module.detail) }
-        item { InfoPanel("CURRENT APP STATUS", "Native module information screen is implemented. Interactive native map layers and raster rendering are not yet ported; use the full website for those tools.") }
-        item { Text("Scientific status: ${module.status}. Do not interpret a partial module as a completed measurement.", color = Muted, fontSize = 11.sp) }
+@Composable private fun MetricTile(label:String,value:String,icon: androidx.compose.ui.graphics.vector.ImageVector,modifier:Modifier) {
+    Card(modifier,shape=RoundedCornerShape(11.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Line)) {
+        Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+            Row(verticalAlignment=Alignment.CenterVertically) { Icon(icon,null,tint=Gold,modifier=Modifier.size(14.dp)); Spacer(Modifier.width(5.dp)); Text(label,color=Muted,fontSize=8.sp,fontWeight=FontWeight.Bold,maxLines=1,overflow=TextOverflow.Ellipsis) }
+            Text(value,color=TextMain,fontSize=25.sp,fontWeight=FontWeight.Bold)
+        }
+    }
+}
+@Composable private fun QuickFeature(value:String,label:String,icon:androidx.compose.ui.graphics.vector.ImageVector,modifier:Modifier) {
+    Card(modifier,shape=RoundedCornerShape(10.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+        Column(Modifier.padding(11.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+            Icon(icon,null,tint=Gold,modifier=Modifier.size(16.dp)); Text(value,color=TextMain,fontSize=16.sp,fontWeight=FontWeight.Bold); Text(label,color=Muted,fontSize=9.sp)
+        }
+    }
+}
+
+@Composable private fun ExplorerScreen(c:LocaleCopy,modifier:Modifier,onSelect:(WatchModule)->Unit) {
+    var query by remember { mutableStateOf("") }
+    var filter by remember { mutableStateOf("ALL") }
+    val filtered=modules.filter { (it.title+" "+it.subtitle+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }
+    LazyColumn(modifier,contentPadding=PaddingValues(bottom=20.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         item {
-            OutlinedButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://emir731.github.io/Darvaza-Data/#country-explorer"))) }) {
-                Text("Open interactive map workspace ↗")
+            Column(Modifier.padding(start=17.dp,end=17.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                Text("NATIONAL GEOGRAPHY WORKSPACE",color=Gold,fontSize=9.sp,letterSpacing=1.4.sp)
+                Text(c.modules,color=TextMain,fontSize=28.sp,fontWeight=FontWeight.Bold)
+                Text("A guided atlas of Turkmenistan. Open a topic to see its evidence, source, interpretation and scientific limits.",color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                OutlinedTextField(value=query,onValueChange={query=it},modifier=Modifier.fillMaxWidth(),placeholder={Text(c.search,fontSize=12.sp)},leadingIcon={Icon(Icons.Default.Search,null)},singleLine=true,colors=OutlinedTextFieldDefaults.colors(focusedBorderColor=Gold,unfocusedBorderColor=Line,focusedTextColor=TextMain,unfocusedTextColor=TextMain,focusedLeadingIconColor=Gold,unfocusedLeadingIconColor=Muted))
+                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                    listOf("ALL","PUBLISHED","PARTIAL").forEach { tag ->
+                        FilterChip(selected=filter==tag,onClick={filter=tag},label={Text(if(tag=="ALL") c.all else tag,fontSize=9.sp)},colors=FilterChipDefaults.filterChipColors(selectedContainerColor=SurfaceB,selectedLabelColor=Gold, labelColor=Muted),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=filter==tag,borderColor=Line,selectedBorderColor=Gold))
+                    }
+                }
+            }
+        }
+        items(filtered,key={it.id}) { module ->
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp).clickable{onSelect(module)},shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column {
+                    if(module.image!=null) AsyncImage(model=module.image,contentDescription=module.imageCaption,modifier=Modifier.fillMaxWidth().height(132.dp),contentScale=ContentScale.Crop)
+                    Row(Modifier.padding(13.dp),verticalAlignment=Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                            Text(module.title,color=TextMain,fontSize=15.sp,fontWeight=FontWeight.SemiBold)
+                            Text(module.subtitle,color=Muted,fontSize=10.sp)
+                            Text(module.source,color=Dim,fontSize=9.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+                        }
+                        Column(horizontalAlignment=Alignment.End,verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                            Text(module.status,color=if(module.status=="PUBLISHED") Sage else Gold,fontSize=8.sp,fontWeight=FontWeight.Bold)
+                            Icon(Icons.Default.ArrowForward,null,tint=Gold)
+                        }
+                    }
+                }
+            }
+        }
+        if(filtered.isEmpty()) item { Text("No matching geography topic.",Modifier.padding(20.dp),color=Muted) }
+    }
+}
+
+@Composable private fun ModuleDetail(module:WatchModule,c:LocaleCopy,onBack:()->Unit) {
+    val context=LocalContext.current
+    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
+        item { TextButton(onClick=onBack,modifier=Modifier.padding(start=7.dp,top=7.dp)){Icon(Icons.Default.ArrowBack,null);Spacer(Modifier.width(5.dp));Text(c.modules)} }
+        item {
+            Column(Modifier.padding(horizontal=17.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                Text("TURKMENISTAN EXPLORER  /  "+module.id.uppercase(),color=Gold,fontSize=9.sp,letterSpacing=1.1.sp)
+                Text(module.title,color=TextMain,fontSize=29.sp,lineHeight=33.sp,fontWeight=FontWeight.Bold)
+                Text(module.subtitle,color=Muted,fontSize=13.sp)
+            }
+        }
+        if(module.image!=null) item {
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column {
+                    AsyncImage(model=module.image,contentDescription=module.imageCaption,modifier=Modifier.fillMaxWidth().height(205.dp),contentScale=ContentScale.Fit)
+                    Text(module.imageCaption,Modifier.padding(11.dp),color=Gold,fontSize=9.sp,letterSpacing=.5.sp)
+                }
+            }
+        } else item {
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                    Icon(Icons.Default.Map,null,tint=Gold,modifier=Modifier.size(25.dp))
+                    Text("MAP LAYER / DATA VIEW",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                    Text("Open the live geographic workspace to inspect this layer on the interactive map.",color=Muted,fontSize=12.sp)
+                }
+            }
+        }
+        item { DetailPanel(c.source,module.source,Icons.Default.Database) }
+        item { DetailPanel(c.meaning,module.explanation,Icons.Default.Visibility) }
+        item { DetailPanel(c.limitation,module.limitation,Icons.Default.Info) }
+        item {
+            Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Gold.copy(alpha=.35f))) {
+                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                    Text("EVIDENCE STATUS  ·  "+module.status,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold)
+                    Text("A catalogue entry or image preview is not, by itself, an independently validated environmental measurement.",color=Muted,fontSize=11.sp,lineHeight=17.sp)
+                }
+            }
+        }
+        item {
+            Button(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink),shape=RoundedCornerShape(9.dp)) {
+                Text(c.openSite,fontWeight=FontWeight.Bold,fontSize=11.sp);Spacer(Modifier.width(7.dp));Icon(Icons.Default.OpenInNew,null,modifier=Modifier.size(16.dp))
             }
         }
     }
 }
 
-@Composable private fun InfoPanel(title: String, body: String) {
-    Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(14.dp)) {
-        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text(title, color = Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-            Text(body, color = Color(0xFFE0E5DF), fontSize = 13.sp, lineHeight = 19.sp)
+@Composable private fun DetailPanel(title:String,body:String,icon:androidx.compose.ui.graphics.vector.ImageVector) {
+    Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+        Row(Modifier.padding(14.dp),horizontalArrangement=Arrangement.spacedBy(11.dp)) {
+            Icon(icon,null,tint=Gold,modifier=Modifier.size(19.dp))
+            Column(verticalArrangement=Arrangement.spacedBy(5.dp)) { Text(title,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp);Text(body,color=TextMain,fontSize=12.sp,lineHeight=18.sp) }
         }
     }
 }
 
-@Composable private fun GuideScreen() {
-    val context = LocalContext.current
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+@Composable private fun GuideScreen(c:LocaleCopy,modifier:Modifier) {
+    val context=LocalContext.current
+    LazyColumn(modifier,contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item {
-            Text("FIELD GUIDE · GEOLOGY & ATMOSPHERE", color = Amber, fontSize = 10.sp, letterSpacing = 1.2.sp)
-            Text("The Darvaza Gas Crater", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-            Text("What is known, what satellites have measured and what remains uncertain.", color = Muted, fontSize = 13.sp)
-        }
-        item { InfoPanel("WHAT IS IT?", "A large gas crater in Turkmenistan's Karakum Desert. Natural gas reaches the surface and burns. It is not a volcano. Published descriptions give approximate dimensions of 60–70 metres wide and about 30 metres deep; these are not a new survey.") }
-        item { InfoPanel("HOW DID IT FORM?", "The best-known explanation links the crater to Soviet-era gas exploration and a ground collapse above an underground cavity. The full event is not documented consistently in public records.") }
-        item { InfoPanel("WHEN DID IT FORM?", "Accounts cite both 1963 and 1971. A Landsat image confirms the crater existed by 25 October 1972, but does not establish its exact formation date.") }
-        item { InfoPanel("WHEN DID THE FIRE START?", "A 2026 satellite study found no clear sign of lasting fire in an image from 20 September 1987 and signs of burning in an image from 27 February 1988. This bounds the start of the long-lasting fire; it does not identify an exact day or person.") }
-        item { InfoPanel("WHAT HAVE SATELLITES FOUND?", "A 2026 study identified 44 methane plumes between 2020 and 2025. Estimated release rates for those observed plumes were about 1–3 tonnes per hour. A plume is gas carried by wind, not a direct image of the underground reservoir.") }
-        item { InfoPanel("METHANE ESTIMATE", "The study estimated about 71,000 ± 21,000 tonnes of methane released during 2020–2025. This is an estimate with uncertainty, not an exact count. Lifetime totals are model-based extrapolations.") }
-        item { InfoPanel("DOES BURNING REMOVE THE IMPACT?", "Complete methane combustion mainly produces carbon dioxide and water vapour. Some methane may escape without burning. Smaller visible flames do not automatically prove that methane emissions have fallen.") }
-        item { InfoPanel("WHAT IS STILL UNKNOWN?", "The exact collapse history, the full underground gas pathways, the gas flow through each opening, and the long-term outcome of gas-control efforts remain incompletely documented.") }
-        item { InfoPanel("SAFETY & SCIENTIFIC LIMIT", "Controlling a gas crater is a specialist industrial problem. Extinguishing visible flames is not the same as stopping gas flow. This guide is educational, not instructions for approaching or intervening at the crater.") }
-        item { InfoPanel("PRIMARY RESEARCH", "Valverde et al. (2026), Geophysical Research Letters. DOI: 10.1029/2025GL120321") }
-        item {
-            Button(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://doi.org/10.1029/2025GL120321"))) }, colors = ButtonDefaults.buttonColors(containerColor = Amber, contentColor = Ink)) {
-                Text("Open 2026 satellite study ↗")
+            Column(Modifier.padding(start=17.dp,end=17.dp,top=21.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text(c.fieldGuide,color=Gold,fontSize=9.sp,letterSpacing=1.3.sp)
+                Text("The Darvaza Gas Crater",color=TextMain,fontSize=28.sp,fontWeight=FontWeight.Bold)
+                Text("What is known, what satellites have measured, and what remains uncertain.",color=Muted,fontSize=12.sp,lineHeight=18.sp)
             }
         }
         item {
-            OutlinedButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://emir731.github.io/Darvaza-Data/#crater-guide"))) }) {
-                Text("Open full crater guide on website")
-            }
+            AsyncImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",contentDescription="Sentinel-2 candidate preview",modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).height(180.dp).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Crop)
+        }
+        item { DetailPanel("01 · WHAT IS IT?","A large gas crater in Turkmenistan's Karakum Desert. Natural gas reaches the surface and burns. It is not a volcano. Published descriptions give approximate dimensions of 60–70 metres wide and about 30 metres deep; these are not a new survey.",Icons.Default.Public) }
+        item { DetailPanel("02 · HOW DID IT FORM?","The best-known explanation links the crater to Soviet-era gas exploration and a ground collapse above an underground cavity. The full event is not documented consistently in public records.",Icons.Default.Landscape) }
+        item { DetailPanel("03 · WHEN DID IT FORM?","Accounts cite both 1963 and 1971. A Landsat image confirms the crater existed by 25 October 1972, but does not establish its exact formation date.",Icons.Default.History) }
+        item { DetailPanel("04 · WHEN DID THE FIRE START?","A 2026 satellite study found no clear sign of lasting fire in an image from 20 September 1987 and signs of burning in an image from 27 February 1988. This bounds the start of the long-lasting fire; it does not identify an exact day.",Icons.Default.LocalFireDepartment) }
+        item { DetailPanel("05 · WHAT HAVE SATELLITES FOUND?","A 2026 study identified 44 methane plumes between 2020 and 2025. Estimated release rates for those observed plumes were about 1–3 tonnes per hour. A plume is gas carried by wind, not a direct image of the underground reservoir.",Icons.Default.SatelliteAlt) }
+        item { DetailPanel("06 · METHANE ESTIMATE","The study estimated about 71,000 ± 21,000 tonnes of methane released during 2020–2025. This is an estimate with uncertainty, not an exact count.",Icons.Default.Science) }
+        item { DetailPanel("07 · WHAT REMAINS UNKNOWN?","The exact collapse history, underground gas pathways, gas flow through each opening, and long-term outcome of gas-control efforts remain incompletely documented.",Icons.Default.HelpOutline) }
+        item { DetailPanel("SCIENTIFIC LIMIT","Controlling a gas crater is a specialist industrial problem. This guide is educational, not instructions for approaching or intervening at the crater.",Icons.Default.Warning) }
+        item {
+            Button(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://doi.org/10.1029/2025GL120321")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) { Text("OPEN 2026 SATELLITE STUDY  ↗",fontWeight=FontWeight.Bold,fontSize=10.sp) }
         }
     }
 }
 
-@Composable private fun AboutScreen() {
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("ABOUT THE PROJECT", color = Amber, fontSize = 11.sp, letterSpacing = 1.5.sp)
-        Text("Darvaza Watch", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-        Text("An environmental observatory focused on the Darvaza gas crater and a geographic explorer for Turkmenistan.", color = Muted)
-        InfoPanel("SOURCE CODE", "github.com/Emir731/Darvaza-Data")
-        InfoPanel("DATA CATALOGUE", "The app reads the published manifest from the project repository and caches the last successful response on the device.")
-        InfoPanel("OFFLINE BEHAVIOUR", "The latest successfully downloaded catalogue remains available after the network connection is lost. Live maps and large raster datasets still require their own offline packages.")
-        InfoPanel("SCIENTIFIC INTEGRITY", "The app keeps source descriptions and limitations visible. It does not turn catalogue discovery records into processed observations.")
+@Composable private fun AboutScreen(c:LocaleCopy,modifier:Modifier) {
+    val context=LocalContext.current
+    LazyColumn(modifier,contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        item { Text("THE PROJECT",color=Gold,fontSize=9.sp,letterSpacing=1.5.sp);Text("Darvaza Watch",color=TextMain,fontSize=30.sp,fontWeight=FontWeight.Bold);Text("An environmental observatory focused on the Darvaza gas crater and a geographic explorer for Turkmenistan.",color=Muted,fontSize=13.sp,lineHeight=19.sp) }
+        item { DetailPanel("PROJECT PRINCIPLE","Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements.",Icons.Default.Science) }
+        item { DetailPanel("DATA CATALOGUE","The app reads the published manifest from Hugging Face with a GitHub raw fallback and caches the last successful response on the device.",Icons.Default.CloudSync) }
+        item { DetailPanel("OFFLINE BEHAVIOUR","The last successfully downloaded catalogue remains available offline. Live maps and large raster datasets still require a network connection.",Icons.Default.CloudOff) }
+        item { DetailPanel("SOURCE CODE","github.com/Emir731/Darvaza-Data",Icons.Default.Code) }
+        item {
+            OutlinedButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/Emir731/Darvaza-Data")))},modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) { Text("OPEN SOURCE REPOSITORY ↗") }
+        }
     }
 }
 
-private suspend fun fetchManifest(): String? = withContext(Dispatchers.IO) {
-    val urls = listOf(
-        "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true",
-        "https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/manifest.json"
-    )
-    for (address in urls) {
-        var connection: HttpURLConnection? = null
+private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
+    val urls=listOf("https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true",RAW+"manifest.json")
+    for(address in urls) {
+        var connection:HttpURLConnection?=null
         try {
-            connection = (URL(address).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 9000
-                readTimeout = 15000
-                requestMethod = "GET"
-                setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "DarvazaWatch-Android/2.0")
+            connection=(URL(address).openConnection() as HttpURLConnection).apply {
+                connectTimeout=9000;readTimeout=15000;requestMethod="GET"
+                setRequestProperty("Accept","application/json");setRequestProperty("User-Agent","DarvazaWatch-Android/3.0")
             }
-            if (connection.responseCode in 200..299) {
-                val body = connection.inputStream.bufferedReader().use { it.readText() }
-                if (body.isNotBlank() && JSONObject(body).has("observations")) return@withContext body
+            if(connection.responseCode in 200..299) {
+                val body=connection.inputStream.bufferedReader().use{it.readText()}
+                if(body.isNotBlank() && JSONObject(body).has("observations")) return@withContext body
             }
-        } catch (_: Exception) {
-        } finally { connection?.disconnect() }
+        } catch(_:Exception) { } finally { connection?.disconnect() }
     }
     null
 }
 
-private fun parseManifest(raw: String): WatchData = try {
-    val root = JSONObject(raw)
-    val observations = root.optJSONArray("observations")
-    val sources = root.optJSONArray("sources")
-    val products = root.optJSONObject("products")
-    val processed = root.optJSONObject("statistics")?.optInt("processed_scenes", -1) ?: -1
-    val assets = root.optJSONObject("statistics")?.optInt("raster_assets", -1) ?: -1
-    val sourceNames = buildList {
-        if (sources != null) for (i in 0 until sources.length()) {
-            val source = sources.optJSONObject(i) ?: continue
-            add(source.optString("name", source.optString("id", "Unknown source")))
-        }
+private fun parseManifest(raw:String):WatchData = try {
+    val root=JSONObject(raw)
+    val observations=root.optJSONArray("observations")
+    val sources=root.optJSONArray("sources")
+    val stats=root.optJSONObject("statistics")
+    val processed=stats?.optInt("processed_scenes",-1) ?: -1
+    val assets=stats?.optInt("raster_assets",-1) ?: -1
+    val names=buildList { if(sources!=null) for(i in 0 until sources.length()) { val s=sources.optJSONObject(i) ?: continue; add(s.optString("name",s.optString("id","Unknown source"))) } }
+    var processedCount=if(processed>=0) processed else 0
+    var assetCount=if(assets>=0) assets else 0
+    if(processed<0 && observations!=null) for(i in 0 until observations.length()) {
+        val item=observations.optJSONObject(i) ?: continue
+        if(item.optString("processed_at").isNotBlank() && item.optString("processed_at")!="null") processedCount++
+        assetCount += item.optJSONArray("assets")?.length() ?: 0
     }
-    var processedCount = if (processed >= 0) processed else 0
-    var assetCount = if (assets >= 0) assets else 0
-    if (processed < 0 && observations != null) for (i in 0 until observations.length()) {
-        val item = observations.optJSONObject(i) ?: continue
-        if (item.optString("processed_at").isNotBlank() && item.optString("processed_at") != "null") processedCount++
-        val assetsArray = item.optJSONArray("assets")
-        if (assetsArray != null) assetCount += assetsArray.length()
-    }
-    WatchData(
-        observations = observations?.length() ?: 0,
-        processed = processedCount,
-        assets = assetCount,
-        sources = sources?.length() ?: 0,
-        generatedAt = root.optString("generated_at", "Unknown"),
-        sourceNames = sourceNames,
-        note = if (observations == null) "The published file did not contain an observation catalogue." else "Loaded the published project manifest successfully."
-    )
-} catch (_: Exception) {
-    WatchData(note = "The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.")
-}
+    WatchData(observations?.length() ?: 0,processedCount,assetCount,sources?.length() ?: 0,root.optString("generated_at","Unknown"),names,if(observations==null) "The published file did not contain an observation catalogue." else "Published project manifest loaded successfully.")
+} catch(_:Exception) { WatchData(note="The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.") }
