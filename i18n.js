@@ -3015,6 +3015,15 @@
 "The provider returned no usable tiles. Retrying the same source (attempt": "Поставщик не вернул пригодные тайлы. Повторный запрос того же источника (попытка"
   });
 
+  Object.assign(translationsTR, {
+"BGR ArcGIS Groundwater layer 5 groups compiled global polygons into major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. These are regional map classes, not local groundwater-depth, well-level, salinity or current recharge measurements. Source coverage and map scale vary by region.": "BGR ArcGIS Yer Altı Suyu katmanı, küresel poligonları büyük yer altı suyu havzaları, karmaşık hidrojeolojik yapılar ve yerel veya sığ akiferler olmak üzere 5 grupta toplar. Bunlar bölgesel harita sınıflarıdır; yerel yer altı suyu derinliği, kuyu seviyesi, tuzluluk veya güncel beslenme ölçümleri değildir. Kaynak kapsamı ve harita ölçeği bölgeye göre değişir.",
+"Research-derived annual polygons; inspect the supplementary GeoPackage, study area, processing notes and validation scope before adopting as a Turkmenistan shoreline reference.": "Araştırmadan türetilmiş yıllık poligonlar; Türkmenistan kıyı çizgisi referansı olarak kullanmadan önce ek GeoPackage dosyasını, çalışma alanını, işleme notlarını ve doğrulama kapsamını inceleyin."
+  });
+  Object.assign(translationsRU, {
+"BGR ArcGIS Groundwater layer 5 groups compiled global polygons into major groundwater basins, complex hydrogeological structures, and local or shallow aquifers. These are regional map classes, not local groundwater-depth, well-level, salinity or current recharge measurements. Source coverage and map scale vary by region.": "Слой подземных вод BGR ArcGIS объединяет глобальные полигоны в 5 групп: крупные бассейны подземных вод, сложные гидрогеологические структуры, а также локальные или мелкие водоносные горизонты. Это региональные классы карты, а не измерения местной глубины грунтовых вод, уровня в скважинах, солёности или текущего пополнения запасов. Охват источников и масштаб карты различаются по регионам.",
+"Research-derived annual polygons; inspect the supplementary GeoPackage, study area, processing notes and validation scope before adopting as a Turkmenistan shoreline reference.": "Ежегодные полигоны, полученные в результате исследования; прежде чем использовать их как эталон береговой линии Туркменистана, изучите дополнительный GeoPackage, область исследования, примечания по обработке и область проверки."
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
