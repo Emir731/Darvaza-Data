@@ -326,7 +326,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        item { DetailPanel(c.source,module.source,Icons.Default.Database) }
+        item { DetailPanel(c.source,module.source,Icons.Default.Storage) }
         item { DetailPanel(c.meaning,module.explanation,Icons.Default.Visibility) }
         item { DetailPanel(c.limitation,module.limitation,Icons.Default.Info) }
         item {
