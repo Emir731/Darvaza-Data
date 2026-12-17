@@ -2074,6 +2074,11 @@
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
+  const translationMaps = {
+    tm: translationByKey,
+    tr: new Map(Object.entries(translationsTR).map(([source,target]) => [source.toLocaleLowerCase("en"),target])),
+    ru: new Map(Object.entries(translationsRU).map(([source,target]) => [source.toLocaleLowerCase("en"),target]))
+  };
   const translationPattern = new RegExp(
     sourceKeys.map(source => {
       let escaped = source;
@@ -2093,11 +2098,10 @@
 
   function convert(value) {
     if (language === "en" || !value) return value;
-    const activeDictionary = language === "tm" ? translations : language === "tr" ? translationsTR : translationsRU;
-    const activeMap = new Map(Object.entries(activeDictionary).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
+    const activeMap = translationMaps[language];
     // A single pass prevents dictionary keys from matching inside translated output.
     return String(value).replace(translationPattern, match => {
-      const target = activeMap.get(match.toLocaleLowerCase("en")) ?? (language === "tm" ? translationByKey.get(match.toLocaleLowerCase("en")) : undefined);
+      const target = activeMap.get(match.toLocaleLowerCase("en"));
       if (target == null) return match;
       if (match.toUpperCase() === match.toLowerCase()) return target;
       if (match === match.toUpperCase()) return target.toUpperCase();
