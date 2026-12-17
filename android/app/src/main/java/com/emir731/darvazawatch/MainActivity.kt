@@ -247,6 +247,20 @@ private val translations = mapOf(
         "Not synced" to Triple("Eşitlenmedi", "Sinhronlaşmady", "Не синхронизировано")
 ,
         "LIVE" to Triple("CANLI", "JANLY", "В СЕТИ")
+,
+        "Could not reach the published catalogue. The last saved snapshot is kept on this device." to Triple("Yayımlanan kataloğa ulaşılamadı. Son kaydedilen anlık görüntü bu cihazda tutuluyor.", "Çap edilen kataloga birikdirip bolmady. Iň soňky saklanan maglumat enjamda galdy.", "Не удалось подключиться к опубликованному каталогу. Последняя сохранённая версия остаётся на устройстве."),
+        "Connect to the internet to load the published catalogue." to Triple("Yayımlanan kataloğu yüklemek için internete bağlanın.", "Çap edilen katalogy ýüklemek üçin internete birigiň.", "Подключитесь к интернету, чтобы загрузить опубликованный каталог."),
+        "The published file did not contain an observation catalogue." to Triple("Yayımlanan dosyada gözlem kataloğu bulunamadı.", "Çap edilen faýlda gözegçilik katalogy ýok.", "В опубликованном файле отсутствует каталог наблюдений."),
+        "Published project manifest loaded successfully." to Triple("Yayımlanmış proje manifesti başarıyla yüklendi.", "Çap edilen taslama manifesti üstünlikli ýüklenildi.", "Манифест проекта успешно загружен."),
+        "The downloaded catalogue could not be parsed. The previous cached snapshot is preserved." to Triple("İndirilen katalog çözümlenemedi. Önceki önbellek kaydı korundu.", "Ýüklenen katalogy okap bolmady. Öňki keşlenen maglumat saklandy.", "Не удалось обработать загруженный каталог. Предыдущая сохранённая версия сохранена."),
+        "Unknown source" to Triple("Bilinmeyen kaynak", "Näbelli çeşme", "Неизвестный источник"),
+        "Unknown" to Triple("Bilinmiyor", "Näbelli", "Неизвестно"),
+        "PROJECT CORE" to Triple("PROJENİN TEMELİ", "TASLAMANYŇ ESASY", "ОСНОВА ПРОЕКТА"),
+        "Geography topics" to Triple("Coğrafya konuları", "Geografik temalar", "Географические темы"),
+        "Field map" to Triple("Saha haritası", "Meýdan kartasy", "Карта района"),
+        "DATA FEED" to Triple("VERİ AKIŞI", "MAGLUMAT AKYMY", "ПОТОК ДАННЫХ"),
+        "12 GEOGRAPHY MODULES" to Triple("12 COĞRAFYA MODÜLÜ", "12 GEOGRAFIK MODUL", "12 ГЕОГРАФИЧЕСКИХ МОДУЛЕЙ"),
+        "THE DARVAZA GAS CRATER" to Triple("DARVAZA GAZ KRATERİ", "DERWEZE GAZ KRATERI", "ГАЗОВЫЙ КРАТЕР ДАРВАЗА")
 )
 private fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
@@ -379,10 +393,10 @@ class MainActivity : ComponentActivity() {
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(14.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    AsyncImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview from the Darvaza project"),modifier=Modifier.fillMaxWidth().height(190.dp),contentScale=ContentScale.Crop)
+                    AsyncImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview from the Darvaza project"),modifier=Modifier.fillMaxWidth().height(210.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
                     Row(Modifier.fillMaxWidth().padding(horizontal=13.dp,vertical=11.dp),verticalAlignment=Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("DARVAZA · SENTINEL-2",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                            Text(tx(language,"THE DARVAZA GAS CRATER")+" · SENTINEL-2",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
                             Text(tx(language,"Candidate scene preview · not a validated crater boundary"),color=Muted,fontSize=10.sp)
                         }
                         Icon(Icons.Default.SatelliteAlt,null,tint=Gold)
@@ -492,7 +506,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
         items(filtered,key={it.id}) { module ->
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp).clickable{onSelect(module)},shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    if(module.image!=null) AsyncImage(model=module.image,contentDescription=module.imageCaption,modifier=Modifier.fillMaxWidth().height(132.dp),contentScale=ContentScale.Crop)
+                    if(module.image!=null) AsyncImage(model=module.image,contentDescription=module.imageCaption,modifier=Modifier.fillMaxWidth().height(150.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
                     Row(Modifier.padding(13.dp),verticalAlignment=Alignment.CenterVertically) {
                         Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             Text(module.title,color=TextMain,fontSize=15.sp,fontWeight=FontWeight.SemiBold)
@@ -599,7 +613,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
             }
         }
         item {
-            AsyncImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview"),modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).height(180.dp).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Crop)
+            AsyncImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview"),modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).aspectRatio(16f/9f).background(Color(0xFF0B100D)).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Fit)
         }
         item { DetailPanel("01 · WHAT IS IT?","A large gas crater in Turkmenistan's Karakum Desert. Natural gas reaches the surface and burns. It is not a volcano. Published descriptions give approximate dimensions of 60–70 metres wide and about 30 metres deep; these are not a new survey.",language,Icons.Default.Public) }
         item { DetailPanel("02 · HOW DID IT FORM?","The best-known explanation links the crater to Soviet-era gas exploration and a ground collapse above an underground cavity. The full event is not documented consistently in public records.",language,Icons.Default.Landscape) }
