@@ -337,6 +337,7 @@ class MainActivity : ComponentActivity() {
         item { DetailPanel(c.source,module.source,Icons.Default.Storage) }
         item { DetailPanel(c.meaning,module.explanation,Icons.Default.Visibility) }
         item { DetailPanel(c.limitation,module.limitation,Icons.Default.Info) }
+        item { LayerLegend(module.id) }
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Gold.copy(alpha=.35f))) {
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
@@ -358,6 +359,27 @@ class MainActivity : ComponentActivity() {
         Row(Modifier.padding(14.dp),horizontalArrangement=Arrangement.spacedBy(11.dp)) {
             Icon(icon,null,tint=Gold,modifier=Modifier.size(19.dp))
             Column(verticalArrangement=Arrangement.spacedBy(5.dp)) { Text(title,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp);Text(body,color=TextMain,fontSize=12.sp,lineHeight=18.sp) }
+        }
+    }
+}
+
+@Composable private fun LayerLegend(id:String) {
+    val entries=when(id) {
+        "desertification" -> listOf(Color(0xFF8B4513) to "< 0.0 · water / non-vegetated",Color(0xFFD97706) to "0.0–0.2 · very sparse",Color(0xFFFACC15) to "0.2–0.4 · sparse vegetation",Color(0xFF84CC16) to "0.4–0.6 · moderate vegetation",Color(0xFF166534) to "> 0.6 · dense green vegetation")
+        "water" -> listOf(Color(0xFF8B5E3C) to "≤ 0 · often non-water",Color(0xFF38BDF8) to "> 0 · often open water")
+        "temperature" -> listOf(Color(0xFF2563EB) to "Cooler surface",Color(0xFFFDE047) to "Intermediate surface",Color(0xFFDC2626) to "Warmer surface")
+        else -> emptyList()
+    }
+    if(entries.isNotEmpty()) Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+        Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+            Text("COLOUR READING GUIDE · COMMON CONVENTION",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+            entries.forEach { (colour,label) ->
+                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
+                    Box(Modifier.size(18.dp).clip(RoundedCornerShape(4.dp)).background(colour).border(1.dp,Line,RoundedCornerShape(4.dp)))
+                    Text(label,color=TextMain,fontSize=11.sp)
+                }
+            }
+            Text("Illustrative interpretation only. The published raster's own colour bar, units and processing notes take priority; palettes may differ.",color=Dim,fontSize=10.sp,lineHeight=15.sp)
         }
     }
 }
