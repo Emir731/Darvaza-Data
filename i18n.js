@@ -3079,6 +3079,10 @@
 "Plots only observation points or bounding boxes that are present in the published manifest metadata, with scene identifiers and acquisition dates. It is crater-centred coverage and does not imply national coverage; observations without geographic metadata remain unmapped. Sentinel-2 L2A NDVI and Sentinel-1 RTC backscatter are separate backup observations; neither is interpreted as crater temperature or fused with Landsat.": "Diňe çap edilen manifestiň metamaglumatlarynda bar bolan gözegçilik nokatlary ýa-da çäk gutulary, sahna belgileri we alnan seneleri bilen görkezilýär. Örtük krateriň töweregine gönükdirilendir we milli örtügi aňlatmaýar; geografik metamaglumaty bolmadyk gözegçilikler karta ýerleşdirilmeýär. Sentinel-2 L2A NDVI we Sentinel-1 RTC yzyna serpikme maglumatlary aýratyn ätiýaçlyk gözegçilikleridir; olaryň hiç biri krater temperaturasy hökmünde düşündirilmeýär ýa-da Landsat bilen birleşdirilmeýär."
   });
 
+  Object.assign(translations, {
+    "Two-date visual comparison is available at 250 m. It is not a pixel-wise difference raster, uncertainty product or independently validated change measurement. Compare matching seasons and check product quality flags. MODIS Aqua MYD13Q1 is processed separately from Terra MOD13Q1 with reliability class 0 QA; same-tile differences are retained without averaging.": "250 m çözgütde iki seneli şekil deňeşdirmesi elýeterlidir. Bu piksel boýunça tapawut rasteri, näbellilik önümi ýa-da garaşsyz tassyklanan üýtgeşme ölçegi däldir. Meňzeş pasyllary deňeşdiriň we önümiň hil belliklerini barlaň. MODIS Aqua MYD13Q1, ygtybarlylyk 0 QA synpy bilen Terra MOD13Q1-den aýratyn işlenýär; şol bir raster bölegindäki tapawutlar ortaça alynman saklanýar."
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
