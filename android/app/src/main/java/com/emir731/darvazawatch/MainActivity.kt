@@ -8,6 +8,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.DisposableEffect
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -493,7 +496,18 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
             })
         }
     }
-    DisposableEffect(mapView) { onDispose { mapView.onPause(); mapView.onDetach() } }
+    val lifecycleOwner=LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner,mapView) {
+        val observer=LifecycleEventObserver { _,event ->
+            when(event) {
+                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); mapView.onDetach() }
+    }
     val ctx=LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=22.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
         item {
@@ -514,7 +528,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
                             Text("DARVAZA GAS CRATER",color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
                             Text("40.2524° N · 58.4393° E",color=Muted,fontSize=10.sp)
                         }
-                        Text("OSM",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold)
+                        Text("© OpenStreetMap contributors",color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
                     }
                 }
             }
