@@ -6,6 +6,8 @@ Darvaza Watch Android is a native Kotlin + Jetpack Compose application. It does 
 
 - Native dashboard and bottom navigation.
 - Native catalogue for the 12 Turkmenistan geography modules.
+- Native Darvaza field guide covering formation history, fire history, methane observations, scientific uncertainty and safety context.
+- Native overview links to the research paper and opens the full interactive observatory in the external browser; the app itself does not use a WebView.
 - Module detail screens with data-source descriptions and scientific limitations.
 - Downloads the published manifest from the Hugging Face dataset, with the GitHub repository manifest as fallback.
 - Keeps the last successfully downloaded manifest on-device for offline access to catalogue metrics.
