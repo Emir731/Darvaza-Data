@@ -17,6 +17,7 @@ on:
       - "country-explorer.css"
       - "tests/map-layer-review.mjs"
       - "tests/responsive-layout.mjs"
+      - "tests/site-smoke.mjs"
   push:
     branches:
       - feature/landsat-products-ui
