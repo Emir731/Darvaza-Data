@@ -4,7 +4,7 @@
         <item name="android:colorAccent">#D9A441</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowBackground">#111916</item>
+        <item name="android:windowBackground">@drawable/splash_screen</item>
         <item name="android:navigationBarColor">#111916</item>
         <item name="android:statusBarColor">#111916</item>
     </style>
