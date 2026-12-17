@@ -107,8 +107,8 @@ class MainActivity : ComponentActivity() {
                         } else {
                             Header(loading, onSync = { scope.launch { sync() } })
                             when (selectedTab) {
-                                0 -> Overview(data, loading, onSync = { scope.launch { sync() } }, onModules = { selectedTab = 1 })
-                                1 -> ModuleList(onSelect = { selectedModule = it })
+                                0 -> Overview(data, loading, modifier = Modifier.weight(1f), onSync = { scope.launch { sync() } }, onModules = { selectedTab = 1 })
+                                1 -> ModuleList(modifier = Modifier.weight(1f), onSelect = { selectedModule = it })
                                 else -> AboutScreen()
                             }
                             NavigationBar(containerColor = Panel, contentColor = Amber) {
