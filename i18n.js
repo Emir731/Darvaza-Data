@@ -3024,6 +3024,43 @@
 "Research-derived annual polygons; inspect the supplementary GeoPackage, study area, processing notes and validation scope before adopting as a Turkmenistan shoreline reference.": "Ежегодные полигоны, полученные в результате исследования; прежде чем использовать их как эталон береговой линии Туркменистана, изучите дополнительный GeoPackage, область исследования, примечания по обработке и область проверки."
   });
 
+  Object.assign(translationsTR, {
+"The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.": "Canlı katman, görselleştirilmiş bir Esri gölgeli rölyefidir. DEM'ler bağlamsal yükseklik veri kümeleridir; bağımsız olarak işlenip hizalanmış gölgeli rölyeflere dönüştürülmedikçe bu katmanın yerine kullanılamaz.",
+"Vector networks corroborate mapped river topology. Satellite water detections are context-only: they do not replace named river-network geometry or measure flow.": "Vektör ağları haritalanmış nehir yapısını destekler. Uydu su tespitleri yalnızca bağlam sağlar; adlandırılmış nehir ağı geometrisinin yerini almaz ve akışı ölçmez.",
+"C3S Satellite Terrestrial Water Storage Anomalies": "C3S Uydu Karasal Su Depolama Anomalileri",
+"European Commission JRC / Google · Global Surface Water v1.5 (1984–2024)": "Avrupa Komisyonu JRC / Google · Global Surface Water v1.5 (1984–2024)",
+"Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)": "Kaynak: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+"Global Landsat-derived surface-water occurrence history through 2024 at 30 m. This is a long-term historical frequency layer, not a current water-level measurement, daily observation, or groundwater-depth map. Use it as a stable historical context layer when the DLR SWIM service is unavailable.": "2024'e kadar 30 m çözünürlükte Landsat'tan türetilmiş küresel tarihsel yüzey suyu görülme sıklığıdır. Güncel su seviyesi ölçümü, günlük gözlem veya yer altı suyu derinliği haritası değildir. DLR SWIM hizmeti kullanılamadığında sabit tarihsel bağlam katmanı olarak kullanın.",
+"Dynamic World": "Dynamic World (Динамический мир)",
+"OneGeology / national geological map services": "OneGeology / ulusal jeoloji haritası hizmetleri",
+"Global multi-scale geological map context. Unit polygons and line features are compiled from many source maps; scale, age, lithology and source coverage vary by location. This is not a uniform-resolution Turkmenistan geological survey or a geotechnical hazard map.": "Küresel ve çok ölçekli jeoloji haritası bağlamı. Birim poligonları ve çizgi öznitelikleri çok sayıda kaynak haritadan derlenmiştir; ölçek, yaş, litoloji ve kaynak kapsamı konuma göre değişir. Bu, tek çözünürlüklü bir Türkmenistan jeoloji araştırması veya jeoteknik tehlike haritası değildir.",
+"Forest And Buildings removed DEM": "Orman ve Binalar Çıkarılmış DEM",
+"Align vertical datums, grid, void masks and DSM/DTM semantics before comparing. The 30 m native source is downsampled to a coarse national overview mesh.": "Karşılaştırmadan önce düşey datumları, gridleri, boşluk maskelerini ve DSM/DTM anlamlarını eşleştirin. 30 m doğal kaynak, ülke geneli kaba bir görünüm ağına düşürülmüştür.",
+"Caspian Sea annual water-surface polygons (2016–2025)": "Hazar Denizi yıllık su yüzeyi poligonları (2016–2025)",
+"Caspian historical water occurrence": "Hazar tarihsel su görülme sıklığı",
+"Historical Landsat-derived water-occurrence frequency through 2024 at 30 m. This is a historical water mask, not a dated shoreline survey or a quantified coastline-retreat result.": "2024'e kadar 30 m çözünürlükte Landsat'tan türetilmiş tarihsel su görülme sıklığıdır. Bu, tarihli kıyı ölçümü veya nicel kıyı gerileme sonucu değil, tarihsel su maskesidir.",
+"CHIRPS precipitation": "CHIRPS yağış verisi",
+"VIIRS land-surface temperature": "VIIRS yer yüzeyi sıcaklığı"
+  });
+  Object.assign(translationsRU, {
+"The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.": "Текущий слой — визуализированная карта затенённого рельефа Esri. DEM — контекстные наборы высотных данных; они не взаимозаменяемы с этим слоем, пока независимо не обработаны и не приведены к сопоставимому затенённому рельефу.",
+"Vector networks corroborate mapped river topology. Satellite water detections are context-only: they do not replace named river-network geometry or measure flow.": "Векторные сети подтверждают структуру нанесённых на карту рек. Спутниковые обнаружения воды дают только контекст: они не заменяют геометрию именованной речной сети и не измеряют расход.",
+"C3S Satellite Terrestrial Water Storage Anomalies": "Спутниковые аномалии запасов воды на суше C3S",
+"European Commission JRC / Google · Global Surface Water v1.5 (1984–2024)": "Европейская комиссия JRC / Google · Global Surface Water v1.5 (1984–2024)",
+"Source: EC JRC/Google · Global Surface Water v1.5 (1984–2024)": "Источник: EC JRC/Google · Global Surface Water v1.5 (1984–2024)",
+"Global Landsat-derived surface-water occurrence history through 2024 at 30 m. This is a long-term historical frequency layer, not a current water-level measurement, daily observation, or groundwater-depth map. Use it as a stable historical context layer when the DLR SWIM service is unavailable.": "Глобальная историческая частота обнаружения поверхностных вод по данным Landsat с разрешением 30 м до 2024 года. Это долгосрочный исторический слой частоты, а не измерение текущего уровня воды, ежедневное наблюдение или карта глубины грунтовых вод. Используйте его как стабильный исторический контекст, когда сервис DLR SWIM недоступен.",
+"Dynamic World": "Dynamic World (Динамический мир)",
+"OneGeology / national geological map services": "OneGeology / национальные службы геологических карт",
+"Global multi-scale geological map context. Unit polygons and line features are compiled from many source maps; scale, age, lithology and source coverage vary by location. This is not a uniform-resolution Turkmenistan geological survey or a geotechnical hazard map.": "Глобальный геологический контекст в разных масштабах. Полигоны единиц и линейные объекты собраны из множества исходных карт; масштаб, возраст, литология и охват источников зависят от местоположения. Это не геологическая съёмка Туркменистана с единым разрешением и не карта геотехнических опасностей.",
+"Forest And Buildings removed DEM": "DEM с удалёнными лесами и зданиями",
+"Align vertical datums, grid, void masks and DSM/DTM semantics before comparing. The 30 m native source is downsampled to a coarse national overview mesh.": "Перед сравнением согласуйте вертикальные датумы, сетку, маски пропусков и семантику DSM/DTM. Исходный источник 30 м уменьшен до грубой обзорной сетки страны.",
+"Caspian Sea annual water-surface polygons (2016–2025)": "Ежегодные полигоны водной поверхности Каспийского моря (2016–2025)",
+"Caspian historical water occurrence": "Историческая частота обнаружения воды в Каспии",
+"Historical Landsat-derived water-occurrence frequency through 2024 at 30 m. This is a historical water mask, not a dated shoreline survey or a quantified coastline-retreat result.": "Историческая частота обнаружения воды по данным Landsat с разрешением 30 м до 2024 года. Это историческая маска воды, а не датированная съёмка береговой линии и не количественная оценка отступления побережья.",
+"CHIRPS precipitation": "Осадки CHIRPS",
+"VIIRS land-surface temperature": "Температура поверхности по VIIRS"
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
