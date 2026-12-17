@@ -276,18 +276,18 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(colorScheme = darkColorScheme(primary=Gold, secondary=Sage, background=Ink, surface=SurfaceA, onBackground=TextMain, onSurface=TextMain)) {
                 Surface(Modifier.fillMaxSize(), color=Ink) {
                     Column {
-                        if (selected != null) ModuleDetail(selected!!, c, { selected=null })
+                        if (selected != null) ModuleDetail(selected!!, c, language, { selected=null })
                         else {
                             TopBar(language, { language=it; prefs.edit().putString("language",it).apply() }, loading) { scope.launch { sync() } }
                             when(tab) {
-                                0 -> OverviewScreen(data,c,loading,Modifier.weight(1f),{ scope.launch { sync() } },{ tab=1 })
-                                1 -> MapScreen(c,Modifier.weight(1f))
+                                0 -> OverviewScreen(data,c,language,loading,Modifier.weight(1f),{ scope.launch { sync() } },{ tab=1 })
+                                1 -> MapScreen(c,language,Modifier.weight(1f))
                                 2 -> ExplorerScreen(c,language,Modifier.weight(1f),{ selected=it })
-                                3 -> GuideScreen(c,Modifier.weight(1f))
-                                else -> AboutScreen(c,Modifier.weight(1f))
+                                3 -> GuideScreen(c,language,Modifier.weight(1f))
+                                else -> AboutScreen(c,language,Modifier.weight(1f))
                             }
                             NavigationBar(containerColor=SurfaceA, contentColor=Gold, tonalElevation=0.dp) {
-                                listOf(c.overview,"Field map",c.modules,c.guide,c.about).forEachIndexed { i,label ->
+                                listOf(c.overview,tx(language,"Field map"),c.modules,c.guide,c.about).forEachIndexed { i,label ->
                                     NavigationBarItem(selected=tab==i,onClick={tab=i},icon={ Icon(when(i){0->Icons.Default.Dashboard;1->Icons.Default.Map;2->Icons.Default.Public;3->Icons.Default.LocalFireDepartment;else->Icons.Default.Info},null) },label={Text(label,maxLines=1,fontSize=10.sp)},colors=NavigationBarItemDefaults.colors(selectedIconColor=Gold,selectedTextColor=Gold,indicatorColor=SurfaceB,unselectedIconColor=Dim,unselectedTextColor=Dim))
                                 }
                             }
@@ -307,7 +307,7 @@ class MainActivity : ComponentActivity() {
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(1.dp)) {
             Text("DARVAZA WATCH",fontSize=12.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=2.sp,color=TextMain)
-            Text("ENVIRONMENTAL OBSERVATORY",fontSize=8.sp,letterSpacing=1.1.sp,color=Dim)
+            Text(tx(language,"ENVIRONMENTAL OBSERVATORY"),fontSize=8.sp,letterSpacing=1.1.sp,color=Dim)
         }
         Row(horizontalArrangement=Arrangement.spacedBy(2.dp),modifier=Modifier.clip(RoundedCornerShape(8.dp)).background(Ink).padding(3.dp)) {
             listOf("EN","TM","TR","RU").forEach { code ->
@@ -320,7 +320,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable private fun OverviewScreen(data:WatchData,c:LocaleCopy,loading:Boolean,modifier:Modifier,onRefresh:()->Unit,onExplore:()->Unit) {
+@Composable private fun OverviewScreen(data:WatchData,c:LocaleCopy,language:String,loading:Boolean,modifier:Modifier,onRefresh:()->Unit,onExplore:()->Unit) {
     val context= LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=22.dp),verticalArrangement=Arrangement.spacedBy(15.dp)) {
         item {
@@ -340,11 +340,11 @@ class MainActivity : ComponentActivity() {
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(14.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    AsyncImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",contentDescription="Sentinel-2 candidate preview from the Darvaza project",modifier=Modifier.fillMaxWidth().height(190.dp),contentScale=ContentScale.Crop)
+                    AsyncImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview from the Darvaza project"),modifier=Modifier.fillMaxWidth().height(190.dp),contentScale=ContentScale.Crop)
                     Row(Modifier.fillMaxWidth().padding(horizontal=13.dp,vertical=11.dp),verticalAlignment=Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text("DARVAZA · SENTINEL-2",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
-                            Text("Candidate scene preview · not a validated crater boundary",color=Muted,fontSize=10.sp)
+                            Text(tx(language,"Candidate scene preview · not a validated crater boundary"),color=Muted,fontSize=10.sp)
                         }
                         Icon(Icons.Default.SatelliteAlt,null,tint=Gold)
                     }
@@ -353,7 +353,7 @@ class MainActivity : ComponentActivity() {
         }
         item {
             Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                Text("OBSERVATORY SNAPSHOT",color=Dim,fontSize=9.sp,letterSpacing=1.5.sp,fontWeight=FontWeight.Bold)
+                Text(tx(language,"OBSERVATORY SNAPSHOT"),color=Dim,fontSize=9.sp,letterSpacing=1.5.sp,fontWeight=FontWeight.Bold)
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     MetricTile(c.observations,data.observations.toString(),Icons.Default.Satellite,Modifier.weight(1f))
                     MetricTile(c.processed,data.processed.toString(),Icons.Default.TaskAlt,Modifier.weight(1f))
@@ -370,10 +370,10 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment=Alignment.CenterVertically) {
                         Box(Modifier.size(8.dp).clip(CircleShape).background(if(data.observations>0) Sage else Gold))
                         Spacer(Modifier.width(8.dp))
-                        Text(if(data.observations>0) "PUBLISHED CATALOGUE CONNECTED" else "CATALOGUE SNAPSHOT",color=if(data.observations>0) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+                        Text(if(data.observations>0) tx(language,"PUBLISHED CATALOGUE CONNECTED") else tx(language,"CATALOGUE SNAPSHOT"),color=if(data.observations>0) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
-                    Text(data.note,color=Muted,fontSize=12.sp,lineHeight=18.sp)
-                    Text("LAST SNAPSHOT  ·  "+data.generatedAt,color=Dim,fontSize=9.sp)
+                    Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                    Text(tx(language,"LAST SNAPSHOT  ·  ")+data.generatedAt,color=Dim,fontSize=9.sp)
                     OutlinedButton(onClick=onRefresh,enabled=!loading,modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) {
                         Icon(Icons.Default.Refresh,null,modifier=Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)); Text(c.refresh,fontSize=11.sp)
                     }
@@ -384,24 +384,24 @@ class MainActivity : ComponentActivity() {
             Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),verticalAlignment=Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(c.featured,color=Gold,fontSize=9.sp,letterSpacing=1.3.sp,fontWeight=FontWeight.Bold)
-                    Text("12 geographic themes · one observatory",color=TextMain,fontSize=17.sp,fontWeight=FontWeight.SemiBold)
+                    Text(tx(language,"12 geographic themes · one observatory"),color=TextMain,fontSize=17.sp,fontWeight=FontWeight.SemiBold)
                 }
-                TextButton(onClick=onExplore){Text("EXPLORE  →",color=Gold,fontSize=10.sp)}
+                TextButton(onClick=onExplore){Text(tx(language,"EXPLORE  →"),color=Gold,fontSize=10.sp)}
             }
         }
         item {
             Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(9.dp)) {
-                QuickFeature("12","Geography topics",Icons.Default.Public,Modifier.weight(1f))
-                QuickFeature("4","Languages",Icons.Default.Translate,Modifier.weight(1f))
-                QuickFeature("LIVE","Data catalogue",Icons.Default.CloudSync,Modifier.weight(1f))
+                QuickFeature("12",tx(language,"Geography topics"),Icons.Default.Public,Modifier.weight(1f))
+                QuickFeature("4",tx(language,"Languages"),Icons.Default.Translate,Modifier.weight(1f))
+                QuickFeature("LIVE",tx(language,"Data catalogue"),Icons.Default.CloudSync,Modifier.weight(1f))
             }
         }
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp).clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer"))) },shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Line)) {
                 Row(Modifier.padding(15.dp),verticalAlignment=Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("FULL INTERACTIVE OBSERVATORY",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
-                        Text("Open the live maps, 3D terrain and analysis workspace.",color=TextMain,fontSize=12.sp)
+                        Text(tx(language,"FULL INTERACTIVE OBSERVATORY"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                        Text(tx(language,"Open the live maps, 3D terrain and analysis workspace."),color=TextMain,fontSize=12.sp)
                     }
                     Icon(Icons.Default.OpenInNew,null,tint=Gold)
                 }
@@ -426,71 +426,26 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun localizeModule(m:WatchModule,language:String):WatchModule {
-    val labels=when(language) {
-        "TR" -> mapOf(
-            "topography" to ("Topografya ve Yer Şekilleri" to "Dağlar, platolar ve ovalar"),
-            "desertification" to ("Bitki Örtüsü ve Çölleşme" to "Uyduyla bitki örtüsü koşulları"),
-            "rivers" to ("Nehirler ve Su Ağı" to "Haritalanmış nehirler ve kanallar"),
-            "water" to ("Yeraltı ve Yüzey Suları" to "Tarihsel yüzey suyu örüntüleri"),
-            "land-cover" to ("Arazi Örtüsü" to "Uydu arazi örtüsü sınıfları"),
-            "geology" to ("Jeoloji ve Faylar" to "Jeolojik birimler ve haritalanmış faylar"),
-            "elevation-3d" to ("3B Yükseklik" to "Örneklenmiş üç boyutlu arazi modeli"),
-            "caspian-coast" to ("Hazar Kıyısı" to "Tarihsel kıyı suyu örüntüleri"),
-            "climate" to ("İklim ve Yağış" to "Bölgesel iklim örüntüleri"),
-            "change-detection" to ("Coğrafi Değişim" to "Uydu gözlemlerini zaman içinde karşılaştır"),
-            "temperature" to ("Yüzey Sıcaklığı" to "Gündüz termal örüntüleri"),
-            "darvaza" to ("Darvaza Krater Gözlemevi" to "Krater çevresindeki uydu kanıtları")
-        )
-        "RU" -> mapOf(
-            "topography" to ("Рельеф и топография" to "Горы, плато и равнины"),
-            "desertification" to ("Растительность и опустынивание" to "Состояние растительности по спутникам"),
-            "rivers" to ("Реки и водная сеть" to "Картографированные реки и каналы"),
-            "water" to ("Подземные и поверхностные воды" to "Исторические закономерности поверхностных вод"),
-            "land-cover" to ("Земной покров" to "Классы земного покрова по спутникам"),
-            "geology" to ("Геология и разломы" to "Геологические единицы и разломы"),
-            "elevation-3d" to ("Трёхмерный рельеф" to "Выборочная трёхмерная модель местности"),
-            "caspian-coast" to ("Побережье Каспия" to "Исторические изменения прибрежных вод"),
-            "climate" to ("Климат и осадки" to "Региональные климатические закономерности"),
-            "change-detection" to ("Географические изменения" to "Сравнение спутниковых наблюдений во времени"),
-            "temperature" to ("Температура поверхности" to "Дневные тепловые закономерности"),
-            "darvaza" to ("Обсерватория кратера Дарваза" to "Спутниковые данные вокруг кратера")
-        )
-        "TM" -> mapOf(
-            "topography" to ("Ýer üstü şekilleri" to "Daglar, belentlikler we düzlükler"),
-            "desertification" to ("Ösümlik örtüsi we çölleşme" to "Hemra arkaly ösümlik ýagdaýy"),
-            "rivers" to ("Derýalar we suw ulgamy" to "Kartalaşdyrylan derýalar we kanallar"),
-            "water" to ("Ýerasty we ýerüsti suwlar" to "Ýerüsti suwlaryň taryhy ýagdaýy"),
-            "land-cover" to ("Ýer örtügi" to "Hemra arkaly ýer örtüginiň görnüşleri"),
-            "geology" to ("Geologiýa we jaýryklar" to "Geologik birlikler we kartalaşdyrylan jaýryklar"),
-            "elevation-3d" to ("3D beýiklik" to "Ýeriň üç ölçegli modeli"),
-            "caspian-coast" to ("Hazar deňziniň kenary" to "Kenarýaka suwlarynyň taryhy"),
-            "climate" to ("Howa we ygallar" to "Sebitleýin howa ýagdaýy"),
-            "change-detection" to ("Geografik üýtgeşmeler" to "Hemra gözegçiliklerini wagt boýunça deňeşdirmek"),
-            "temperature" to ("Ýer üstüniň temperaturasy" to "Gündizki ýylylyk ýagdaýy"),
-            "darvaza" to ("Derweze krater obserwatoriýasy" to "Krater töweregindäki hemra subutnamalary")
-        )
-        else -> emptyMap()
-    }
-    val pair=labels[m.id] ?: return m
-    return m.copy(title=pair.first,subtitle=pair.second)
-}
+private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
+    title=tx(language,m.title), subtitle=tx(language,m.subtitle), source=tx(language,m.source),
+    explanation=tx(language,m.explanation), limitation=tx(language,m.limitation),
+    status=tx(language,m.status), imageCaption=tx(language,m.imageCaption)
+)
 
 @Composable private fun ExplorerScreen(c:LocaleCopy,language:String,modifier:Modifier,onSelect:(WatchModule)->Unit) {
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("ALL") }
-    val translated=modules.map { localizeModule(it,language) }
-    val filtered=translated.filter { (it.title+" "+it.subtitle+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }
+    val filtered=modules.filter { (it.title+" "+it.subtitle+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }.map { localizeModule(it,language) }
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=20.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         item {
             Column(Modifier.padding(start=17.dp,end=17.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
-                Text("NATIONAL GEOGRAPHY WORKSPACE",color=Gold,fontSize=9.sp,letterSpacing=1.4.sp)
+                Text(tx(language,"NATIONAL GEOGRAPHY WORKSPACE"),color=Gold,fontSize=9.sp,letterSpacing=1.4.sp)
                 Text(c.modules,color=TextMain,fontSize=28.sp,fontWeight=FontWeight.Bold)
-                Text("A guided atlas of Turkmenistan. Open a topic to see its evidence, source, interpretation and scientific limits.",color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                Text(tx(language,"A guided atlas of Turkmenistan. Open a topic to see its evidence, source, interpretation and scientific limits."),color=Muted,fontSize=12.sp,lineHeight=18.sp)
                 OutlinedTextField(value=query,onValueChange={query=it},modifier=Modifier.fillMaxWidth(),placeholder={Text(c.search,fontSize=12.sp)},leadingIcon={Icon(Icons.Default.Search,null)},singleLine=true,colors=OutlinedTextFieldDefaults.colors(focusedBorderColor=Gold,unfocusedBorderColor=Line,focusedTextColor=TextMain,unfocusedTextColor=TextMain,focusedLeadingIconColor=Gold,unfocusedLeadingIconColor=Muted))
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                     listOf("ALL","PUBLISHED","PARTIAL").forEach { tag ->
-                        FilterChip(selected=filter==tag,onClick={filter=tag},label={Text(if(tag=="ALL") c.all else tag,fontSize=9.sp)},colors=FilterChipDefaults.filterChipColors(selectedContainerColor=SurfaceB,selectedLabelColor=Gold, labelColor=Muted),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=filter==tag,borderColor=Line,selectedBorderColor=Gold))
+                        FilterChip(selected=filter==tag,onClick={filter=tag},label={Text(if(tag=="ALL") c.all else tx(language,tag),fontSize=9.sp)},colors=FilterChipDefaults.filterChipColors(selectedContainerColor=SurfaceB,selectedLabelColor=Gold, labelColor=Muted),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=filter==tag,borderColor=Line,selectedBorderColor=Gold))
                     }
                 }
             }
@@ -513,17 +468,17 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
                 }
             }
         }
-        if(filtered.isEmpty()) item { Text("No matching geography topic.",Modifier.padding(20.dp),color=Muted) }
+        if(filtered.isEmpty()) item { Text(tx(language,"No matching geography topic."),Modifier.padding(20.dp),color=Muted) }
     }
 }
 
-@Composable private fun ModuleDetail(module:WatchModule,c:LocaleCopy,onBack:()->Unit) {
+@Composable private fun ModuleDetail(module:WatchModule,c:LocaleCopy,language:String,onBack:()->Unit) {
     val context=LocalContext.current
     LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
         item { TextButton(onClick=onBack,modifier=Modifier.padding(start=7.dp,top=7.dp)){Icon(Icons.Default.ArrowBack,null);Spacer(Modifier.width(5.dp));Text(c.modules)} }
         item {
             Column(Modifier.padding(horizontal=17.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
-                Text("TURKMENISTAN EXPLORER  /  "+module.id.uppercase(),color=Gold,fontSize=9.sp,letterSpacing=1.1.sp)
+                Text(tx(language,"TURKMENISTAN EXPLORER  /  ")+module.id.uppercase(),color=Gold,fontSize=9.sp,letterSpacing=1.1.sp)
                 Text(module.title,color=TextMain,fontSize=29.sp,lineHeight=33.sp,fontWeight=FontWeight.Bold)
                 Text(module.subtitle,color=Muted,fontSize=13.sp)
             }
@@ -539,20 +494,20 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
                     Icon(Icons.Default.Map,null,tint=Gold,modifier=Modifier.size(25.dp))
-                    Text("MAP LAYER / DATA VIEW",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
-                    Text("Open the live geographic workspace to inspect this layer on the interactive map.",color=Muted,fontSize=12.sp)
+                    Text(tx(language,"MAP LAYER / DATA VIEW"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                    Text(tx(language,"Open the live geographic workspace to inspect this layer on the interactive map."),color=Muted,fontSize=12.sp)
                 }
             }
         }
-        item { DetailPanel(c.source,module.source,Icons.Default.Storage) }
-        item { DetailPanel(c.meaning,module.explanation,Icons.Default.Visibility) }
-        item { DetailPanel(c.limitation,module.limitation,Icons.Default.Info) }
-        item { LayerLegend(module.id) }
+        item { DetailPanel(c.source,module.source,language,Icons.Default.Storage) }
+        item { DetailPanel(c.meaning,module.explanation,language,Icons.Default.Visibility) }
+        item { DetailPanel(c.limitation,module.limitation,language,Icons.Default.Info) }
+        item { LayerLegend(module.id,language) }
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Gold.copy(alpha=.35f))) {
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
-                    Text("EVIDENCE STATUS  ·  "+module.status,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold)
-                    Text("A catalogue entry or image preview is not, by itself, an independently validated environmental measurement.",color=Muted,fontSize=11.sp,lineHeight=17.sp)
+                    Text(tx(language,"EVIDENCE STATUS  ·  ")+module.status,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold)
+                    Text(tx(language,"A catalogue entry or image preview is not, by itself, an independently validated environmental measurement."),color=Muted,fontSize=11.sp,lineHeight=17.sp)
                 }
             }
         }
@@ -564,16 +519,16 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
     }
 }
 
-@Composable private fun DetailPanel(title:String,body:String,icon:androidx.compose.ui.graphics.vector.ImageVector) {
+@Composable private fun DetailPanel(title:String,body:String,language:String,icon:androidx.compose.ui.graphics.vector.ImageVector) {
     Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
         Row(Modifier.padding(14.dp),horizontalArrangement=Arrangement.spacedBy(11.dp)) {
             Icon(icon,null,tint=Gold,modifier=Modifier.size(19.dp))
-            Column(verticalArrangement=Arrangement.spacedBy(5.dp)) { Text(title,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp);Text(body,color=TextMain,fontSize=12.sp,lineHeight=18.sp) }
+            Column(verticalArrangement=Arrangement.spacedBy(5.dp)) { Text(tx(language,title),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp);Text(tx(language,body),color=TextMain,fontSize=12.sp,lineHeight=18.sp) }
         }
     }
 }
 
-@Composable private fun LayerLegend(id:String) {
+@Composable private fun LayerLegend(id:String,language:String) {
     val entries=when(id) {
         "desertification" -> listOf(Color(0xFF8B4513) to "< 0.0 · water / non-vegetated",Color(0xFFD97706) to "0.0–0.2 · very sparse",Color(0xFFFACC15) to "0.2–0.4 · sparse vegetation",Color(0xFF84CC16) to "0.4–0.6 · moderate vegetation",Color(0xFF166534) to "> 0.6 · dense green vegetation")
         "water" -> listOf(Color(0xFF8B5E3C) to "≤ 0 · often non-water",Color(0xFF38BDF8) to "> 0 · often open water")
@@ -582,11 +537,11 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
     }
     if(entries.isNotEmpty()) Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
         Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
-            Text("COLOUR READING GUIDE · COMMON CONVENTION",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+            Text(tx(language,"COLOUR READING GUIDE · COMMON CONVENTION"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
             entries.forEach { (colour,label) ->
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
                     Box(Modifier.size(18.dp).clip(RoundedCornerShape(4.dp)).background(colour).border(1.dp,Line,RoundedCornerShape(4.dp)))
-                    Text(label,color=TextMain,fontSize=11.sp)
+                    Text(tx(language,label),color=TextMain,fontSize=11.sp)
                 }
             }
             Text("Illustrative interpretation only. The published raster's own colour bar, units and processing notes take priority; palettes may differ.",color=Dim,fontSize=10.sp,lineHeight=15.sp)
@@ -594,7 +549,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
     }
 }
 
-@Composable private fun GuideScreen(c:LocaleCopy,modifier:Modifier) {
+@Composable private fun GuideScreen(c:LocaleCopy,language:String,modifier:Modifier) {
     val context=LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item {
@@ -621,7 +576,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
     }
 }
 
-@Composable private fun AboutScreen(c:LocaleCopy,modifier:Modifier) {
+@Composable private fun AboutScreen(c:LocaleCopy,language:String,modifier:Modifier) {
     val context=LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item { Text("THE PROJECT",color=Gold,fontSize=9.sp,letterSpacing=1.5.sp);Text("Darvaza Watch",color=TextMain,fontSize=30.sp,fontWeight=FontWeight.Bold);Text("An environmental observatory focused on the Darvaza gas crater and a geographic explorer for Turkmenistan.",color=Muted,fontSize=13.sp,lineHeight=19.sp) }
@@ -635,7 +590,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
     }
 }
 
-@Composable private fun MapScreen(c:LocaleCopy,modifier:Modifier) {
+@Composable private fun MapScreen(c:LocaleCopy,language:String,modifier:Modifier) {
     val context=LocalContext.current
     val mapView=remember {
         Configuration.getInstance().userAgentValue=context.packageName
@@ -647,7 +602,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
             overlays.add(Marker(this).apply {
                 position=GeoPoint(40.2524,58.4393)
                 setAnchor(Marker.ANCHOR_CENTER,Marker.ANCHOR_BOTTOM)
-                title="Darvaza Gas Crater"
+                title=tx(language,"The Darvaza Gas Crater")
                 snippet="40.2524° N · 58.4393° E · Turkmenistan"
             })
         }
@@ -668,9 +623,9 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=22.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
         item {
             Column(Modifier.padding(start=18.dp,end=18.dp,top=22.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                Text("FIELD LOCATION / WGS84",color=Gold,fontSize=9.sp,letterSpacing=1.4.sp,fontWeight=FontWeight.Bold)
-                Text("Darvaza field map",color=TextMain,fontSize=27.sp,fontWeight=FontWeight.Bold)
-                Text("Explore the crater location on an interactive OpenStreetMap base map. The pin marks the project area; it is not a measurement layer.",color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                Text(tx(language,"FIELD LOCATION / WGS84"),color=Gold,fontSize=9.sp,letterSpacing=1.4.sp,fontWeight=FontWeight.Bold)
+                Text(tx(language,"Darvaza field map"),color=TextMain,fontSize=27.sp,fontWeight=FontWeight.Bold)
+                Text(tx(language,"Explore the crater location on an interactive OpenStreetMap base map. The pin marks the project area; it is not a measurement layer."),color=Muted,fontSize=12.sp,lineHeight=18.sp)
             }
         }
         item {
@@ -692,7 +647,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule {
         item { DetailPanel("MAP DATA & LIMITS","Base map © OpenStreetMap contributors. Internet access is required to load map tiles. The marker identifies the project location only; it is not a surveyed crater boundary and does not show live environmental measurements.",Icons.Default.Info) }
         item {
             Button(onClick={ctx.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) {
-                Text("OPEN FULL INTERACTIVE EXPLORER",fontWeight=FontWeight.Bold,fontSize=11.sp);Spacer(Modifier.width(7.dp));Icon(Icons.Default.OpenInNew,null,modifier=Modifier.size(16.dp))
+                Text(tx(language,"OPEN FULL INTERACTIVE EXPLORER"),fontWeight=FontWeight.Bold,fontSize=11.sp);Spacer(Modifier.width(7.dp));Icon(Icons.Default.OpenInNew,null,modifier=Modifier.size(16.dp))
             }
         }
     }
