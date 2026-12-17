@@ -5044,6 +5044,73 @@
     "Continuous after minus before spectral difference":"Непрерывная спектральная разница: более позднее наблюдение минус более раннее"
   });
 
+  Object.assign(translations, {
+  "EC JRC Global Surface Water v1.5 · Landsat · 30 m · 1984–2024": "EC JRC-niň Landsat maglumatlaryna esaslanýan global ýerüsti suw maglumatlar toplumy · 30 m · 1984–2024",
+  "EC JRC / Google · Global Surface Water v1.5": "EC JRC / Google · Global ýerüsti suw maglumatlar toplumy v1.5",
+  "JRC Global Surface Water v1.5 ↗": "JRC-niň global ýerüsti suw maglumatlar toplumy v1.5 ↗",
+  "coastal-water-occurrence": "kenarýaka-ýerüsti-suwlaryň-duş-gelmegi",
+  "ERA5-Land ↗": "ERA5-Land maglumatlary ↗",
+  "ECMWF / Copernicus via Open-Meteo Historical Weather API": "ECMWF / Copernicus · Open-Meteo taryhy howa API-si arkaly",
+  "ECMWF via Open-Meteo Historical Weather API": "ECMWF · Open-Meteo taryhy howa API-si arkaly",
+  "ERA5-Land daily temperature cross-check ↗": "ERA5-Land gündelik temperatura deňeşdirmesi ↗",
+  "· ECMWF / Copernicus C3S · comparison_reference_configured_pending_first_success": "· ECMWF / Copernicus C3S · deňeşdirme salgysy ilkinji üstünlikli işledilişe garaşýar",
+  "ERA5-Land daily 2 m temperature comparison reference ↗": "ERA5-Land gündelik 2 m temperatura deňeşdirmesi üçin salgylanma ↗",
+  "ECMWF IFS daily precipitation sums are compared with ERA5 daily precipitation at five city sample points; ERA5-Land daily mean 2 m temperature is separately compared with ERA5 temperature. The national GPM precipitation-rate raster (mm/h) is not compared directly with monthly totals.": "ECMWF IFS-iň gündelik ygaly bäş şäherdäki nusga nokatlarynda ERA5-iň gündelik ygaly bilen deňeşdirilýär; ERA5-Land-yň gündelik ortaça 2 m temperaturasy bolsa aýratynlykda ERA5 temperaturasy bilen deňeşdirilýär. Milli GPM ýagyş tizliginiň rasteri (mm/sagat) aýlyk jemler bilen gönüden-göni deňeşdirilmeýär.",
+  "vegetation-change-signal": "ösümlik-örtüginiň-üýtgeýiş-signaly",
+  "land-surface-temperature": "ýer-üstüniň-temperaturasy",
+  "VIIRS land-surface temperature ↗": "VIIRS ýerüsti temperatura maglumatlary ↗",
+  "10 m surface reflectance; 20 m scene-classification QA": "10 m üstüň şöhle serpikdirmesi; 20 m sahna klassifikasiýasynyň hil barlagy",
+  "30 m delivered grid; effective thermal resolution is coarser": "Berilýän tor 30 m; hakyky termiki çözgüdi has gödek",
+  "Per-source terms": "Her çeşmäniň öz ulanyş şertleri",
+  "Multi-scale integrated map; original source-map scales vary by location": "Dürli masştably birleşdirilen karta; asyl çeşme kartalarynyň masştaby ýere görä üýtgeýär",
+  "CC BY 4.0; attribute Macrostrat and original map sources": "CC BY 4.0; Macrostrat we başlangyç karta çeşmelerine salgylanyň",
+  "John Pavelka · CC BY 2.0": "Surat awtory: John Pavelka · CC BY 2.0"
+});
+  Object.assign(translationsTR, {
+  "EC JRC Global Surface Water v1.5 · Landsat · 30 m · 1984–2024": "EC JRC Landsat tabanlı Küresel Yüzey Suyu veri kümesi · 30 m · 1984–2024",
+  "EC JRC / Google · Global Surface Water v1.5": "EC JRC / Google · Küresel Yüzey Suyu veri kümesi v1.5",
+  "JRC Global Surface Water v1.5 ↗": "JRC Küresel Yüzey Suyu veri kümesi v1.5 ↗",
+  "coastal-water-occurrence": "kıyı-yüzey-suyu-görülme-sıklığı",
+  "ERA5-Land ↗": "ERA5-Land verileri ↗",
+  "ECMWF / Copernicus via Open-Meteo Historical Weather API": "ECMWF / Copernicus · Open-Meteo Geçmiş Hava Durumu API'si üzerinden",
+  "ECMWF via Open-Meteo Historical Weather API": "ECMWF · Open-Meteo Geçmiş Hava Durumu API'si üzerinden",
+  "ERA5-Land daily temperature cross-check ↗": "ERA5-Land günlük sıcaklık çapraz kontrolü ↗",
+  "· ECMWF / Copernicus C3S · comparison_reference_configured_pending_first_success": "· ECMWF / Copernicus C3S · karşılaştırma referansı ilk başarılı çalıştırmayı bekliyor",
+  "ERA5-Land daily 2 m temperature comparison reference ↗": "ERA5-Land günlük 2 m sıcaklık karşılaştırma referansı ↗",
+  "ECMWF IFS daily precipitation sums are compared with ERA5 daily precipitation at five city sample points; ERA5-Land daily mean 2 m temperature is separately compared with ERA5 temperature. The national GPM precipitation-rate raster (mm/h) is not compared directly with monthly totals.": "ECMWF IFS günlük yağış toplamları beş şehir örnek noktasında ERA5 günlük yağışıyla karşılaştırılır; ERA5-Land günlük ortalama 2 m sıcaklığı ise ayrıca ERA5 sıcaklığıyla karşılaştırılır. Ulusal GPM yağış hızı rasteri (mm/saat), aylık toplamlarla doğrudan karşılaştırılmaz.",
+  "vegetation-change-signal": "bitki-örtüsü-değişim-sinyali",
+  "land-surface-temperature": "yeryüzü-sıcaklığı",
+  "VIIRS land-surface temperature ↗": "VIIRS yeryüzü sıcaklığı verileri ↗",
+  "10 m surface reflectance; 20 m scene-classification QA": "10 m yüzey yansıtımı; 20 m sahne sınıflandırması kalite kontrolü",
+  "30 m delivered grid; effective thermal resolution is coarser": "Sunulan grid 30 m'dir; etkin termal çözünürlük daha kabadır",
+  "Per-source terms": "Her kaynağın kendi kullanım koşulları",
+  "Multi-scale integrated map; original source-map scales vary by location": "Çok ölçekli bütünleşik harita; özgün kaynak haritaların ölçeği konuma göre değişir",
+  "CC BY 4.0; attribute Macrostrat and original map sources": "CC BY 4.0; Macrostrat ve özgün harita kaynaklarına atıf yapın",
+  "John Pavelka · CC BY 2.0": "Fotoğraf: John Pavelka · CC BY 2.0"
+});
+  Object.assign(translationsRU, {
+  "EC JRC Global Surface Water v1.5 · Landsat · 30 m · 1984–2024": "Глобальный набор данных о поверхностных водах EC JRC на основе Landsat · 30 м · 1984–2024",
+  "EC JRC / Google · Global Surface Water v1.5": "EC JRC / Google · Глобальный набор данных о поверхностных водах v1.5",
+  "JRC Global Surface Water v1.5 ↗": "Глобальный набор данных JRC о поверхностных водах v1.5 ↗",
+  "coastal-water-occurrence": "частота-обнаружения-прибрежных-поверхностных-вод",
+  "ERA5-Land ↗": "Данные ERA5-Land ↗",
+  "ECMWF / Copernicus via Open-Meteo Historical Weather API": "ECMWF / Copernicus · через API исторической погоды Open-Meteo",
+  "ECMWF via Open-Meteo Historical Weather API": "ECMWF · через API исторической погоды Open-Meteo",
+  "ERA5-Land daily temperature cross-check ↗": "Сопоставление ежедневной температуры ERA5-Land ↗",
+  "· ECMWF / Copernicus C3S · comparison_reference_configured_pending_first_success": "· ECMWF / Copernicus C3S · эталон сравнения ожидает первого успешного запуска",
+  "ERA5-Land daily 2 m temperature comparison reference ↗": "Эталон для сравнения ежедневной температуры 2 м ERA5-Land ↗",
+  "ECMWF IFS daily precipitation sums are compared with ERA5 daily precipitation at five city sample points; ERA5-Land daily mean 2 m temperature is separately compared with ERA5 temperature. The national GPM precipitation-rate raster (mm/h) is not compared directly with monthly totals.": "Суточные суммы осадков ECMWF IFS сравниваются с суточными осадками ERA5 в пяти контрольных точках городов; средняя суточная температура на высоте 2 м ERA5-Land отдельно сравнивается с температурой ERA5. Национальный растр интенсивности осадков GPM (мм/ч) напрямую не сравнивается с месячными суммами.",
+  "vegetation-change-signal": "сигнал-изменения-растительного-покрова",
+  "land-surface-temperature": "температура-поверхности-суши",
+  "VIIRS land-surface temperature ↗": "Данные VIIRS о температуре поверхности суши ↗",
+  "10 m surface reflectance; 20 m scene-classification QA": "Отражательная способность поверхности 10 м; контроль качества классификации сцен 20 м",
+  "30 m delivered grid; effective thermal resolution is coarser": "Выходная сетка 30 м; фактическое тепловое разрешение ниже",
+  "Per-source terms": "Условия использования каждой исходной системы",
+  "Multi-scale integrated map; original source-map scales vary by location": "Интегрированная карта разных масштабов; масштаб исходных карт зависит от местоположения",
+  "CC BY 4.0; attribute Macrostrat and original map sources": "CC BY 4.0; укажите Macrostrat и исходные картографические источники",
+  "John Pavelka · CC BY 2.0": "Автор фото: John Pavelka · CC BY 2.0"
+});
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
