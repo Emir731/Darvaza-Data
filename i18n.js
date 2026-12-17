@@ -1869,6 +1869,80 @@
     "The original project tracks satellite observations around the crater. Some mapped boundaries are experimental and have not yet been independently verified.":"Проект отслеживает спутниковые наблюдения вокруг кратера. Некоторые нанесённые границы являются экспериментальными и пока не прошли независимую проверку.",
     "OPEN DARVAZA ANALYSIS":"ОТКРЫТЬ АНАЛИЗ ДАРВАЗЫ"
   });
+  Object.assign(translationsTR, {
+    "Select language":"Dil seçin",
+    "Main navigation":"Ana gezinme",
+    "Close menu":"Menüyü kapat",
+    "Open navigation":"Gezinmeyi aç",
+    "Loading the latest published manifest…":"En son yayımlanan bildirim dosyası yükleniyor…",
+    "Landsat scenes with published raster processing":"Raster işlemesi yayımlanmış Landsat sahneleri",
+    "PNG previews and Cloud Optimized GeoTIFFs":"PNG önizlemeleri ve bulut için optimize edilmiş GeoTIFF dosyaları",
+    "Sources with catalogue observations":"Katalogda gözlemi bulunan kaynaklar",
+    "Successful published pipeline runs":"Başarıyla tamamlanıp yayımlanmış veri hattı çalıştırmaları",
+    "The dashboard will populate when the pipeline publishes manifest.json to this repository.":"Veri hattı bu depoya manifest.json yayımladığında gösterge paneli doldurulacaktır.",
+    "Tick a box to add that data to the map. Some topics open a separate interactive tool.":"Veriyi haritaya eklemek için kutuyu işaretleyin. Bazı başlıklar ayrı bir etkileşimli araç açar.",
+    "Loading the geographic data catalogue…":"Coğrafi veri kataloğu yükleniyor…",
+    "Search scene ID or satellite…":"Sahne kimliğini veya uyduyu ara…",
+    "Filter by satellite source":"Uydu kaynağına göre filtrele",
+    "Filter by cloud cover":"Bulutluluğa göre filtrele",
+    "No published observation records yet.":"Henüz yayımlanmış gözlem kaydı yok.",
+    "Published data includes Landsat optical-index and surface-temperature products, co-registered date-pair screening, Sentinel-1 RTC backscatter and Sentinel-2 candidate masks. All derived products remain exploratory until independent scientific validation is completed.":"Yayımlanmış veriler Landsat optik indeks ve yüzey sıcaklığı ürünlerini, eşleştirilmiş tarih çiftlerini, Sentinel-1 RTC geri saçılımını ve Sentinel-2 aday maskelerini içerir. Türetilmiş ürünler bağımsız bilimsel doğrulama tamamlanana kadar araştırma amaçlıdır.",
+    "CATALOGUE AVAILABLE · VALIDATION IN PROGRESS":"KATALOG ERİŞİLEBİLİR · DOĞRULAMA SÜRÜYOR",
+    "Exploratory Landsat raster products are linked below. They are not independently validated environmental measurements.":"Deneysel Landsat raster ürünleri aşağıda bağlantılanmıştır. Bunlar bağımsız olarak doğrulanmış çevresel ölçümler değildir.",
+    "HISTORICAL IMAGE COMPARISON":"TARİHSEL GÖRÜNTÜ KARŞILAŞTIRMASI",
+    "Before / after explorer":"Önce / sonra karşılaştırıcısı",
+    "Waiting for published date-pair products":"Yayımlanmış tarih çifti ürünleri bekleniyor",
+    "Individual scene rasters are available. This comparison viewer will populate when the pipeline publishes co-registered before/after products with shared valid-pixel coverage.":"Tekil sahne rasterları mevcuttur. Veri hattı ortak geçerli piksel kapsamına sahip eşleştirilmiş önce/sonra ürünlerini yayımladığında bu görüntüleyici doldurulacaktır.",
+    "THERMAL ACTIVITY":"TERMAL ETKİNLİK",
+    "CRATER FOOTPRINT":"KRATER SINIRI",
+    "SURFACE CHANGE":"YÜZEY DEĞİŞİMİ",
+    "Loading published ST_B10 products":"Yayımlanmış ST_B10 ürünleri yükleniyor",
+    "Footprint assessment not published":"Krater sınırı değerlendirmesi yayımlanmadı",
+    "A defensible boundary requires a dedicated high-resolution segmentation and uncertainty assessment. No area is inferred from coarse Landsat pixels.":"Güvenilir bir sınır için yüksek çözünürlüklü segmentasyon ve belirsizlik değerlendirmesi gerekir. Kaba Landsat piksellerinden alan tahmini yapılmaz.",
+    "Source status will appear after the first manifest is published.":"İlk bildirim dosyası yayımlandıktan sonra kaynak durumu gösterilecektir.",
+    "Satellite catalogue records identify available scenes. They do not establish environmental change. Processing, cloud and shadow screening, co-registration, uncertainty estimation and independent validation are required before publishing change metrics.":"Uydu kataloğu kayıtları mevcut sahneleri tanımlar; çevresel değişimi kanıtlamaz. Değişim ölçütleri yayımlanmadan önce işleme, bulut ve gölge taraması, eşleştirme, belirsizlik tahmini ve bağımsız doğrulama gerekir.",
+    "FIRMS VIIRS and MODIS records are point detections at coarse spatial resolution. They must not be interpreted as calibrated crater-temperature measurements.":"FIRMS VIIRS ve MODIS kayıtları düşük mekânsal çözünürlükte noktasal tespitlerdir. Kalibre edilmiş krater sıcaklığı ölçümleri olarak yorumlanmamalıdır.",
+    "These are companion design resources. The live observatory and its satellite data remain in this website.":"Bunlar tamamlayıcı tasarım kaynaklarıdır. Canlı gözlemevi ve uydu verileri bu web sitesinde bulunur.",
+    "OPEN DATA · REPRODUCIBLE METHODS · TURKMENISTAN":"AÇIK VERİ · TEKRARLANABİLİR YÖNTEMLER · TÜRKMENİSTAN",
+    "SOURCE CODE":"KAYNAK KODU"
+  });
+  Object.assign(translationsRU, {
+    "Select language":"Выберите язык",
+    "Main navigation":"Основная навигация",
+    "Close menu":"Закрыть меню",
+    "Open navigation":"Открыть навигацию",
+    "Loading the latest published manifest…":"Загрузка последнего опубликованного манифеста…",
+    "Landsat scenes with published raster processing":"Сцены Landsat с опубликованной растровой обработкой",
+    "PNG previews and Cloud Optimized GeoTIFFs":"Предпросмотры PNG и оптимизированные для облака файлы GeoTIFF",
+    "Sources with catalogue observations":"Источники с записями наблюдений в каталоге",
+    "Successful published pipeline runs":"Успешные опубликованные запуски конвейера",
+    "The dashboard will populate when the pipeline publishes manifest.json to this repository.":"Панель заполнится после публикации manifest.json конвейером в этот репозиторий.",
+    "Tick a box to add that data to the map. Some topics open a separate interactive tool.":"Отметьте флажок, чтобы добавить данные на карту. Для некоторых тем открывается отдельный интерактивный инструмент.",
+    "Loading the geographic data catalogue…":"Загрузка каталога географических данных…",
+    "Search scene ID or satellite…":"Поиск по ID сцены или спутнику…",
+    "Filter by satellite source":"Фильтр по источнику спутниковых данных",
+    "Filter by cloud cover":"Фильтр по облачности",
+    "No published observation records yet.":"Опубликованных записей наблюдений пока нет.",
+    "Published data includes Landsat optical-index and surface-temperature products, co-registered date-pair screening, Sentinel-1 RTC backscatter and Sentinel-2 candidate masks. All derived products remain exploratory until independent scientific validation is completed.":"Опубликованные данные включают оптические индексы и температуру поверхности Landsat, сопоставление пар дат, обратное рассеяние Sentinel-1 RTC и кандидатные маски Sentinel-2. Все производные продукты остаются исследовательскими до независимой научной проверки.",
+    "CATALOGUE AVAILABLE · VALIDATION IN PROGRESS":"КАТАЛОГ ДОСТУПЕН · ПРОВЕРКА ПРОДОЛЖАЕТСЯ",
+    "Exploratory Landsat raster products are linked below. They are not independently validated environmental measurements.":"Ниже приведены ссылки на исследовательские растровые продукты Landsat. Это не независимо подтверждённые экологические измерения.",
+    "HISTORICAL IMAGE COMPARISON":"СРАВНЕНИЕ ИСТОРИЧЕСКИХ СНИМКОВ",
+    "Before / after explorer":"Сравнение «до / после»",
+    "Waiting for published date-pair products":"Ожидание опубликованных продуктов для пары дат",
+    "Individual scene rasters are available. This comparison viewer will populate when the pipeline publishes co-registered before/after products with shared valid-pixel coverage.":"Отдельные растры сцен доступны. Средство сравнения заполнится после публикации конвейером совмещённых продуктов «до/после» с общей областью валидных пикселей.",
+    "THERMAL ACTIVITY":"ТЕПЛОВАЯ АКТИВНОСТЬ",
+    "CRATER FOOTPRINT":"КОНТУР КРАТЕРА",
+    "SURFACE CHANGE":"ИЗМЕНЕНИЕ ПОВЕРХНОСТИ",
+    "Loading published ST_B10 products":"Загрузка опубликованных продуктов ST_B10",
+    "Footprint assessment not published":"Оценка контура кратера не опубликована",
+    "A defensible boundary requires a dedicated high-resolution segmentation and uncertainty assessment. No area is inferred from coarse Landsat pixels.":"Для обоснованной границы необходимы отдельная сегментация высокого разрешения и оценка неопределённости. Площадь не рассчитывается по грубым пикселям Landsat.",
+    "Source status will appear after the first manifest is published.":"Статус источников появится после публикации первого манифеста.",
+    "Satellite catalogue records identify available scenes. They do not establish environmental change. Processing, cloud and shadow screening, co-registration, uncertainty estimation and independent validation are required before publishing change metrics.":"Записи спутникового каталога указывают доступные сцены, но не доказывают экологические изменения. Перед публикацией показателей изменений необходимы обработка, фильтрация облаков и теней, совмещение, оценка неопределённости и независимая проверка.",
+    "FIRMS VIIRS and MODIS records are point detections at coarse spatial resolution. They must not be interpreted as calibrated crater-temperature measurements.":"Записи FIRMS VIIRS и MODIS — точечные обнаружения с низким пространственным разрешением. Их нельзя считать калиброванными измерениями температуры кратера.",
+    "These are companion design resources. The live observatory and its satellite data remain in this website.":"Это дополнительные ресурсы по дизайну. Действующая обсерватория и спутниковые данные находятся на этом сайте.",
+    "OPEN DATA · REPRODUCIBLE METHODS · TURKMENISTAN":"ОТКРЫТЫЕ ДАННЫЕ · ВОСПРОИЗВОДИМЫЕ МЕТОДЫ · ТУРКМЕНИСТАН",
+    "SOURCE CODE":"ИСХОДНЫЙ КОД"
+  });
   const translationsTMExtra = {
     "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"MEÝDANÇYLYK GOLLANMASY · GEOLOGIÝA WE ATMOSFERA",
     "The Darvaza Gas Crater":"Derweze gaz krateri",
@@ -1926,9 +2000,10 @@
   function convert(value) {
     if (language === "en" || !value) return value;
     const activeDictionary = language === "tm" ? translations : language === "tr" ? translationsTR : translationsRU;
+    const activeMap = new Map(Object.entries(activeDictionary).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
     // A single pass prevents dictionary keys from matching inside translated output.
     return String(value).replace(translationPattern, match => {
-      const target = activeDictionary[match] ?? (language === "tm" ? translationByKey.get(match.toLocaleLowerCase("en")) : undefined);
+      const target = activeMap.get(match.toLocaleLowerCase("en")) ?? (language === "tm" ? translationByKey.get(match.toLocaleLowerCase("en")) : undefined);
       if (target == null) return match;
       if (match.toUpperCase() === match.toLowerCase()) return target;
       if (match === match.toUpperCase()) return target.toUpperCase();
