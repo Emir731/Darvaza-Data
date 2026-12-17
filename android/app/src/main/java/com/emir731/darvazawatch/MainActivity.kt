@@ -528,7 +528,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
         }
         item { DetailPanel(c.source,module.source,language,Icons.Default.Storage) }
         item { DetailPanel(c.meaning,module.explanation,language,Icons.Default.Visibility) }
-        item { DetailPanel(c.limitation,module.limitation,language,Icons.Default.Info) }
+        item { DetailPanel(c.limitation,module.limitation,language,language,Icons.Default.Info) }
         item { LayerLegend(module.id,language) }
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Gold.copy(alpha=.35f))) {
@@ -571,7 +571,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                     Text(tx(language,label),color=TextMain,fontSize=11.sp)
                 }
             }
-            Text("Illustrative interpretation only. The published raster's own colour bar, units and processing notes take priority; palettes may differ.",color=Dim,fontSize=10.sp,lineHeight=15.sp)
+            Text(tx(language,"Illustrative interpretation only. The published raster's own colour bar, units and processing notes take priority; palettes may differ."),color=Dim,fontSize=10.sp,lineHeight=15.sp)
         }
     }
 }
@@ -582,23 +582,23 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
         item {
             Column(Modifier.padding(start=17.dp,end=17.dp,top=21.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Text(c.fieldGuide,color=Gold,fontSize=9.sp,letterSpacing=1.3.sp)
-                Text("The Darvaza Gas Crater",color=TextMain,fontSize=28.sp,fontWeight=FontWeight.Bold)
-                Text("What is known, what satellites have measured, and what remains uncertain.",color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                Text(tx(language,"The Darvaza Gas Crater"),color=TextMain,fontSize=28.sp,fontWeight=FontWeight.Bold)
+                Text(tx(language,"What is known, what satellites have measured, and what remains uncertain."),color=Muted,fontSize=12.sp,lineHeight=18.sp)
             }
         }
         item {
-            AsyncImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",contentDescription="Sentinel-2 candidate preview",modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).height(180.dp).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Crop)
+            AsyncImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview"),modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).height(180.dp).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Crop)
         }
-        item { DetailPanel("01 · WHAT IS IT?","A large gas crater in Turkmenistan's Karakum Desert. Natural gas reaches the surface and burns. It is not a volcano. Published descriptions give approximate dimensions of 60–70 metres wide and about 30 metres deep; these are not a new survey.",Icons.Default.Public) }
-        item { DetailPanel("02 · HOW DID IT FORM?","The best-known explanation links the crater to Soviet-era gas exploration and a ground collapse above an underground cavity. The full event is not documented consistently in public records.",Icons.Default.Landscape) }
-        item { DetailPanel("03 · WHEN DID IT FORM?","Accounts cite both 1963 and 1971. A Landsat image confirms the crater existed by 25 October 1972, but does not establish its exact formation date.",Icons.Default.History) }
-        item { DetailPanel("04 · WHEN DID THE FIRE START?","A 2026 satellite study found no clear sign of lasting fire in an image from 20 September 1987 and signs of burning in an image from 27 February 1988. This bounds the start of the long-lasting fire; it does not identify an exact day.",Icons.Default.LocalFireDepartment) }
-        item { DetailPanel("05 · WHAT HAVE SATELLITES FOUND?","A 2026 study identified 44 methane plumes between 2020 and 2025. Estimated release rates for those observed plumes were about 1–3 tonnes per hour. A plume is gas carried by wind, not a direct image of the underground reservoir.",Icons.Default.SatelliteAlt) }
-        item { DetailPanel("06 · METHANE ESTIMATE","The study estimated about 71,000 ± 21,000 tonnes of methane released during 2020–2025. This is an estimate with uncertainty, not an exact count.",Icons.Default.Science) }
-        item { DetailPanel("07 · WHAT REMAINS UNKNOWN?","The exact collapse history, underground gas pathways, gas flow through each opening, and long-term outcome of gas-control efforts remain incompletely documented.",Icons.Default.HelpOutline) }
-        item { DetailPanel("SCIENTIFIC LIMIT","Controlling a gas crater is a specialist industrial problem. This guide is educational, not instructions for approaching or intervening at the crater.",Icons.Default.Warning) }
+        item { DetailPanel("01 · WHAT IS IT?","A large gas crater in Turkmenistan's Karakum Desert. Natural gas reaches the surface and burns. It is not a volcano. Published descriptions give approximate dimensions of 60–70 metres wide and about 30 metres deep; these are not a new survey.",language,Icons.Default.Public) }
+        item { DetailPanel("02 · HOW DID IT FORM?","The best-known explanation links the crater to Soviet-era gas exploration and a ground collapse above an underground cavity. The full event is not documented consistently in public records.",language,Icons.Default.Landscape) }
+        item { DetailPanel("03 · WHEN DID IT FORM?","Accounts cite both 1963 and 1971. A Landsat image confirms the crater existed by 25 October 1972, but does not establish its exact formation date.",language,Icons.Default.History) }
+        item { DetailPanel("04 · WHEN DID THE FIRE START?","A 2026 satellite study found no clear sign of lasting fire in an image from 20 September 1987 and signs of burning in an image from 27 February 1988. This bounds the start of the long-lasting fire; it does not identify an exact day.",language,Icons.Default.LocalFireDepartment) }
+        item { DetailPanel("05 · WHAT HAVE SATELLITES FOUND?","A 2026 study identified 44 methane plumes between 2020 and 2025. Estimated release rates for those observed plumes were about 1–3 tonnes per hour. A plume is gas carried by wind, not a direct image of the underground reservoir.",language,Icons.Default.SatelliteAlt) }
+        item { DetailPanel("06 · METHANE ESTIMATE","The study estimated about 71,000 ± 21,000 tonnes of methane released during 2020–2025. This is an estimate with uncertainty, not an exact count.",language,Icons.Default.Science) }
+        item { DetailPanel("07 · WHAT REMAINS UNKNOWN?","The exact collapse history, underground gas pathways, gas flow through each opening, and long-term outcome of gas-control efforts remain incompletely documented.",language,Icons.Default.HelpOutline) }
+        item { DetailPanel("SCIENTIFIC LIMIT","Controlling a gas crater is a specialist industrial problem. This guide is educational, not instructions for approaching or intervening at the crater.",language,Icons.Default.Warning) }
         item {
-            Button(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://doi.org/10.1029/2025GL120321")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) { Text("OPEN 2026 SATELLITE STUDY  ↗",fontWeight=FontWeight.Bold,fontSize=10.sp) }
+            Button(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://doi.org/10.1029/2025GL120321")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) { Text(tx(language,"OPEN 2026 SATELLITE STUDY  ↗"),fontWeight=FontWeight.Bold,fontSize=10.sp) }
         }
     }
 }
@@ -606,13 +606,13 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
 @Composable private fun AboutScreen(c:LocaleCopy,language:String,modifier:Modifier) {
     val context=LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-        item { Text("THE PROJECT",color=Gold,fontSize=9.sp,letterSpacing=1.5.sp);Text("Darvaza Watch",color=TextMain,fontSize=30.sp,fontWeight=FontWeight.Bold);Text("An environmental observatory focused on the Darvaza gas crater and a geographic explorer for Turkmenistan.",color=Muted,fontSize=13.sp,lineHeight=19.sp) }
-        item { DetailPanel("PROJECT PRINCIPLE","Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements.",Icons.Default.Science) }
-        item { DetailPanel("DATA CATALOGUE","The app reads the published manifest from Hugging Face with a GitHub raw fallback and caches the last successful response on the device.",Icons.Default.CloudSync) }
-        item { DetailPanel("OFFLINE BEHAVIOUR","The last successfully downloaded catalogue remains available offline. Live maps and large raster datasets still require a network connection.",Icons.Default.CloudOff) }
-        item { DetailPanel("SOURCE CODE","github.com/Emir731/Darvaza-Data",Icons.Default.Code) }
+        item { Text(tx(language,"THE PROJECT"),color=Gold,fontSize=9.sp,letterSpacing=1.5.sp);Text("Darvaza Watch",color=TextMain,fontSize=30.sp,fontWeight=FontWeight.Bold);Text(tx(language,"An environmental observatory focused on the Darvaza gas crater and a geographic explorer for Turkmenistan."),color=Muted,fontSize=13.sp,lineHeight=19.sp) }
+        item { DetailPanel("PROJECT PRINCIPLE","Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements.",language,Icons.Default.Science) }
+        item { DetailPanel("DATA CATALOGUE","The app reads the published manifest from Hugging Face with a GitHub raw fallback and caches the last successful response on the device.",language,Icons.Default.CloudSync) }
+        item { DetailPanel("OFFLINE BEHAVIOUR","The last successfully downloaded catalogue remains available offline. Live maps and large raster datasets still require a network connection.",language,Icons.Default.CloudOff) }
+        item { DetailPanel("SOURCE CODE","github.com/Emir731/Darvaza-Data",language,Icons.Default.Code) }
         item {
-            OutlinedButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/Emir731/Darvaza-Data")))},modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) { Text("OPEN SOURCE REPOSITORY ↗") }
+            OutlinedButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/Emir731/Darvaza-Data")))},modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) { Text(tx(language,"OPEN SOURCE REPOSITORY ↗")) }
         }
     }
 }
@@ -671,7 +671,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                 }
             }
         }
-        item { DetailPanel("MAP DATA & LIMITS","Base map © OpenStreetMap contributors. Internet access is required to load map tiles. The marker identifies the project location only; it is not a surveyed crater boundary and does not show live environmental measurements.",Icons.Default.Info) }
+        item { DetailPanel("MAP DATA & LIMITS","Base map © OpenStreetMap contributors. Internet access is required to load map tiles. The marker identifies the project location only; it is not a surveyed crater boundary and does not show live environmental measurements.",language,Icons.Default.Info) }
         item {
             Button(onClick={ctx.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) {
                 Text(tx(language,"OPEN FULL INTERACTIVE EXPLORER"),fontWeight=FontWeight.Bold,fontSize=11.sp);Spacer(Modifier.width(7.dp));Icon(Icons.Default.OpenInNew,null,modifier=Modifier.size(16.dp))
