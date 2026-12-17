@@ -778,3 +778,13 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 .crater-guide-sources a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(max-width:900px){.crater-guide-grid{grid-template-columns:minmax(0,1fr)}.crater-guide{padding:14px}}
 @media(prefers-reduced-motion:reduce){.language-option{transition:none}.language-option.is-active{animation:none}}
+
+
+/* Student-friendly Darvaza crater field guide */
+.crater-guide-lead p+p{margin-top:10px}
+.crater-guide-list{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.8}
+.crater-guide-list li+li{margin-top:5px}
+.crater-guide-card p+p{margin-top:9px}
+.crater-guide-card{overflow-wrap:anywhere}
+.crater-guide-sources a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){.crater-guide-card{padding:15px}.crater-guide-card h3{font-size:15px}.crater-guide-card p,.crater-guide-list{font-size:13px;line-height:1.7}}
