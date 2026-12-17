@@ -261,6 +261,8 @@ private val translations = mapOf(
         "DATA FEED" to Triple("VERİ AKIŞI", "MAGLUMAT AKYMY", "ПОТОК ДАННЫХ"),
         "12 GEOGRAPHY MODULES" to Triple("12 COĞRAFYA MODÜLÜ", "12 GEOGRAFIK MODUL", "12 ГЕОГРАФИЧЕСКИХ МОДУЛЕЙ"),
         "THE DARVAZA GAS CRATER" to Triple("DARVAZA GAZ KRATERİ", "DERWEZE GAZ KRATERI", "ГАЗОВЫЙ КРАТЕР ДАРВАЗА")
+,
+        "40.2524° N · 58.4393° E" to Triple("40.2524° K · 58.4393° D", "40.2524° D · 58.4393° G", "40.2524° с. ш. · 58.4393° в. д.")
 )
 private fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
@@ -690,7 +692,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text(tx(language,"The Darvaza Gas Crater").uppercase(),color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
-                            Text("40.2524° N · 58.4393° E",color=Muted,fontSize=10.sp)
+                            Text(tx(language,"40.2524° N · 58.4393° E"),color=Muted,fontSize=10.sp)
                         }
                         Text(tx(language,"© OpenStreetMap contributors"),color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
                     }
