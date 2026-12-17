@@ -245,6 +245,8 @@ private val translations = mapOf(
         "LANDSAT 8 · NDVI · 26 OCT 2026" to Triple("LANDSAT 8 · NDVI · 26 EKİM 2026", "LANDSAT 8 · NDVI · 2026-njy ýylyň 26-njy oktýabry", "LANDSAT 8 · NDVI · 26 ОКТЯБРЯ 2026"),
         "LANDSAT 8 · MNDWI · 26 OCT 2026" to Triple("LANDSAT 8 · MNDWI · 26 EKİM 2026", "LANDSAT 8 · MNDWI · 2026-njy ýylyň 26-njy oktýabry", "LANDSAT 8 · MNDWI · 26 ОКТЯБРЯ 2026"),
         "Not synced" to Triple("Eşitlenmedi", "Sinhronlaşmady", "Не синхронизировано")
+,
+        "LIVE" to Triple("CANLI", "JANLY", "В СЕТИ")
 )
 private fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
