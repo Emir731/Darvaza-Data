@@ -3722,6 +3722,22 @@
 "Positive/negative areas count pixels with signed index or temperature differences. They do not measure crater-rim movement.": "Положительные и отрицательные площади подсчитывают пиксели с различиями индекса или температуры. Они не измеряют движение края кратера."
   });
 
+
+  Object.assign(translations, {
+    "English":"Iňlisçe",
+    "Turkmen":"Türkmençe"
+  });
+  Object.assign(translationsTR, {
+    "English":"İngilizce",
+    "Turkmen":"Türkmence",
+    "Türkçe":"Türkçe"
+  });
+  Object.assign(translationsRU, {
+    "English":"Английский",
+    "Turkmen":"Туркменский",
+    "Türkçe":"Турецкий"
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
