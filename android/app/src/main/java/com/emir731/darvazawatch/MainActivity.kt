@@ -143,7 +143,7 @@ class MainActivity : ComponentActivity() {
 @Composable private fun TopBar(language:String,onLanguage:(String)->Unit,loading:Boolean,onRefresh:()->Unit) {
     Row(Modifier.fillMaxWidth().background(SurfaceA).padding(horizontal=16.dp, vertical=12.dp),verticalAlignment=Alignment.CenterVertically) {
         Box(Modifier.size(38.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF21352A)),contentAlignment=Alignment.Center) {
-            Icon(Icons.Default.Public,contentDescription=null,tint=Gold,modifier=Modifier.size(23.dp))
+            Icon(Icons.Default.CameraAlt,contentDescription=null,tint=Gold,modifier=Modifier.size(23.dp))
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(1.dp)) {
@@ -267,10 +267,61 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable private fun ExplorerScreen(c:LocaleCopy,modifier:Modifier,onSelect:(WatchModule)->Unit) {
+private fun localizeModule(m:WatchModule,language:String):WatchModule {
+    val labels=when(language) {
+        "TR" -> mapOf(
+            "topography" to ("Topografya ve Yer Şekilleri" to "Dağlar, platolar ve ovalar"),
+            "desertification" to ("Bitki Örtüsü ve Çölleşme" to "Uyduyla bitki örtüsü koşulları"),
+            "rivers" to ("Nehirler ve Su Ağı" to "Haritalanmış nehirler ve kanallar"),
+            "water" to ("Yeraltı ve Yüzey Suları" to "Tarihsel yüzey suyu örüntüleri"),
+            "land-cover" to ("Arazi Örtüsü" to "Uydu arazi örtüsü sınıfları"),
+            "geology" to ("Jeoloji ve Faylar" to "Jeolojik birimler ve haritalanmış faylar"),
+            "elevation-3d" to ("3B Yükseklik" to "Örneklenmiş üç boyutlu arazi modeli"),
+            "caspian-coast" to ("Hazar Kıyısı" to "Tarihsel kıyı suyu örüntüleri"),
+            "climate" to ("İklim ve Yağış" to "Bölgesel iklim örüntüleri"),
+            "change-detection" to ("Coğrafi Değişim" to "Uydu gözlemlerini zaman içinde karşılaştır"),
+            "temperature" to ("Yüzey Sıcaklığı" to "Gündüz termal örüntüleri"),
+            "darvaza" to ("Darvaza Krater Gözlemevi" to "Krater çevresindeki uydu kanıtları")
+        )
+        "RU" -> mapOf(
+            "topography" to ("Рельеф и топография" to "Горы, плато и равнины"),
+            "desertification" to ("Растительность и опустынивание" to "Состояние растительности по спутникам"),
+            "rivers" to ("Реки и водная сеть" to "Картографированные реки и каналы"),
+            "water" to ("Подземные и поверхностные воды" to "Исторические закономерности поверхностных вод"),
+            "land-cover" to ("Земной покров" to "Классы земного покрова по спутникам"),
+            "geology" to ("Геология и разломы" to "Геологические единицы и разломы"),
+            "elevation-3d" to ("Трёхмерный рельеф" to "Выборочная трёхмерная модель местности"),
+            "caspian-coast" to ("Побережье Каспия" to "Исторические изменения прибрежных вод"),
+            "climate" to ("Климат и осадки" to "Региональные климатические закономерности"),
+            "change-detection" to ("Географические изменения" to "Сравнение спутниковых наблюдений во времени"),
+            "temperature" to ("Температура поверхности" to "Дневные тепловые закономерности"),
+            "darvaza" to ("Обсерватория кратера Дарваза" to "Спутниковые данные вокруг кратера")
+        )
+        "TM" -> mapOf(
+            "topography" to ("Ýer üstü şekilleri" to "Daglar, belentlikler we düzlükler"),
+            "desertification" to ("Ösümlik örtüsi we çölleşme" to "Hemra arkaly ösümlik ýagdaýy"),
+            "rivers" to ("Derýalar we suw ulgamy" to "Kartalaşdyrylan derýalar we kanallar"),
+            "water" to ("Ýerasty we ýerüsti suwlar" to "Ýerüsti suwlaryň taryhy ýagdaýy"),
+            "land-cover" to ("Ýer örtügi" to "Hemra arkaly ýer örtüginiň görnüşleri"),
+            "geology" to ("Geologiýa we jaýryklar" to "Geologik birlikler we kartalaşdyrylan jaýryklar"),
+            "elevation-3d" to ("3D beýiklik" to "Ýeriň üç ölçegli modeli"),
+            "caspian-coast" to ("Hazar deňziniň kenary" to "Kenarýaka suwlarynyň taryhy"),
+            "climate" to ("Howa we ygallar" to "Sebitleýin howa ýagdaýy"),
+            "change-detection" to ("Geografik üýtgeşmeler" to "Hemra gözegçiliklerini wagt boýunça deňeşdirmek"),
+            "temperature" to ("Ýer üstüniň temperaturasy" to "Gündizki ýylylyk ýagdaýy"),
+            "darvaza" to ("Derweze krater obserwatoriýasy" to "Krater töweregindäki hemra subutnamalary")
+        )
+        else -> emptyMap()
+    }
+    val pair=labels[m.id] ?: return m
+    return m.copy(title=pair.first,subtitle=pair.second)
+}
+
+@Composable private fun ExplorerScreen(c:LocaleCopy,language:String,modifier:Modifier,onSelect:(WatchModule)->Unit) {
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("ALL") }
-    val filtered=modules.filter { (it.title+" "+it.subtitle+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }
+    val translated=modules.map { localizeModule(it,language) }
+    val filtered=translated.filter { (it.title+" "+it.subtitle+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=20.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         item {
             Column(Modifier.padding(start=17.dp,end=17.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
