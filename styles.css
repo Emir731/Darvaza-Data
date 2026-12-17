@@ -851,3 +851,12 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
   .language-switch-track::before,.language-switch .language-option{transition:none}
 }
+
+@media(max-width:700px){
+  .language-switch-track::before{width:27px;height:24px}
+  .language-switch .language-option{width:27px;min-width:27px;height:24px;font-size:8px}
+  .language-switch-track:has(.language-option[data-language="en"].is-active)::before{transform:translateX(0)}
+  .language-switch-track:has(.language-option[data-language="tm"].is-active)::before{transform:translateX(29px)}
+  .language-switch-track:has(.language-option[data-language="tr"].is-active)::before{transform:translateX(58px)}
+  .language-switch-track:has(.language-option[data-language="ru"].is-active)::before{transform:translateX(87px)}
+}
