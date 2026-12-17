@@ -123,7 +123,7 @@ class MainActivity : ComponentActivity() {
                             when(tab) {
                                 0 -> OverviewScreen(data,c,loading,Modifier.weight(1f),{ scope.launch { sync() } },{ tab=1 })
                                 1 -> MapScreen(c,Modifier.weight(1f))
-                                2 -> ExplorerScreen(c,Modifier.weight(1f),{ selected=it })
+                                2 -> ExplorerScreen(c,language,Modifier.weight(1f),{ selected=it })
                                 3 -> GuideScreen(c,Modifier.weight(1f))
                                 else -> AboutScreen(c,Modifier.weight(1f))
                             }
