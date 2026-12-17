@@ -413,6 +413,37 @@ try {
       document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() === "Overview" &&
       document.querySelector(".live-label")?.textContent.includes("DATA FEED")
     );
+    const translationSourceSnapshot = await page.evaluate(() => {
+      const common = new Set(("the a an and or but if then than of in on at to from for with without by as is are was were be been being this that these those it its not no yes can could would should may might must how what when where why who which about into through across after before over under more less all some any each every both other same new old first last next previous open view show load loading map data source sources water land surface change analysis guide field page city cities river rivers coast climate temperature elevation geology satellite observation observations available unavailable pending status error results result").split(" "));
+      const pathOf = node => {
+        const path = [];
+        for (let current = node; current && current !== document.body; current = current.parentNode) {
+          path.unshift([...current.parentNode.childNodes].indexOf(current));
+        }
+        return path;
+      };
+      const entries = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement?.closest("[data-no-translate]") || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(node.parentElement?.tagName || "")) continue;
+        const value = node.nodeValue.trim();
+        const words = value.toLowerCase().match(/[a-z]{2,}/g) || [];
+        if (!value || !words.some(word => common.has(word)) || value.toUpperCase() === value || /darvaza watch/i.test(value)) continue;
+        entries.push({ path: pathOf(node), value });
+      }
+      return entries;
+    });
+    const auditUntranslatedText = async language => {
+      const unchanged = await page.evaluate(entries => {
+        const getNode = path => path.reduce((node, index) => node?.childNodes?.[index] || null, document.body);
+        return entries.filter(entry => {
+          const node = getNode(entry.path);
+          return node?.nodeType === Node.TEXT_NODE && node.nodeValue.trim() === entry.value;
+        }).map(entry => entry.value);
+      }, translationSourceSnapshot);
+      if (unchanged.length) failures.push(viewport.name + ": untranslated English text in " + language + ": " + unchanged.slice(0, 30).join(" | "));
+    };
     await page.locator('#language-switch [data-language="tm"]').click();
     // Verify the actual language-switch contract. Visible labels may be split
     // across text nodes and can be populated asynchronously by the page.
@@ -429,6 +460,7 @@ try {
     if (!turkmenState.heading.includes("Daşky gurşawa gözegçilik")) failures.push(`${viewport.name}: main heading did not switch to Turkmen`);
     if (!turkmenState.analysis.includes("SYNAG RASTERLERI ÇAP EDILDI") && !turkmenState.analysis.includes("YLMY TASSYKLAMA SANAWY")) failures.push(`${viewport.name}: dynamically loaded analysis status did not switch to Turkmen`);
     if (turkmenState.saved !== "tm") failures.push(`${viewport.name}: Turkmen language choice was not persisted`);
+    await auditUntranslatedText("Turkmen");
     await page.locator('#language-switch [data-language="en"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "en" &&
@@ -447,6 +479,7 @@ try {
       nav: document.querySelector('.nav-link[href="#overview"] span')?.textContent || ""
     }));
     if (!turkishState.heading.includes("Çevresel") || !turkishState.nav) failures.push(`${viewport.name}: Turkish page content did not translate`);
+    await auditUntranslatedText("Turkish");
     await page.locator('#language-switch [data-language="ru"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "ru" &&
@@ -459,6 +492,7 @@ try {
       nav: document.querySelector('.nav-link[href="#overview"] span')?.textContent || ""
     }));
     if (!russianState.heading.includes("Эколог") || !russianState.nav) failures.push(`${viewport.name}: Russian page content did not translate`);
+    await auditUntranslatedText("Russian");
     await page.locator('#language-switch [data-language="en"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "en" &&
