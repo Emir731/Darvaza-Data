@@ -429,7 +429,7 @@ try {
         if (node.parentElement?.closest("[data-no-translate]") || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(node.parentElement?.tagName || "")) continue;
         const value = node.nodeValue.trim();
         const words = value.toLowerCase().match(/[a-z]{2,}/g) || [];
-        if (!value || !words.some(word => common.has(word)) || value.toUpperCase() === value || /darvaza watch/i.test(value)) continue;
+        if (!value || !words.some(word => common.has(word)) || /darvaza watch/i.test(value)) continue;
         entries.push({ path: pathOf(node), value });
       }
       return entries;
