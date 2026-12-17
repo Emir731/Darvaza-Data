@@ -1569,15 +1569,15 @@
     "Analysis":"Analiz",
     "Methodology":"Yöntem",
     "Design lab":"Tasarım atölyesi",
-    "Darvaza gas crater":"Derveze gaz krateri",
+    "Darvaza gas crater":"Darvaza gaz krateri",
     "PUBLIC DATA VIEW":"AÇIK VERİ GÖRÜNÜMÜ",
     "Independent environmental monitoring":"Bağımsız çevresel izleme",
-    "Darvaza, Turkmenistan":"Derveze, Türkmenistan",
+    "Darvaza, Turkmenistan":"Darvaza, Türkmenistan",
     "Pipeline repository":"Veri hattı deposu",
     "DATA FEED":"VERİ AKIŞI",
     "ENVIRONMENTAL INTELLIGENCE / 01":"ÇEVRESEL GÖZLEM / 01",
     "Environmental Watch":"Çevresel Gözlem",
-    "A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.":"Karakum Çölü'ndeki Derveze gaz kraterinin çevresindeki çevresel değişimleri uydu verileriyle inceleyin.",
+    "A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.":"Karakum Çölü'ndeki Darvaza gaz kraterinin çevresindeki çevresel değişimleri uydu verileriyle inceleyin.",
     "CATALOGUE OBSERVATIONS":"KATALOG GÖZLEMLERİ",
     "PROCESSED SCENES":"İŞLENEN SAHNELER",
     "PUBLISHED RASTER ASSETS":"YAYIMLANAN RASTER DOSYALARI",
@@ -1600,7 +1600,7 @@
     "Compare five city climate series":"Beş şehrin iklim verilerini karşılaştırın",
     "What does the land look like?":"Arazi nasıl görünüyor?",
     "Rotate the sampled 3D terrain":"Örneklenmiş 3B araziyi döndürün",
-    "What do satellites see at Darvaza?":"Uydular Derveze'de ne görüyor?",
+    "What do satellites see at Darvaza?":"Uydular Darvaza'de ne görüyor?",
     "Open the crater observation analysis":"Krater gözlem analizini açın",
     "MAP LAYERS":"HARİTA KATMANLARI",
     "Explore the country":"Ülkeyi keşfedin",
@@ -1633,11 +1633,11 @@
     "Open Miro":"Miro'yu aç",
     "Open Gamma":"Gamma'yı aç",
     "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"SAHA REHBERİ · JEOLOJİ VE ATMOSFER",
-    "The Darvaza Gas Crater":"Derveze Gaz Krateri",
+    "The Darvaza Gas Crater":"Darvaza Gaz Krateri",
     "A natural-gas release site shaped by drilling, subsurface geology and decades of combustion.":"Sondaj, yer altı jeolojisi ve onlarca yıllık yanmayla şekillenmiş bir doğal gaz çıkış alanı.",
     "LOCATION":"KONUM",
     "Central Karakum Desert, Turkmenistan":"Türkmenistan, Orta Karakum Çölü",
-    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Derveze gaz krateri, Karakum Çölü'nde gaz bulunan bir alanda meydana gelmiş büyük bir yer çökmesidir. Halk arasında “Cehennem Kapısı” olarak bilinir. Dairesel görünümü volkanik bir oluşumdan değil, yer altındaki çökme ve devam eden gaz çıkışından kaynaklanır.",
+    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Darvaza gaz krateri, Karakum Çölü'nde gaz bulunan bir alanda meydana gelmiş büyük bir yer çökmesidir. Halk arasında “Cehennem Kapısı” olarak bilinir. Dairesel görünümü volkanik bir oluşumdan değil, yer altındaki çökme ve devam eden gaz çıkışından kaynaklanır.",
     "HOW IT FORMED":"NASIL OLUŞTU",
     "A collapse above a gas-bearing formation":"Gaz içeren jeolojik yapının üzerindeki çökme",
     "Accounts differ on whether the collapse occurred in 1963 or 1971. A 2026 peer-reviewed satellite study confirms that the crater was already visible in Landsat imagery on 25 October 1972, but cannot establish the exact formation year. The commonly repeated story describes a drilling-related collapse into an underground cavity.":"Çöküşün 1963'te mi yoksa 1971'de mi gerçekleştiği konusunda kaynaklar farklı bilgiler verir. 2026 tarihli hakemli bir uydu araştırması, kraterin 25 Ekim 1972 tarihli Landsat görüntüsünde zaten bulunduğunu doğrular; ancak kesin oluşum yılını belirleyemez. Yaygın anlatı, sondaj sırasında yer altındaki bir boşluğun çökmesini tarif eder.",
@@ -1812,10 +1812,10 @@
     "COMPARE TWO DATES":"İKİ TARİHİ KARŞILAŞTIR",
     "Temperature Explorer":"Sıcaklık Kaşifi",
     "View daily daytime land-surface temperature from space.":"Uzaydan günlük gündüz arazi yüzey sıcaklığını görüntüleyin.",
-    "This shows how warm the land surface appears to satellites. It is not air temperature and not the temperature of the Darvaza fire.":"Bu, arazi yüzeyinin uydulara ne kadar sıcak göründüğünü gösterir. Hava sıcaklığı veya Derveze ateşinin sıcaklığı değildir.",
+    "This shows how warm the land surface appears to satellites. It is not air temperature and not the temperature of the Darvaza fire.":"Bu, arazi yüzeyinin uydulara ne kadar sıcak göründüğünü gösterir. Hava sıcaklığı veya Darvaza ateşinin sıcaklığı değildir.",
     "SHOW SURFACE TEMPERATURE":"YÜZEY SICAKLIĞINI GÖSTER",
-    "Darvaza Watch":"Derveze Gözlemi",
-    "Explore satellite observations focused on the Darvaza Gas Crater.":"Derveze Gaz Krateri'ne odaklanan uydu gözlemlerini inceleyin.",
+    "Darvaza Watch":"Darvaza Gözlemi",
+    "Explore satellite observations focused on the Darvaza Gas Crater.":"Darvaza Gaz Krateri'ne odaklanan uydu gözlemlerini inceleyin.",
     "The original project tracks satellite observations around the crater. Some mapped boundaries are experimental and have not yet been independently verified.":"Proje krater çevresindeki uydu gözlemlerini izler. Haritalanmış bazı sınırlar deneyseldir ve henüz bağımsız olarak doğrulanmamıştır.",
     "OPEN DARVAZA ANALYSIS":"DERVEZE ANALİZİNİ AÇ"
   });
@@ -1944,7 +1944,7 @@
     "SOURCE CODE":"ИСХОДНЫЙ КОД"
   });
   Object.assign(translationsTR, {
-    "Darvaza gas crater":"Derveze gaz krateri",
+    "Darvaza gas crater":"Darvaza gaz krateri",
     "LIVE MAP · PARTIAL EVIDENCE":"CANLI HARİTA · KISMİ KANIT",
     "REFERENCE DATA · INCOMPLETE":"REFERANS VERİSİ · EKSİK",
     "Esri World Hillshade is a rendered shaded-relief service. Its light and shadow encode terrain form, not numeric elevation.":"Esri World Hillshade, gölgelendirilmiş rölyef hizmetidir. Işık ve gölge arazi biçimini gösterir; sayısal yükseltiyi göstermez.",
@@ -2153,9 +2153,9 @@
     language = ["en","tm","tr","ru"].includes(next) ? next : "en";
     document.documentElement.lang = language === "tm" ? "tk" : language;
     document.documentElement.dataset.language = language;
-    document.title = ({en:"Darvaza Watch — Environmental Observatory",tm:"Derweze Watch — Daşky gurşaw gözegçiligi",tr:"Derveze Watch — Çevresel Gözlemevi",ru:"Darvaza Watch — Экологическая обсерватория"})[language];
+    document.title = ({en:"Darvaza Watch — Environmental Observatory",tm:"Derweze Watch — Daşky gurşaw gözegçiligi",tr:"Darvaza Watch — Çevresel Gözlemevi",ru:"Darvaza Watch — Экологическая обсерватория"})[language];
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = ({tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",tr:"Derveze gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan."})[language];
+    if (meta) meta.content = ({tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",tr:"Darvaza gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan."})[language];
     walk(document.body);
     // Dynamic analysis panels can finish rendering in the same task as a language click.
     // Repeat the translation walk after the DOM mutation queue settles so generated tables
