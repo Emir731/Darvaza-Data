@@ -321,6 +321,15 @@ try {
     }
     await page.locator('[data-module-action="darvaza"]').click();
     if (!(await page.locator("#analysis").isVisible())) failures.push(`${viewport.name}: Darvaza analysis action did not navigate to the analysis section`);
+    const craterGuideAudit = await page.evaluate(() => ({
+      menuLink: !!document.querySelector('.nav-link[href="#crater-guide"]'),
+      cards: document.querySelectorAll("#crater-guide .crater-guide-card").length,
+      sourceLinks: document.querySelectorAll("#crater-guide .crater-guide-sources a[href]").length,
+      beforeNationalMessage: !!document.querySelector("#crater-guide") && !!(document.querySelector("#crater-guide").compareDocumentPosition(document.querySelector("#national-message")) & Node.DOCUMENT_POSITION_FOLLOWING)
+    }));
+    if (!craterGuideAudit.menuLink || craterGuideAudit.cards !== 17 || craterGuideAudit.sourceLinks < 2 || !craterGuideAudit.beforeNationalMessage) {
+      failures.push(viewport.name + ": Darvaza field guide is incomplete or misplaced: " + JSON.stringify(craterGuideAudit));
+    }
     const geographyHeading = await page.locator("#country-explorer .section-title-row").textContent();
     if (!geographyHeading?.includes("MILLI GEOGRAFIK IŞ MEÝDANY / 02") ||
         !geographyHeading?.includes("Türkmenistanyň geografik gözlegçisi")) {
