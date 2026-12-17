@@ -134,8 +134,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable private fun Overview(data: WatchData, loading: Boolean, onSync: () -> Unit, onModules: () -> Unit) {
-    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+@Composable private fun Overview(data: WatchData, loading: Boolean, modifier: Modifier = Modifier, onSync: () -> Unit, onModules: () -> Unit) {
+    LazyColumn(modifier, contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Text("DARVAZA, TURKMENISTAN", color = Amber, fontSize = 11.sp, letterSpacing = 1.8.sp)
             Text("Environmental\nWatch", color = Color.White, fontSize = 32.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
@@ -189,8 +189,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable private fun ModuleList(onSelect: (WatchModule) -> Unit) {
-    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+@Composable private fun ModuleList(modifier: Modifier = Modifier, onSelect: (WatchModule) -> Unit) {
+    LazyColumn(modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { Text("TURKMENISTAN EXPLORER", color = Amber, fontSize = 11.sp, letterSpacing = 1.5.sp); Text("Geography modules", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold); Text("Choose a module to inspect its source and scientific limits.", color = Muted, fontSize = 13.sp) }
         items(modules) { module ->
             Card(Modifier.fillMaxWidth().clickable { onSelect(module) }, colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(14.dp)) {
