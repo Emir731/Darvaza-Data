@@ -222,6 +222,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable private fun ModuleDetail(module: WatchModule, onBack: () -> Unit) {
+    val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item { TextButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null); Spacer(Modifier.width(6.dp)); Text("All modules") } }
         item { Text(module.id.uppercase(), color = Amber, fontSize = 11.sp, letterSpacing = 1.5.sp) }
@@ -231,6 +232,11 @@ class MainActivity : ComponentActivity() {
         item { InfoPanel("WHAT THE DATA MEANS", module.detail) }
         item { InfoPanel("CURRENT APP STATUS", "Native module information screen is implemented. Interactive native map layers and raster rendering are not yet ported; use the full website for those tools.") }
         item { Text("Scientific status: ${module.status}. Do not interpret a partial module as a completed measurement.", color = Muted, fontSize = 11.sp) }
+        item {
+            OutlinedButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://emir731.github.io/Darvaza-Data/#country-explorer"))) }) {
+                Text("Open interactive map workspace ↗")
+            }
+        }
     }
 }
 
