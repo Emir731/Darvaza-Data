@@ -240,6 +240,11 @@ private val translations = mapOf(
         "Turkmenistan" to Triple("Türkmenistan", "Türkmenistan", "Туркменистан"),
         "© OpenStreetMap contributors" to Triple("© OpenStreetMap katkıda bulunanları", "© OpenStreetMap goşant goşanlar", "© участники OpenStreetMap"),
         "Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements." to Triple("Discovery is not analysis. Uydu kataloğu kayıtları mevcut görüntüleri belirler; çevresel ölçümleri yayımlamadan önce işleme, kalite kontrolü, belirsizlik tahmini ve bağımsız doğrulama gerekir.", "Discovery is not analysis. Hemra katalog ýazgylary elýeterli şekilleri görkezýär; daşky gurşaw ölçeglerini çap etmezden öň işlemek, hil gözegçiligi, näbelliligi bahalandyrmak we garaşsyz tassyklamak zerurdyr.", "Discovery is not analysis. Записи спутникового каталога указывают доступные снимки; перед публикацией экологических измерений необходимы обработка, контроль качества, оценка неопределённости и независимая проверка.")
+,
+        "JRC Global Surface Water · 1984–2024" to Triple("JRC Küresel Yüzey Suyu · 1984–2024", "JRC Global Surface Water · 1984–2024", "JRC Global Surface Water · 1984–2024"),
+        "LANDSAT 8 · NDVI · 26 OCT 2026" to Triple("LANDSAT 8 · NDVI · 26 EKİM 2026", "LANDSAT 8 · NDVI · 2026-njy ýylyň 26-njy oktýabry", "LANDSAT 8 · NDVI · 26 ОКТЯБРЯ 2026"),
+        "LANDSAT 8 · MNDWI · 26 OCT 2026" to Triple("LANDSAT 8 · MNDWI · 26 EKİM 2026", "LANDSAT 8 · MNDWI · 2026-njy ýylyň 26-njy oktýabry", "LANDSAT 8 · MNDWI · 26 ОКТЯБРЯ 2026"),
+        "Not synced" to Triple("Eşitlenmedi", "Sinhronlaşmady", "Не синхронизировано")
 )
 private fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
@@ -405,7 +410,7 @@ class MainActivity : ComponentActivity() {
                         Text(if(data.observations>0) tx(language,"PUBLISHED CATALOGUE CONNECTED") else tx(language,"CATALOGUE SNAPSHOT"),color=if(data.observations>0) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
                     Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
-                    Text(tx(language,"LAST SNAPSHOT  ·  ")+data.generatedAt,color=Dim,fontSize=9.sp)
+                    Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
                     OutlinedButton(onClick=onRefresh,enabled=!loading,modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) {
                         Icon(Icons.Default.Refresh,null,modifier=Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)); Text(c.refresh,fontSize=11.sp)
                     }
