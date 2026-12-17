@@ -2271,6 +2271,21 @@
     "The crater's history contains stories that are not fully confirmed. The scientific study gives us stronger evidence about what satellites saw, but some underground details and the best long-term solution remain unknown. This page separates measured findings, estimates and open questions.":"В истории кратера есть сведения, которые не подтверждены полностью. Научное исследование даёт более надёжные доказательства того, что увидели спутники, но некоторые детали под землёй и лучшее долгосрочное решение остаются неизвестными. На этой странице измеренные результаты, оценки и открытые вопросы разделены.",
     "RESEARCH & SOURCES":"ИССЛЕДОВАНИЯ И ИСТОЧНИКИ"
   });
+  Object.assign(translations, {
+    "09 / FIELD GUIDE":"09 / MEÝDAN GOLLANMASY",
+    "Valverde et al. (2026), Geophysical Research Letters — satellite study of methane emissions and fire history":"Valverde we beýlekiler (2026), Geophysical Research Letters — metan zyňyndylary we ýangynyň taryhy boýunça hemra barlagy",
+    "Turkmengas / Natural Gas Research Institute — public statement, 24 June 2022":"Türkmengaz / Tebigy gaz ylmy-barlag instituty — 2022-nji ýylyň 24-nji iýunyndaky açyk beýanat"
+  });
+  Object.assign(translationsTR, {
+    "09 / FIELD GUIDE":"09 / SAHA REHBERİ",
+    "Valverde et al. (2026), Geophysical Research Letters — satellite study of methane emissions and fire history":"Valverde ve diğerleri (2026), Geophysical Research Letters — metan salımları ve yangın geçmişi üzerine uydu araştırması",
+    "Turkmengas / Natural Gas Research Institute — public statement, 24 June 2022":"Türkmengaz / Doğal Gaz Araştırma Enstitüsü — 24 Haziran 2022 tarihli kamu açıklaması"
+  });
+  Object.assign(translationsRU, {
+    "09 / FIELD GUIDE":"09 / ПУТЕВОДИТЕЛЬ",
+    "Valverde et al. (2026), Geophysical Research Letters — satellite study of methane emissions and fire history":"Valverde и др. (2026), Geophysical Research Letters — спутниковое исследование выбросов метана и истории горения",
+    "Turkmengas / Natural Gas Research Institute — public statement, 24 June 2022":"Туркменгаз / Научно-исследовательский институт природного газа — публичное заявление от 24 июня 2022 года"
+  });
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
