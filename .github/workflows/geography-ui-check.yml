@@ -81,7 +81,7 @@ jobs:
           water = next(module for module in catalog["modules"] if module["id"] == "water")
           assert desert.get("layers") == "MODIS_Terra_NDVI_8Day"
           assert temperature.get("layers") == "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day"
-          assert water.get("layers") == "SWIM_WE"
+          assert water.get("type") == "tile" and "water-world/tiles2024/occurrence/" in water.get("url", "")
           water_fallback = next(layer for layer in water.get("additional_layers", []) if layer["id"] == "water-occurrence-jrc")
           assert water_fallback.get("type") == "tile" and "water-world/tiles2024/occurrence/" in water_fallback.get("url", "")
           assert rivers.get("type") == "geojson"
@@ -104,7 +104,6 @@ jobs:
                   "MODIS_Terra_NDVI_8Day",
                   "MODIS_Terra_L3_Land_Surface_Temp_Daily_Day",
               }),
-              ("https://geoservice.dlr.de/eoc/swim/wms", {"SWIM_WE"}),
           ]
           for endpoint, expected in services:
               url = endpoint + "?service=WMS&request=GetCapabilities&version=1.3.0"
