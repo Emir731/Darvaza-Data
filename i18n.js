@@ -10,7 +10,7 @@
     "The coloured map is a compilation of geological map units. Each colour separates a mapped unit; it is not a hazard level or a uniform national rock classification.":"Reňkli karta geologik birlikleriň jemlemesidir. Her reňk kartalaşdyrylan birligi tapawutlandyrýar; ol howp derejesi ýa-da birmeňzeş milli dag jynslary klassifikasiýasy däldir.",
     "Source-map scale and unit meaning vary by location. Consult Macrostrat's source references before interpreting a unit.":"Başlangyç kartanyň ölçegi we birlikleriň manysy ýere görä üýtgeýär. Birligi düşündirmezden ozal Macrostrat çeşmelerine serediň.",
     "MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.":"Takmynan 250 m ölçegli MODIS Terra NDVI maglumatlary. NDVI ösümlikleriň ýaşyllyk indeksidir, çölleşmegiň gönüden-göni ölçegi däldir.",
-    "Higher positive NDVI: generally greener vegetation":"Ýokary položitel NDVI: adatça has ýaşyl ösümlikler",
+    "Higher positive NDVI: generally greener vegetation":"Ýokary oň NDVI: adatça has ýaşyl ösümlikler",
     "Low or near-zero NDVI: often sparse vegetation or bare ground":"Pes ýa-da nola golaý NDVI: köplenç seýrek ösümlikler ýa-da açyk toprak",
     "NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation.":"NDVI −1 bilen +1 aralygyndadyr. Suw, bulut, gar, topragyň ýagtylygy we pasyl netijä täsir edip biler. Birmeňzeş pasyllary deňeşdiriň; diňe reňk üýtgemesi ýer zaýalanmasynyň subutnamasy däldir.",
     "MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.":"MODIS gündizki ýerüsti temperaturasy (LST), takmynan 1 km. Ol ýer üstüniň temperaturasyny bahalandyrýar, howanyň ýa-da Derweze odunyň temperaturasyny däl.",
@@ -59,7 +59,7 @@
     "GEOGRAPHIC CONTEXT":"GEOGRAFIK MAGLUMATLAR",
     "Area of interest":"Gözegçilik meýdany",
     "INITIALISING EARTH VIEW…":"ÝER ŞARYNYŇ GÖRNÜŞI TAÝÝARLANÝAR…",
-    "DARVAZA GAS CRATER":"DERWEZE GAZ KРATERI",
+    "DARVAZA GAS CRATER":"DERWEZE GAZ KRATERI",
     "WGS84 · 40.252 / 58.439 · VIEW LOCKED":"WGS84 · 40.252 / 58.439 · GÖRNÜŞ BERKIDILDI",
     "OBSERVATION RECORD":"GÖZEGÇILIK ÝAZGYSY",
     "Latest activity":"Soňky işjeňlik",
@@ -5157,6 +5157,62 @@
     "May": "Май",
     "Left-click: rotate, Mouse-wheel/middle-click: zoom, Right-click: pan": "Щелчок левой кнопкой: вращение, колесо мыши/средняя кнопка: масштаб, правая кнопка: перемещение"
   });
+
+  const translationsTRCatalog = {
+  "Topographic Explorer": "Topoğrafya İnceleyicisi",
+  "Explore multi-source shaded relief and a coarse national elevation overview; detailed DEM and contour processing are not yet integrated.": "Birden fazla kaynaktan oluşturulan gölgeli rölyefi ve ülke genelindeki genel yükselti görünümünü inceleyin. Ayrıntılı DEM ve eş yükselti eğrisi işleme henüz entegre edilmemiştir.",
+  "Desertification Mapping": "Çölleşme Haritalaması",
+  "Multi-year vegetation and land-degradation indicators, with seasonally matched observations.": "Mevsim bakımından eşleştirilmiş gözlemlerle çok yıllı bitki örtüsü ve arazi bozulması göstergeleri.",
+  "River & Water Network": "Nehir ve Su Ağı",
+  "Amu Darya, Murgap, Tejen and connected river, canal and basin networks.": "Amu Derya, Murgap, Tejen ile bunlara bağlı nehir, kanal ve havza ağları.",
+  "Groundwater & Surface Water": "Yeraltı ve Yüzey Suları",
+  "Surface-water extent and persistence plus coarse regional terrestrial-water-storage indicators.": "Yüzey sularının yayılımı ve kalıcılığı ile bölgesel ölçekteki toplam karasal su depolama göstergeleri.",
+  "Land Cover Map": "Arazi Örtüsü Haritası",
+  "Desert, cropland, shrubland, built-up areas, wetlands and permanent water classes.": "Çöl, tarım alanı, çalılık, yapılaşmış alan, sulak alan ve kalıcı su sınıfları.",
+  "Geological Explorer": "Jeoloji İnceleyicisi",
+  "Published geological units and traceable fault datasets with scale and confidence notes.": "Yayımlanmış jeolojik birimler ve ölçek ile güvenilirlik notları içeren izlenebilir fay veri kümeleri.",
+  "Elevation 3D Map": "3B Yükselti Haritası",
+  "Three-dimensional national terrain overview sampled from public Copernicus DEM raster tiles.": "Herkese açık Copernicus DEM raster karolarından örneklenmiş, ülke genelinin üç boyutlu arazi görünümü.",
+  "Caspian Coastal Geography": "Hazar Kıyı Coğrafyası",
+  "Shoreline and surface-water boundary changes with acquisition dates and water-index method.": "Alım tarihleri ve su indeksi yöntemine göre kıyı çizgisi ile yüzey suyu sınırlarındaki değişimler.",
+  "Climate Geography": "İklim Coğrafyası",
+  "Temperature, precipitation and climate normals with native resolution clearly stated.": "Özgün çözünürlükleri açıkça belirtilen sıcaklık, yağış ve iklim normalleri.",
+  "Geographic Change Detection": "Coğrafi Değişim Tespiti",
+  "Season-aware side-by-side visual comparison of two NASA MODIS Terra 8-day NDVI dates, with quantitative pixel-wise change products still outstanding.": "İki NASA MODIS Terra 8 günlük NDVI tarihinin mevsimselliği dikkate alınarak yan yana görsel karşılaştırması. Piksel bazında nicel değişim ürünleri henüz hazır değildir.",
+  "Temperature Explorer": "Sıcaklık İnceleyicisi",
+  "Existing Darvaza-area Landsat ST_B10 products are available; national-scale temperature layers are not yet published.": "Darvaza çevresine ait mevcut Landsat ST_B10 ürünleri kullanılabilir durumdadır; ülke ölçeğindeki sıcaklık katmanları henüz yayımlanmamıştır.",
+  "Darvaza Watch": "Darvaza Watch",
+  "Existing crater-centred catalogue, Landsat optical/thermal products, Sentinel-1 RTC and exploratory change products.": "Krater merkezli mevcut katalog; Landsat optik ve termal ürünleri, Sentinel-1 RTC ve keşif amaçlı değişim ürünleri."
+};
+  const translationsRUCatalog = {
+  "Topographic Explorer": "Топографический обзор",
+  "Explore multi-source shaded relief and a coarse national elevation overview; detailed DEM and contour processing are not yet integrated.": "Изучите теневой рельеф из нескольких источников и общий обзор высот по стране; детальная обработка DEM и горизонталей пока не интегрирована.",
+  "Desertification Mapping": "Картографирование опустынивания",
+  "Multi-year vegetation and land-degradation indicators, with seasonally matched observations.": "Многолетние показатели растительности и деградации земель на основе наблюдений, сопоставленных по сезонам.",
+  "River & Water Network": "Речная и водная сеть",
+  "Amu Darya, Murgap, Tejen and connected river, canal and basin networks.": "Амударья, Мургаб, Теджен и связанные с ними сети рек, каналов и бассейнов.",
+  "Groundwater & Surface Water": "Подземные и поверхностные воды",
+  "Surface-water extent and persistence plus coarse regional terrestrial-water-storage indicators.": "Площадь и устойчивость поверхностных вод, а также региональные показатели общего запаса воды на суше.",
+  "Land Cover Map": "Карта земного покрова",
+  "Desert, cropland, shrubland, built-up areas, wetlands and permanent water classes.": "Классы пустынь, сельскохозяйственных угодий, кустарниковой растительности, застроенных территорий, водно-болотных угодий и постоянных водоёмов.",
+  "Geological Explorer": "Геологический обзор",
+  "Published geological units and traceable fault datasets with scale and confidence notes.": "Опубликованные геологические подразделения и прослеживаемые наборы данных о разломах с указанием масштаба и степени достоверности.",
+  "Elevation 3D Map": "Трёхмерная карта высот",
+  "Three-dimensional national terrain overview sampled from public Copernicus DEM raster tiles.": "Трёхмерный обзор рельефа страны, построенный по общедоступным растровым тайлам Copernicus DEM.",
+  "Caspian Coastal Geography": "География побережья Каспийского моря",
+  "Shoreline and surface-water boundary changes with acquisition dates and water-index method.": "Изменения береговой линии и границ поверхностных вод с учётом дат съёмки и метода водного индекса.",
+  "Climate Geography": "Климатическая география",
+  "Temperature, precipitation and climate normals with native resolution clearly stated.": "Температура, осадки и климатические нормы с чётким указанием исходного пространственного разрешения.",
+  "Geographic Change Detection": "Выявление географических изменений",
+  "Season-aware side-by-side visual comparison of two NASA MODIS Terra 8-day NDVI dates, with quantitative pixel-wise change products still outstanding.": "Визуальное сопоставление рядом двух дат 8-дневного NDVI NASA MODIS Terra с учётом сезонности. Количественные продукты попиксельного анализа изменений пока не подготовлены.",
+  "Temperature Explorer": "Обзор температуры",
+  "Existing Darvaza-area Landsat ST_B10 products are available; national-scale temperature layers are not yet published.": "Доступны существующие продукты Landsat ST_B10 для района Дарвазы; температурные слои национального масштаба ещё не опубликованы.",
+  "Darvaza Watch": "Darvaza Watch",
+  "Existing crater-centred catalogue, Landsat optical/thermal products, Sentinel-1 RTC and exploratory change products.": "Существующий каталог с центром в районе кратера, оптические и тепловые продукты Landsat, Sentinel-1 RTC и исследовательские продукты изменений."
+};
+  Object.assign(translations, translationsTMExtra);
+  Object.assign(translationsTR, translationsTRCatalog);
+  Object.assign(translationsRU, translationsRUCatalog);
 
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
