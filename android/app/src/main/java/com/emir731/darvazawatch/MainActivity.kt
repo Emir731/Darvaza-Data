@@ -432,6 +432,10 @@ internal val translations = mapOf(
         "JRC Global Surface Water v1.5 · historical occurrence, 1984–2024" to Triple("JRC Global Surface Water v1.5 · 1984–2024 tarihsel görülme sıklığı", "JRC Global Surface Water v1.5 · 1984–2024 taryhy suw duş geliş ýygylygy", "JRC Global Surface Water v1.5 · историческая частота присутствия, 1984–2024"),
         "Macrostrat compiled geology · source-map scales vary" to Triple("Macrostrat derlenmiş jeoloji · kaynak harita ölçekleri değişir", "Macrostrat birleşdirilen geologiýasy · çeşme kartalarynyň masştaby üýtgeýär", "Сводная геология Macrostrat · масштабы исходных карт различаются"),
         "Esri World Hillshade · terrain relief context" to Triple("Esri World Hillshade · arazi rölyefi bağlamı", "Esri World Hillshade · relýef barada maglumat", "Esri World Hillshade · контекст рельефа"),
+        "© Esri" to Triple("© Esri", "© Esri", "© Esri"),
+        "© European Commission JRC / Google" to Triple("© Avrupa Komisyonu JRC / Google", "© Ýewropa Komissiýasynyň JRC / Google", "© Объединённый исследовательский центр Европейской комиссии / Google"),
+        "Macrostrat · CC BY 4.0" to Triple("Macrostrat · CC BY 4.0", "Macrostrat · CC BY 4.0", "Macrostrat · CC BY 4.0"),
+        "The map offers an OpenStreetMap base plus Esri World Hillshade, JRC historical surface-water occurrence (1984–2024), and Macrostrat compiled geology tiles. Internet access is required; source scale and coverage vary. The marker identifies the project location only; it is not a surveyed crater boundary or a live environmental measurement." to Triple("Harita; OpenStreetMap temel haritasına ek olarak Esri World Hillshade, JRC tarihsel yüzey suyu görülme sıklığı (1984–2024) ve Macrostrat derlenmiş jeoloji karolarını sunar. Karoları yüklemek için internet gerekir; kaynak ölçeği ve kapsama değişir. İşaretçi yalnızca proje konumunu gösterir; ölçülmüş krater sınırı veya canlı çevresel ölçüm değildir.", "Karta OpenStreetMap esasy kartasyny, Esri World Hillshade, JRC-niň 1984–2024-nji ýyllardaky taryhy ýerüsti suw ýygylygyny we Macrostrat birleşdirilen geologiýa karolaryny hödürleýär. Karolary ýüklemek üçin internet gerek; çeşmeleriň masştaby we gurşawy tapawutlanýar. Bellik diňe taslama ýerini görkezýär; ol ölçenen krater serhedi ýa-da janly ekologik ölçeg däldir.", "Карта включает базовую карту OpenStreetMap, а также тайлы Esri World Hillshade, исторической частоты присутствия поверхностных вод JRC (1984–2024) и сводной геологии Macrostrat. Для загрузки тайлов нужен интернет; масштаб и охват источников различаются. Маркер обозначает только местоположение проекта, а не обследованную границу кратера или текущее экологическое измерение."),
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
@@ -1042,7 +1046,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                             Text(tx(language,"The Darvaza Gas Crater").uppercase(),color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
                             Text(tx(language,"40.2524° N · 58.4393° E"),color=Muted,fontSize=10.sp)
                         }
-                        Text(tx(language,"© OpenStreetMap contributors"),color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
+                        Text(tx(language,when(activeLayer){"base"->"© OpenStreetMap contributors";"hillshade"->"© Esri";"water"->"© European Commission JRC / Google";else->"Macrostrat · CC BY 4.0"}),color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
                     }
                 }
             }
@@ -1067,7 +1071,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                 }
             }
         }
-        item { DetailPanel("MAP DATA & LIMITS","Base map © OpenStreetMap contributors. Internet access is required to load map tiles. The marker identifies the project location only; it is not a surveyed crater boundary and does not show live environmental measurements.",language,Icons.Default.Info) }
+        item { DetailPanel("MAP DATA & LIMITS","The map offers an OpenStreetMap base plus Esri World Hillshade, JRC historical surface-water occurrence (1984–2024), and Macrostrat compiled geology tiles. Internet access is required; source scale and coverage vary. The marker identifies the project location only; it is not a surveyed crater boundary or a live environmental measurement.",language,Icons.Default.Info) }
         item {
             Button(onClick={ctx.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(SITE+"#country-explorer")))},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Ink)) {
                 Text(tx(language,"OPEN FULL INTERACTIVE EXPLORER"),fontWeight=FontWeight.Bold,fontSize=11.sp);Spacer(Modifier.width(7.dp));Icon(Icons.Default.OpenInNew,null,modifier=Modifier.size(16.dp))
