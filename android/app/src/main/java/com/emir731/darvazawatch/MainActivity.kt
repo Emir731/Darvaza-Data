@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -392,6 +393,9 @@ internal fun tx(language:String,text:String):String {
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
 }
 
+internal fun hasFreshPublishedCatalogue(data: WatchData): Boolean =
+    data.observations > 0 && !data.isStale && !data.isSample
+
 internal data class WatchData(
     val observations: Int = 0, val processed: Int = 0, val assets: Int = 0,
     val sources: Int = 0, val generatedAt: String = "Not synced",
@@ -444,6 +448,7 @@ class MainActivity : ComponentActivity() {
             var language by remember { mutableStateOf(prefs.getString("language","EN") ?: "EN") }
             val scope = rememberCoroutineScope()
             val c = copy[language] ?: copy.getValue("EN")
+            BackHandler(enabled = selected != null) { selected = null }
             suspend fun sync() {
                 loading = true
                 val result = withContext(Dispatchers.IO) { fetchManifest() }
@@ -547,9 +552,9 @@ class MainActivity : ComponentActivity() {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment=Alignment.CenterVertically) {
-                        Box(Modifier.size(8.dp).clip(CircleShape).background(if(data.observations>0) Sage else Gold))
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(if(hasFreshPublishedCatalogue(data)) Sage else Gold))
                         Spacer(Modifier.width(8.dp))
-                        Text(when { data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"PUBLISHED CATALOGUE CONNECTED"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(data.observations>0 && !data.isStale && !data.isSample) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+                        Text(when { data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"PUBLISHED CATALOGUE CONNECTED"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data)) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
                     Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
                     Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
