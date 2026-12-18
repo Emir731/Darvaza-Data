@@ -32,4 +32,33 @@ class ModuleFilterTest {
             assertFalse(matchesModuleFilter(module, "PUBLISHED"))
         }
     }
+
+    @Test
+    fun allTwelveGeographicThemesHaveUniqueIdsAndExplicitEvidenceStates() {
+        assertEquals(12, modules.size)
+        assertEquals(12, modules.map { it.id }.toSet().size)
+        val allowedStatuses = setOf("PUBLISHED", "PARTIAL")
+        modules.forEach { module ->
+            assertTrue("Blank title for ${module.id}", module.title.isNotBlank())
+            assertTrue("Blank subtitle for ${module.id}", module.subtitle.isNotBlank())
+            assertTrue("Blank source for ${module.id}", module.source.isNotBlank())
+            assertTrue("Blank explanation for ${module.id}", module.explanation.isNotBlank())
+            assertTrue("Blank limitation for ${module.id}", module.limitation.isNotBlank())
+            assertTrue("Unrecognized evidence status for ${module.id}", module.status in allowedStatuses)
+        }
+    }
+
+    @Test
+    fun allModuleFieldsResolveToDistinctTargetLanguageCopy() {
+        modules.forEach { module ->
+            listOf(module.title, module.subtitle, module.source, module.explanation, module.limitation, module.status, module.imageCaption)
+                .filter { it.isNotBlank() }
+                .forEach { original ->
+                    assertTrue("Missing TR copy: ${module.id} / $original", tx("TR", original) != original)
+                    assertTrue("Missing TM copy: ${module.id} / $original", tx("TM", original) != original)
+                    assertTrue("Missing RU copy: ${module.id} / $original", tx("RU", original) != original)
+                }
+        }
+    }
+
 }
