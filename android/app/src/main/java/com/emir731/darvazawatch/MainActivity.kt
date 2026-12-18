@@ -389,8 +389,7 @@ internal val translations = mapOf(
         "JRC Global Surface Water · 1984–2024" to Triple("JRC Küresel Yüzey Suyu · 1984–2024 tarihsel veri seti", "JRC Global Surface Water · 1984–2024 taryhy maglumat toplumy", "JRC Global Surface Water · исторический набор данных за 1984–2024 годы"),
         "NASA GPM IMERG · ERA5-Land" to Triple("NASA GPM IMERG · ERA5-Land yağış ve iklim veri setleri", "NASA GPM IMERG · ERA5-Land ygallar we klimat maglumatlary", "NASA GPM IMERG · ERA5-Land — наборы данных об осадках и климате"),
         "Landsat ST_B10 · 30 m" to Triple("Landsat ST_B10 · 30 m termal uydu bandı", "Landsat ST_B10 · 30 m ýylylyk hemra zolagy", "Landsat ST_B10 · тепловой спутниковый канал, 30 м"),
-        "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS" to Triple("Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS uydu gözlem sistemleri", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS hemra gözegçilik ulgamlary", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS — спутниковые системы наблюдения")
-)
+        "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS" to Triple("Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS uydu gözlem sistemleri", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS hemra gözegçilik ulgamlary", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS — спутниковые системы наблюдения"),
         "OFFLINE · SAVED SNAPSHOT" to Triple("ÇEVRİMDIŞI · KAYITLI ÖZET", "OFFLINE · ÝAZGYDAKY MAGLUMAT", "ОФЛАЙН · СОХРАНЁННЫЙ СНИМОК"),
         "The live catalogue could not be reached. Showing the last saved snapshot; live connectivity is not confirmed." to Triple("Canlı kataloğa ulaşılamadı. Son kaydedilen özet gösteriliyor; canlı bağlantı doğrulanmadı.", "Janly kataloga birikdirip bolmady. Iň soňky saklanan ýazgy görkezilýär; janly birikme tassyklanmady.", "Не удалось связаться с актуальным каталогом. Показан последний сохранённый снимок; наличие соединения с источником не подтверждено."),
         "The published catalogue could not be reached and no saved observations are available." to Triple("Yayımlanmış kataloğa ulaşılamadı ve kayıtlı gözlem bulunmuyor.", "Çap edilen kataloga birikdirip bolmady we saklanan gözegçilik maglumatlary ýok.", "Не удалось связаться с опубликованным каталогом, сохранённых наблюдений нет."),
@@ -404,7 +403,9 @@ internal val translations = mapOf(
         "partial" to Triple("kısmi", "bölekleýin", "частично"),
         "degraded" to Triple("bozulmuş", "ýaramazlaşan", "работает с ограничениями"),
         "unavailable" to Triple("kullanılamıyor", "elýeterli däl", "недоступен"),
-        "unknown" to Triple("bilinmiyor", "näbelli", "неизвестно"),
+        "unknown" to Triple("bilinmiyor", "näbelli", "неизвестно")
+)
+
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
