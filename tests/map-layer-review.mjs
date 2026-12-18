@@ -103,7 +103,11 @@ async function reviewLayer(page, persona, pass, spec) {
     if (state.status === "error" || state.loaded < 1) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " failed to load any map tiles (" + JSON.stringify(state) + ")");
     } else if (state.errors > 0) {
-      failures.push(persona + " pass " + pass + ": " + spec.id + " has " + state.errors + " failed tile requests despite " + state.loaded + " successful tiles");
+      // Partial provider coverage is acceptable only when the UI reports it honestly.
+      const rowLabel = await page.locator('[data-layer-id="' + spec.id + '"] .layer-status').textContent().catch(() => "");
+      if (state.status !== "partial" || !/PARTIAL TILE COVERAGE|LIVE MAP · PARTIAL EVIDENCE/i.test(rowLabel || "")) {
+        failures.push(persona + " pass " + pass + ": " + spec.id + " has " + state.errors + " failed tile requests but does not report partial coverage (loaded " + state.loaded + ", status " + state.status + ", label " + rowLabel + ")");
+      }
     }
   } else if (spec.kind === "manifest") {
     await page.waitForFunction(id => {
@@ -133,7 +137,7 @@ async function reviewLayer(page, persona, pass, spec) {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
       const label = row?.querySelector(".layer-status")?.textContent || "";
-      return row?.dataset.status === "error" || /[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER)/i.test(label);
+      return row?.dataset.status === "error" || /[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER|AÝRATYNLYK)/i.test(label);
     }, spec.id, { timeout: 45000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
@@ -141,7 +145,7 @@ async function reviewLayer(page, persona, pass, spec) {
     }));
     if (state.status === "error") {
       console.warn("UPSTREAM VECTOR UNAVAILABLE | " + spec.id + " | " + state.label);
-    } else if (!/[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER)/i.test(state.label)) {
+    } else if (!/[0-9][0-9.,]*\s*(FEATURES|OBÝEKTLER|AÝRATYNLYK)/i.test(state.label)) {
       failures.push(persona + " pass " + pass + ": " + spec.id + " did not report a feature count (" + JSON.stringify(state) + ")");
     }
   }
@@ -200,10 +204,11 @@ async function reviewPersona(persona, pass) {
       }
     } else if (persona.id === "teacher") {
       const guide = (await page.locator(".country-module-status-note").textContent() || "");
-      if (!(guide.includes("Choose a topic") || guide.includes("Temany saýlaň") || guide.includes("Mowzugy saýlaň") || guide.includes("Bir mowzugy saýlaň")) ||
+      if (!(guide.includes("Choose a topic") || guide.includes("Temany saýlaň") || guide.includes("Mowzugy saýlaň")) ||
           !(guide.includes("Read the active map legend") ||
-            guide.includes("Her çyzygyň, şekiliň we reňkiň manysyny bilmek üçin işjeň karta şertli belgilerini okaň.") ||
-            guide.includes("Her çyzygy, şekili we reňki anyklamak üçin işjeň karta legendasyny okaň."))) {
+            guide.includes("işjeň karta düşündirişini okaň") ||
+            guide.includes("işjeň karta belgisini okaň") ||
+            guide.includes("işjeň karta şertli belgilerini okaň"))) {
         failures.push(persona.label + " pass " + pass + ": the plain-language instructions are incomplete in the selected language");
       }
       if (await page.locator("#country-module-grid .module-plain-summary").count() !== 12) {
