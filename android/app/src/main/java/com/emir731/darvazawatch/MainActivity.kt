@@ -15,6 +15,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.DisposableEffect
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.tileprovider.MapTileProviderBasic
+import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
+import org.osmdroid.util.MapTileIndex
+import org.osmdroid.views.overlay.TilesOverlay
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
@@ -418,6 +422,16 @@ internal val translations = mapOf(
 
         "LOADING PUBLISHED IMAGE" to Triple("YAYIMLANMIŞ GÖRSEL YÜKLENİYOR", "ÇAP EDILEN ŞEKIL ÝÜKLENÝÄR", "ЗАГРУЗКА ОПУБЛИКОВАННОГО ИЗОБРАЖЕНИЯ"),
         "PREVIEW UNAVAILABLE" to Triple("ÖNİZLEME KULLANILAMIYOR", "DESLAPKY ŞEKIL ELÝETERLI DÄL", "ПРЕДПРОСМОТР НЕДОСТУПЕН"),
+        "Choose a native map layer. The crater marker shows the project location; it is not a surveyed boundary or a live measurement." to Triple("Yerel bir harita katmanı seçin. Krater işaretçisi proje konumunu gösterir; ölçülmüş bir sınır veya canlı ölçüm değildir.", "Yerel harita katmanlarından birini seçin. Krater işaretçisi taslama ýerini görkezýär; ol ölçenen serhet ýa-da janly ölçeg däldir.", "Выберите нативный картографический слой. Маркер кратера показывает местоположение проекта; это не обследованная граница и не текущее измерение."),
+        "BASE" to Triple("TEMEL", "ESASY", "ОСНОВА"),
+        "HILLSHADE" to Triple("GÖLGELENDİRME", "RELÝEF KÖLEGESI", "ОТМЫВКА РЕЛЬЕФА"),
+        "SURFACE WATER" to Triple("YÜZEY SUYU", "ÝERÜSTI SUW", "ПОВЕРХНОСТНЫЕ ВОДЫ"),
+        "GEOLOGY" to Triple("JEOLOJİ", "GEOLOGIÝA", "ГЕОЛОГИЯ"),
+        "OpenStreetMap base map · © OpenStreetMap contributors" to Triple("OpenStreetMap temel haritası · © OpenStreetMap katkıda bulunanları", "OpenStreetMap esasy kartasy · © OpenStreetMap goşant goşanlary", "Базовая карта OpenStreetMap · © участники OpenStreetMap"),
+        "Esri World Hillshade · terrain relief context" to Triple("Esri World Hillshade · arazi rölyefi bağlamı", "Esri World Hillshade · relýef barada maglumat", "Esri World Hillshade · контекст рельефа"),
+        "JRC Global Surface Water v1.5 · historical occurrence, 1984–2024" to Triple("JRC Global Surface Water v1.5 · 1984–2024 tarihsel görülme sıklığı", "JRC Global Surface Water v1.5 · 1984–2024 taryhy suw duş geliş ýygylygy", "JRC Global Surface Water v1.5 · историческая частота присутствия, 1984–2024"),
+        "Macrostrat compiled geology · source-map scales vary" to Triple("Macrostrat derlenmiş jeoloji · kaynak harita ölçekleri değişir", "Macrostrat birleşdirilen geologiýasy · çeşme kartalarynyň masştaby üýtgeýär", "Сводная геология Macrostrat · масштабы исходных карт различаются"),
+        "Esri World Hillshade · terrain relief context" to Triple("Esri World Hillshade · arazi rölyefi bağlamı", "Esri World Hillshade · relýef barada maglumat", "Esri World Hillshade · контекст рельефа"),
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
@@ -741,6 +755,34 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
+internal fun nativeTileUrl(layer:String, zoom:Int, x:Int, y:Int):String? = when(layer) {
+    "hillshade" -> "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/$zoom/$y/$x"
+    "water" -> "https://storage.googleapis.com/water-world/tiles2024/occurrence/$zoom/$x/$y.png"
+    "geology" -> "https://tiles.macrostrat.org/carto/$zoom/$x/$y.png"
+    else -> null
+}
+
+private class DarvazaTileSource(
+    private val layer:String,
+    name:String,
+    maxZoom:Int,
+    extension:String
+) : OnlineTileSourceBase(name,0,maxZoom,256,extension,arrayOf("")) {
+    override fun getTileURLString(tileIndex:Long):String =
+        nativeTileUrl(layer,MapTileIndex.getZoom(tileIndex),MapTileIndex.getX(tileIndex),MapTileIndex.getY(tileIndex)).orEmpty()
+}
+
+private fun createNativeLayerOverlay(context:android.content.Context,layer:String):TilesOverlay? {
+    val source = when(layer) {
+        "hillshade" -> DarvazaTileSource("hillshade","Darvaza-Esri-Hillshade",17,".jpg")
+        "water" -> DarvazaTileSource("water","Darvaza-JRC-Water-Occurrence",13,".png")
+        "geology" -> DarvazaTileSource("geology","Darvaza-Macrostrat-Geology",16,".png")
+        else -> return null
+    }
+    return TilesOverlay(MapTileProviderBasic(context,source),context)
+}
+
 internal fun matchesModuleFilter(module: WatchModule, filter: String): Boolean =
     filter == "ALL" || module.status == filter
 
@@ -923,6 +965,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
 
 @Composable private fun MapScreen(c:LocaleCopy,language:String,modifier:Modifier,onSelect:(WatchModule)->Unit) {
     val context=LocalContext.current
+    var activeLayer by remember { mutableStateOf("base") }
     val mapView=remember(language) {
         Configuration.getInstance().userAgentValue=context.packageName
         MapView(context).apply {
@@ -936,6 +979,20 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                 title=tx(language,"The Darvaza Gas Crater")
                 snippet="40.2524° N · 58.4393° E · "+tx(language,"Turkmenistan")
             })
+        }
+    }
+    DisposableEffect(mapView,activeLayer) {
+        val layerOverlay = createNativeLayerOverlay(context,activeLayer)
+        if(layerOverlay!=null) {
+            mapView.overlays.add(0,layerOverlay)
+            mapView.invalidate()
+        }
+        onDispose {
+            if(layerOverlay!=null) {
+                mapView.overlays.remove(layerOverlay)
+                layerOverlay.onDetach(mapView)
+                mapView.invalidate()
+            }
         }
     }
     val lifecycleOwner=LocalLifecycleOwner.current
@@ -956,13 +1013,28 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
             Column(Modifier.padding(start=18.dp,end=18.dp,top=22.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Text(tx(language,"FIELD LOCATION / WGS84"),color=Gold,fontSize=9.sp,letterSpacing=1.4.sp,fontWeight=FontWeight.Bold)
                 Text(tx(language,"Darvaza field map"),color=TextMain,fontSize=27.sp,fontWeight=FontWeight.Bold)
-                Text(tx(language,"Explore the crater location on an interactive OpenStreetMap base map. The pin marks the project area; it is not a measurement layer."),color=Muted,fontSize=12.sp,lineHeight=18.sp)
+                Text(tx(language,"Choose a native map layer. The crater marker shows the project location; it is not a surveyed boundary or a live measurement."),color=Muted,fontSize=12.sp,lineHeight=18.sp)
+            }
+        }
+        item {
+            Row(Modifier.fillMaxWidth().padding(horizontal=14.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                listOf("base","hillshade","water","geology").forEach { layer ->
+                    FilterChip(
+                        selected=activeLayer==layer,
+                        onClick={activeLayer=layer},
+                        label={Text(tx(language,when(layer){"base"->"BASE";"hillshade"->"HILLSHADE";"water"->"SURFACE WATER";else->"GEOLOGY"}),fontSize=8.sp)},
+                        colors=FilterChipDefaults.filterChipColors(selectedContainerColor=SurfaceB,selectedLabelColor=Gold,labelColor=Muted),
+                        border=FilterChipDefaults.filterChipBorder(enabled=true,selected=activeLayer==layer,borderColor=Line,selectedBorderColor=Gold)
+                    )
+                }
             }
         }
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=14.dp),shape=RoundedCornerShape(14.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
                     AndroidView(factory={mapView},modifier=Modifier.fillMaxWidth().height(390.dp),update={it.invalidate()})
+                    Text(tx(language,when(activeLayer){"base"->"OpenStreetMap base map · © OpenStreetMap contributors";"hillshade"->"Esri World Hillshade · terrain relief context";"water"->"JRC Global Surface Water v1.5 · historical occurrence, 1984–2024";else->"Macrostrat compiled geology · source-map scales vary"}),Modifier.padding(horizontal=13.dp,vertical=9.dp),color=Gold,fontSize=9.sp,lineHeight=14.sp)
+
                     Row(Modifier.fillMaxWidth().padding(13.dp),verticalAlignment=Alignment.CenterVertically) {
                         Icon(Icons.Default.LocationOn,null,tint=Gold)
                         Spacer(Modifier.width(8.dp))
