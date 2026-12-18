@@ -8,6 +8,18 @@ import org.junit.Test
 
 class ManifestParserTest {
     @Test
+    fun countsAndSnapshotDatesUseTheSelectedLocale() {
+        assertEquals("12.345",formatCount("TR",12345))
+        assertEquals("12,345",formatCount("EN",12345))
+        val raw = "2026-12-18T12:30:00Z"
+        assertTrue(formatSnapshotDate("TR",raw).contains("2026"))
+        assertTrue(formatSnapshotDate("TM",raw).contains("2026"))
+        assertTrue(formatSnapshotDate("RU",raw).contains("2026"))
+        assertEquals("Unknown",formatSnapshotDate("RU","Unknown"))
+    }
+
+
+    @Test
     fun nativeMapTileTemplatesUseTheCorrectCoordinateOrder() {
         assertEquals(
             "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/7/45/64",
