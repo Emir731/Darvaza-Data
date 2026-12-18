@@ -8273,6 +8273,88 @@
   Object.assign(translationsTR, translationsTRRuntimeAudit);
   Object.assign(translationsRU, translationsRURuntimeAudit);
 
+
+  const translationsTMRuntimeAudit = {
+  " preview for ": " üçin deslapky görnüş: ",
+  "This is a data-publication status, not a zero-temperature reading.": "Bu maglumatlaryň çap ediliş ýagdaýyny görkezýär, nol temperatura ölçegini däl.",
+  "No change claim is made.": "Üýtgeşme barada netije öňe sürülmeýär.",
+  "No scenes match these filters.": "Bu süzgüçlere laýyk gelýän sahna ýok.",
+  "Try a broader search.": "Has giň gözleg geçirip görüň.",
+  "Counts and raster products are withheld rather than replaced with stale zero values.": "Sanlar we raster önümleri köne nol bahalar bilen çalşyrylmaýar.",
+  "No claim is made that raster products are absent.": "Raster önümleriniň ýokdugy barada netije çykarylmaýar.",
+  "Published catalogue unavailable.": "Çap edilen katalog elýeterli däl.",
+  "Refresh after the live feed is restored.": "Göni maglumat akymy dikeldilenden soň sahypany täzeläň.",
+  "REFERENCE DATA is useful context, not a complete national measurement.": "SALGY MAGLUMATLARY peýdaly kontekst berýär, emma ýurduň doly ölçegi däldir.",
+  "LAYER NOT AVAILABLE": "GATLAK ELÝETERLI DÄL",
+  "This is a profile, not a 3D DEM surface.": "Bu profil, 3D DEM üstüniň modeli däldir.",
+  "The low, broad Karakum interior contrasts with higher relief along the Kopet Dag border and around Köýtendag.": "Garagumyň giň we pes içki bölegi Köpetdag serhedindäki hem-de Köýtendag töweregindäki beýik relýefden tapawutlanýar.",
+  "These are reanalysis estimates, not official station normals.": "Bular gaýtadan seljeriş bahalarydyr, resmi stansiýa klimat normalary däldir.",
+  "This is a visual comparison, not a pixel-wise validated change product.": "Bu wizual deňeşdirmedir, piksel boýunça tassyklanan üýtgeşme önümi däldir.",
+  "NASA GIBS date catalogue unavailable:": "NASA GIBS sene katalogy elýeterli däl:",
+  "NASA GIBS date catalogue unavailable.": "NASA GIBS sene katalogy elýeterli däl.",
+  "The comparison is disabled rather than using unconfirmed dates.": "Tassyklanmadyk seneleri ulanmagyň ýerine deňeşdirme öçürildi.",
+  "Both NASA NDVI maps loaded successfully.": "NASA NDVI kartalarynyň ikisi hem üstünlikli ýüklendi.",
+  "Dates are confirmed observations; match seasons when interpreting vegetation.": "Seneler tassyklanan gözegçiliklerdir; ösümlik örtügini düşündireniňizde pasyllary deňeşdiriň.",
+  "The comparison could not load both maps:": "Deňeşdirme iki kartany hem ýükläp bilmedi:",
+  "Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.": "Garagumyň merkezi esasan pes we ýapgytlygy az; Köpetdag serhedi we Köýtendag sebiti has beýikdir.",
+  "Loading ERA5-Land temperature and ERA5 precipitation for": "Şu ýer üçin ERA5-Land temperaturasy we ERA5 ygaly ýüklenýär:",
+  "Loading ERA5-Land daily series…": "ERA5-Land gündelik hatary ýüklenýär…"
+};
+  const translationsTRRuntimeAudit = {
+  " preview for ": " önizlemesi: ",
+  "This is a data-publication status, not a zero-temperature reading.": "Bu, veri yayımlama durumudur; sıfır sıcaklık ölçümü değildir.",
+  "No change claim is made.": "Herhangi bir değişim iddiasında bulunulmamaktadır.",
+  "No scenes match these filters.": "Bu filtrelerle eşleşen sahne yok.",
+  "Try a broader search.": "Daha geniş bir arama deneyin.",
+  "Counts and raster products are withheld rather than replaced with stale zero values.": "Sayılar ve raster ürünleri, güncelliğini yitirmiş sıfır değerlerle değiştirilmek yerine gizlenir.",
+  "No claim is made that raster products are absent.": "Raster ürünlerinin bulunmadığı iddia edilmemektedir.",
+  "Published catalogue unavailable.": "Yayımlanmış katalog kullanılamıyor.",
+  "Refresh after the live feed is restored.": "Canlı veri akışı yeniden sağlandıktan sonra sayfayı yenileyin.",
+  "REFERENCE DATA is useful context, not a complete national measurement.": "REFERANS VERİSİ yararlı bir bağlam sağlar; ülke genelinde eksiksiz bir ölçüm değildir.",
+  "LAYER NOT AVAILABLE": "KATMAN KULLANILAMIYOR",
+  "This is a profile, not a 3D DEM surface.": "Bu bir profildir; 3B DEM yüzeyi değildir.",
+  "The low, broad Karakum interior contrasts with higher relief along the Kopet Dag border and around Köýtendag.": "Geniş ve alçak Karakum iç kesimi, Köpetdağ sınırı ve Köýtendag çevresindeki daha yüksek yer şekillerinden ayrılır.",
+  "These are reanalysis estimates, not official station normals.": "Bunlar yeniden analiz tahminleridir; resmî istasyon normalleri değildir.",
+  "This is a visual comparison, not a pixel-wise validated change product.": "Bu, görsel bir karşılaştırmadır; piksel bazında doğrulanmış bir değişim ürünü değildir.",
+  "NASA GIBS date catalogue unavailable:": "NASA GIBS tarih kataloğu kullanılamıyor:",
+  "NASA GIBS date catalogue unavailable.": "NASA GIBS tarih kataloğu kullanılamıyor.",
+  "The comparison is disabled rather than using unconfirmed dates.": "Doğrulanmamış tarihler kullanılmaması için karşılaştırma devre dışı bırakıldı.",
+  "Both NASA NDVI maps loaded successfully.": "Her iki NASA NDVI haritası da başarıyla yüklendi.",
+  "Dates are confirmed observations; match seasons when interpreting vegetation.": "Tarihler doğrulanmış gözlemlerdir; bitki örtüsünü yorumlarken aynı mevsimleri karşılaştırın.",
+  "The comparison could not load both maps:": "Karşılaştırma iki haritayı da yükleyemedi:",
+  "Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.": "Orta Karakum çoğunlukla alçak ve hafif eğimlidir; Köpetdağ sınırı ve Köýtendag çevresi daha yüksek yer şekillerine sahiptir.",
+  "Loading ERA5-Land temperature and ERA5 precipitation for": "Şu konum için ERA5-Land sıcaklığı ve ERA5 yağışı yükleniyor:",
+  "Loading ERA5-Land daily series…": "ERA5-Land günlük serisi yükleniyor…"
+};
+  const translationsRURuntimeAudit = {
+  " preview for ": " — предпросмотр для ",
+  "This is a data-publication status, not a zero-temperature reading.": "Это статус публикации данных, а не показание нулевой температуры.",
+  "No change claim is made.": "Утверждение об изменениях не делается.",
+  "No scenes match these filters.": "Сцен, соответствующих этим фильтрам, нет.",
+  "Try a broader search.": "Попробуйте расширить поиск.",
+  "Counts and raster products are withheld rather than replaced with stale zero values.": "Счётчики и растровые продукты скрываются, а не заменяются устаревшими нулевыми значениями.",
+  "No claim is made that raster products are absent.": "Отсутствие растровых продуктов не утверждается.",
+  "Published catalogue unavailable.": "Опубликованный каталог недоступен.",
+  "Refresh after the live feed is restored.": "Обновите страницу после восстановления потока данных.",
+  "REFERENCE DATA is useful context, not a complete national measurement.": "СПРАВОЧНЫЕ ДАННЫЕ дают полезный контекст, но не являются полным измерением по стране.",
+  "LAYER NOT AVAILABLE": "СЛОЙ НЕДОСТУПЕН",
+  "This is a profile, not a 3D DEM surface.": "Это профиль, а не трёхмерная поверхность DEM.",
+  "The low, broad Karakum interior contrasts with higher relief along the Kopet Dag border and around Köýtendag.": "Низкая и обширная внутренняя часть Каракумов контрастирует с более высоким рельефом вдоль хребта Копетдаг и в районе Койтендага.",
+  "These are reanalysis estimates, not official station normals.": "Это оценки реанализа, а не официальные климатические нормы метеостанций.",
+  "This is a visual comparison, not a pixel-wise validated change product.": "Это визуальное сравнение, а не проверенный попиксельный продукт изменений.",
+  "NASA GIBS date catalogue unavailable:": "Каталог дат NASA GIBS недоступен:",
+  "NASA GIBS date catalogue unavailable.": "Каталог дат NASA GIBS недоступен.",
+  "The comparison is disabled rather than using unconfirmed dates.": "Сравнение отключено, чтобы не использовать неподтверждённые даты.",
+  "Both NASA NDVI maps loaded successfully.": "Обе карты NASA NDVI успешно загружены.",
+  "Dates are confirmed observations; match seasons when interpreting vegetation.": "Даты соответствуют подтверждённым наблюдениям; при интерпретации растительности сопоставляйте одинаковые сезоны.",
+  "The comparison could not load both maps:": "Не удалось загрузить обе карты для сравнения:",
+  "Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.": "Центральная часть Каракумов преимущественно низкая и пологая; вдоль Копетдага и в районе Койтендага рельеф выше.",
+  "Loading ERA5-Land temperature and ERA5 precipitation for": "Загрузка температуры ERA5-Land и осадков ERA5 для",
+  "Loading ERA5-Land daily series…": "Загрузка суточного ряда ERA5-Land…"
+};
+  Object.assign(translations, translationsTMRuntimeAudit);
+  Object.assign(translationsTR, translationsTRRuntimeAudit);
+  Object.assign(translationsRU, translationsRURuntimeAudit);
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
