@@ -129,6 +129,15 @@ internal val translations = mapOf(
     "The study estimated about 71,000 ± 21,000 tonnes of methane released during 2020–2025. This is an estimate with uncertainty, not an exact count." to Triple("Çalışma, 2020–2025 döneminde yaklaşık 71.000 ± 21.000 ton metan salındığını tahmin etti. Bu, belirsizlik içeren bir tahmindir; kesin bir sayım değildir.", "Barlag 2020–2025-nji ýyllarda takmynan 71 000 ± 21 000 tonna metanyň çykandygyny çaklady. Bu näbelliligi bolan bahalandyrmadyr, takyk san däldir.", "Исследование оценило выброс метана в 71 000 ± 21 000 тонн за 2020–2025 годы. Это оценка с неопределённостью, а не точный подсчёт."),
     "07 · WHAT REMAINS UNKNOWN?" to Triple("07 · NELER BİLİNMİYOR?", "07 · NÄMELER NÄBELLIGINE GALÝAR?", "07 · ЧТО ОСТАЁТСЯ НЕИЗВЕСТНЫМ?"),
     "The exact collapse history, underground gas pathways, gas flow through each opening, and long-term outcome of gas-control efforts remain incompletely documented." to Triple("Çöküşün kesin geçmişi, yeraltı gaz yolları, her açıklıktan geçen gaz akışı ve gaz kontrol çalışmalarının uzun vadeli sonucu tam olarak belgelenmemiştir.", "Ýeriň çökmeginiň anyk taryhy, ýerasty gaz ýollary, her bir deşikden geçýän gaz akymy we gazy gözegçilikde saklamak işleriniň uzak möhletli netijesi doly dokumentleşdirilmedik.", "Точная история обрушения, подземные пути газа, поток через каждое отверстие и долгосрочные результаты мер по контролю газа документированы не полностью."),
+    "SCIENTIFIC EVIDENCE CHECK" to Triple("BİLİMSEL KANIT DENETİMİ", "YLMY SUBUTNAMALARYŇ BARLAGY", "ПРОВЕРКА НАУЧНЫХ ДОКАЗАТЕЛЬСТВ"),
+    "INDEPENDENT VALIDATION PENDING" to Triple("BAĞIMSIZ DOĞRULAMA BEKLİYOR", "GARAŞSYZ TASSYKLAMA GARAŞYLÝAR", "ОЖИДАЕТСЯ НЕЗАВИСИМАЯ ПРОВЕРКА"),
+    "VALIDATION STATUS REPORTED" to Triple("DOĞRULAMA DURUMU BİLDİRİLDİ", "TASSYKLAMA ÝAGDAÝY HABAR BERYLDI", "СТАТУС ПРОВЕРКИ УКАЗАН"),
+    "VALIDATION STATUS NOT REPORTED" to Triple("DOĞRULAMA DURUMU BİLDİRİLMEDİ", "TASSYKLAMA ÝAGDAÝY HABAR BERİLMEDIK", "СТАТУС ПРОВЕРКИ НЕ УКАЗАН"),
+    "HOTSPOT DETECTIONS" to Triple("UYDU SICAK NOKTA TESPİTLERİ", "HEMRA ARKALY GYzgyn NOKATLARYŇ ANYKLANMAGY", "ОБНАРУЖЕНИЯ ТЕПЛОВЫХ АНОМАЛИЙ"),
+    "CHANGE PRODUCTS" to Triple("DEĞİŞİM ÜRÜNLERİ", "ÜÝTGEŞME ÖNÜMLERI", "ПРОДУКТЫ ИЗМЕНЕНИЙ"),
+    "CRATER-TEMPERATURE ESTIMATE" to Triple("KRATER SICAKLIK TAHMİNİ", "KRATERIŇ TEMPERATURA ÇAKLAMASY", "ОЦЕНКА ТЕМПЕРАТУРЫ КРАТЕРА"),
+    "NOT PUBLISHED" to Triple("YAYIMLANMADI", "ÇAP EDILMEDI", "НЕ ОПУБЛИКОВАНО"),
+    "Automated QA is not independent validation." to Triple("Otomatik kalite kontrolü bağımsız doğrulama değildir.", "Awtomatiki hil barlagy garaşsyz tassyklama däldir.", "Автоматический контроль качества не является независимой проверкой."),
     "SCIENTIFIC LIMIT" to Triple("BİLİMSEL SINIRLAMA", "YLMY ÇÄKLENDIRME", "НАУЧНЫЕ ОГРАНИЧЕНИЯ"),
     "Controlling a gas crater is a specialist industrial problem. This guide is educational, not instructions for approaching or intervening at the crater." to Triple("Gaz kraterini kontrol etmek uzmanlık gerektiren endüstriyel bir konudur. Bu rehber eğitimseldir; kratere yaklaşma veya müdahale talimatı değildir.", "Gaz kraterini gözegçilikde saklamak ýörite hünärmenleriň senagat meselesidir. Bu gollanma bilim bermek üçin niýetlenendir, krateriň golaýyna barmak ýa-da oňa täsir etmek boýunça görkezme däldir.", "Контроль газового кратера — специализированная промышленная задача. Это образовательный справочник, а не инструкция по приближению к кратеру или вмешательству в него."),
     "OPEN 2026 SATELLITE STUDY  ↗" to Triple("2026 UYDU ARAŞTIRMASINI AÇ  ↗", "2026-NJY ÝYLDAKY HEMRA BARLAGYNY AÇ  ↗", "ОТКРЫТЬ СПУТНИКОВОЕ ИССЛЕДОВАНИЕ 2026 Г.  ↗"),
@@ -320,8 +329,17 @@ internal data class WatchData(
     val sourceNames: List<String> = emptyList(), val sourceDetails: List<String> = emptyList(),
     val note: String = "Connect to the internet to load the published catalogue.",
     val isStale: Boolean = true, val isSample: Boolean = false, val isOffline: Boolean = false,
-    val recentObservations: List<ObservationSummary> = emptyList()
-)
+    val recentObservations: List<ObservationSummary> = emptyList(),
+    val thermalDetections: Int = 0,
+    val changeProducts: Int = 0,
+    val independentValidationPending: Boolean = false,
+    val validationStatusReported: Boolean = false,
+    val thermalDataAvailable: Boolean = false,
+    val temperatureEstimateAvailable: Boolean = false
+) {
+    val hasScienceStatus: Boolean
+        get() = thermalDataAvailable || validationStatusReported || changeProducts > 0
+}
 
 internal data class ObservationSummary(
     val id: String,
@@ -485,6 +503,9 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        if(data.hasScienceStatus) {
+            item { ScienceEvidencePanel(data,language) }
+        }
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -557,6 +578,36 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
+@Composable private fun ScienceEvidencePanel(data:WatchData,language:String) {
+    Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+        Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text(tx(language,"SCIENTIFIC EVIDENCE CHECK"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+            Text(
+                tx(language,when {
+                    data.independentValidationPending -> "INDEPENDENT VALIDATION PENDING"
+                    data.validationStatusReported -> "VALIDATION STATUS REPORTED"
+                    else -> "VALIDATION STATUS NOT REPORTED"
+                }),
+                color=if(data.independentValidationPending) Gold else Muted,
+                fontSize=11.sp,fontWeight=FontWeight.Bold
+            )
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text(tx(language,"HOTSPOT DETECTIONS"),color=Muted,fontSize=10.sp)
+                Text(formatCount(language,data.thermalDetections),color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold)
+            }
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text(tx(language,"CHANGE PRODUCTS"),color=Muted,fontSize=10.sp)
+                Text(formatCount(language,data.changeProducts),color=TextMain,fontSize=10.sp,fontWeight=FontWeight.Bold)
+            }
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text(tx(language,"CRATER-TEMPERATURE ESTIMATE"),color=Muted,fontSize=10.sp)
+                Text(tx(language,if(data.temperatureEstimateAvailable) "PUBLISHED" else "NOT PUBLISHED"),color=if(data.temperatureEstimateAvailable) Sage else Gold,fontSize=10.sp,fontWeight=FontWeight.Bold)
+            }
+            Text(tx(language,"Automated QA is not independent validation."),color=Dim,fontSize=10.sp,lineHeight=15.sp)
+        }
+    }
+}
 
 @Composable private fun EvidenceImage(
     model:Any?,
@@ -982,6 +1033,13 @@ internal fun parseManifest(raw:String):WatchData = try {
     val root=JSONObject(raw)
     val observations=root.optJSONArray("observations")
     val sources=root.optJSONArray("sources")
+    val timeSeries=root.optJSONObject("time_series")
+    val thermalActivity=timeSeries?.optJSONObject("thermal_activity")
+    val scientificValidation=timeSeries?.optJSONObject("scientific_validation")
+    val validationStatus=scientificValidation?.optString("overall_status","").orEmpty()
+    val temperatureEstimate=thermalActivity?.opt("temperature_estimate_c")
+    val thermalDetections=thermalActivity?.optInt("total_detections",0) ?: 0
+    val changeProductCount=root.optJSONArray("change_products")?.length() ?: 0
     val stats=root.optJSONObject("statistics")
     val processed=stats?.optInt("processed_scenes",-1) ?: -1
     val rasterAssets=stats?.optInt("raster_assets",-1) ?: -1
@@ -1070,6 +1128,11 @@ internal fun parseManifest(raw:String):WatchData = try {
     WatchData(
         observations=parsedObservations.size,processed=processedCount,assets=rasterCount,
         sources=sources?.length() ?: 0,generatedAt=generatedAt,sourceNames=names,sourceDetails=details,
-        note=note,isStale=stale,isSample=sample,recentObservations=recentObservations
+        note=note,isStale=stale,isSample=sample,recentObservations=recentObservations,
+        thermalDetections=thermalDetections,changeProducts=changeProductCount,
+        independentValidationPending=validationStatus=="independent_validation_pending",
+        validationStatusReported=validationStatus.isNotBlank(),
+        thermalDataAvailable=thermalActivity!=null,
+        temperatureEstimateAvailable=temperatureEstimate!=null && temperatureEstimate!=JSONObject.NULL
     )
 } catch(_:Exception) { WatchData(note="The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.",isStale=true) }
