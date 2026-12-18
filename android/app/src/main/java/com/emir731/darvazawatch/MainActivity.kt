@@ -57,6 +57,10 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.text.NumberFormat
+import java.util.Locale
 
 private val Ink = Color(0xFF111916)
 private val SurfaceA = Color(0xFF19221E)
@@ -628,12 +632,12 @@ class MainActivity : ComponentActivity() {
             Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Text(tx(language,"OBSERVATORY SNAPSHOT"),color=Dim,fontSize=9.sp,letterSpacing=1.5.sp,fontWeight=FontWeight.Bold)
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    MetricTile(c.observations,data.observations.toString(),Icons.Default.Satellite,Modifier.weight(1f))
-                    MetricTile(c.processed,data.processed.toString(),Icons.Default.TaskAlt,Modifier.weight(1f))
+                    MetricTile(c.observations,formatCount(language,data.observations),Icons.Default.Satellite,Modifier.weight(1f))
+                    MetricTile(c.processed,formatCount(language,data.processed),Icons.Default.TaskAlt,Modifier.weight(1f))
                 }
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    MetricTile(c.rasters,data.assets.toString(),Icons.Default.Layers,Modifier.weight(1f))
-                    MetricTile(c.sources,data.sources.toString(),Icons.Default.Storage,Modifier.weight(1f))
+                    MetricTile(c.rasters,formatCount(language,data.assets),Icons.Default.Layers,Modifier.weight(1f))
+                    MetricTile(c.sources,formatCount(language,data.sources),Icons.Default.Storage,Modifier.weight(1f))
                 }
             }
         }
@@ -646,7 +650,7 @@ class MainActivity : ComponentActivity() {
                         Text(when { data.isOffline -> tx(language,"OFFLINE · SAVED SNAPSHOT"); data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"RECENT PUBLISHED SNAPSHOT"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data) && !data.isOffline) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
                     Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
-                    Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
+                    Text(tx(language,"LAST SNAPSHOT  ·  ")+formatSnapshotDate(language,data.generatedAt),color=Dim,fontSize=9.sp)
                     OutlinedButton(onClick=onRefresh,enabled=!loading,modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) {
                         Icon(Icons.Default.Refresh,null,modifier=Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)); Text(c.refresh,fontSize=11.sp)
                     }
@@ -756,6 +760,29 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
+
+internal fun formatCount(language:String,value:Int):String {
+    val locale = when(language) {
+        "TR" -> Locale.forLanguageTag("tr-TR")
+        "TM" -> Locale.forLanguageTag("tk-TM")
+        "RU" -> Locale.forLanguageTag("ru-RU")
+        else -> Locale.UK
+    }
+    return NumberFormat.getIntegerInstance(locale).format(value)
+}
+
+internal fun formatSnapshotDate(language:String,raw:String):String {
+    val instant = runCatching { Instant.parse(raw) }.getOrNull() ?: return raw
+    val locale = when(language) {
+        "TR" -> Locale.forLanguageTag("tr-TR")
+        "TM" -> Locale.forLanguageTag("tk-TM")
+        "RU" -> Locale.forLanguageTag("ru-RU")
+        else -> Locale.UK
+    }
+    return DateTimeFormatter.ofPattern("d MMM yyyy · HH:mm 'UTC'",locale)
+        .withZone(ZoneOffset.UTC).format(instant)
+}
 
 internal fun nativeTileUrl(layer:String, zoom:Int, x:Int, y:Int):String? = when(layer) {
     "hillshade" -> "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/$zoom/$y/$x"
