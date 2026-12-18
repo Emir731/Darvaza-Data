@@ -5626,6 +5626,83 @@
 };
   Object.assign(translations, translationsTMCatalogNotes);
 
+  const translationsTRLegendBatch = {
+  "MAP LEGEND · WHAT YOU ARE SEEING": "HARİTA LEJANTI · GÖRDÜKLERİNİZ",
+  "Hillshade shows terrain shape using light and shadow. It is not an elevation-value map: dark does not automatically mean low.": "Gölgeli rölyef, arazi şeklini ışık ve gölgeyle gösterir. Bu bir yükselti değerleri haritası değildir: koyu renk her zaman alçak arazi anlamına gelmez.",
+  "Use the elevation profile or 3D preview for sampled elevation values in metres.": "Metre cinsinden örneklenmiş yükselti değerleri için yükselti profilini veya 3B önizlemeyi kullanın.",
+  "Blue lines are mapped rivers, canals and streams. Blue filled shapes are mapped water bodies or reservoirs. These are not live flow measurements.": "Mavi çizgiler haritalanmış nehirleri, kanalları ve akarsuları gösterir. İçi mavi alanlar haritalanmış su kütlelerini veya baraj göllerini gösterir. Bunlar anlık akış ölçümleri değildir.",
+  "Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.": "Kırmızı kesikli çizgiler, GEM küresel referans veri tabanında kayıtlı fay izlerini gösterir. Türkmenistan'daki tüm fayları kapsamaz ve deprem tahmini yapmaz.",
+  "Select a line to inspect its available attributes.": "Mevcut özniteliklerini incelemek için bir çizgi seçin.",
+  "The coloured map is a compilation of geological map units. Each colour separates a mapped unit; it is not a hazard level or a uniform national rock classification.": "Renkli harita, jeolojik harita birimlerinin derlemesidir. Her renk haritalanmış bir birimi ayırt eder; tehlike düzeyini veya ülke genelinde tek tip kaya sınıflandırmasını göstermez.",
+  "Source-map scale and unit meaning vary by location. Consult Macrostrat's source references before interpreting a unit.": "Kaynak haritanın ölçeği ve birimlerin anlamı konuma göre değişir. Birimi yorumlamadan önce Macrostrat kaynak referanslarına başvurun.",
+  "MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.": "Yaklaşık 250 m çözünürlüklü MODIS Terra NDVI. NDVI, bitki örtüsünün yeşilliğini gösteren bir indekstir; doğrudan çölleşme ölçümü değildir.",
+  "Higher positive NDVI: generally greener vegetation": "Daha yüksek pozitif NDVI: genellikle daha yeşil bitki örtüsü",
+  "Low or near-zero NDVI: often sparse vegetation or bare ground": "Düşük veya sıfıra yakın NDVI: genellikle seyrek bitki örtüsü veya çıplak zemin",
+  "NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation.": "NDVI −1 ile +1 arasında değişir. Su, bulut, kar, toprak parlaklığı ve mevsim sinyali etkileyebilir. Aynı mevsimlere ait tarihleri karşılaştırın; yalnızca renk değişimi arazi bozulmasının doğrulandığı anlamına gelmez.",
+  "MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.": "MODIS gündüz yer yüzeyi sıcaklığı (LST), yaklaşık 1 km. Yer yüzeyi sıcaklığını tahmin eder; hava sıcaklığını veya Darvaza'daki ateşin sıcaklığını ölçmez.",
+  "Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone.": "Sayısal değerler için sağlayıcının ölçeğini/lejantını kullanın. Yalnızca ekrandaki renge bakarak sıcaklık çıkarsamayın.",
+  "ESA WorldCover 2021 v200 classifies each 10 m pixel into a land-cover category. The WMS is a rendered RGB map, not an analysis raster.": "ESA WorldCover 2021 v200, her 10 m pikseli bir arazi örtüsü kategorisine sınıflandırır. WMS, analiz rasteri değil, görselleştirilmiş bir RGB haritasıdır.",
+  "Use the ESA class legend to identify each colour. This is a 2021 reference map, not live land cover.": "Her rengin ne anlama geldiğini belirlemek için ESA sınıf lejantını kullanın. Bu, 2021 referans haritasıdır; güncel arazi örtüsü değildir.",
+  "DLR SWIM displays satellite-detected surface-water extent. It does not measure groundwater depth or river discharge.": "DLR SWIM, uyduyla tespit edilen yüzey suyu alanını gösterir. Yeraltı suyu derinliğini veya nehir debisini ölçmez.",
+  "WHYMAP polygons show compiled regional groundwater-resource basins, not local well depth, water-table level or salinity.": "WHYMAP poligonları, derlenmiş bölgesel yeraltı suyu kaynak havzalarını gösterir; yerel kuyu derinliğini, yeraltı su seviyesi yüksekliğini veya tuzluluğu göstermez.",
+  "The service legend and metadata define the exact class and observation date. A basin boundary is not a water-body outline.": "Kesin sınıfı ve gözlem tarihini hizmetin lejantı ile üstverisi belirler. Havza sınırı, su kütlesinin kıyı çizgisi değildir.",
+  "Select a layer above to see what its lines, shapes and colours mean.": "Çizgilerin, şekillerin ve renklerin ne anlama geldiğini görmek için yukarıdan bir katman seçin.",
+  "Illuminated slope": "Aydınlık yamaç",
+  "Shadowed slope": "Gölgeli yamaç",
+  "River / canal / stream line": "Nehir / kanal / akarsu çizgisi",
+  "Water body / reservoir polygon": "Su kütlesi / baraj gölü poligonu",
+  "Mapped fault trace": "Haritalanmış fay izi",
+  "This layer displays MODIS Terra NDVI, not a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Bu katman, ölçülmüş bir değişim haritasını değil, MODIS Terra NDVI verisini gösterir. NASA sağlayıcı ölçeği değişimin miktarını veya nedenini değil, bitki örtüsü indeksi değerlerini açıklar.",
+  "Use the provider-published scale below. Compare matching seasons; a colour difference alone is not a validated environmental-change measurement.": "Aşağıdaki sağlayıcı tarafından yayımlanan ölçeği kullanın. Aynı mevsimleri karşılaştırın; tek başına renk farkı, doğrulanmış bir çevresel değişim ölçümü değildir.",
+  "The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "NASA sağlayıcı ölçeği değişimin miktarını veya nedenini değil, bitki örtüsü indeksi değerlerini açıklar.",
+  "The colour scale is supplied by NASA GIBS. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Renk ölçeği NASA GIBS tarafından sağlanır. Yerel olarak oluşturulmuş bir renk örneğinden veya yalnızca ekran renginden sayısal sıcaklık çıkarmayın.",
+  "The colour scale is supplied by NASA GIBS. Do not infer numeric rainfall values from a locally invented swatch or from screen colour alone.": "Renk ölçeği NASA GIBS tarafından sağlanır. Yerel olarak oluşturulmuş bir renk örneğinden veya yalnızca ekran renginden sayısal yağış değeri çıkarmayın.",
+  "Provider-published WMS legend": "Sağlayıcı tarafından yayımlanan WMS lejantı",
+  "Provider-published ArcGIS legend": "Sağlayıcı tarafından yayımlanan ArcGIS lejantı",
+  "Provider colour legend": "Sağlayıcının renk lejantı",
+  "Provider map symbol": "Sağlayıcının harita sembolü",
+  "Map class": "Harita sınıfı"
+};
+  const translationsRULegendBatch = {
+  "MAP LEGEND · WHAT YOU ARE SEEING": "ЛЕГЕНДА КАРТЫ · ЧТО ВЫ ВИДИТЕ",
+  "Hillshade shows terrain shape using light and shadow. It is not an elevation-value map: dark does not automatically mean low.": "Теневая отмывка показывает форму рельефа с помощью света и тени. Это не карта числовых высот: тёмный цвет не обязательно означает низкую местность.",
+  "Use the elevation profile or 3D preview for sampled elevation values in metres.": "Для выборочных значений высоты в метрах используйте профиль высот или 3D-предпросмотр.",
+  "Blue lines are mapped rivers, canals and streams. Blue filled shapes are mapped water bodies or reservoirs. These are not live flow measurements.": "Синие линии обозначают нанесённые на карту реки, каналы и ручьи. Синие залитые области обозначают водоёмы или водохранилища. Это не текущие измерения расхода воды.",
+  "Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.": "Красные пунктирные линии обозначают следы разломов из глобальной справочной базы GEM. Это не все разломы Туркменистана, и они не служат прогнозом землетрясений.",
+  "Select a line to inspect its available attributes.": "Выберите линию, чтобы просмотреть доступные атрибуты.",
+  "The coloured map is a compilation of geological map units. Each colour separates a mapped unit; it is not a hazard level or a uniform national rock classification.": "Цветная карта представляет собой компиляцию геологических картографических единиц. Каждый цвет обозначает отдельную нанесённую на карту единицу; это не уровень опасности и не единая национальная классификация горных пород.",
+  "Source-map scale and unit meaning vary by location. Consult Macrostrat's source references before interpreting a unit.": "Масштаб исходной карты и значение единиц различаются в зависимости от местоположения. Перед интерпретацией единицы обратитесь к исходным ссылкам Macrostrat.",
+  "MODIS Terra NDVI at about 250 m. NDVI is a vegetation-greenness index, not a direct desertification measurement.": "NDVI MODIS Terra с разрешением около 250 м. NDVI — индекс зелёности растительности, а не прямое измерение опустынивания.",
+  "Higher positive NDVI: generally greener vegetation": "Более высокие положительные значения NDVI: обычно более зелёная растительность",
+  "Low or near-zero NDVI: often sparse vegetation or bare ground": "Низкие или близкие к нулю значения NDVI: часто редкая растительность или открытая почва",
+  "NDVI ranges from −1 to +1. Water, cloud, snow, soil brightness and season can affect the signal. Compare season-matched dates; a colour change alone is not confirmed land degradation.": "NDVI находится в диапазоне от −1 до +1. На сигнал могут влиять вода, облака, снег, яркость почвы и сезон. Сравнивайте даты одного сезона; одно лишь изменение цвета не подтверждает деградацию земель.",
+  "MODIS daytime land-surface temperature (LST), approximately 1 km. It estimates land-surface temperature, not air temperature or the Darvaza fire.": "Дневная температура поверхности суши MODIS (LST), около 1 км. Она оценивает температуру поверхности, а не воздуха и не огня в Дарвазе.",
+  "Use the provider scale/legend for numeric values. Do not infer a temperature from screen colour alone.": "Для числовых значений используйте шкалу/легенду поставщика. Не определяйте температуру только по цвету на экране.",
+  "ESA WorldCover 2021 v200 classifies each 10 m pixel into a land-cover category. The WMS is a rendered RGB map, not an analysis raster.": "ESA WorldCover 2021 v200 относит каждый пиксель размером 10 м к категории земного покрова. WMS — это визуализированная RGB-карта, а не аналитический растр.",
+  "Use the ESA class legend to identify each colour. This is a 2021 reference map, not live land cover.": "Используйте легенду классов ESA для определения значения каждого цвета. Это справочная карта за 2021 год, а не текущий земной покров.",
+  "DLR SWIM displays satellite-detected surface-water extent. It does not measure groundwater depth or river discharge.": "DLR SWIM показывает площадь поверхностных вод, обнаруженных спутниками. Он не измеряет глубину грунтовых вод или расход рек.",
+  "WHYMAP polygons show compiled regional groundwater-resource basins, not local well depth, water-table level or salinity.": "Полигоны WHYMAP показывают сводные региональные бассейны ресурсов подземных вод, а не глубину местных колодцев, уровень грунтовых вод или солёность.",
+  "The service legend and metadata define the exact class and observation date. A basin boundary is not a water-body outline.": "Точный класс и дату наблюдения определяют легенда и метаданные сервиса. Граница бассейна не является контуром водоёма.",
+  "Select a layer above to see what its lines, shapes and colours mean.": "Выберите слой выше, чтобы узнать значение его линий, фигур и цветов.",
+  "Illuminated slope": "Освещённый склон",
+  "Shadowed slope": "Затенённый склон",
+  "River / canal / stream line": "Линия реки / канала / ручья",
+  "Water body / reservoir polygon": "Полигон водоёма / водохранилища",
+  "Mapped fault trace": "Нанесённый на карту след разлома",
+  "This layer displays MODIS Terra NDVI, not a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Этот слой показывает NDVI MODIS Terra, а не карту измеренных изменений. Шкала NASA описывает значения индекса растительности, а не величину или причину изменений.",
+  "Use the provider-published scale below. Compare matching seasons; a colour difference alone is not a validated environmental-change measurement.": "Используйте приведённую ниже шкалу поставщика. Сравнивайте одинаковые сезоны; одно лишь различие цветов не является подтверждённым измерением изменений окружающей среды.",
+  "The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Шкала поставщика NASA описывает значения индекса растительности, а не величину или причину изменений.",
+  "The colour scale is supplied by NASA GIBS. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Цветовая шкала предоставлена NASA GIBS. Не определяйте числовые значения температуры по локально созданному образцу цвета или только по цвету на экране.",
+  "The colour scale is supplied by NASA GIBS. Do not infer numeric rainfall values from a locally invented swatch or from screen colour alone.": "Цветовая шкала предоставлена NASA GIBS. Не определяйте числовые значения осадков по локально созданному образцу цвета или только по цвету на экране.",
+  "Provider-published WMS legend": "Легенда WMS, опубликованная поставщиком",
+  "Provider-published ArcGIS legend": "Легенда ArcGIS, опубликованная поставщиком",
+  "Provider colour legend": "Цветовая легенда поставщика",
+  "Provider map symbol": "Картографический символ поставщика",
+  "Map class": "Класс карты"
+};
+  Object.assign(translationsTR, translationsTRLegendBatch);
+  Object.assign(translationsRU, translationsRULegendBatch);
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
