@@ -152,6 +152,9 @@ class ManifestParserTest {
         assertTrue(result.independentValidationPending)
         assertFalse(result.temperatureEstimateAvailable)
         assertTrue(result.hasScienceStatus)
+
+        val withTemperature = raw.replace("\"temperature_estimate_c\":null", "\"temperature_estimate_c\":812.5")
+        assertTrue(parseManifest(withTemperature).temperatureEstimateAvailable)
     }
 
     @Test
