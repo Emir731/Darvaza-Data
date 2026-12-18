@@ -383,6 +383,10 @@ try {
           continue;
         }
         await toggle.check({ force: true });
+        if (!await toggle.isChecked()) {
+          failures.push("desktop: " + layerId + " checkbox did not remain enabled after selection");
+          continue;
+        }
         await page.waitForFunction(id => {
           const slot = document.querySelector('[data-provider-legend="' + CSS.escape(id) + '"]');
           if (!slot || !slot.querySelector('[data-legend-archive-status="true"]')) return false;
@@ -391,6 +395,9 @@ try {
           failures.push("desktop: " + layerId + " did not load its complete archived legend");
         });
         await toggle.uncheck({ force: true });
+        if (await toggle.isChecked()) {
+          failures.push("desktop: " + layerId + " checkbox did not remain disabled after deselection");
+        }
       }
       if (legendProviderRequests !== 0) {
         failures.push("desktop: selecting map layers made " + legendProviderRequests + " live provider legend requests");
