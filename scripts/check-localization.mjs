@@ -78,6 +78,9 @@ walk(catalog);
 for (const locale of ["tm","tr","ru"]) {
   const missing = catalogStrings.filter(({value}) => !(value in locales[locale]));
   if (missing.length) throw new Error(locale.toUpperCase() + " catalog UI fields missing " + missing.length + " translations: " + missing.slice(0, 10).map(x => x.path).join(", "));
+  const proseFields = new Set(["summary","display_note","limitations","backup_policy","quality_gate","scientific_limitations"]);
+  const unchangedProse = catalogStrings.filter(({path,value}) => proseFields.has(path.split(".").at(-1)) && locales[locale][value] === value);
+  if (unchangedProse.length) throw new Error(locale.toUpperCase() + " catalog prose remains in English: " + unchangedProse.slice(0, 10).map(x => x.path).join(", "));
 }
 
 const keys = sourceKeys.sort((a,b) => b.length - a.length);
