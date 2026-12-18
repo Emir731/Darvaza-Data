@@ -141,6 +141,8 @@ private val translations = mapOf(
         "days old. Metrics describe that snapshot, not live conditions." to Triple("günlük. Ölçümler canlı koşulları değil, bu kaydı gösterir.", "gün köne. Görkezijiler häzirki ýagdaýy däl-de, şol ýazgyny görkezýär.", "дн. Метрики описывают этот снимок, а не текущие условия."),
         "This manifest is marked as sample data. Do not interpret its values as current observations." to Triple("Bu manifest örnek veri olarak işaretlenmiş. Değerleri güncel gözlem olarak yorumlamayın.", "Bu manifest mysal maglumatlary hökmünde bellenen. Sanlary häzirki gözegçilik hökmünde kabul etmäň.", "Этот манифест помечен как тестовый набор. Не считайте его значения текущими наблюдениями."),
         "This catalogue snapshot is older than 7 days; metrics are not live." to Triple("Bu katalog kaydı 7 günden eski; ölçümler canlı değildir.", "Bu katalog ýazgysy 7 günden köne; görkezijiler janly maglumat däldir.", "Снимку каталога более 7 дней; показатели не являются текущими."),
+        "PUBLISHED DATA SOURCES" to Triple("YAYIMLANAN VERİ KAYNAKLARI", "ÇAP EDILEN MAGLUMAT ÇEŞMELERI", "ОПУБЛИКОВАННЫЕ ИСТОЧНИКИ ДАННЫХ"),
+        "No source metadata is available in this catalogue snapshot." to Triple("Bu katalog kaydında kaynak metaverisi yok.", "Bu katalog ýazgysynda çeşme metamaglumaty ýok.", "В этом снимке каталога нет метаданных об источниках."),
         "Connect to the internet to load the published catalogue." to Triple("Yayımlanan kataloğu yüklemek için internete bağlanın.", "Çap edilen katalogy ýüklemek üçin internete birigiň.", "Подключитесь к интернету, чтобы загрузить опубликованный каталог."),
         "Could not reach the published catalogue. The last saved snapshot is kept on this device." to Triple("Yayımlanan kataloğa ulaşılamadı. Son kaydedilen kopya bu cihazda tutuluyor.", "Çap edilen kataloga birikmek başartmady. Iň soňky saklanan nusga şu enjamda galýar.", "Не удалось подключиться к опубликованному каталогу. Последняя сохранённая копия остаётся на этом устройстве."),
         "Unknown source" to Triple("Bilinmeyen kaynak", "Näbelli çeşme", "Неизвестный источник"),
@@ -280,7 +282,7 @@ private fun tx(language:String,text:String):String {
 private data class WatchData(
     val observations: Int = 0, val processed: Int = 0, val assets: Int = 0,
     val sources: Int = 0, val generatedAt: String = "Not synced",
-    val sourceNames: List<String> = emptyList(),
+    val sourceNames: List<String> = emptyList(), val sourceDetails: List<String> = emptyList(),
     val note: String = "Connect to the internet to load the published catalogue.",
     val isStale: Boolean = true, val isSample: Boolean = false
 )
@@ -348,7 +350,7 @@ class MainActivity : ComponentActivity() {
                                 1 -> MapScreen(c,language,Modifier.weight(1f))
                                 2 -> ExplorerScreen(c,language,Modifier.weight(1f),{ selected=it })
                                 3 -> GuideScreen(c,language,Modifier.weight(1f))
-                                else -> AboutScreen(c,language,Modifier.weight(1f))
+                                else -> AboutScreen(data,c,language,Modifier.weight(1f))
                             }
                             NavigationBar(containerColor=SurfaceA, contentColor=Gold, tonalElevation=0.dp) {
                                 listOf(c.overview,tx(language,"Field map"),c.modules,c.guide,c.about).forEachIndexed { i,label ->
@@ -640,12 +642,21 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
     }
 }
 
-@Composable private fun AboutScreen(c:LocaleCopy,language:String,modifier:Modifier) {
+@Composable private fun AboutScreen(data:WatchData,c:LocaleCopy,language:String,modifier:Modifier) {
     val context=LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item { Text(tx(language,"THE PROJECT"),color=Gold,fontSize=9.sp,letterSpacing=1.5.sp);Text("Darvaza Watch",color=TextMain,fontSize=30.sp,fontWeight=FontWeight.Bold);Text(tx(language,"An environmental observatory focused on the Darvaza gas crater and a geographic explorer for Turkmenistan."),color=Muted,fontSize=13.sp,lineHeight=19.sp) }
         item { DetailPanel("PROJECT PRINCIPLE","Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements.",language,Icons.Default.Science) }
         item { DetailPanel("DATA CATALOGUE","The app reads the published manifest from Hugging Face with a GitHub raw fallback and caches the last successful response on the device.",language,Icons.Default.CloudSync) }
+        item {
+            Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Text(tx(language,"PUBLISHED DATA SOURCES"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.9.sp)
+                    if(data.sourceDetails.isEmpty()) Text(tx(language,"No source metadata is available in this catalogue snapshot."),color=Muted,fontSize=11.sp)
+                    else data.sourceDetails.forEach { detail -> Text(detail,color=TextMain,fontSize=11.sp,lineHeight=16.sp) }
+                }
+            }
+        }
         item { DetailPanel("OFFLINE BEHAVIOUR","The last successfully downloaded catalogue remains available offline. Live maps and large raster datasets still require a network connection.",language,Icons.Default.CloudOff) }
         item { DetailPanel("SOURCE CODE","github.com/Emir731/Darvaza-Data",language,Icons.Default.Code) }
         item {
@@ -743,6 +754,21 @@ private fun parseManifest(raw:String):WatchData = try {
     val processed=stats?.optInt("processed_scenes",-1) ?: -1
     val rasterAssets=stats?.optInt("raster_assets",-1) ?: -1
     val names=buildList { if(sources!=null) for(i in 0 until sources.length()) { val source=sources.optJSONObject(i) ?: continue; add(source.optString("name",source.optString("id","Unknown source"))) } }
+    val details=buildList {
+        if(sources!=null) for(i in 0 until sources.length()) {
+            val source=sources.optJSONObject(i) ?: continue
+            val name=source.optString("name",source.optString("id","Unknown source"))
+            val provider=source.optString("provider","Provider not specified")
+            val status=source.optString("status","status not reported")
+            val scenes=source.optInt("scene_count",-1)
+            val resolution=source.optInt("native_resolution_m",-1)
+            add(buildString {
+                append(name).append(" · ").append(provider).append(" · ").append(status)
+                if(scenes>=0) append(" · ").append(scenes).append(" scenes")
+                if(resolution>0) append(" · ").append(resolution).append(" m")
+            })
+        }
+    }
     var processedCount=processed.coerceAtLeast(0)
     var rasterCount=rasterAssets.coerceAtLeast(0)
     if(observations!=null) for(i in 0 until observations.length()) {
@@ -766,5 +792,5 @@ private fun parseManifest(raw:String):WatchData = try {
         observations==null -> "The published file did not contain an observation catalogue."
         else -> "Published project manifest loaded successfully."
     }
-    WatchData(observations?.length() ?: 0,processedCount,rasterCount,sources?.length() ?: 0,generatedAt,names,note,stale,sample)
+    WatchData(observations?.length() ?: 0,processedCount,rasterCount,sources?.length() ?: 0,generatedAt,names,details,note,stale,sample)
 } catch(_:Exception) { WatchData(note="The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.",isStale=true) }
