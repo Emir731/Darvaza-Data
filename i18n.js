@@ -5245,6 +5245,64 @@
   Object.assign(translationsTR, translationsTRCatalogNotes);
   Object.assign(translationsRU, translationsRUCatalogNotes);
 
+  const translationsAppTM = {
+  "3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE": "3D ŞAR ÝÜZI ELÝETERLI DÄL · HEMRA GÖRNÜŞI IŞJEŇ",
+  "DARVAZA · SATELLITE VIEW": "DERWEZE · HEMRA GÖRNÜŞI",
+  "3D EARTH · LOCKED TO DARVAZA": "3D ÝER ŞARY · DERWEZE NOKADYNA BERKIDILDI",
+  "CRATER REFERENCE · FIELD PHOTOGRAPH": "KRATER SALGYLANDYRMASY · MEÝDAN SURATY",
+  "Close-up field photograph of the Darvaza gas crater": "Derweze gaz krateriniň ýakyndan düşürilen meýdan suraty",
+  "SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW": "HEMRA KARTASY KITAPHANASY ELÝETERLI DÄL · AŞAKDAKY KRATER SURATYNA SEREDIŇ",
+  "candidate files": "dalaşgär faýllar",
+  "Live dataset snapshot ·": "Göni maglumat toplumynyň nusgasy ·",
+  "Catalogue records ·": "Katalog ýazgylary ·",
+  "previews ·": "deslapky görnüşler ·",
+  "COGs ·": "COG faýllary ·",
+  "BEFORE ·": "ÖŇ ·",
+  "AFTER ·": "SOŇ ·",
+  "· NO VALID PIXELS": "· ÝARAMLY PIKSELLER ÝOK",
+  "· MEDIAN Δ": "· ORTAÇA TAPAWUT Δ",
+  "Exploratory Darvaza crater segmentation candidate consensus": "Derweze krateriniň segmentasiýasy boýunça deslapky dalaşgär ylalaşygy"
+};
+  const translationsAppTR = {
+  "3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE": "3B KÜRE KULLANILAMIYOR · UYDU GÖRÜNTÜSÜ ETKİN",
+  "DARVAZA · SATELLITE VIEW": "DARVAZA · UYDU GÖRÜNTÜSÜ",
+  "3D EARTH · LOCKED TO DARVAZA": "3B DÜNYA · DARVAZA'YA SABİTLENDİ",
+  "CRATER REFERENCE · FIELD PHOTOGRAPH": "KRATER REFERANSI · SAHA FOTOĞRAFI",
+  "Close-up field photograph of the Darvaza gas crater": "Darvaza gaz kraterinin yakından çekilmiş saha fotoğrafı",
+  "SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW": "UYDU HARİTA KÜTÜPHANESİ KULLANILAMIYOR · AŞAĞIDAKİ KRATER FOTOĞRAFINA BAKIN",
+  "candidate files": "aday dosya",
+  "Live dataset snapshot ·": "Canlı veri kümesi anlık görüntüsü ·",
+  "Catalogue records ·": "Katalog kayıtları ·",
+  "previews ·": "önizleme ·",
+  "COGs ·": "COG dosyaları ·",
+  "BEFORE ·": "ÖNCE ·",
+  "AFTER ·": "SONRA ·",
+  "· NO VALID PIXELS": "· GEÇERLİ PİKSEL YOK",
+  "· MEDIAN Δ": "· MEDYAN Δ",
+  "Exploratory Darvaza crater segmentation candidate consensus": "Darvaza krateri segmentasyonu için keşif amaçlı aday uzlaşısı"
+};
+  const translationsAppRU = {
+  "3D GLOBE UNAVAILABLE · SATELLITE VIEW ACTIVE": "3D-ГЛОБУС НЕДОСТУПЕН · СПУТНИКОВЫЙ ВИД АКТИВЕН",
+  "DARVAZA · SATELLITE VIEW": "ДАРВАЗА · СПУТНИКОВЫЙ ВИД",
+  "3D EARTH · LOCKED TO DARVAZA": "3D-МОДЕЛЬ ЗЕМЛИ · ЦЕНТРИРОВАНА НА ДАРВАЗЕ",
+  "CRATER REFERENCE · FIELD PHOTOGRAPH": "СПРАВОЧНОЕ ИЗОБРАЖЕНИЕ КРАТЕРА · ПОЛЕВОЕ ФОТО",
+  "Close-up field photograph of the Darvaza gas crater": "Полевой снимок газового кратера Дарваза крупным планом",
+  "SATELLITE MAP LIBRARY UNAVAILABLE · SEE CRATER PHOTO BELOW": "БИБЛИОТЕКА СПУТНИКОВЫХ КАРТ НЕДОСТУПНА · СМОТРИТЕ ФОТО КРАТЕРА НИЖЕ",
+  "candidate files": "файлы-кандидаты",
+  "Live dataset snapshot ·": "Текущий снимок набора данных ·",
+  "Catalogue records ·": "Записи каталога ·",
+  "previews ·": "предпросмотры ·",
+  "COGs ·": "Файлы COG ·",
+  "BEFORE ·": "ДО ·",
+  "AFTER ·": "ПОСЛЕ ·",
+  "· NO VALID PIXELS": "· НЕТ ДОПУСТИМЫХ ПИКСЕЛЕЙ",
+  "· MEDIAN Δ": "· МЕДИАННОЕ Δ",
+  "Exploratory Darvaza crater segmentation candidate consensus": "Предварительное согласованное решение кандидатов сегментации кратера Дарваза"
+};
+  Object.assign(translations, translationsAppTM);
+  Object.assign(translationsTR, translationsAppTR);
+  Object.assign(translationsRU, translationsAppRU);
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
