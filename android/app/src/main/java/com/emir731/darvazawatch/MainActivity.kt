@@ -23,6 +23,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -532,9 +535,17 @@ class MainActivity : ComponentActivity() {
             Text("DARVAZA WATCH",fontSize=12.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=2.sp,color=TextMain)
             Text(tx(language,"ENVIRONMENTAL OBSERVATORY"),fontSize=8.sp,letterSpacing=1.1.sp,color=Dim)
         }
-        Row(horizontalArrangement=Arrangement.spacedBy(2.dp),modifier=Modifier.clip(RoundedCornerShape(8.dp)).background(Ink).padding(3.dp)) {
+        Row(horizontalArrangement=Arrangement.spacedBy(2.dp),modifier=Modifier.clip(RoundedCornerShape(8.dp)).background(Ink).padding(3.dp).selectableGroup()) {
             listOf("EN","TM","TR","RU").forEach { code ->
-                Text(code,Modifier.clip(RoundedCornerShape(5.dp)).background(if(language==code) SurfaceB else Color.Transparent).clickable{onLanguage(code)}.padding(horizontal=6.dp,vertical=7.dp),fontSize=9.sp,fontWeight=FontWeight.Bold,color=if(language==code) Gold else Muted)
+                Box(
+                    modifier=Modifier.sizeIn(minWidth=40.dp,minHeight=40.dp)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(if(language==code) SurfaceB else Color.Transparent)
+                        .selectable(selected=language==code,role=Role.RadioButton,onClick={onLanguage(code)}),
+                    contentAlignment=Alignment.Center
+                ) {
+                    Text(code,fontSize=9.sp,fontWeight=FontWeight.Bold,color=if(language==code) Gold else Muted)
+                }
             }
         }
         IconButton(onClick=onRefresh,enabled=!loading) {
