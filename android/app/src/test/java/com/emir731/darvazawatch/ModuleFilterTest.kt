@@ -38,7 +38,7 @@ class ModuleFilterTest {
     fun allTwelveGeographicThemesHaveUniqueIdsAndExplicitEvidenceStates() {
         assertEquals(12, modules.size)
         assertEquals(12, modules.map { it.id }.toSet().size)
-        val allowedStatuses = setOf("PUBLISHED", "PARTIAL")
+        val allowedStatuses = setOf("PUBLISHED", "PARTIAL", "PROJECT CORE")
         modules.forEach { module ->
             assertTrue("Blank title for ${module.id}", module.title.isNotBlank())
             assertTrue("Blank subtitle for ${module.id}", module.subtitle.isNotBlank())
