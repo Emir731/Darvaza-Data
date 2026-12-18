@@ -49,6 +49,18 @@ class ManifestParserTest {
     }
 
     @Test
+    fun offlineCachedSnapshotNeverUsesLiveConnectionIndicator() {
+        val fresh = WatchData(observations=12,isStale=false,isSample=false)
+        assertTrue(isLiveCatalogueConnected(fresh))
+        val offline = markOfflineSnapshot(fresh)
+        assertTrue(hasFreshPublishedCatalogue(offline))
+        assertFalse(isLiveCatalogueConnected(offline))
+        assertFalse(isLiveCatalogueConnected(WatchData(observations=1,isStale=true,isSample=false)))
+        assertFalse(isLiveCatalogueConnected(WatchData(observations=1,isStale=false,isSample=true)))
+    }
+
+
+    @Test
     fun countsProcessedScenesAndRasterRolesWithoutCountingThumbnails() {
         val generated = Instant.now().toString()
         val raw = """
