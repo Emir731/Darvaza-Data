@@ -95,6 +95,13 @@ const untranslated = htmlTexts.flatMap(text => {
 });
 if (untranslated.length) throw new Error("Untranslated static HTML text: " + untranslated.slice(0, 12).map(x => x.text).join(" || "));
 
+const attributes = [...html.matchAll(/\\b(?:placeholder|title|alt|aria-label)\\s*=\\s*"([^"]+)"/g)].map(m => m[1]);
+const untranslatedAttributes = attributes.flatMap(value => {
+  const words = untranslatedWords(value);
+  return words.length ? [{ value, words }] : [];
+});
+if (untranslatedAttributes.length) throw new Error("Untranslated HTML attributes: " + untranslatedAttributes.slice(0, 12).map(x => x.value).join(" || "));
+
 console.log("PASS: " + sourceKeys.length + " source keys have complete TM/TR/RU coverage.");
 console.log("PASS: " + catalogStrings.length + " visible catalogue metadata fields are localized in all three languages.");
-console.log("PASS: " + htmlTexts.length + " static HTML text nodes contain no untranslated English (protected national message excluded).");
+console.log("PASS: " + htmlTexts.length + " static HTML text nodes and " + attributes.length + " text attributes contain no untranslated English (protected national message excluded).");
