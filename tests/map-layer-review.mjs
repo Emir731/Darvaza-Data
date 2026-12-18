@@ -105,7 +105,7 @@ async function reviewLayer(page, persona, pass, spec) {
     } else if (state.errors > 0) {
       // Partial provider coverage is acceptable only when the UI reports it honestly.
       const rowLabel = await page.locator('[data-layer-id="' + spec.id + '"] .layer-status').textContent().catch(() => "");
-      if (state.status !== "partial" || !/PARTIAL TILE COVERAGE|LIVE MAP · PARTIAL EVIDENCE/i.test(rowLabel || "")) {
+      if (state.status !== "partial" || !/PARTIAL TILE COVERAGE|LIVE MAP · PARTIAL EVIDENCE|KARTA BÖLEKLERINIŇ BIR BÖLEGI ÝÜKLENMEDI/i.test(rowLabel || "")) {
         failures.push(persona + " pass " + pass + ": " + spec.id + " has " + state.errors + " failed tile requests but does not report partial coverage (loaded " + state.loaded + ", status " + state.status + ", label " + rowLabel + ")");
       }
     }
