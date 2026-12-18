@@ -8573,6 +8573,7 @@
       button.setAttribute("aria-pressed",String(active));
     });
     try { localStorage.setItem("darvaza-watch-language",language); } catch (_) {}
+    document.dispatchEvent(new CustomEvent("darvaza-language-change",{detail:{language}}));
   }
 
   function init() {
