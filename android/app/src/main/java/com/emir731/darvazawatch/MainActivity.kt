@@ -426,6 +426,9 @@ internal fun localizeSourceDetail(language:String, detail:String):String {
 internal fun hasFreshPublishedCatalogue(data: WatchData): Boolean =
     data.observations > 0 && !data.isStale && !data.isSample
 
+internal fun isLiveCatalogueConnected(data: WatchData): Boolean =
+    hasFreshPublishedCatalogue(data) && !data.isOffline
+
 internal fun markOfflineSnapshot(data: WatchData): WatchData = data.copy(
     isOffline = true,
     note = if (data.observations > 0) "The live catalogue could not be reached. Showing the last saved snapshot; live connectivity is not confirmed."
@@ -588,7 +591,7 @@ class MainActivity : ComponentActivity() {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment=Alignment.CenterVertically) {
-                        Box(Modifier.size(8.dp).clip(CircleShape).background(if(hasFreshPublishedCatalogue(data)) Sage else Gold))
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(if(isLiveCatalogueConnected(data)) Sage else Gold))
                         Spacer(Modifier.width(8.dp))
                         Text(when { data.isOffline -> tx(language,"OFFLINE · SAVED SNAPSHOT"); data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"RECENT PUBLISHED SNAPSHOT"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data) && !data.isOffline) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
