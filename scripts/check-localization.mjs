@@ -1,0 +1,100 @@
+import fs from "node:fs";
+
+const i18n = fs.readFileSync("i18n.js", "utf8");
+const html = fs.readFileSync("index.html", "utf8");
+const catalog = JSON.parse(fs.readFileSync("geography/catalog.json", "utf8"));
+
+function readObject(name) {
+  const match = new RegExp("\\bconst\\s+" + name + "\\s*=\\s*\\{").exec(i18n);
+  if (!match) throw new Error("Missing translation object: " + name);
+  const start = i18n.indexOf("{", match.index);
+  let depth = 0, inString = false, escaped = false, end = -1;
+  for (let i = start; i < i18n.length; i++) {
+    const ch = i18n[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) { end = i + 1; break; }
+  }
+  if (end < 0) throw new Error("Unclosed translation object: " + name);
+  const raw = i18n.slice(start, end);
+  let clean = "", quoted = false, slash = false;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (quoted) {
+      clean += ch;
+      if (slash) slash = false;
+      else if (ch === "\\\\") slash = true;
+      else if (ch === '"') quoted = false;
+      continue;
+    }
+    if (ch === '"') { quoted = true; clean += ch; continue; }
+    if (ch === ",") {
+      let j = i + 1;
+      while (/\\s/.test(raw[j] || "")) j++;
+      if (raw[j] === "}" || raw[j] === "]") continue;
+    }
+    clean += ch;
+  }
+  return JSON.parse(clean);
+}
+
+const names = [...i18n.matchAll(/\\bconst\\s+(translations[A-Za-z0-9]*)\\s*=/g)].map(m => m[1]);
+const locales = {
+  tm: { ...readObject("translations") },
+  tr: { ...readObject("translationsTR") },
+  ru: { ...readObject("translationsRU") }
+};
+for (const name of names) {
+  if (name === "translations") continue;
+  const values = readObject(name);
+  if (name.startsWith("translationsTM")) Object.assign(locales.tm, values);
+  if (name.startsWith("translationsTR")) Object.assign(locales.tr, values);
+  if (name.startsWith("translationsRU")) Object.assign(locales.ru, values);
+}
+const sourceKeys = Object.keys(locales.tm);
+for (const locale of ["tr", "ru"]) {
+  const missing = sourceKeys.filter(key => !(key in locales[locale]) || !String(locales[locale][key]).trim());
+  if (missing.length) throw new Error(locale.toUpperCase() + " missing " + missing.length + " translations: " + missing.slice(0, 20).join(" | "));
+}
+for (const locale of ["tm", "tr", "ru"]) {
+  const empty = Object.entries(locales[locale]).filter(([, value]) => !String(value).trim());
+  if (empty.length) throw new Error(locale.toUpperCase() + " contains empty translations");
+}
+
+const visibleFields = new Set(["summary","display_note","limitations","resolution","temporal_coverage","license","measurement_group","backup_policy","quality_gate","scientific_limitations","integration_status"]);
+const catalogStrings = [];
+function walk(value, path = "") {
+  if (Array.isArray(value)) value.forEach((item, index) => walk(item, path + "[" + index + "]"));
+  else if (value && typeof value === "object") for (const [key, item] of Object.entries(value)) walk(item, path ? path + "." + key : key);
+  else if (typeof value === "string" && visibleFields.has(path.split(".").at(-1))) catalogStrings.push({ path, value });
+}
+walk(catalog);
+for (const locale of ["tm","tr","ru"]) {
+  const missing = catalogStrings.filter(({value}) => !(value in locales[locale]));
+  if (missing.length) throw new Error(locale.toUpperCase() + " catalog UI fields missing " + missing.length + " translations: " + missing.slice(0, 10).map(x => x.path).join(", "));
+}
+
+const keys = sourceKeys.sort((a,b) => b.length - a.length);
+const whitelist = /^(DARVAZA|Darvaza|NASA|ESA|Landsat|Sentinel|Copernicus|MODIS|NDVI|DEM|WGS84|OpenStreetMap|ODbL|GIBS|GPM|GRACE|WHYMAP|Macrostrat|GEM|JRC|COG|DSM|SAR|ERA5|VIIRS|FIRMS|Turkmengas|Valverde|Geophysical|Research|Letters|CC|BY|API|WMS|OSM|UTC|HTTP|3D)$/i;
+function untranslatedWords(text) {
+  let remainder = text;
+  for (const key of keys) remainder = remainder.split(key).join(" ");
+  return (remainder.match(/[A-Za-z][A-Za-z0-9-]{2,}/g) || []).filter(word => !whitelist.test(word));
+}
+const htmlTexts = [...html.matchAll(/>([^<>]+)</g)].map(m => m[1].trim()).filter(Boolean);
+const untranslated = htmlTexts.flatMap(text => {
+  if (text.startsWith("Türkmen halkynyň Milli Lideri")) return [];
+  const words = untranslatedWords(text);
+  return words.length ? [{ text, words }] : [];
+});
+if (untranslated.length) throw new Error("Untranslated static HTML text: " + untranslated.slice(0, 12).map(x => x.text).join(" || "));
+
+console.log("PASS: " + sourceKeys.length + " source keys have complete TM/TR/RU coverage.");
+console.log("PASS: " + catalogStrings.length + " visible catalogue metadata fields are localized in all three languages.");
+console.log("PASS: " + htmlTexts.length + " static HTML text nodes contain no untranslated English (protected national message excluded).");
