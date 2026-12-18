@@ -4934,6 +4934,19 @@
     "John Pavelka · CC BY 2.0":"John Pavelka · CC BY 2.0"
   });
 
+  Object.assign(translations, {
+    "NATIONAL GEOGRAPHIC WORKSPACE / 02": "MILLI GEOGRAFIK IŞ MEÝDANY / 02",
+    "Turkmenistan Geographic Explorer": "Türkmenistanyň geografik gözlegçisi"
+  });
+  Object.assign(translationsTR, {
+    "NATIONAL GEOGRAPHIC WORKSPACE / 02": "ULUSAL COĞRAFYA ÇALIŞMA ALANI / 02",
+    "Turkmenistan Geographic Explorer": "Türkmenistan Coğrafya Kaşifi"
+  });
+  Object.assign(translationsRU, {
+    "NATIONAL GEOGRAPHIC WORKSPACE / 02": "НАЦИОНАЛЬНАЯ ГЕОГРАФИЧЕСКАЯ СРЕДА / 02",
+    "Turkmenistan Geographic Explorer": "Географический обозреватель Туркменистана"
+  });
+
   // Build the source matcher only after every language dictionary has been populated.
   // Translate only the original source text in one pass. Repeated replacements
   // used to translate parts of already-translated Turkmen words, corrupting phrases.
