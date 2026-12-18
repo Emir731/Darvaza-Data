@@ -11,8 +11,8 @@ android {
         applicationId = "com.emir731.darvazawatch"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "3.3.1"
+        versionCode = 9
+        versionName = "3.4.0"
     }
     buildTypes {
         debug { applicationIdSuffix = ".debug"; versionNameSuffix = "-debug" }
@@ -38,5 +38,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    testImplementation("junit:junit:4.13.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
