@@ -67,7 +67,7 @@ internal val translations = mapOf(
         "Sentinel-2 candidate preview from the Darvaza project" to Triple("Darvaza projesinden Sentinel-2 aday önizlemesi", "Derweze taslamasyndan Sentinel-2 deslapky şekili", "Предварительный снимок Sentinel-2 проекта Дарваза"),
         "Candidate scene preview · not a validated crater boundary" to Triple("Aday sahne önizlemesi · doğrulanmış krater sınırı değildir", "Deslapky sahna şekili · tassyklanan krater araçägi däldir", "Предварительный снимок · не подтверждённая граница кратера"),
         "OBSERVATORY SNAPSHOT" to Triple("GÖZLEMEVİ ÖZETİ", "GÖZEGÇILIK MAGLUMATLARY", "СВОДКА ОБСЕРВАТОРИИ"),
-        "PUBLISHED CATALOGUE CONNECTED" to Triple("YAYIMLANAN KATALOG BAĞLI", "ÇAP EDILEN KATALOG BIRIKDIRILDI", "ОПУБЛИКОВАННЫЙ КАТАЛОГ ПОДКЛЮЧЁН"),
+        "RECENT PUBLISHED SNAPSHOT" to Triple("GÜNCEL YAYIMLANMIŞ KATALOG ÖZETİ", "TÄZE ÇAP EDILEN KATALOG ÝAZGYSY", "СВЕЖИЙ СНИМОК ОПУБЛИКОВАННОГО КАТАЛОГА"),
         "CATALOGUE SNAPSHOT" to Triple("KATALOG ÖZETİ", "KATALOG MAGLUMATLARY", "СНИМОК КАТАЛОГА"),
         "LAST SNAPSHOT  ·  " to Triple("SON KAYIT  ·  ", "SOŇKY ÝAZGY  ·  ", "ПОСЛЕДНИЙ СНИМОК  ·  "),
         "12 geographic themes · one observatory" to Triple("12 coğrafi tema · tek gözlemevi", "12 geografik tema · bir gözegçilik merkezi", "12 географических тем · одна обсерватория"),
@@ -554,7 +554,7 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment=Alignment.CenterVertically) {
                         Box(Modifier.size(8.dp).clip(CircleShape).background(if(hasFreshPublishedCatalogue(data)) Sage else Gold))
                         Spacer(Modifier.width(8.dp))
-                        Text(when { data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"PUBLISHED CATALOGUE CONNECTED"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data)) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+                        Text(when { data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"RECENT PUBLISHED SNAPSHOT"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data)) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
                     Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
                     Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
