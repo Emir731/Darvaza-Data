@@ -143,6 +143,21 @@ private val translations = mapOf(
         "This catalogue snapshot is older than 7 days; metrics are not live." to Triple("Bu katalog kaydı 7 günden eski; ölçümler canlı değildir.", "Bu katalog ýazgysy 7 günden köne; görkezijiler janly maglumat däldir.", "Снимку каталога более 7 дней; показатели не являются текущими."),
         "PUBLISHED DATA SOURCES" to Triple("YAYIMLANAN VERİ KAYNAKLARI", "ÇAP EDILEN MAGLUMAT ÇEŞMELERI", "ОПУБЛИКОВАННЫЕ ИСТОЧНИКИ ДАННЫХ"),
         "No source metadata is available in this catalogue snapshot." to Triple("Bu katalog kaydında kaynak metaverisi yok.", "Bu katalog ýazgysynda çeşme metamaglumaty ýok.", "В этом снимке каталога нет метаданных об источниках."),
+        "DATA CATALOGUE" to Triple("VERİ KATALOĞU", "MAGLUMAT KATALOGY", "КАТАЛОГ ДАННЫХ"),
+        "OFFLINE BEHAVIOUR" to Triple("ÇEVRİMDIŞI ÇALIŞMA", "INTERNETSIZ IŞLEÝŞI", "РАБОТА БЕЗ СЕТИ"),
+        "PROJECT PRINCIPLE" to Triple("PROJE İLKESİ", "TASLAMA ÝÖRELGESI", "ПРИНЦИП ПРОЕКТА"),
+        "PUBLISHED CATALOGUE CONNECTED" to Triple("YAYIMLANAN KATALOĞA BAĞLANDI", "ÇAP EDILEN KATALOG BILEN BIRIKDIRILDI", "ПОДКЛЮЧЕНО К ОПУБЛИКОВАННОМУ КАТАЛОГУ"),
+        "CATALOGUE SNAPSHOT" to Triple("KATALOG KAYDI", "KATALOG ÝAZGYSY", "СНИМОК КАТАЛОГА"),
+        "STALE CATALOGUE SNAPSHOT" to Triple("ESKİ KATALOG KAYDI", "KÖNE KATALOG ÝAZGYSY", "УСТАРЕВШИЙ СНИМОК КАТАЛОГА"),
+        "SAMPLE DATASET" to Triple("ÖRNEK VERİ SETİ", "MYSAL MAGLUMAT TOPLUMY", "ТЕСТОВЫЙ НАБОР ДАННЫХ"),
+        "OBSERVATORY SNAPSHOT" to Triple("GÖZLEMEVİ VERİ ÖZETİ", "GÖZEGÇILIK MAGLUMATLARY", "СВОДКА ДАННЫХ ОБСЕРВАТORIÝASY"),
+        "PUBLISHED DATA SOURCES" to Triple("YAYIMLANAN VERİ KAYNAKLARI", "ÇAP EDILEN MAGLUMAT ÇEŞMELERI", "ОПУБЛИКОВАННЫЕ ИСТОЧНИКИ ДАННЫХ"),
+        "FIELD LOCATION / WGS84" to Triple("SAHA KONUMU / WGS84", "MEÝDAN ÝERLEŞIŞI / WGS84", "МЕСТОПОЛОЖЕНИЕ / WGS84"),
+        "MAP DATA & LIMITS" to Triple("HARİTA VERİSİ VE SINIRLAR", "KARTA MAGLUMATLARY WE ÇÄKLERI", "ДАННЫЕ КАРТЫ И ОГРАНИЧЕНИЯ"),
+        "MAP LAYER / DATA VIEW" to Triple("HARİTA KATMANI / VERİ GÖRÜNÜMÜ", "KARTA GATLAŇY / MAGLUMAT GÖRNÜŞI", "СЛОЙ КАРТЫ / ПРОСМОТР ДАННЫХ"),
+        "EVIDENCE STATUS" to Triple("KANIT DURUMU", "SUBUTNAMANYŇ ÝAGDAÝY", "СТАТУС ДОКАЗАТЕЛЬСТВ"),
+        "SCIENTIFIC LIMIT" to Triple("BİLİMSEL SINIR", "YLMA TAÝDAN ÇÄK", "НАУЧНОЕ ОГРАНИЧЕНИЕ"),
+        "No matching geography topic." to Triple("Eşleşen coğrafya konusu bulunamadı.", "Gabat gelýän geografik tema tapylmady.", "Подходящая географическая тема не найдена."),
         "Connect to the internet to load the published catalogue." to Triple("Yayımlanan kataloğu yüklemek için internete bağlanın.", "Çap edilen katalogy ýüklemek üçin internete birigiň.", "Подключитесь к интернету, чтобы загрузить опубликованный каталог."),
         "Could not reach the published catalogue. The last saved snapshot is kept on this device." to Triple("Yayımlanan kataloğa ulaşılamadı. Son kaydedilen kopya bu cihazda tutuluyor.", "Çap edilen kataloga birikmek başartmady. Iň soňky saklanan nusga şu enjamda galýar.", "Не удалось подключиться к опубликованному каталогу. Последняя сохранённая копия остаётся на этом устройстве."),
         "Unknown source" to Triple("Bilinmeyen kaynak", "Näbelli çeşme", "Неизвестный источник"),
@@ -310,7 +325,7 @@ private val modules = listOf(
 
 private data class LocaleCopy(val overview:String,val modules:String,val guide:String,val about:String,val eyebrow:String,val headline:String,val intro:String,val location:String,val observations:String,val processed:String,val rasters:String,val sources:String,val refresh:String,val explorer:String,val featured:String,val fieldGuide:String,val source:String,val meaning:String,val limitation:String,val openSite:String,val search:String,val all:String,val noImage:String)
 private val copy = mapOf(
-    "EN" to LocaleCopy("Overview","Explorer","Crater guide","About","ENVIRONMENTAL INTELLIGENCE / 01","Darvaza\nEnvironmental Watch","A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.","40.252° N  ·  58.439° E","OBSERVATIONS","PROCESSED SCENES","RASTER ASSETS","DATA SOURCES","Refresh data","12 GEOGRAPHY MODULES","FEATURED EVIDENCE","FIELD GUIDE · GEOLOGY & ATMOSPHERE","DATA SOURCE","WHAT THE DATA SHOWS","SCIENTIFIC LIMIT","Open full observatory","Search modules…","All topics","No published raster preview for this topic yet."),
+    "EN" to LocaleCopy("Overview","Explorer","Crater guide","About","ENVIRONMENTAL INTELLIGENCE / 01","Darvaza\nEnvironmental Watch","A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.","40.2524° N  ·  58.4393° E","OBSERVATIONS","PROCESSED SCENES","RASTER ASSETS","DATA SOURCES","Refresh data","12 GEOGRAPHY MODULES","FEATURED EVIDENCE","FIELD GUIDE · GEOLOGY & ATMOSPHERE","DATA SOURCE","WHAT THE DATA SHOWS","SCIENTIFIC LIMIT","Open full observatory","Search modules…","All topics","No published raster preview for this topic yet."),
     "TR" to LocaleCopy("Genel Bakış","Keşfet","Krater rehberi","Hakkında","ÇEVRESEL İSTİHBARAT / 01","Darvaza\nÇevre Gözlemevi","Karakum Çölü'ndeki Darvaza gaz krateri çevresindeki çevresel değişimin uydu verileriyle incelenmesi.","40.252° K  ·  58.439° D","GÖZLEM","İŞLENEN SAHNELER","RASTER DOSYALARI","VERİ KAYNAĞI","Verileri yenile","12 COĞRAFYA MODÜLÜ","ÖNE ÇIKAN KANIT","SAHA REHBERİ · JEOLOJİ VE ATMOSFER","VERİ KAYNAĞI","VERİ NE GÖSTERİYOR?","BİLİMSEL SINIRLAMA","Tam gözlemevini aç","Modüllerde ara…","Tüm konular","Bu konu için yayımlanmış raster önizlemesi yok."),
     "TM" to LocaleCopy("Syn","Gözleg","Krater gollanmasy","Taslama barada","DAŞKY GURŞAW BARLAGY / 01","Derweze\nDaşky Gurşaw Gözegçiligi","Garagum çölündäki Derweze gaz krateriniň töweregindäki üýtgeşmeleri hemra maglumatlary arkaly öwreniň.","40.252° D  ·  58.439° G","GÖZEGÇILIK","IŞLENEN SAHNALAR","RASTER FAÝLLARY","MAGLUMAT ÇEŞMELERI","Maglumaty täzele","12 GEOGRAFIK MODUL","ESASY SUBUTNAMA","MEÝDAN GOLLANMASY · GEOLOGIÝA WE ATMOSFERA","MAGLUMAT ÇEŞMESI","MAGLUMAT NÄME GÖRKEZÝÄR?","YLMA TAÝDAN ÇÄKLENME","Doly gözegçilik merkezini aç","Modullary gözle…","Ähli temalar","Bu tema üçin çap edilen raster deslapky şekili ýok."),
     "RU" to LocaleCopy("Обзор","Исследовать","Гид по кратеру","О проекте","ЭКОЛОГИЧЕСКИЙ МОНИТОРИНГ / 01","Дарваза\nЭкологическая обсерватория","Спутниковое наблюдение за изменениями окружающей среды вокруг газового кратера Дарваза в пустыне Каракумы.","40.252° с. ш. · 58.439° в. д.","НАБЛЮДЕНИЯ","ОБРАБОТАННЫЕ СЦЕНЫ","РАСТРОВЫЕ ФАЙЛЫ","ИСТОЧНИКИ ДАННЫХ","Обновить данные","12 ГЕОГРАФИЧЕСКИХ МОДУЛЕЙ","КЛЮЧЕВЫЕ ДАННЫЕ","ПОЛЕВОЙ СПРАВОЧНИК · ГЕОЛОГИЯ И АТМОСФЕРА","ИСТОЧНИК ДАННЫХ","ЧТО ПОКАЗЫВАЮТ ДАННЫЕ","НАУЧНЫЕ ОГРАНИЧЕНИЯ","Открыть обсерваторию","Поиск модулей…","Все темы","Для этой темы пока нет опубликованного растрового изображения.")
@@ -459,7 +474,7 @@ class MainActivity : ComponentActivity() {
             Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(9.dp)) {
                 QuickFeature("12",tx(language,"Geography topics"),Icons.Default.Public,Modifier.weight(1f))
                 QuickFeature("4",tx(language,"Languages"),Icons.Default.Translate,Modifier.weight(1f))
-                QuickFeature("LIVE",tx(language,"Data catalogue"),Icons.Default.CloudSync,Modifier.weight(1f))
+                QuickFeature("DATA",tx(language,"Data catalogue"),Icons.Default.CloudSync,Modifier.weight(1f))
             }
         }
         item {
@@ -501,7 +516,8 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
 @Composable private fun ExplorerScreen(c:LocaleCopy,language:String,modifier:Modifier,onSelect:(WatchModule)->Unit) {
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("ALL") }
-    val filtered=modules.filter { (it.title+" "+it.subtitle+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }.map { localizeModule(it,language) }
+    val localized=modules.map { localizeModule(it,language) }
+    val filtered=localized.filter { (it.title+" "+it.subtitle+" "+it.source+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=20.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         item {
             Column(Modifier.padding(start=17.dp,end=17.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
@@ -777,7 +793,7 @@ internal fun parseManifest(raw:String):WatchData = try {
         if(rasterAssets<0) {
             val itemAssets=item.optJSONArray("assets")
             if(itemAssets!=null) for(j in 0 until itemAssets.length()) {
-                val role=itemAssets.optJSONObject(j)?.optString("role","")?.lowercase() ?: ""
+                val role=itemAssets.optJSONObject(j)?.optString("role","")?.trim()?.lowercase() ?: ""
                 if(role in setOf("cog","preview","raster","analysis")) rasterCount++
             }
         }
