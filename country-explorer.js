@@ -27,7 +27,8 @@
   ];
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const fmt = value => new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number.isFinite(Number(value))?Number(value):0);
+  const locale = () => ({tk:"tk-TM",tr:"tr-TR",ru:"ru-RU",en:"en-GB"}[document.documentElement.lang] || "en-GB");
+  const fmt = value => new Intl.NumberFormat(locale(),{maximumFractionDigits:0}).format(Number.isFinite(Number(value))?Number(value):0);
   let map=null, layerRecords=[], activeLayers=new Map();
   const monitoredTileLayers=new WeakSet();
   let providerLegendIndexPromise=null;
