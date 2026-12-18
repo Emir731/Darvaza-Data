@@ -391,7 +391,7 @@ internal data class WatchData(
     val isStale: Boolean = true, val isSample: Boolean = false
 )
 
-private data class WatchModule(
+internal data class WatchModule(
     val id: String, val title: String, val subtitle: String, val source: String,
     val explanation: String, val limitation: String, val status: String,
     val image: String? = null, val imageCaption: String = ""
@@ -412,7 +412,7 @@ internal val modules = listOf(
     WatchModule("darvaza","Darvaza Crater Observatory","Satellite evidence around the gas crater","Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS","The project combines satellite observations, published raster products and a scientific field guide focused on the Darvaza gas crater.","Hotspot detections are not direct crater-temperature measurements. Candidate segmentation is not a validated crater boundary.","PROJECT CORE",RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png","SENTINEL-2 · CANDIDATE PREVIEW · NOT A VALIDATED BOUNDARY")
 )
 
-private data class LocaleCopy(val overview:String,val modules:String,val guide:String,val about:String,val eyebrow:String,val headline:String,val intro:String,val location:String,val observations:String,val processed:String,val rasters:String,val sources:String,val refresh:String,val explorer:String,val featured:String,val fieldGuide:String,val source:String,val meaning:String,val limitation:String,val openSite:String,val search:String,val all:String,val noImage:String)
+internal data class LocaleCopy(val overview:String,val modules:String,val guide:String,val about:String,val eyebrow:String,val headline:String,val intro:String,val location:String,val observations:String,val processed:String,val rasters:String,val sources:String,val refresh:String,val explorer:String,val featured:String,val fieldGuide:String,val source:String,val meaning:String,val limitation:String,val openSite:String,val search:String,val all:String,val noImage:String)
 internal val copy = mapOf(
     "EN" to LocaleCopy("Overview","Explorer","Crater guide","About","ENVIRONMENTAL INTELLIGENCE / 01","Darvaza\nEnvironmental Watch","A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.","40.2524° N  ·  58.4393° E","OBSERVATIONS","PROCESSED SCENES","RASTER ASSETS","DATA SOURCES","Refresh data","12 GEOGRAPHY MODULES","FEATURED EVIDENCE","FIELD GUIDE · GEOLOGY & ATMOSPHERE","DATA SOURCE","WHAT THE DATA SHOWS","SCIENTIFIC LIMIT","Open full observatory","Search modules…","All topics","No published raster preview for this topic yet."),
     "TR" to LocaleCopy("Genel Bakış","Keşfet","Krater rehberi","Hakkında","ÇEVRESEL İSTİHBARAT / 01","Darvaza\nÇevre Gözlemevi","Karakum Çölü'ndeki Darvaza gaz krateri çevresindeki çevresel değişimin uydu verileriyle incelenmesi.","40.252° K  ·  58.439° D","GÖZLEM","İŞLENEN SAHNELER","RASTER DOSYALARI","VERİ KAYNAĞI","Verileri yenile","12 COĞRAFYA MODÜLÜ","ÖNE ÇIKAN KANIT","SAHA REHBERİ · JEOLOJİ VE ATMOSFER","VERİ KAYNAĞI","VERİ NE GÖSTERİYOR?","BİLİMSEL SINIRLAMA","Tam gözlemevini aç","Modüllerde ara…","Tüm konular","Bu konu için yayımlanmış raster önizlemesi yok."),
