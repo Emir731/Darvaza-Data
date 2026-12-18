@@ -6395,7 +6395,7 @@
   "Feb": "Şub",
   "Mar": "Mar",
   "Apr": "Nis",
-  "May": "May",
+  "May": "Mayıs",
   "Jun": "Haz",
   "Jul": "Tem",
   "Aug": "Ağu",
