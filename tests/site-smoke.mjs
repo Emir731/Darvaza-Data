@@ -429,7 +429,13 @@ try {
         if (node.parentElement?.closest("[data-no-translate], .brand-name") || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(node.parentElement?.tagName || "")) continue;
         const value = node.nodeValue.trim();
         const words = value.toLowerCase().match(/[a-z]{2,}/g) || [];
-        // SPDX/Creative Commons licence identifiers are formal names and must remain verbatim.\n        if (!value || /^CC BY \\d+(?:\\.\\d+)?$/i.test(value) || !words.some(word => common.has(word)) || /darvaza watch/i.test(value)) continue;
+        // Preserve language codes, place names, numeric counters, map-provider credits,
+        // coordinates and satellite product identifiers: these are not interface prose.
+        const invariant = /^(?:EN|TM|TR|RU|Darvaza|Leaflet|SENTINEL(?: \\d+)?(?: L2A| GRD)?|VIIRS(?: \\d+M)?|[\\d,.]+|[+−-]+)$/i.test(value) ||
+          /^Imagery © Esri, Maxar, Earthstar Geographics$/i.test(value) ||
+          /^\\d{2}\\.\\d+ [NS] \\/ \\d{2}\\.\\d+ [EW]$/i.test(value);
+        // SPDX/Creative Commons licence identifiers are formal names and must remain verbatim.
+        if (!value || invariant || /^CC BY \\d+(?:\\.\\d+)?$/i.test(value) || !words.some(word => common.has(word)) || /darvaza watch/i.test(value)) continue;
         entries.push({ path: pathOf(node), value });
       }
       return entries;
