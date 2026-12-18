@@ -13,7 +13,7 @@ function readObject(name) {
     const ch = i18n[i];
     if (inString) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === "\\") escaped = true;
       else if (ch === '"') inString = false;
       continue;
     }
@@ -29,14 +29,14 @@ function readObject(name) {
     if (quoted) {
       clean += ch;
       if (slash) slash = false;
-      else if (ch === "\\\\") slash = true;
+      else if (ch === "\\") slash = true;
       else if (ch === '"') quoted = false;
       continue;
     }
     if (ch === '"') { quoted = true; clean += ch; continue; }
     if (ch === ",") {
       let j = i + 1;
-      while (/\\s/.test(raw[j] || "")) j++;
+      while (/\s/.test(raw[j] || "")) j++;
       if (raw[j] === "}" || raw[j] === "]") continue;
     }
     clean += ch;
@@ -44,7 +44,7 @@ function readObject(name) {
   return JSON.parse(clean);
 }
 
-const names = [...i18n.matchAll(/\\bconst\\s+(translations[A-Za-z0-9]*)\\s*=/g)].map(m => m[1]);
+const names = [...i18n.matchAll(/\bconst\s+(translations[A-Za-z0-9]*)\s*=/g)].map(m => m[1]);
 const locales = {
   tm: { ...readObject("translations") },
   tr: { ...readObject("translationsTR") },
@@ -95,7 +95,7 @@ const untranslated = htmlTexts.flatMap(text => {
 });
 if (untranslated.length) throw new Error("Untranslated static HTML text: " + untranslated.slice(0, 12).map(x => x.text).join(" || "));
 
-const attributes = [...html.matchAll(/\\b(?:placeholder|title|alt|aria-label)\\s*=\\s*"([^"]+)"/g)].map(m => m[1]);
+const attributes = [...html.matchAll(/\b(?:placeholder|title|alt|aria-label)\s*=\s*"([^"]+)"/g)].map(m => m[1]);
 const untranslatedAttributes = attributes.flatMap(value => {
   const words = untranslatedWords(value);
   return words.length ? [{ value, words }] : [];
