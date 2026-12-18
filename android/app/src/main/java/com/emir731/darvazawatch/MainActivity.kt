@@ -870,12 +870,22 @@ internal fun parseManifest(raw:String):WatchData = try {
             val name=source.optString("name",source.optString("id","Unknown source"))
             val provider=source.optString("provider","Provider not specified")
             val status=source.optString("status","status not reported")
+            val instrument=source.optString("instrument","")
+            val product=source.optString("product_family","")
+            val sensing=source.optString("sensing","")
             val scenes=source.optInt("scene_count",-1)
             val resolution=source.optInt("native_resolution_m",-1)
+            val lastAcquisition=source.optString("last_successful_acquisition","")
+            val auth=source.optString("auth_method","")
             add(buildString {
                 append(name).append(" · ").append(provider).append(" · ").append(status)
+                if(instrument.isNotBlank()) append(" · ").append(instrument)
+                if(product.isNotBlank()) append(" · ").append(product)
+                if(sensing.isNotBlank()) append(" · ").append(sensing.replace('_',' '))
                 if(scenes>=0) append(" · ").append(scenes).append(" scenes")
                 if(resolution>0) append(" · ").append(resolution).append(" m")
+                if(lastAcquisition.isNotBlank()) append(" · Last acquisition: ").append(lastAcquisition)
+                if(auth.isNotBlank()) append(" · Access: ").append(auth)
             })
         }
     }
