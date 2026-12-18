@@ -61,7 +61,7 @@ jobs:
         run: gradle -p android tasks --all
 
       - name: Build debug APK and release AAB
-        run: gradle -p android --no-daemon :app:assembleDebug :app:bundleRelease
+        run: gradle -p android --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease
 
       - name: Verify build outputs
         run: |
