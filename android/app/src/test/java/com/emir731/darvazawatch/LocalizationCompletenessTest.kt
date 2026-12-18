@@ -30,7 +30,7 @@ class LocalizationCompletenessTest {
 
     @Test
     fun discoveryVersusAnalysisStatementIsTranslatedInAllTargetLanguages() {
-        val source = "$key"
+        val source = "Discovery is not analysis. Satellite catalogue records identify available scenes; processing, quality control, uncertainty estimation and independent validation are needed before publishing environmental measurements."
 
         assertEquals("Katalogda veri bulmak, analiz yapmak anlamına gelmez. Uydu kataloğu kayıtları mevcut görüntüleri belirler; çevresel ölçümleri yayımlamadan önce işleme, kalite kontrolü, belirsizlik tahmini ve bağımsız doğrulama gerekir.", tx("TR", source))
         assertEquals("Katalogdan maglumat tapmak seljerme geçirmek bilen deň däldir. Hemra katalog ýazgylary elýeterli şekilleri görkezýär; daşky gurşaw ölçeglerini çap etmezden öň işlemek, hil gözegçiligi, näbelliligi bahalandyrmak we garaşsyz tassyklamak zerurdyr.", tx("TM", source))
