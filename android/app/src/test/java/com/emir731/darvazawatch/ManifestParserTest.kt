@@ -8,6 +8,21 @@ import org.junit.Test
 
 class ManifestParserTest {
     @Test
+    fun sourceMetadataLabelsAreLocalizedWithoutChangingProviderNames() {
+        val raw = "NASA · NASA · healthy · 3 scenes · Last acquisition: 2026-12-18 · Access: public"
+        val turkish = localizeSourceDetail("TR", raw)
+        val turkmen = localizeSourceDetail("TM", raw)
+        val russian = localizeSourceDetail("RU", raw)
+        assertTrue(turkish.contains("NASA"))
+        assertTrue(turkish.contains("Son alım"))
+        assertTrue(turkish.contains("3 sahne"))
+        assertTrue(turkmen.contains("Soňky alnan senesi"))
+        assertTrue(turkmen.contains("3 sahna"))
+        assertTrue(russian.contains("Последнее получение"))
+        assertTrue(russian.contains("3 сцен"))
+    }
+
+    @Test
     fun offlineStateNeverClaimsLiveCatalogueConnectivity() {
         val fresh = WatchData(observations=12, isStale=false, isSample=false, note="Published project manifest loaded successfully.")
         val offline = markOfflineSnapshot(fresh)
