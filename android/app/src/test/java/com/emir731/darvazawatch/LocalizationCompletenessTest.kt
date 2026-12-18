@@ -91,6 +91,25 @@ class LocalizationCompletenessTest {
     }
 
     @Test
+    fun scientificEvidencePanelCopyIsTranslatedInEveryTargetLanguage() {
+        listOf(
+            "SCIENTIFIC EVIDENCE CHECK",
+            "INDEPENDENT VALIDATION PENDING",
+            "VALIDATION STATUS REPORTED",
+            "VALIDATION STATUS NOT REPORTED",
+            "HOTSPOT DETECTIONS",
+            "CHANGE PRODUCTS",
+            "CRATER-TEMPERATURE ESTIMATE",
+            "NOT PUBLISHED",
+            "Automated QA is not independent validation."
+        ).forEach { source ->
+            assertTrue("Missing Turkish translation: $source", tx("TR",source) != source)
+            assertTrue("Missing Turkmen translation: $source", tx("TM",source) != source)
+            assertTrue("Missing Russian translation: $source", tx("RU",source) != source)
+        }
+    }
+
+    @Test
     fun allStaticScreenCopyHasTurkishTurkmenAndRussianTranslations() {
         val screenCopy = listOf(
         "01 · WHAT IS IT?",
