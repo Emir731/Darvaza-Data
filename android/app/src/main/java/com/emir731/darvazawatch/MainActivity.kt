@@ -403,7 +403,14 @@ internal val translations = mapOf(
         "partial" to Triple("kısmi", "bölekleýin", "частично"),
         "degraded" to Triple("bozulmuş", "ýaramazlaşan", "работает с ограничениями"),
         "unavailable" to Triple("kullanılamıyor", "elýeterli däl", "недоступен"),
-        "unknown" to Triple("bilinmiyor", "näbelli", "неизвестно")
+        "unknown" to Triple("bilinmiyor", "näbelli", "неизвестно"),
+        "RECENT OBSERVATIONS" to Triple("SON GÖZLEMLER", "SOŇKY GÖZEGÇILIKLER", "ПОСЛЕДНИЕ НАБЛЮДЕНИЯ"),
+        "Latest dated entries from the published catalogue. Discovery-only records are not processed measurements." to Triple("Yayımlanmış katalogdaki en son tarihli kayıtlar. Yalnızca keşif amaçlı kayıtlar işlenmiş ölçüm değildir.", "Çap edilen katalogdaky iň soňky seneli ýazgylar. Diňe ýüze çykaryş ýazgylary işlenen ölçeg däldir.", "Последние датированные записи опубликованного каталога. Записи только об обнаружении не являются обработанными измерениями."),
+        "DISCOVERY ONLY" to Triple("YALNIZCA KATALOG KAYDI", "DIŇE KATALOG ÝAZGYSY", "ТОЛЬКО ЗАПИСЬ В КАТАЛОГЕ"),
+        "RASTER ASSET AVAILABLE" to Triple("RASTER VARLIĞI MEVCUT", "RASTER FAÝLY BAR", "ДОСТУПЕН РАСТРОВЫЙ ФАЙЛ"),
+        "CATALOGUE RECORD" to Triple("KATALOG KAYDI", "KATALOG ÝAZGYSY", "ЗАПИСЬ В КАТАЛОГЕ"),
+        "RESOLUTION" to Triple("ÇÖZÜNÜRLÜK", "ÇÖZÜRLIGI", "РАЗРЕШЕНИЕ"),
+        "ASSETS" to Triple("VARLIKLAR", "FAÝLLAR", "ФАЙЛЫ")
 )
 
 internal fun tx(language:String,text:String):String {
@@ -444,7 +451,18 @@ internal data class WatchData(
     val sources: Int = 0, val generatedAt: String = "Not synced",
     val sourceNames: List<String> = emptyList(), val sourceDetails: List<String> = emptyList(),
     val note: String = "Connect to the internet to load the published catalogue.",
-    val isStale: Boolean = true, val isSample: Boolean = false, val isOffline: Boolean = false
+    val isStale: Boolean = true, val isSample: Boolean = false, val isOffline: Boolean = false,
+    val recentObservations: List<ObservationSummary> = emptyList()
+)
+
+internal data class ObservationSummary(
+    val id: String,
+    val sourceName: String,
+    val sceneId: String,
+    val acquiredDate: String,
+    val resolutionM: Int,
+    val status: String,
+    val assetRoles: List<String>
 )
 
 internal data class WatchModule(
@@ -611,6 +629,32 @@ class MainActivity : ComponentActivity() {
                     Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
                     OutlinedButton(onClick=onRefresh,enabled=!loading,modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold),border=BorderStroke(1.dp,Line)) {
                         Icon(Icons.Default.Refresh,null,modifier=Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)); Text(c.refresh,fontSize=11.sp)
+                    }
+                }
+            }
+        }
+        if(data.recentObservations.isNotEmpty()) {
+            item {
+                Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text(tx(language,"RECENT OBSERVATIONS"),color=Gold,fontSize=9.sp,letterSpacing=1.2.sp,fontWeight=FontWeight.Bold)
+                    Text(tx(language,"Latest dated entries from the published catalogue. Discovery-only records are not processed measurements."),color=Muted,fontSize=11.sp,lineHeight=16.sp)
+                }
+            }
+            items(data.recentObservations,key={ "recent-observation-"+it.id }) { observation ->
+                Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(11.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment=Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                                Text(observation.sourceName.uppercase(),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold)
+                                Text(observation.sceneId,color=TextMain,fontSize=10.sp,lineHeight=14.sp,maxLines=2,overflow=TextOverflow.Ellipsis)
+                            }
+                            Text(tx(language,observation.status),color=if(observation.status=="RASTER ASSET AVAILABLE") Sage else Muted,fontSize=8.sp,fontWeight=FontWeight.Bold,maxLines=2)
+                        }
+                        Row(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
+                            Text(observation.acquiredDate,color=Muted,fontSize=9.sp)
+                            if(observation.resolutionM>0) Text(tx(language,"RESOLUTION")+": "+observation.resolutionM+" m",color=Dim,fontSize=9.sp)
+                        }
+                        if(observation.assetRoles.isNotEmpty()) Text(tx(language,"ASSETS")+": "+observation.assetRoles.joinToString(", "),color=Dim,fontSize=9.sp)
                     }
                 }
             }
@@ -975,19 +1019,52 @@ internal fun parseManifest(raw:String):WatchData = try {
             })
         }
     }
-    var processedCount=processed.coerceAtLeast(0)
-    var rasterCount=rasterAssets.coerceAtLeast(0)
-    if(observations!=null) for(i in 0 until observations.length()) {
-        val item=observations.optJSONObject(i) ?: continue
-        if(processed<0 && item.optString("processed_at").isNotBlank() && item.optString("processed_at")!="null") processedCount++
-        if(rasterAssets<0) {
-            val itemAssets=item.optJSONArray("assets")
-            if(itemAssets!=null) for(j in 0 until itemAssets.length()) {
-                val role=itemAssets.optJSONObject(j)?.optString("role","")?.trim()?.lowercase() ?: ""
-                if(role in setOf("cog","preview","raster","analysis")) rasterCount++
-            }
+    val sourceNameById=buildMap {
+        if(sources!=null) for(i in 0 until sources.length()) {
+            val source=sources.optJSONObject(i) ?: continue
+            val id=source.optString("id","")
+            val name=source.optString("name",id)
+            if(id.isNotBlank() && name.isNotBlank()) put(id,name)
         }
     }
+    var processedCount=processed.coerceAtLeast(0)
+    var rasterCount=rasterAssets.coerceAtLeast(0)
+    val parsedObservations=buildList {
+        if(observations!=null) for(i in 0 until observations.length()) {
+            val item=observations.optJSONObject(i) ?: continue
+            if(processed<0 && item.optString("processed_at").isNotBlank() && item.optString("processed_at")!="null") processedCount++
+            val itemAssets=item.optJSONArray("assets")
+            val roles=buildList {
+                if(itemAssets!=null) for(j in 0 until itemAssets.length()) {
+                    val role=itemAssets.optJSONObject(j)?.optString("role","")?.trim()?.lowercase().orEmpty()
+                    if(role.isNotBlank() && role !in this) add(role)
+                    if(rasterAssets<0 && role in setOf("cog","preview","raster","analysis")) rasterCount++
+                }
+            }
+            val flags=item.optJSONArray("quality_flags")
+            val discoveryOnly=if(flags==null) false else (0 until flags.length()).any { index ->
+                flags.optJSONObject(index)?.optString("code","")=="DISCOVERY_ONLY"
+            }
+            val hasRaster=roles.any { it in setOf("cog","preview","raster","analysis") }
+            val sourceId=item.optString("source_id","")
+            val sceneId=item.optString("scene_id",item.optString("id","Unknown scene"))
+            val acquiredAt=item.optString("acquired_at","")
+            add(ObservationSummary(
+                id=item.optString("id",sceneId).ifBlank { "observation-$i" },
+                sourceName=sourceNameById[sourceId] ?: sourceId.ifBlank { "Unknown source" },
+                sceneId=sceneId,
+                acquiredDate=acquiredAt.take(10).ifBlank { "Unknown date" },
+                resolutionM=item.optInt("resolution_m",-1),
+                status=when {
+                    hasRaster -> "RASTER ASSET AVAILABLE"
+                    discoveryOnly -> "DISCOVERY ONLY"
+                    else -> "CATALOGUE RECORD"
+                },
+                assetRoles=roles
+            ))
+        }
+    }
+    val recentObservations=parsedObservations.sortedByDescending { it.acquiredDate }.take(5)
     val generatedAt=root.optString("generated_at","Unknown")
     val sample=root.optBoolean("is_sample",false)
     val ageDays=runCatching { Duration.between(Instant.parse(generatedAt),Instant.now()).toDays().coerceAtLeast(0) }.getOrNull()
@@ -998,5 +1075,9 @@ internal fun parseManifest(raw:String):WatchData = try {
         observations==null -> "The published file did not contain an observation catalogue."
         else -> "Published project manifest loaded successfully."
     }
-    WatchData(observations?.length() ?: 0,processedCount,rasterCount,sources?.length() ?: 0,generatedAt,names,details,note,stale,sample)
+    WatchData(
+        observations=parsedObservations.size,processed=processedCount,assets=rasterCount,
+        sources=sources?.length() ?: 0,generatedAt=generatedAt,sourceNames=names,sourceDetails=details,
+        note=note,isStale=stale,isSample=sample,recentObservations=recentObservations
+    )
 } catch(_:Exception) { WatchData(note="The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.",isStale=true) }
