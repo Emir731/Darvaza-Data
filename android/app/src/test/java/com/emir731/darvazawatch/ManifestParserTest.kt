@@ -8,6 +8,24 @@ import org.junit.Test
 
 class ManifestParserTest {
     @Test
+    fun offlineStateNeverClaimsLiveCatalogueConnectivity() {
+        val fresh = WatchData(observations=12, isStale=false, isSample=false, note="Published project manifest loaded successfully.")
+        val offline = markOfflineSnapshot(fresh)
+        assertTrue(offline.isOffline)
+        assertTrue(hasFreshPublishedCatalogue(offline))
+        assertTrue(offline.note.contains("live connectivity is not confirmed"))
+        assertFalse(offline.note.contains("loaded successfully"))
+    }
+
+    @Test
+    fun offlineWithoutSavedObservationsIsExplicit() {
+        val offline = markOfflineSnapshot(WatchData())
+        assertTrue(offline.isOffline)
+        assertEquals(0, offline.observations)
+        assertTrue(offline.note.contains("no saved observations"))
+    }
+
+    @Test
     fun onlyFreshNonSampleCatalogueIsPresentedAsConnected() {
         assertTrue(hasFreshPublishedCatalogue(WatchData(observations=1,isStale=false,isSample=false)))
         assertFalse(hasFreshPublishedCatalogue(WatchData(observations=1,isStale=true,isSample=false)))
