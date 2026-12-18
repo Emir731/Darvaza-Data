@@ -67,6 +67,11 @@ for (const locale of ["tm", "tr", "ru"]) {
   if (empty.length) throw new Error(locale.toUpperCase() + " contains empty translations");
 }
 
+const turkishMay = locales.tr["May"];
+if (!turkishMay || turkishMay === "May") {
+  throw new Error("TR month translation is missing or untranslated: May");
+}
+
 const visibleFields = new Set(["summary","display_note","limitations","resolution","temporal_coverage","license","measurement_group","backup_policy","quality_gate","scientific_limitations","integration_status"]);
 const catalogStrings = [];
 function walk(value, path = "") {
