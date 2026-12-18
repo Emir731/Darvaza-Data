@@ -907,7 +907,7 @@
     "STATUS": "ÝAGDAÝY",
     "No published observation records yet.": "Entek neşir edilen gözegçilik ýazgylary ýok.",
     "0 RECORDS": "0 ÝAZGY",
-    "PAGE 1 / 1": "SAHYPА 1 / 1",
+    "PAGE 1 / 1": "SAHYPA 1 / 1",
     "Times shown in UTC": "Wagt UTC boýunça görkezilýär",
     "Published data includes Landsat optical-index and surface-temperature products, co-registered date-pair screening, Sentinel-1 RTC backscatter and Sentinel-2 candidate masks. All derived products remain exploratory until independent scientific validation is completed.": "Neşir edilen maglumatlara Landsat optiki indeksleri we ýerüsti temperatura önümleri, deňleşdirilen seneli jübütleriň barlagy, Sentinel-1 RTC yzyna serpikme maglumatlary hem-de Sentinel-2 dalaşgär maskalary girýär. Ähli alnan önümler garaşsyz ylmy tassyklama tamamlanýança gözleg maksatly hasaplanýar.",
     "Environmental analysis": "Daşky gurşaw seljermesi",
