@@ -279,7 +279,7 @@ private fun tx(language:String,text:String):String {
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
 }
 
-private data class WatchData(
+internal data class WatchData(
     val observations: Int = 0, val processed: Int = 0, val assets: Int = 0,
     val sources: Int = 0, val generatedAt: String = "Not synced",
     val sourceNames: List<String> = emptyList(), val sourceDetails: List<String> = emptyList(),
@@ -735,7 +735,7 @@ private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
         try {
             connection=(URL(address).openConnection() as HttpURLConnection).apply {
                 connectTimeout=9000;readTimeout=15000;requestMethod="GET"
-                setRequestProperty("Accept","application/json");setRequestProperty("User-Agent","DarvazaWatch-Android/3.0")
+                setRequestProperty("Accept","application/json");setRequestProperty("User-Agent","DarvazaWatch-Android/3.4.0")
             }
             if(connection.responseCode in 200..299) {
                 val body=connection.inputStream.bufferedReader().use{it.readText()}
@@ -746,7 +746,7 @@ private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
     null
 }
 
-private fun parseManifest(raw:String):WatchData = try {
+internal fun parseManifest(raw:String):WatchData = try {
     val root=JSONObject(raw)
     val observations=root.optJSONArray("observations")
     val sources=root.optJSONArray("sources")
