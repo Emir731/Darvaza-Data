@@ -149,6 +149,8 @@ private val translations = mapOf(
 
         "PUBLISHED DATA SOURCES" to Triple("YAYIMLANAN VERİ KAYNAKLARI", "ÇAP EDILEN MAGLUMAT ÇEŞMELERI", "ОПУБЛИКОВАННЫЕ ИСТОЧНИКИ ДАННЫХ"),
         "No source metadata is available in this catalogue snapshot." to Triple("Bu katalog kaydında kaynak metaverisi yok.", "Bu katalog ýazgysynda çeşme metamaglumaty ýok.", "В этом снимке каталога нет метаданных об источниках."),
+        "PUBLISHED RASTER PREVIEWS" to Triple("YAYIMLANAN RASTER ÖNİZLEMELERİ", "ÇAP EDILEN RASTER DESLAPKY ŞEKILLERI", "ОПУБЛИКОВАННЫЕ РАСТРОВЫЕ ПРЕВЬЮ"),
+        "These are published analysis images, not live map overlays. Open a preview for its method and scientific limitations." to Triple("Bunlar canlı harita katmanları değil, yayımlanmış analiz görüntüleridir. Yöntem ve bilimsel sınırlamalar için önizlemeyi açın.", "Bular janly karta gatlaklary däl-de, çap edilen seljeriş şekilleridir. Usuly we ylmy çäkleri görmek üçin açyň.", "Это опубликованные изображения анализа, а не живые слои карты. Откройте превью, чтобы узнать метод и научные ограничения."),
         "DATA CATALOGUE" to Triple("VERİ KATALOĞU", "MAGLUMAT KATALOGY", "КАТАЛОГ ДАННЫХ"),
         "OFFLINE BEHAVIOUR" to Triple("ÇEVRİMDIŞI ÇALIŞMA", "INTERNETSIZ IŞLEÝŞI", "РАБОТА БЕЗ СЕТИ"),
         "PROJECT PRINCIPLE" to Triple("PROJE İLKESİ", "TASLAMA ÝÖRELGESI", "ПРИНЦИП ПРОЕКТА"),
@@ -431,7 +433,7 @@ class MainActivity : ComponentActivity() {
                             TopBar(language, { language=it; prefs.edit().putString("language",it).apply() }, loading) { scope.launch { sync() } }
                             when(tab) {
                                 0 -> OverviewScreen(data,c,language,loading,Modifier.weight(1f),{ scope.launch { sync() } },{ tab=1 })
-                                1 -> MapScreen(c,language,Modifier.weight(1f))
+                                1 -> MapScreen(c,language,Modifier.weight(1f),{ selected=it })
                                 2 -> ExplorerScreen(c,language,Modifier.weight(1f),{ selected=it })
                                 3 -> GuideScreen(c,language,Modifier.weight(1f))
                                 else -> AboutScreen(data,c,language,Modifier.weight(1f))
@@ -753,7 +755,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
     }
 }
 
-@Composable private fun MapScreen(c:LocaleCopy,language:String,modifier:Modifier) {
+@Composable private fun MapScreen(c:LocaleCopy,language:String,modifier:Modifier,onSelect:(WatchModule)->Unit) {
     val context=LocalContext.current
     val mapView=remember(language) {
         Configuration.getInstance().userAgentValue=context.packageName
@@ -803,6 +805,26 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                             Text(tx(language,"40.2524° N · 58.4393° E"),color=Muted,fontSize=10.sp)
                         }
                         Text(tx(language,"© OpenStreetMap contributors"),color=Muted,fontSize=8.sp,fontWeight=FontWeight.Medium)
+                    }
+                }
+            }
+        }
+        item {
+            Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text(tx(language,"PUBLISHED RASTER PREVIEWS"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp)
+                Text(tx(language,"These are published analysis images, not live map overlays. Open a preview for its method and scientific limitations."),color=Muted,fontSize=11.sp,lineHeight=16.sp)
+            }
+        }
+        items(modules.filter { it.image!=null && it.id in setOf("desertification","water","change-detection","temperature") },key={ "map-preview-"+it.id }) { module ->
+            Card(Modifier.fillMaxWidth().padding(horizontal=14.dp).clickable { onSelect(localizeModule(module,language)) },shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
+                Column {
+                    AsyncImage(model=module.image,contentDescription=tx(language,module.imageCaption),modifier=Modifier.fillMaxWidth().height(175.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
+                    Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                            Text(tx(language,module.title),color=TextMain,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+                            Text(tx(language,module.imageCaption),color=Gold,fontSize=9.sp)
+                        }
+                        Icon(Icons.Default.ArrowForward,null,tint=Gold)
                     }
                 }
             }
