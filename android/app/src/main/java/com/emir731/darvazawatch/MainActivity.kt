@@ -60,7 +60,7 @@ private val Sage = Color(0xFF9CBD9B)
 private const val SITE = "https://emir731.github.io/Darvaza-Data/"
 private const val RAW = "https://raw.githubusercontent.com/Emir731/Darvaza-Data/main/"
 
-private val translations = mapOf(
+internal val translations = mapOf(
         "ENVIRONMENTAL OBSERVATORY" to Triple("ÇEVRE GÖZLEMEVİ", "DAŞKY GURŞAW GÖZEGÇILIGI", "ЭКОЛОГИЧЕСКАЯ ОБСЕРВАТОРИЯ"),
         "Field map" to Triple("Saha haritası", "Meýdan kartasy", "Карта района"),
         "Sentinel-2 candidate preview from the Darvaza project" to Triple("Darvaza projesinden Sentinel-2 aday önizlemesi", "Derweze taslamasyndan Sentinel-2 deslapky şekili", "Предварительный снимок Sentinel-2 проекта Дарваза"),
@@ -360,7 +360,7 @@ private val translations = mapOf(
 ,
         "40.2524° N · 58.4393° E" to Triple("40.2524° K · 58.4393° D", "40.2524° D · 58.4393° G", "40.2524° с. ш. · 58.4393° в. д.")
 )
-private fun tx(language:String,text:String):String {
+internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
 }
@@ -379,7 +379,7 @@ private data class WatchModule(
     val image: String? = null, val imageCaption: String = ""
 )
 
-private val modules = listOf(
+internal val modules = listOf(
     WatchModule("topography","Topography & Relief","Mountains, plateaus and plains","Esri World Hillshade · multi-source","Hillshade uses light and shadow to reveal the shape of terrain. It helps identify ridges, valleys and broad landforms.","Hillshade is not an elevation-value map. A dark pixel does not automatically mean low elevation.","PARTIAL"),
     WatchModule("desertification","Vegetation & Desertification","Satellite vegetation conditions","Landsat 8/9 · NDVI · 30 m","NDVI compares red and near-infrared reflectance to describe vegetation greenness. Higher values often indicate denser green vegetation.","NDVI is not a direct desertification measurement. Season, soil, water, cloud and sensor differences affect the signal.","PUBLISHED",RAW+"assets/landsat-processing/LC08_L2SP_160032_20261026_02_T1_ndvi_preview.png","LANDSAT 8 · NDVI · 26 OCT 2026"),
     WatchModule("rivers","Rivers & Water Network","Mapped rivers, canals and streams","OpenStreetMap contributors · ODbL","Mapped river and canal lines provide geographic context for the Amu Darya, Murgap, Tejen and connected water networks.","Mapped lines are not live water-flow measurements and may be incomplete or outdated.","PARTIAL"),
@@ -395,7 +395,7 @@ private val modules = listOf(
 )
 
 private data class LocaleCopy(val overview:String,val modules:String,val guide:String,val about:String,val eyebrow:String,val headline:String,val intro:String,val location:String,val observations:String,val processed:String,val rasters:String,val sources:String,val refresh:String,val explorer:String,val featured:String,val fieldGuide:String,val source:String,val meaning:String,val limitation:String,val openSite:String,val search:String,val all:String,val noImage:String)
-private val copy = mapOf(
+internal val copy = mapOf(
     "EN" to LocaleCopy("Overview","Explorer","Crater guide","About","ENVIRONMENTAL INTELLIGENCE / 01","Darvaza\nEnvironmental Watch","A satellite-based view of environmental change around the Darvaza gas crater in the Karakum Desert.","40.2524° N  ·  58.4393° E","OBSERVATIONS","PROCESSED SCENES","RASTER ASSETS","DATA SOURCES","Refresh data","12 GEOGRAPHY MODULES","FEATURED EVIDENCE","FIELD GUIDE · GEOLOGY & ATMOSPHERE","DATA SOURCE","WHAT THE DATA SHOWS","SCIENTIFIC LIMIT","Open full observatory","Search modules…","All topics","No published raster preview for this topic yet."),
     "TR" to LocaleCopy("Genel Bakış","Keşfet","Krater rehberi","Hakkında","ÇEVRESEL İSTİHBARAT / 01","Darvaza\nÇevre Gözlemevi","Karakum Çölü'ndeki Darvaza gaz krateri çevresindeki çevresel değişimin uydu verileriyle incelenmesi.","40.252° K  ·  58.439° D","GÖZLEM","İŞLENEN SAHNELER","RASTER DOSYALARI","VERİ KAYNAĞI","Verileri yenile","12 COĞRAFYA MODÜLÜ","ÖNE ÇIKAN KANIT","SAHA REHBERİ · JEOLOJİ VE ATMOSFER","VERİ KAYNAĞI","VERİ NE GÖSTERİYOR?","BİLİMSEL SINIRLAMA","Tam gözlemevini aç","Modüllerde ara…","Tüm konular","Bu konu için yayımlanmış raster önizlemesi yok."),
     "TM" to LocaleCopy("Gysgaça syn","Gözleg","Krater gollanmasy","Taslama barada","DAŞKY GURŞAW BARLAGY / 01","Derweze\nDaşky Gurşaw Gözegçiligi","Garagum çölündäki Derweze gaz krateriniň töweregindäki üýtgeşmeleri hemra maglumatlary arkaly öwreniň.","40.252° D  ·  58.439° G","GÖZEGÇILIK","IŞLENEN SAHNALAR","RASTER FAÝLLARY","MAGLUMAT ÇEŞMELERI","Maglumaty täzele","12 GEOGRAFIK MODUL","ESASY SUBUTNAMA","MEÝDAN GOLLANMASY · GEOLOGIÝA WE ATMOSFERA","MAGLUMAT ÇEŞMESI","MAGLUMAT NÄME GÖRKEZÝÄR?","YLMA TAÝDAN ÇÄKLENME","Doly gözegçilik merkezini aç","Modullary gözle…","Ähli temalar","Bu tema üçin çap edilen raster deslapky şekili ýok."),
