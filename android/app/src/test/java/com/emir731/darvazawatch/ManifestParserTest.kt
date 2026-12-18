@@ -42,8 +42,9 @@ class ManifestParserTest {
 
     @Test
     fun marksOldCatalogueAsStale() {
+        val oldDate = Instant.now().minusSeconds(30L * 24L * 60L * 60L).toString()
         val raw = """
-            {"generated_at":"2026-01-01T00:00:00Z","is_sample":false,
+            {"generated_at":"$oldDate","is_sample":false,
              "sources":[],"observations":[]}
         """.trimIndent()
 
@@ -56,8 +57,9 @@ class ManifestParserTest {
 
     @Test
     fun marksSampleManifestSeparatelyFromStaleness() {
+        val generated = Instant.now().toString()
         val raw = """
-            {"generated_at":"2026-12-18T00:00:00Z","is_sample":true,
+            {"generated_at":"$generated","is_sample":true,
              "sources":[],"observations":[]}
         """.trimIndent()
 
