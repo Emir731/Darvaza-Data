@@ -8,6 +8,24 @@ import org.junit.Test
 
 class ManifestParserTest {
     @Test
+    fun nativeMapTileTemplatesUseTheCorrectCoordinateOrder() {
+        assertEquals(
+            "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/7/45/64",
+            nativeTileUrl("hillshade",7,64,45)
+        )
+        assertEquals(
+            "https://storage.googleapis.com/water-world/tiles2024/occurrence/7/64/45.png",
+            nativeTileUrl("water",7,64,45)
+        )
+        assertEquals(
+            "https://tiles.macrostrat.org/carto/7/64/45.png",
+            nativeTileUrl("geology",7,64,45)
+        )
+        assertEquals(null,nativeTileUrl("unknown",7,64,45))
+    }
+
+
+    @Test
     fun sourceMetadataLabelsAreLocalizedWithoutChangingProviderNames() {
         val raw = "NASA · NASA · healthy · 3 scenes · Last acquisition: 2026-12-18 · Access: public"
         val turkish = localizeSourceDetail("TR", raw)
