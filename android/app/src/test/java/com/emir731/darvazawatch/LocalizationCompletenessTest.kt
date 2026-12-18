@@ -20,6 +20,15 @@ class LocalizationCompletenessTest {
     }
 
     @Test
+    fun englishFallbackIsExplicitAndTargetLanguagesUseTheirOwnCopies() {
+        val sample = "The Darvaza Gas Crater"
+        assertEquals(sample, tx("EN", sample))
+        assertEquals("Darvaza Gaz Krateri", tx("TR", sample))
+        assertEquals("Derweze gaz krateri", tx("TM", sample))
+        assertEquals("Газовый кратер Дарваза", tx("RU", sample))
+    }
+
+    @Test
     fun everyTranslationHasAllThreeTargetLanguages() {
         translations.forEach { (source, localized) ->
             assertTrue("Empty Turkish translation for $source", localized.first.isNotBlank())
@@ -32,10 +41,12 @@ class LocalizationCompletenessTest {
     fun allFourNavigationCopiesArePresent() {
         assertEquals(setOf("EN", "TR", "TM", "RU"), copy.keys)
         copy.values.forEach { item ->
-            assertTrue(item.overview.isNotBlank())
-            assertTrue(item.modules.isNotBlank())
-            assertTrue(item.guide.isNotBlank())
-            assertTrue(item.about.isNotBlank())
+            listOf(
+                item.overview,item.modules,item.guide,item.about,item.eyebrow,item.headline,
+                item.intro,item.location,item.observations,item.processed,item.rasters,item.sources,
+                item.refresh,item.explorer,item.featured,item.fieldGuide,item.source,item.meaning,
+                item.limitation,item.openSite,item.search,item.all,item.noImage
+            ).forEach { value -> assertTrue("A locale copy field is blank", value.isNotBlank()) }
         }
     }
 }
