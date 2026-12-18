@@ -124,6 +124,49 @@ class ManifestParserTest {
     }
 
     @Test
+    fun parsesScientificEvidenceWithoutInventingTemperatureOrValidation() {
+        val generated = Instant.now().toString()
+        val raw = """
+            {
+              "generated_at":"$generated",
+              "is_sample":false,
+              "sources":[],
+              "observations":[],
+              "change_products":[{"id":"ndvi"},{"id":"mndwi"}],
+              "time_series":{
+                "thermal_activity":{"total_detections":3,"temperature_estimate_c":null},
+                "scientific_validation":{
+                  "overall_status":"independent_validation_pending",
+                  "automated_qa_is_independent_validation":false
+                }
+              }
+            }
+        """.trimIndent()
+
+        val result = parseManifest(raw)
+
+        assertEquals(3,result.thermalDetections)
+        assertEquals(2,result.changeProducts)
+        assertTrue(result.thermalDataAvailable)
+        assertTrue(result.validationStatusReported)
+        assertTrue(result.independentValidationPending)
+        assertFalse(result.temperatureEstimateAvailable)
+        assertTrue(result.hasScienceStatus)
+    }
+
+    @Test
+    fun missingScientificEvidenceRemainsUnreported() {
+        val generated = Instant.now().toString()
+        val raw = """{"generated_at":"$generated","is_sample":false,"sources":[],"observations":[]}"""
+        val result = parseManifest(raw)
+
+        assertFalse(result.hasScienceStatus)
+        assertFalse(result.validationStatusReported)
+        assertFalse(result.independentValidationPending)
+        assertFalse(result.temperatureEstimateAvailable)
+    }
+
+    @Test
     fun marksOldCatalogueAsStale() {
         val oldDate = Instant.now().minusSeconds(30L * 24L * 60L * 60L).toString()
         val raw = """
