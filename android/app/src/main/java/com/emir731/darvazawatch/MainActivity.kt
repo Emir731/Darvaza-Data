@@ -388,6 +388,9 @@ internal val translations = mapOf(
         "Landsat ST_B10 · 30 m" to Triple("Landsat ST_B10 · 30 m termal uydu bandı", "Landsat ST_B10 · 30 m ýylylyk hemra zolagy", "Landsat ST_B10 · тепловой спутниковый канал, 30 м"),
         "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS" to Triple("Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS uydu gözlem sistemleri", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS hemra gözegçilik ulgamlary", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS — спутниковые системы наблюдения")
 )
+        "OFFLINE · SAVED SNAPSHOT" to Triple("ÇEVRİMDIŞI · KAYITLI ÖZET", "OFFLINE · ÝAZGYDAKY MAGLUMAT", "ОФЛАЙН · СОХРАНЁННЫЙ СНИМОК"),
+        "The live catalogue could not be reached. Showing the last saved snapshot; live connectivity is not confirmed." to Triple("Canlı kataloğa ulaşılamadı. Son kaydedilen özet gösteriliyor; canlı bağlantı doğrulanmadı.", "Janly kataloga birikdirip bolmady. Iň soňky saklanan ýazgy görkezilýär; janly birikme tassyklanmady.", "Не удалось связаться с актуальным каталогом. Показан последний сохранённый снимок; наличие соединения с источником не подтверждено."),
+        "The published catalogue could not be reached and no saved observations are available." to Triple("Yayımlanmış kataloğa ulaşılamadı ve kayıtlı gözlem bulunmuyor.", "Çap edilen kataloga birikdirip bolmady we saklanan gözegçilik maglumatlary ýok.", "Не удалось связаться с опубликованным каталогом, сохранённых наблюдений нет."),
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
@@ -396,12 +399,18 @@ internal fun tx(language:String,text:String):String {
 internal fun hasFreshPublishedCatalogue(data: WatchData): Boolean =
     data.observations > 0 && !data.isStale && !data.isSample
 
+internal fun markOfflineSnapshot(data: WatchData): WatchData = data.copy(
+    isOffline = true,
+    note = if (data.observations > 0) "The live catalogue could not be reached. Showing the last saved snapshot; live connectivity is not confirmed."
+        else "The published catalogue could not be reached and no saved observations are available."
+)
+
 internal data class WatchData(
     val observations: Int = 0, val processed: Int = 0, val assets: Int = 0,
     val sources: Int = 0, val generatedAt: String = "Not synced",
     val sourceNames: List<String> = emptyList(), val sourceDetails: List<String> = emptyList(),
     val note: String = "Connect to the internet to load the published catalogue.",
-    val isStale: Boolean = true, val isSample: Boolean = false
+    val isStale: Boolean = true, val isSample: Boolean = false, val isOffline: Boolean = false
 )
 
 internal data class WatchModule(
@@ -441,7 +450,7 @@ class MainActivity : ComponentActivity() {
         val prefs = getSharedPreferences("darvaza_native", MODE_PRIVATE)
         val cached = prefs.getString("manifest", null)
         setContent {
-            var data by remember { mutableStateOf(cached?.let(::parseManifest) ?: WatchData()) }
+            var data by remember { mutableStateOf(cached?.let { markOfflineSnapshot(parseManifest(it)) } ?: WatchData()) }
             var loading by remember { mutableStateOf(false) }
             var tab by remember { mutableIntStateOf(0) }
             var selected by remember { mutableStateOf<WatchModule?>(null) }
@@ -453,7 +462,7 @@ class MainActivity : ComponentActivity() {
                 loading = true
                 val result = withContext(Dispatchers.IO) { fetchManifest() }
                 if (result != null) { prefs.edit().putString("manifest",result).apply(); data = parseManifest(result) }
-                else if (data.observations == 0) data = data.copy(note="Could not reach the published catalogue. The last saved snapshot is kept on this device.")
+                else data = markOfflineSnapshot(data)
                 loading = false
             }
             LaunchedEffect(Unit) { sync() }
@@ -554,7 +563,7 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment=Alignment.CenterVertically) {
                         Box(Modifier.size(8.dp).clip(CircleShape).background(if(hasFreshPublishedCatalogue(data)) Sage else Gold))
                         Spacer(Modifier.width(8.dp))
-                        Text(when { data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"RECENT PUBLISHED SNAPSHOT"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data)) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+                        Text(when { data.isOffline -> tx(language,"OFFLINE · SAVED SNAPSHOT"); data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"RECENT PUBLISHED SNAPSHOT"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(hasFreshPublishedCatalogue(data) && !data.isOffline) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
                     Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
                     Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
