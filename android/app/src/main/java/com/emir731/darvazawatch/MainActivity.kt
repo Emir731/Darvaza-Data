@@ -140,6 +140,7 @@ private val translations = mapOf(
         "The published catalogue snapshot is" to Triple("Yayımlanan katalog kaydı", "Çap edilen katalog ýazgysy", "Опубликованный снимок каталога"),
         "days old. Metrics describe that snapshot, not live conditions." to Triple("günlük. Ölçümler canlı koşulları değil, bu kaydı gösterir.", "gün köne. Görkezijiler häzirki ýagdaýy däl-de, şol ýazgyny görkezýär.", "дн. Метрики описывают этот снимок, а не текущие условия."),
         "This manifest is marked as sample data. Do not interpret its values as current observations." to Triple("Bu manifest örnek veri olarak işaretlenmiş. Değerleri güncel gözlem olarak yorumlamayın.", "Bu manifest mysal maglumatlary hökmünde bellenen. Sanlary häzirki gözegçilik hökmünde kabul etmäň.", "Этот манифест помечен как тестовый набор. Не считайте его значения текущими наблюдениями."),
+        "This catalogue snapshot is older than 7 days; metrics are not live." to Triple("Bu katalog kaydı 7 günden eski; ölçümler canlı değildir.", "Bu katalog ýazgysy 7 günden köne; görkezijiler janly maglumat däldir.", "Снимку каталога более 7 дней; показатели не являются текущими."),
         "Connect to the internet to load the published catalogue." to Triple("Yayımlanan kataloğu yüklemek için internete bağlanın.", "Çap edilen katalogy ýüklemek üçin internete birigiň.", "Подключитесь к интернету, чтобы загрузить опубликованный каталог."),
         "Could not reach the published catalogue. The last saved snapshot is kept on this device." to Triple("Yayımlanan kataloğa ulaşılamadı. Son kaydedilen kopya bu cihazda tutuluyor.", "Çap edilen kataloga birikmek başartmady. Iň soňky saklanan nusga şu enjamda galýar.", "Не удалось подключиться к опубликованному каталогу. Последняя сохранённая копия остаётся на этом устройстве."),
         "Unknown source" to Triple("Bilinmeyen kaynak", "Näbelli çeşme", "Неизвестный источник"),
@@ -761,7 +762,7 @@ private fun parseManifest(raw:String):WatchData = try {
     val stale=ageDays==null || ageDays>7
     val note=when {
         sample -> "This manifest is marked as sample data. Do not interpret its values as current observations."
-        stale -> "The published catalogue snapshot is ${ageDays ?: "an unknown number of"} days old. Metrics describe that snapshot, not live conditions."
+        stale -> "This catalogue snapshot is older than 7 days; metrics are not live."
         observations==null -> "The published file did not contain an observation catalogue."
         else -> "Published project manifest loaded successfully."
     }
