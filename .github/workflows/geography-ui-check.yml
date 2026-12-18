@@ -2,7 +2,7 @@ name: Turkmenistan geography UI checks
 
 on:
   push:
-    branches: ['feature/**']
+    branches: [main, 'feature/**']
   pull_request:
     branches: [main]
     paths:
@@ -31,6 +31,8 @@ jobs:
           node --check app.js
           node --check i18n.js
           node --check country-explorer.js
+      - name: Audit TM, TR and RU localization coverage
+        run: node scripts/check-localization.mjs
       - name: Check HTML assets and module catalogue
         run: |
           python - <<'PY'
