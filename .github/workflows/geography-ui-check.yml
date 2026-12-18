@@ -11,6 +11,7 @@ on:
       - "i18n.js"
       - ".github/workflows/geography-ui-check.yml"
       - "geography/catalog.json"
+      - "scripts/check-localization.mjs"
 
 permissions:
   contents: read
