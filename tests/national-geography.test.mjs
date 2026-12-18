@@ -186,10 +186,17 @@ test("national message remains in Turkmen and stays directly above the footer", 
   assert.ok(translations.includes("node.parentElement.closest(\"[data-no-translate]\")"));
 });
 
-test("Turkmenistan geographic workspace heading is explicitly rendered in Turkmen", () => {
+test("Turkmenistan geographic workspace heading uses translatable English source strings", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /MILLI GEOGRAFIK IŞ MEÝDANY \/ 02/);
-  assert.match(html, /Türkmenistanyň geografik gözlegçisi/);
+  const translations = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
+  assert.match(html, /NATIONAL GEOGRAPHIC WORKSPACE \/ 02/);
+  assert.match(html, /Turkmenistan Geographic Explorer/);
+  assert.match(translations, /"NATIONAL GEOGRAPHIC WORKSPACE \/ 02": "MILLI GEOGRAFIK IŞ MEÝDANY \/ 02"/);
+  assert.match(translations, /"Turkmenistan Geographic Explorer": "Türkmenistanyň geografik gözlegçisi"/);
+  assert.match(translations, /"NATIONAL GEOGRAPHIC WORKSPACE \/ 02": "ULUSAL COĞRAFYA ÇALIŞMA ALANI \/ 02"/);
+  assert.match(translations, /"Turkmenistan Geographic Explorer": "Türkmenistan Coğrafya Kaşifi"/);
+  assert.match(translations, /"NATIONAL GEOGRAPHIC WORKSPACE \/ 02": "НАЦИОНАЛЬНАЯ ГЕОГРАФИЧЕСКАЯ СРЕДА \/ 02"/);
+  assert.match(translations, /"Turkmenistan Geographic Explorer": "Географический обозреватель Туркменистана"/);
   assert.match(html, /country-explorer\.js\?v=20\d{6}-\d+/);
 });
 
