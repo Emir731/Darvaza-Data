@@ -377,6 +377,15 @@ internal val translations = mapOf(
         "THE DARVAZA GAS CRATER" to Triple("DARVAZA GAZ KRATERİ", "DERWEZE GAZ KRATERI", "ГАЗОВЫЙ КРАТЕР ДАРВАЗА")
 ,
         "40.2524° N · 58.4393° E" to Triple("40.2524° K · 58.4393° D", "40.2524° D · 58.4393° G", "40.2524° с. ш. · 58.4393° в. д.")
+        ,
+        "Landsat 8/9 · NDVI · 30 m" to Triple("Landsat 8/9 · NDVI · 30 m çözünürlüklü uydu verisi", "Landsat 8/9 · NDVI · 30 m ölçegli hemra maglumatlary", "Landsat 8/9 · спутниковые данные NDVI с разрешением 30 м"),
+        "JRC Global Surface Water · 1984–2024; WHYMAP" to Triple("JRC Küresel Yüzey Suyu · 1984–2024; WHYMAP yeraltı suyu haritaları", "JRC Global Surface Water · 1984–2024; WHYMAP ýerasty suw kartalary", "JRC Global Surface Water · 1984–2024; карты подземных вод WHYMAP"),
+        "ESA WorldCover · 10 m · 2021" to Triple("ESA WorldCover · 10 m · 2021 arazi örtüsü veri seti", "ESA WorldCover · 10 m · 2021 ýer örtügi maglumat toplumy", "ESA WorldCover · набор данных о земном покрове за 2021 год, 10 м"),
+        "GEM Global Active Faults · Macrostrat" to Triple("GEM Küresel Aktif Faylar · Macrostrat jeoloji veri tabanı", "GEM Global Active Faults · Macrostrat geologiýa maglumatlar binýady", "GEM Global Active Faults · геологическая база Macrostrat"),
+        "JRC Global Surface Water · 1984–2024" to Triple("JRC Küresel Yüzey Suyu · 1984–2024 tarihsel veri seti", "JRC Global Surface Water · 1984–2024 taryhy maglumat toplumy", "JRC Global Surface Water · исторический набор данных за 1984–2024 годы"),
+        "NASA GPM IMERG · ERA5-Land" to Triple("NASA GPM IMERG · ERA5-Land yağış ve iklim veri setleri", "NASA GPM IMERG · ERA5-Land ygallar we klimat maglumatlary", "NASA GPM IMERG · ERA5-Land — наборы данных об осадках и климате"),
+        "Landsat ST_B10 · 30 m" to Triple("Landsat ST_B10 · 30 m termal uydu bandı", "Landsat ST_B10 · 30 m ýylylyk hemra zolagy", "Landsat ST_B10 · тепловой спутниковый канал, 30 м"),
+        "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS" to Triple("Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS uydu gözlem sistemleri", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS hemra gözegçilik ulgamlary", "Landsat · Sentinel-1 · Sentinel-2 · VIIRS / MODIS — спутниковые системы наблюдения")
 )
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
