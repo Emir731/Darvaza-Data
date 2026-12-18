@@ -889,6 +889,10 @@
       if(status)status.textContent=statusLabel(record);
     }
     renderActiveLegend();
+    // Keep the native checkbox state authoritative after layer and legend updates.
+    // This prevents an asynchronous layer/legend refresh from leaving the control
+    // visually out of sync with the requested enabled state.
+    if(checkbox)checkbox.checked=Boolean(enabled);
   }
   function svgLine(values,width=720,height=180,pad=28){
     const nums=values.filter(Number.isFinite);if(nums.length<2)return "";
