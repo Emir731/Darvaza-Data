@@ -42,7 +42,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import coil.compose.AsyncImagePainter
+import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -413,6 +415,9 @@ internal val translations = mapOf(
         "ASSETS" to Triple("VARLIKLAR", "FAÝLLAR", "ФАЙЛЫ")
 )
 
+
+        "LOADING PUBLISHED IMAGE" to Triple("YAYIMLANMIŞ GÖRSEL YÜKLENİYOR", "ÇAP EDILEN ŞEKIL ÝÜKLENÝÄR", "ЗАГРУЗКА ОПУБЛИКОВАННОГО ИЗОБРАЖЕНИЯ"),
+        "PREVIEW UNAVAILABLE" to Triple("ÖNİZLEME KULLANILAMIYOR", "DESLAPKY ŞEKIL ELÝETERLI DÄL", "ПРЕДПРОСМОТР НЕДОСТУПЕН"),
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
@@ -593,7 +598,7 @@ class MainActivity : ComponentActivity() {
         item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(14.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    AsyncImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview from the Darvaza project"),modifier=Modifier.fillMaxWidth().height(210.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
+                    EvidenceImage(model=RAW+"assets/crater-segmentation/S2B_MSIL2A_20261101T070029_R063_T40TFK_20261101T235140/candidate-preview.png",description=tx(language,"Sentinel-2 candidate preview from the Darvaza project"),language=language,modifier=Modifier.fillMaxWidth().height(210.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
                     Row(Modifier.fillMaxWidth().padding(horizontal=13.dp,vertical=11.dp),verticalAlignment=Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(tx(language,"THE DARVAZA GAS CRATER")+" · SENTINEL-2",color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
@@ -689,6 +694,37 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
+@Composable private fun EvidenceImage(
+    model:Any?,
+    description:String,
+    language:String,
+    modifier:Modifier,
+    contentScale:ContentScale
+) {
+    SubcomposeAsyncImage(
+        model=model,
+        contentDescription=description,
+        modifier=modifier,
+        contentScale=contentScale
+    ) {
+        when (painter.state) {
+            is AsyncImagePainter.State.Loading -> ImageStatePlaceholder(language,"LOADING PUBLISHED IMAGE")
+            is AsyncImagePainter.State.Error -> ImageStatePlaceholder(language,"PREVIEW UNAVAILABLE")
+            else -> SubcomposeAsyncImageContent()
+        }
+    }
+}
+
+@Composable private fun ImageStatePlaceholder(language:String,label:String) {
+    Box(Modifier.fillMaxSize().background(SurfaceB),contentAlignment=Alignment.Center) {
+        Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(7.dp),modifier=Modifier.padding(12.dp)) {
+            Icon(if(label=="PREVIEW UNAVAILABLE") Icons.Default.BrokenImage else Icons.Default.ImageSearch,null,tint=Muted,modifier=Modifier.size(24.dp))
+            Text(tx(language,label),color=Muted,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.7.sp)
+        }
+    }
+}
+
 @Composable private fun MetricTile(label:String,value:String,icon: androidx.compose.ui.graphics.vector.ImageVector,modifier:Modifier) {
     Card(modifier,shape=RoundedCornerShape(11.dp),colors=CardDefaults.cardColors(containerColor=SurfaceB),border=BorderStroke(1.dp,Line)) {
         Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
@@ -739,7 +775,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
         items(filtered,key={it.id}) { module ->
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp).clickable{onSelect(module)},shape=RoundedCornerShape(13.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    if(module.image!=null) AsyncImage(model=module.image,contentDescription=module.imageCaption,modifier=Modifier.fillMaxWidth().height(150.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
+                    if(module.image!=null) EvidenceImage(model=module.image,description=module.imageCaption,language=language,modifier=Modifier.fillMaxWidth().height(150.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
                     Row(Modifier.padding(13.dp),verticalAlignment=Alignment.CenterVertically) {
                         Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             Text(module.title,color=TextMain,fontSize=15.sp,fontWeight=FontWeight.SemiBold)
@@ -772,7 +808,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
         if(module.image!=null) item {
             Card(Modifier.fillMaxWidth().padding(horizontal=16.dp),shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    AsyncImage(model=module.image,contentDescription=module.imageCaption,modifier=Modifier.fillMaxWidth().height(205.dp),contentScale=ContentScale.Fit)
+                    EvidenceImage(model=module.image,description=module.imageCaption,language=language,modifier=Modifier.fillMaxWidth().height(205.dp),contentScale=ContentScale.Fit)
                     Text(module.imageCaption,Modifier.padding(11.dp),color=Gold,fontSize=9.sp,letterSpacing=.5.sp)
                 }
             }
@@ -846,7 +882,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
             }
         }
         item {
-            AsyncImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",contentDescription=tx(language,"Sentinel-2 candidate preview"),modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).aspectRatio(16f/9f).background(Color(0xFF0B100D)).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Fit)
+            EvidenceImage(model=RAW+"assets/crater-segmentation/S2A_MSIL2A_20260929T070321_R063_T40TFK_20260929T103026/candidate-preview.png",description=tx(language,"Sentinel-2 candidate preview"),language=language,modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp).aspectRatio(16f/9f).background(Color(0xFF0B100D)).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Fit)
         }
         item { DetailPanel("01 · WHAT IS IT?","A large gas crater in Turkmenistan's Karakum Desert. Natural gas reaches the surface and burns. It is not a volcano. Published descriptions give approximate dimensions of 60–70 metres wide and about 30 metres deep; these are not a new survey.",language,Icons.Default.Public) }
         item { DetailPanel("02 · HOW DID IT FORM?","The best-known explanation links the crater to Soviet-era gas exploration and a ground collapse above an underground cavity. The full event is not documented consistently in public records.",language,Icons.Default.Landscape) }
@@ -948,7 +984,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
         items(modules.filter { it.image!=null && it.id in setOf("desertification","water","change-detection","temperature") },key={ "map-preview-"+it.id }) { module ->
             Card(Modifier.fillMaxWidth().padding(horizontal=14.dp).clickable { onSelect(localizeModule(module,language)) },shape=RoundedCornerShape(12.dp),colors=CardDefaults.cardColors(containerColor=SurfaceA),border=BorderStroke(1.dp,Line)) {
                 Column {
-                    AsyncImage(model=module.image,contentDescription=tx(language,module.imageCaption),modifier=Modifier.fillMaxWidth().height(175.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
+                    EvidenceImage(model=module.image,description=tx(language,module.imageCaption),language=language,modifier=Modifier.fillMaxWidth().height(175.dp).background(Color(0xFF0B100D)),contentScale=ContentScale.Fit)
                     Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically) {
                         Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
                             Text(tx(language,module.title),color=TextMain,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
