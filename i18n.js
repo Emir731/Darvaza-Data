@@ -7992,7 +7992,7 @@
   Object.assign(translationsRU, translationsRUCatalogComplete);
 
 
-  const translationsTRCatalogComplete = {
+  const translationsTRCatalogCompleteSecond = {
   "Topographic Explorer": "Topoğrafya Keşfi",
   "Explore multi-source shaded relief and a coarse national elevation overview; detailed DEM and contour processing are not yet integrated.": "Birden fazla kaynaktan elde edilen gölgeli rölyefi ve ülke genelinin düşük ayrıntılı yükselti görünümünü inceleyin; ayrıntılı DEM ve eş yükselti eğrisi işleme henüz entegre edilmemiştir.",
   "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM raster processing is not part of this hillshade layer. The separate 3D preview uses public Copernicus DEM GLO-30 COG raster tiles, with GLO-90 used only where GLO-30 coverage is missing. Its 720 × 540 country-clipped mesh has roughly 1.65 km spacing; it is not a 30 m display or a 30 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.": "Esri World Hillshade yalnızca birden fazla kaynaktan gelen gölgeli rölyef bağlamını sağlar. Sayısal bir DEM, eş yükselti eğrisi veri kümesi veya eğim hesabı değildir. Copernicus DEM raster işlemesi bu gölgelendirme katmanının parçası değildir. Ayrı 3B önizleme, herkese açık Copernicus DEM GLO-30 COG raster karolarını kullanır; GLO-90 yalnızca GLO-30 kapsamının bulunmadığı yerlerde kullanılır. Ülke sınırına göre kırpılmış 720 × 540 ağın aralığı yaklaşık 1,65 km'dir; bu görünüm 30 m çözünürlüklü değildir ve 30 m eğim haritası değildir. 3B sınır çizgisi geoBoundaries ADM0 idari referans sınırını kullanır; genelleştirilmiştir ve hukuki ya da ölçme amaçlı sınır değildir.",
@@ -8060,7 +8060,7 @@
   "Segmentation outputs remain candidates until independent reference validation is complete.": "Bağımsız referans doğrulaması tamamlanana kadar segmentasyon çıktıları aday olarak kalır.",
   "SCL land classes 4/5 only; cloud/shadow/cirrus/water/snow excluded. NDVI is not crater temperature, gas flux or rim displacement.": "Yalnızca SCL kara sınıfları 4/5 kullanılır; bulut/gölge/sirüs/su/kar pikselleri hariç tutulur. NDVI, krater sıcaklığı, gaz akışı veya krater kenarı yer değiştirmesi değildir."
 };
-  const translationsRUCatalogComplete = {
+  const translationsRUCatalogCompleteSecond = {
   "Topographic Explorer": "Обзор рельефа",
   "Explore multi-source shaded relief and a coarse national elevation overview; detailed DEM and contour processing are not yet integrated.": "Изучайте затенённый рельеф из нескольких источников и обзор высот страны с низкой детализацией; обработка подробной DEM и горизонталей пока не интегрирована.",
   "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM raster processing is not part of this hillshade layer. The separate 3D preview uses public Copernicus DEM GLO-30 COG raster tiles, with GLO-90 used only where GLO-30 coverage is missing. Its 720 × 540 country-clipped mesh has roughly 1.65 km spacing; it is not a 30 m display or a 30 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.": "Esri World Hillshade предоставляет только контекст затенённого рельефа из нескольких источников. Это не числовая DEM, не набор горизонталей и не расчёт уклона. Обработка растров Copernicus DEM не входит в этот слой затенения. Отдельный 3D-предпросмотр использует общедоступные растровые тайлы Copernicus DEM GLO-30 COG; GLO-90 применяется только там, где отсутствует покрытие GLO-30. Сетка 720 × 540, обрезанная по границе страны, имеет шаг около 1,65 км; это не отображение с разрешением 30 м и не карта уклонов 30 м. Контур 3D использует административную справочную границу geoBoundaries ADM0; она генерализована и не является юридической или геодезической границей.",
@@ -8128,8 +8128,8 @@
   "Segmentation outputs remain candidates until independent reference validation is complete.": "Результаты сегментации остаются кандидатами до завершения независимой проверки по эталонным данным.",
   "SCL land classes 4/5 only; cloud/shadow/cirrus/water/snow excluded. NDVI is not crater temperature, gas flux or rim displacement.": "Используются только наземные классы SCL 4/5; облака, тени, перистые облака, вода и снег исключаются. NDVI не является температурой кратера, потоком газа или смещением его края."
 };
-  Object.assign(translationsTR, translationsTRCatalogComplete);
-  Object.assign(translationsRU, translationsRUCatalogComplete);
+  Object.assign(translationsTR, translationsTRCatalogCompleteSecond);
+  Object.assign(translationsRU, translationsRUCatalogCompleteSecond);
 
   const translationsTMRuntimeAudit = {
   "pipeline_implemented_pending_first_success": "turbage üstünlikli tamamlanmagyna garaşýar",
@@ -8274,7 +8274,7 @@
   Object.assign(translationsRU, translationsRURuntimeAudit);
 
 
-  const translationsTMRuntimeAudit = {
+  const translationsTMRuntimeAuditSecond = {
   " preview for ": " üçin deslapky görnüş: ",
   "This is a data-publication status, not a zero-temperature reading.": "Bu maglumatlaryň çap ediliş ýagdaýyny görkezýär, nol temperatura ölçegini däl.",
   "No change claim is made.": "Üýtgeşme barada netije öňe sürülmeýär.",
@@ -8300,7 +8300,7 @@
   "Loading ERA5-Land temperature and ERA5 precipitation for": "Şu ýer üçin ERA5-Land temperaturasy we ERA5 ygaly ýüklenýär:",
   "Loading ERA5-Land daily series…": "ERA5-Land gündelik hatary ýüklenýär…"
 };
-  const translationsTRRuntimeAudit = {
+  const translationsTRRuntimeAuditSecond = {
   " preview for ": " önizlemesi: ",
   "This is a data-publication status, not a zero-temperature reading.": "Bu, veri yayımlama durumudur; sıfır sıcaklık ölçümü değildir.",
   "No change claim is made.": "Herhangi bir değişim iddiasında bulunulmamaktadır.",
@@ -8326,7 +8326,7 @@
   "Loading ERA5-Land temperature and ERA5 precipitation for": "Şu konum için ERA5-Land sıcaklığı ve ERA5 yağışı yükleniyor:",
   "Loading ERA5-Land daily series…": "ERA5-Land günlük serisi yükleniyor…"
 };
-  const translationsRURuntimeAudit = {
+  const translationsRURuntimeAuditSecond = {
   " preview for ": " — предпросмотр для ",
   "This is a data-publication status, not a zero-temperature reading.": "Это статус публикации данных, а не показание нулевой температуры.",
   "No change claim is made.": "Утверждение об изменениях не делается.",
@@ -8352,9 +8352,9 @@
   "Loading ERA5-Land temperature and ERA5 precipitation for": "Загрузка температуры ERA5-Land и осадков ERA5 для",
   "Loading ERA5-Land daily series…": "Загрузка суточного ряда ERA5-Land…"
 };
-  Object.assign(translations, translationsTMRuntimeAudit);
-  Object.assign(translationsTR, translationsTRRuntimeAudit);
-  Object.assign(translationsRU, translationsRURuntimeAudit);
+  Object.assign(translations, translationsTMRuntimeAuditSecond);
+  Object.assign(translationsTR, translationsTRRuntimeAuditSecond);
+  Object.assign(translationsRU, translationsRURuntimeAuditSecond);
   const translationsTMFieldGuideAudit = {
   "WATCH": "GÖZEGÇILIK",
   "09 / FIELD GUIDE": "09 / MEÝDAN GOLLANMASY",
