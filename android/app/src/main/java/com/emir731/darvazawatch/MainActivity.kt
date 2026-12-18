@@ -544,8 +544,11 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
 @Composable private fun ExplorerScreen(c:LocaleCopy,language:String,modifier:Modifier,onSelect:(WatchModule)->Unit) {
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("ALL") }
-    val localized=modules.map { localizeModule(it,language) }
-    val filtered=localized.filter { (it.title+" "+it.subtitle+" "+it.source+" "+it.id).contains(query,true) && (filter=="ALL" || it.status==filter || (filter=="PUBLISHED" && it.image!=null)) }
+    val filtered=modules.map { original -> localizeModule(original,language) to original }
+        .filter { (shown,original) ->
+            (shown.title+" "+shown.subtitle+" "+shown.source+" "+shown.id).contains(query,true) &&
+                (filter=="ALL" || original.status==filter || (filter=="PUBLISHED" && original.image!=null))
+        }.map { it.first }
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=20.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         item {
             Column(Modifier.padding(start=17.dp,end=17.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
