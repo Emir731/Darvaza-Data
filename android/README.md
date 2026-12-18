@@ -12,6 +12,7 @@ Darvaza Watch Android is a native Kotlin + Jetpack Compose application. It does 
 - Downloads the published JSON manifest from the Hugging Face dataset, with the GitHub raw manifest as fallback.
 - Caches the last successfully downloaded manifest on-device. Cached catalogue metrics remain viewable offline; live map tiles and remote images require a network connection.
 - Displays source metadata, acquisition dates, scene counts, evidence status and scientific caveats where available.
+- Shows manifest-backed scientific evidence status, including hotspot detections, published change-product count, crater-temperature estimate availability and whether independent validation is still pending.
 - English, Turkish, Turkmen and Russian interface copies.
 
 ## Current scope and limitations
