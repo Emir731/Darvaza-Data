@@ -29,6 +29,20 @@ class LocalizationCompletenessTest {
     }
 
     @Test
+    fun correctedRussianAndTurkmenTranslationsStayInTheirOwnLanguages() {
+        val observatorySnapshot = "OBSERVATORY SNAPSHOT"
+        val mapLayerInstruction = "Choose a native map layer. The crater marker shows the project location; it is not a surveyed boundary or a live measurement."
+
+        val russian = tx("RU", observatorySnapshot)
+        val turkmen = tx("TM", mapLayerInstruction)
+
+        assertEquals("СВОДКА ДАННЫХ ОБСЕРВАТОРИИ", russian)
+        assertFalse("Russian translation must not contain accidental Latin characters", russian.any { it in 'A'..'Z' || it in 'a'..'z' })
+        assertEquals("Karta gatlaklarynyň birini saýlaň. Krater nyşany taslamanyň ýerleşýän ýerini görkezýär; ol ölçeg arkaly kesgitlenen araçäk ýa-da häzirki ölçeg däldir.", turkmen)
+        assertFalse("Turkmen translation must not retain Turkish-only words", turkmen.contains("Yerel") || turkmen.contains("seçin"))
+    }
+
+    @Test
     fun everyTranslationHasAllThreeTargetLanguages() {
         translations.forEach { (source, localized) ->
             assertTrue("Empty Turkish translation for $source", localized.first.isNotBlank())
