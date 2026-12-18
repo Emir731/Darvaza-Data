@@ -391,9 +391,36 @@ internal val translations = mapOf(
         "OFFLINE · SAVED SNAPSHOT" to Triple("ÇEVRİMDIŞI · KAYITLI ÖZET", "OFFLINE · ÝAZGYDAKY MAGLUMAT", "ОФЛАЙН · СОХРАНЁННЫЙ СНИМОК"),
         "The live catalogue could not be reached. Showing the last saved snapshot; live connectivity is not confirmed." to Triple("Canlı kataloğa ulaşılamadı. Son kaydedilen özet gösteriliyor; canlı bağlantı doğrulanmadı.", "Janly kataloga birikdirip bolmady. Iň soňky saklanan ýazgy görkezilýär; janly birikme tassyklanmady.", "Не удалось связаться с актуальным каталогом. Показан последний сохранённый снимок; наличие соединения с источником не подтверждено."),
         "The published catalogue could not be reached and no saved observations are available." to Triple("Yayımlanmış kataloğa ulaşılamadı ve kayıtlı gözlem bulunmuyor.", "Çap edilen kataloga birikdirip bolmady we saklanan gözegçilik maglumatlary ýok.", "Не удалось связаться с опубликованным каталогом, сохранённых наблюдений нет."),
+
+        "Provider not specified" to Triple("Sağlayıcı belirtilmemiş", "Üpjün ediji görkezilmedi", "Поставщик не указан"),
+        "status not reported" to Triple("durum bildirilmedi", "ýagdaý habar berilmedi", "статус не сообщён"),
+        "Last acquisition" to Triple("Son alım", "Soňky alnan senesi", "Последнее получение"),
+        "Access" to Triple("Erişim", "Elýeterlilik", "Доступ"),
+        "scenes" to Triple("sahne", "sahna", "сцен"),
+        "healthy" to Triple("sağlıklı", "sagdyn", "исправен"),
+        "partial" to Triple("kısmi", "bölekleýin", "частично"),
+        "degraded" to Triple("bozulmuş", "ýaramazlaşan", "работает с ограничениями"),
+        "unavailable" to Triple("kullanılamıyor", "elýeterli däl", "недоступен"),
+        "unknown" to Triple("bilinmiyor", "näbelli", "неизвестно"),
 internal fun tx(language:String,text:String):String {
     val translated=translations[text] ?: return text
     return when(language) { "TR" -> translated.first; "TM" -> translated.second; "RU" -> translated.third; else -> text }
+}
+
+
+internal fun localizeSourceDetail(language:String, detail:String):String {
+    var value = detail
+    value = value.replace("Provider not specified", tx(language,"Provider not specified"))
+    value = value.replace("status not reported", tx(language,"status not reported"))
+    value = value.replace(" · Last acquisition: ", " · " + tx(language,"Last acquisition") + ": ")
+    value = value.replace(" · Access: ", " · " + tx(language,"Access") + ": ")
+    value = value.replace(" scenes", " " + tx(language,"scenes"))
+    value = value.replace("healthy", tx(language,"healthy"))
+    value = value.replace("partial", tx(language,"partial"))
+    value = value.replace("degraded", tx(language,"degraded"))
+    value = value.replace("unavailable", tx(language,"unavailable"))
+    value = value.replace("unknown", tx(language,"unknown"))
+    return value
 }
 
 internal fun hasFreshPublishedCatalogue(data: WatchData): Boolean =
@@ -787,7 +814,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     Text(tx(language,"PUBLISHED DATA SOURCES"),color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.9.sp)
                     if(data.sourceDetails.isEmpty()) Text(tx(language,"No source metadata is available in this catalogue snapshot."),color=Muted,fontSize=11.sp)
-                    else data.sourceDetails.forEach { detail -> Text(detail,color=TextMain,fontSize=11.sp,lineHeight=16.sp) }
+                    else data.sourceDetails.forEach { detail -> Text(localizeSourceDetail(language,detail),color=TextMain,fontSize=11.sp,lineHeight=16.sp) }
                 }
             }
         }
