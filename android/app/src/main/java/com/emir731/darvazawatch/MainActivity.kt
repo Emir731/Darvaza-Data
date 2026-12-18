@@ -610,6 +610,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+internal fun matchesModuleFilter(module: WatchModule, filter: String): Boolean =
+    filter == "ALL" || module.status == filter
+
 private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
     title=tx(language,m.title), subtitle=tx(language,m.subtitle), source=tx(language,m.source),
     explanation=tx(language,m.explanation), limitation=tx(language,m.limitation),
@@ -622,7 +625,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
     val filtered=modules.map { original -> localizeModule(original,language) to original }
         .filter { (shown,original) ->
             (shown.title+" "+shown.subtitle+" "+shown.source+" "+shown.id).contains(query,true) &&
-                (filter=="ALL" || original.status==filter || (filter=="PUBLISHED" && original.image!=null))
+                matchesModuleFilter(original,filter)
         }.map { it.first }
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=20.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         item {
