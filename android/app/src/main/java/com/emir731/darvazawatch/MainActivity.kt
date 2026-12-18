@@ -985,16 +985,20 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
             })
         }
     }
+    val ownedTileOverlays = remember(mapView) { mutableListOf<TilesOverlay>() }
+    val detachedTileOverlays = remember(mapView) { mutableSetOf<TilesOverlay>() }
     DisposableEffect(mapView,activeLayer) {
         val layerOverlay = createNativeLayerOverlay(context,activeLayer)
         if(layerOverlay!=null) {
+            ownedTileOverlays.add(layerOverlay)
             mapView.overlays.add(0,layerOverlay)
             mapView.invalidate()
         }
         onDispose {
             if(layerOverlay!=null) {
                 mapView.overlays.remove(layerOverlay)
-                layerOverlay.onDetach(mapView)
+                if(detachedTileOverlays.add(layerOverlay)) layerOverlay.onDetach(mapView)
+                ownedTileOverlays.remove(layerOverlay)
                 mapView.invalidate()
             }
         }
@@ -1009,7 +1013,15 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); mapView.onDetach() }
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            ownedTileOverlays.toList().forEach { overlay ->
+                mapView.overlays.remove(overlay)
+                if(detachedTileOverlays.add(overlay)) overlay.onDetach(mapView)
+            }
+            ownedTileOverlays.clear()
+            mapView.onDetach()
+        }
     }
     val ctx=LocalContext.current
     LazyColumn(modifier,contentPadding=PaddingValues(bottom=22.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
