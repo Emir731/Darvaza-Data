@@ -416,8 +416,8 @@ internal val translations = mapOf(
         "RASTER ASSET AVAILABLE" to Triple("RASTER VARLIĞI MEVCUT", "RASTER FAÝLY BAR", "ДОСТУПЕН РАСТРОВЫЙ ФАЙЛ"),
         "CATALOGUE RECORD" to Triple("KATALOG KAYDI", "KATALOG ÝAZGYSY", "ЗАПИСЬ В КАТАЛОГЕ"),
         "RESOLUTION" to Triple("ÇÖZÜNÜRLÜK", "ÇÖZÜRLIGI", "РАЗРЕШЕНИЕ"),
-        "ASSETS" to Triple("VARLIKLAR", "FAÝLLAR", "ФАЙЛЫ")
-"LOADING PUBLISHED IMAGE" to Triple("YAYIMLANMIŞ GÖRSEL YÜKLENİYOR", "ÇAP EDILEN ŞEKIL ÝÜKLENÝÄR", "ЗАГРУЗКА ОПУБЛИКОВАННОГО ИЗОБРАЖЕНИЯ"),
+        "ASSETS" to Triple("VARLIKLAR", "FAÝLLAR", "ФАЙЛЫ"),
+        "LOADING PUBLISHED IMAGE" to Triple("YAYIMLANMIŞ GÖRSEL YÜKLENİYOR", "ÇAP EDILEN ŞEKIL ÝÜKLENÝÄR", "ЗАГРУЗКА ОПУБЛИКОВАННОГО ИЗОБРАЖЕНИЯ"),
         "PREVIEW UNAVAILABLE" to Triple("ÖNİZLEME KULLANILAMIYOR", "DESLAPKY ŞEKIL ELÝETERLI DÄL", "ПРЕДПРОСМОТР НЕДОСТУПЕН"),
         "Choose a native map layer. The crater marker shows the project location; it is not a surveyed boundary or a live measurement." to Triple("Yerel bir harita katmanı seçin. Krater işaretçisi proje konumunu gösterir; ölçülmüş bir sınır veya canlı ölçüm değildir.", "Yerel harita katmanlarından birini seçin. Krater işaretçisi taslama ýerini görkezýär; ol ölçenen serhet ýa-da janly ölçeg däldir.", "Выберите нативный картографический слой. Маркер кратера показывает местоположение проекта; это не обследованная граница и не текущее измерение."),
         "BASE" to Triple("TEMEL", "ESASY", "ОСНОВА"),
