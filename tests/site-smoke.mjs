@@ -426,7 +426,7 @@ try {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
-        if (node.parentElement?.closest("[data-no-translate]") || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(node.parentElement?.tagName || "")) continue;
+        if (node.parentElement?.closest("[data-no-translate], .brand-name") || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(node.parentElement?.tagName || "")) continue;
         const value = node.nodeValue.trim();
         const words = value.toLowerCase().match(/[a-z]{2,}/g) || [];
         // SPDX/Creative Commons licence identifiers are formal names and must remain verbatim.\n        if (!value || /^CC BY \\d+(?:\\.\\d+)?$/i.test(value) || !words.some(word => common.has(word)) || /darvaza watch/i.test(value)) continue;
@@ -439,7 +439,9 @@ try {
         const getNode = path => path.reduce((node, index) => node?.childNodes?.[index] || null, document.body);
         return entries.filter(entry => {
           const node = getNode(entry.path);
-          return node?.nodeType === Node.TEXT_NODE && node.nodeValue.trim() === entry.value;
+          // Ignore empty/whitespace nodes left behind when dynamic panels re-render.
+          // The split brand wordmark is a proper name, not translatable interface copy.
+          return node?.nodeType === Node.TEXT_NODE && !!node.nodeValue.trim() && node.nodeValue.trim() === entry.value;
         }).map(entry => entry.value);
       }, translationSourceSnapshot);
       if (unchanged.length) failures.push(viewport.name + ": untranslated English text in " + language + ": " + unchanged.slice(0, 30).join(" | "));
