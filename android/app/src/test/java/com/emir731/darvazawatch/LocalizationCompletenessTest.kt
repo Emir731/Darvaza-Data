@@ -78,6 +78,18 @@ class LocalizationCompletenessTest {
     }
 
     @Test
+    fun everyDictionaryEntryIsTranslatedUnlessItIsAnOfficialAttribution() {
+        val unchangedAttributions = setOf("© Esri", "Macrostrat · CC BY 4.0")
+        translations.forEach { (source, localized) ->
+            if(source !in unchangedAttributions) {
+                assertTrue("Untranslated Turkish dictionary entry: $source", localized.first != source)
+                assertTrue("Untranslated Turkmen dictionary entry: $source", localized.second != source)
+                assertTrue("Untranslated Russian dictionary entry: $source", localized.third != source)
+            }
+        }
+    }
+
+    @Test
     fun allFourNavigationCopiesArePresent() {
         assertEquals(setOf("EN", "TR", "TM", "RU"), copy.keys)
         copy.values.forEach { item ->
