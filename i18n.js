@@ -5111,6 +5111,37 @@
   "John Pavelka · CC BY 2.0": "Автор фото: John Pavelka · CC BY 2.0"
 });
 
+  Object.assign(translations, {
+    "temperature_comparison_reference_configured_pending_first_success": "temperatura deňeşdirmesiniň salgylanmasy ilkinji üstünlikli işe garaşýar",
+    "comparison_reference_configured_pending_first_success": "deňeşdirme salgylanmasy ilkinji üstünlikli işe garaşýar",
+    "Copernicus Sentinel data terms": "Copernicus Sentinel maglumatlaryny ulanmagyň şertleri",
+    "Derived from Sentinel-2 and Landsat 8/9; source-dependent": "Sentinel-2 we Landsat 8/9 maglumatlaryndan alnan; çözgüdi çeşmä bagly",
+    "Upstream source terms apply": "Başlangyç çeşmeleriň ulanyş şertleri ulanylýar",
+    "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "2016–2025-nji ýyllaryň iýul aýynyň ortasyndaky MOD13Q1 250 m nusgalaryny bäş şäheriň töweregindäki meýdanlarda deňeşdiriň. Diňe MODLAND QA-good (00) we VI peýdalylyk derejesi 0–1 bolan pikseller saklanýar; bu milli çölleşme meýli däldir.",
+    "Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "Diňe MODLAND QA-good (00) we VI peýdalylyk derejesi 0–1 bolan pikseller saklanýar; bu milli çölleşme meýli däldir.",
+    "May": "Maý"
+  });
+  Object.assign(translationsTR, {
+    "temperature_comparison_reference_configured_pending_first_success": "sıcaklık karşılaştırma referansı ilk başarılı çalıştırmayı bekliyor",
+    "comparison_reference_configured_pending_first_success": "karşılaştırma referansı ilk başarılı çalıştırmayı bekliyor",
+    "Copernicus Sentinel data terms": "Copernicus Sentinel veri kullanım koşulları",
+    "Derived from Sentinel-2 and Landsat 8/9; source-dependent": "Sentinel-2 ve Landsat 8/9 verilerinden türetilmiştir; çözünürlük kaynağa bağlıdır",
+    "Upstream source terms apply": "Üst kaynakların kullanım koşulları geçerlidir",
+    "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "2016–2025 döneminde beş şehir merkezli pencere için temmuz ortasındaki MOD13Q1 250 m örneklerini karşılaştırın. Yalnızca MODLAND QA-good (00) ve VI kullanışlılık değeri 0–1 olan pikseller tutulur; bu, ülke çapında bir çölleşme eğilimi değildir.",
+    "Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "Yalnızca MODLAND QA-good (00) ve VI kullanışlılık değeri 0–1 olan pikseller tutulur; bu, ülke çapında bir çölleşme eğilimi değildir.",
+    "May": "Mayıs"
+  });
+  Object.assign(translationsRU, {
+    "temperature_comparison_reference_configured_pending_first_success": "эталон сравнения температуры ожидает первого успешного запуска",
+    "comparison_reference_configured_pending_first_success": "эталон сравнения ожидает первого успешного запуска",
+    "Copernicus Sentinel data terms": "Условия использования данных Copernicus Sentinel",
+    "Derived from Sentinel-2 and Landsat 8/9; source-dependent": "Получено из данных Sentinel-2 и Landsat 8/9; разрешение зависит от источника",
+    "Upstream source terms apply": "Действуют условия использования исходных источников",
+    "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "Сравните выборки MOD13Q1 с разрешением 250 м за середину июля для пяти окон вокруг городов за 2016–2025 годы. Сохраняются только пиксели MODLAND QA-good (00) со значением пригодности VI 0–1; это не национальная тенденция опустынивания.",
+    "Only MODLAND QA-good (00) pixels with VI usefulness 0–1 are retained; this is not a national desertification trend.": "Сохраняются только пиксели MODLAND QA-good (00) со значением пригодности VI 0–1; это не национальная тенденция опустынивания.",
+    "May": "Май"
+  });
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
