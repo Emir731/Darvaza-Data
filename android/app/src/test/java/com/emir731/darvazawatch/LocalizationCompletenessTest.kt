@@ -61,6 +61,23 @@ class LocalizationCompletenessTest {
     }
 
     @Test
+    fun TurkmenCopiesDoNotContainTurkishOnlyLetters() {
+        val turkishOnlyLetters = "ıİğĞ"
+        translations.forEach { (source, localized) ->
+            assertFalse("Turkish-only character in Turkmen translation for: $source", localized.second.any { it in turkishOnlyLetters })
+        }
+        val tm = copy.getValue("TM")
+        listOf(
+            tm.overview, tm.modules, tm.guide, tm.about, tm.eyebrow, tm.headline,
+            tm.intro, tm.location, tm.observations, tm.processed, tm.rasters, tm.sources,
+            tm.refresh, tm.explorer, tm.featured, tm.fieldGuide, tm.source, tm.meaning,
+            tm.limitation, tm.openSite, tm.search, tm.all, tm.noImage
+        ).forEach { value ->
+            assertFalse("Turkish-only character in Turkmen navigation copy: $value", value.any { it in turkishOnlyLetters })
+        }
+    }
+
+    @Test
     fun allFourNavigationCopiesArePresent() {
         assertEquals(setOf("EN", "TR", "TM", "RU"), copy.keys)
         copy.values.forEach { item ->
