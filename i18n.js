@@ -8706,6 +8706,49 @@
   Object.assign(translationsTR, translationsTRFieldGuideFull);
   Object.assign(translationsRU, translationsRUFieldGuideFull);
 
+  const translationsTMDynamicTail = {
+  ". The comparison is disabled rather than offering unverified dates.": ". Tassyklanmadyk seneleri hödürlemegiň ýerine deňeşdirme öçürilýär.",
+  ". Try another pair of available dates.": ". Elýeterli seneleriň başga jübütini synap görüň.",
+  "of 32 candidate positions; only in-country points shown · 39.5° N · ": "32 dalaşgär nokadyň içinden; diňe ýurduň içindäki nokatlar görkezilýär · 39,5° D · ",
+  ". Coarse API point samples are not used as a substitute.": ". Pes çözgütli API nokat nusgalary onuň ýerine ulanylmaýar.",
+  "km · source raster: ": "km · çeşme rastry: ",
+  "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: ": "× (metrler kilometre öwrüldi) · aýlamak üçin süýşüriň · ulaltmak üçin aýlaň · serhet: ",
+  ": fewer than 20 valid ERA5-Land temperature years for month ": ": ERA5-Land üçin bu aýda 20-den az dogry temperatura ýyly bar ",
+  ": fewer than 20 complete ERA5 precipitation years for month ": ": ERA5 ygallary üçin bu aýda 20-den az doly ýyl bar ",
+  ": fewer than 20 sufficiently complete ERA5-Land annual temperature records": ": ERA5-Land ýyllyk temperaturasy boýunça ýeterlik doly maglumatly 20-den az ýazgy bar",
+  ": fewer than 20 complete ERA5 annual precipitation records": ": ERA5 ýyllyk ygallary boýunça 20-den az doly ýyl bar",
+  ": insufficient daily climate records": ": gündelik klimat maglumatlary ýeterlik däl"
+};
+  const translationsTRDynamicTail = {
+  ". The comparison is disabled rather than offering unverified dates.": ". Doğrulanmamış tarihler sunmak yerine karşılaştırma devre dışı bırakıldı.",
+  ". Try another pair of available dates.": ". Kullanılabilir tarihlerden başka bir çift deneyin.",
+  "of 32 candidate positions; only in-country points shown · 39.5° N · ": "32 aday konumdan; yalnızca ülke içindeki noktalar gösterilir · 39,5° K · ",
+  ". Coarse API point samples are not used as a substitute.": ". Düşük çözünürlüklü API nokta örnekleri bunun yerine kullanılmaz.",
+  "km · source raster: ": "km · kaynak rasteri: ",
+  "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: ": "× (metreler kilometreye dönüştürüldü) · döndürmek için sürükleyin · yakınlaştırmak için kaydırın · sınır: ",
+  ": fewer than 20 valid ERA5-Land temperature years for month ": ": bu ay için 20'den az geçerli ERA5-Land sıcaklık yılı var ",
+  ": fewer than 20 complete ERA5 precipitation years for month ": ": bu ay için 20'den az eksiksiz ERA5 yağış yılı var ",
+  ": fewer than 20 sufficiently complete ERA5-Land annual temperature records": ": yeterli bütünlüğe sahip 20'den az ERA5-Land yıllık sıcaklık kaydı var",
+  ": fewer than 20 complete ERA5 annual precipitation records": ": 20'den az eksiksiz ERA5 yıllık yağış kaydı var",
+  ": insufficient daily climate records": ": günlük iklim kayıtları yetersiz"
+};
+  const translationsRUDynamicTail = {
+  ". The comparison is disabled rather than offering unverified dates.": ". Вместо неподтверждённых дат сравнение отключено.",
+  ". Try another pair of available dates.": ". Попробуйте другую пару доступных дат.",
+  "of 32 candidate positions; only in-country points shown · 39.5° N · ": "из 32 возможных точек; показаны только точки внутри страны · 39,5° с. ш. · ",
+  ". Coarse API point samples are not used as a substitute.": ". Грубые точечные выборки API не используются в качестве замены.",
+  "km · source raster: ": "км · исходный растр: ",
+  "× (metres converted to kilometres) · drag to rotate · scroll to zoom · boundary: ": "× (метры переведены в километры) · перетаскивайте для вращения · прокручивайте для масштабирования · граница: ",
+  ": fewer than 20 valid ERA5-Land temperature years for month ": ": менее 20 допустимых лет температуры ERA5-Land для месяца ",
+  ": fewer than 20 complete ERA5 precipitation years for month ": ": менее 20 полных лет осадков ERA5 для месяца ",
+  ": fewer than 20 sufficiently complete ERA5-Land annual temperature records": ": менее 20 достаточно полных годовых записей температуры ERA5-Land",
+  ": fewer than 20 complete ERA5 annual precipitation records": ": менее 20 полных годовых записей осадков ERA5",
+  ": insufficient daily climate records": ": недостаточно ежедневных климатических записей"
+};
+  Object.assign(translations, translationsTMDynamicTail);
+  Object.assign(translationsTR, translationsTRDynamicTail);
+  Object.assign(translationsRU, translationsRUDynamicTail);
+
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
