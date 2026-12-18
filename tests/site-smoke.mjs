@@ -436,13 +436,18 @@ try {
     });
     const auditUntranslatedText = async language => {
       const unchanged = await page.evaluate(entries => {
-        const getNode = path => path.reduce((node, index) => node?.childNodes?.[index] || null, document.body);
-        return entries.filter(entry => {
-          const node = getNode(entry.path);
-          // Ignore empty/whitespace nodes left behind when dynamic panels re-render.
-          // The split brand wordmark is a proper name, not translatable interface copy.
-          return node?.nodeType === Node.TEXT_NODE && !!node.nodeValue.trim() && node.nodeValue.trim() === entry.value;
-        }).map(entry => entry.value);
+        // DOM child indexes are unstable: asynchronous panels and map controls can
+        // insert nodes before a captured path. Compare actual remaining text values
+        // instead of following stale child-node paths into unrelated controls.
+        const currentValues = new Set();
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement?.closest("[data-no-translate], .brand-name")) continue;
+          const value = node.nodeValue.trim();
+          if (value) currentValues.add(value);
+        }
+        return entries.filter(entry => currentValues.has(entry.value)).map(entry => entry.value);
       }, translationSourceSnapshot);
       if (unchanged.length) failures.push(viewport.name + ": untranslated English text in " + language + ": " + unchanged.slice(0, 30).join(" | "));
     };
