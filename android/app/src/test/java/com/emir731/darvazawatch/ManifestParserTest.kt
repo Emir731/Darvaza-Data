@@ -8,6 +8,14 @@ import org.junit.Test
 
 class ManifestParserTest {
     @Test
+    fun onlyFreshNonSampleCatalogueIsPresentedAsConnected() {
+        assertTrue(hasFreshPublishedCatalogue(WatchData(observations=1,isStale=false,isSample=false)))
+        assertFalse(hasFreshPublishedCatalogue(WatchData(observations=1,isStale=true,isSample=false)))
+        assertFalse(hasFreshPublishedCatalogue(WatchData(observations=1,isStale=false,isSample=true)))
+        assertFalse(hasFreshPublishedCatalogue(WatchData(observations=0,isStale=false,isSample=false)))
+    }
+
+    @Test
     fun countsProcessedScenesAndRasterRolesWithoutCountingThumbnails() {
         val generated = Instant.now().toString()
         val raw = """
