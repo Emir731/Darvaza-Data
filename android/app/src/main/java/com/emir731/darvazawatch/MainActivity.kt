@@ -45,6 +45,8 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.Duration
+import java.time.Instant
 
 private val Ink = Color(0xFF111916)
 private val SurfaceA = Color(0xFF19221E)
@@ -133,6 +135,11 @@ private val translations = mapOf(
         "Base map © OpenStreetMap contributors. Internet access is required to load map tiles. The marker identifies the project location only; it is not a surveyed crater boundary and does not show live environmental measurements." to Triple("Altlık harita © OpenStreetMap katkıda bulunanları. Harita döşemelerini yüklemek için internet gerekir. İşaretçi yalnızca proje konumunu gösterir; ölçülmüş krater sınırı değildir ve canlı çevresel ölçümleri göstermez.", "Esasy karta © OpenStreetMap goşant goşanlar. Karta böleklerini ýüklemek üçin internet gerek. Bellik diňe taslamanyň ýerleşýän ýerini görkezýär; ölçenen krater araçägi däldir we janly daşky gurşaw ölçeglerini görkezmeýär.", "Базовая карта © участники OpenStreetMap. Для загрузки фрагментов карты требуется интернет. Метка указывает только местоположение проекта; она не является измеренной границей кратера и не показывает текущие экологические измерения."),
         "OPEN FULL INTERACTIVE EXPLORER" to Triple("TAM ETKİLEŞİMLİ KEŞİF ARACINI AÇ", "DOLY INTERAKTIW GÖZLEGI AÇ", "ОТКРЫТЬ ПОЛНЫЙ ИНТЕРАКТИВНЫЙ АТЛАС"),
         "Not synced" to Triple("Eşitlenmedi", "Sinhronlaşmady", "Не синхронизировано"),
+        "STALE CATALOGUE SNAPSHOT" to Triple("ESKİ KATALOG KAYDI", "KÖNE KATALOG ÝAZGYSY", "УСТАРЕВШИЙ СНИМОК КАТАЛОГА"),
+        "SAMPLE DATASET" to Triple("ÖRNEK VERİ SETİ", "MYSAL MAGLUMAT TOPLUMY", "ТЕСТОВЫЙ НАБОР ДАННЫХ"),
+        "The published catalogue snapshot is" to Triple("Yayımlanan katalog kaydı", "Çap edilen katalog ýazgysy", "Опубликованный снимок каталога"),
+        "days old. Metrics describe that snapshot, not live conditions." to Triple("günlük. Ölçümler canlı koşulları değil, bu kaydı gösterir.", "gün köne. Görkezijiler häzirki ýagdaýy däl-de, şol ýazgyny görkezýär.", "дн. Метрики описывают этот снимок, а не текущие условия."),
+        "This manifest is marked as sample data. Do not interpret its values as current observations." to Triple("Bu manifest örnek veri olarak işaretlenmiş. Değerleri güncel gözlem olarak yorumlamayın.", "Bu manifest mysal maglumatlary hökmünde bellenen. Sanlary häzirki gözegçilik hökmünde kabul etmäň.", "Этот манифест помечен как тестовый набор. Не считайте его значения текущими наблюдениями."),
         "Connect to the internet to load the published catalogue." to Triple("Yayımlanan kataloğu yüklemek için internete bağlanın.", "Çap edilen katalogy ýüklemek üçin internete birigiň.", "Подключитесь к интернету, чтобы загрузить опубликованный каталог."),
         "Could not reach the published catalogue. The last saved snapshot is kept on this device." to Triple("Yayımlanan kataloğa ulaşılamadı. Son kaydedilen kopya bu cihazda tutuluyor.", "Çap edilen kataloga birikmek başartmady. Iň soňky saklanan nusga şu enjamda galýar.", "Не удалось подключиться к опубликованному каталогу. Последняя сохранённая копия остаётся на этом устройстве."),
         "Unknown source" to Triple("Bilinmeyen kaynak", "Näbelli çeşme", "Неизвестный источник"),
@@ -273,7 +280,8 @@ private data class WatchData(
     val observations: Int = 0, val processed: Int = 0, val assets: Int = 0,
     val sources: Int = 0, val generatedAt: String = "Not synced",
     val sourceNames: List<String> = emptyList(),
-    val note: String = "Connect to the internet to load the published catalogue."
+    val note: String = "Connect to the internet to load the published catalogue.",
+    val isStale: Boolean = true, val isSample: Boolean = false
 )
 
 private data class WatchModule(
@@ -327,7 +335,7 @@ class MainActivity : ComponentActivity() {
                 else if (data.observations == 0) data = data.copy(note="Could not reach the published catalogue. The last saved snapshot is kept on this device.")
                 loading = false
             }
-            LaunchedEffect(Unit) { if (cached == null) sync() }
+            LaunchedEffect(Unit) { sync() }
             MaterialTheme(colorScheme = darkColorScheme(primary=Gold, secondary=Sage, background=Ink, surface=SurfaceA, onBackground=TextMain, onSurface=TextMain)) {
                 Surface(Modifier.fillMaxSize(), color=Ink) {
                     Column {
@@ -425,7 +433,7 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment=Alignment.CenterVertically) {
                         Box(Modifier.size(8.dp).clip(CircleShape).background(if(data.observations>0) Sage else Gold))
                         Spacer(Modifier.width(8.dp))
-                        Text(if(data.observations>0) tx(language,"PUBLISHED CATALOGUE CONNECTED") else tx(language,"CATALOGUE SNAPSHOT"),color=if(data.observations>0) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+                        Text(when { data.isSample -> tx(language,"SAMPLE DATASET"); data.isStale -> tx(language,"STALE CATALOGUE SNAPSHOT"); data.observations>0 -> tx(language,"PUBLISHED CATALOGUE CONNECTED"); else -> tx(language,"CATALOGUE SNAPSHOT") },color=if(data.observations>0 && !data.isStale && !data.isSample) Sage else Gold,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
                     }
                     Text(tx(language,data.note),color=Muted,fontSize=12.sp,lineHeight=18.sp)
                     Text(tx(language,"LAST SNAPSHOT  ·  ")+tx(language,data.generatedAt),color=Dim,fontSize=9.sp)
@@ -647,7 +655,7 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
 
 @Composable private fun MapScreen(c:LocaleCopy,language:String,modifier:Modifier) {
     val context=LocalContext.current
-    val mapView=remember {
+    val mapView=remember(language) {
         Configuration.getInstance().userAgentValue=context.packageName
         MapView(context).apply {
             setTileSource(TileSourceFactory.MAPNIK)
@@ -732,14 +740,30 @@ private fun parseManifest(raw:String):WatchData = try {
     val sources=root.optJSONArray("sources")
     val stats=root.optJSONObject("statistics")
     val processed=stats?.optInt("processed_scenes",-1) ?: -1
-    val assets=stats?.optInt("raster_assets",-1) ?: -1
-    val names=buildList { if(sources!=null) for(i in 0 until sources.length()) { val s=sources.optJSONObject(i) ?: continue; add(s.optString("name",s.optString("id","Unknown source"))) } }
-    var processedCount=if(processed>=0) processed else 0
-    var assetCount=if(assets>=0) assets else 0
-    if(processed<0 && observations!=null) for(i in 0 until observations.length()) {
+    val rasterAssets=stats?.optInt("raster_assets",-1) ?: -1
+    val names=buildList { if(sources!=null) for(i in 0 until sources.length()) { val source=sources.optJSONObject(i) ?: continue; add(source.optString("name",source.optString("id","Unknown source"))) } }
+    var processedCount=processed.coerceAtLeast(0)
+    var rasterCount=rasterAssets.coerceAtLeast(0)
+    if(observations!=null) for(i in 0 until observations.length()) {
         val item=observations.optJSONObject(i) ?: continue
-        if(item.optString("processed_at").isNotBlank() && item.optString("processed_at")!="null") processedCount++
-        assetCount += item.optJSONArray("assets")?.length() ?: 0
+        if(processed<0 && item.optString("processed_at").isNotBlank() && item.optString("processed_at")!="null") processedCount++
+        if(rasterAssets<0) {
+            val itemAssets=item.optJSONArray("assets")
+            if(itemAssets!=null) for(j in 0 until itemAssets.length()) {
+                val role=itemAssets.optJSONObject(j)?.optString("role","")?.lowercase() ?: ""
+                if(role in setOf("cog","preview","raster","analysis")) rasterCount++
+            }
+        }
     }
-    WatchData(observations?.length() ?: 0,processedCount,assetCount,sources?.length() ?: 0,root.optString("generated_at","Unknown"),names,if(observations==null) "The published file did not contain an observation catalogue." else "Published project manifest loaded successfully.")
-} catch(_:Exception) { WatchData(note="The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.") }
+    val generatedAt=root.optString("generated_at","Unknown")
+    val sample=root.optBoolean("is_sample",false)
+    val ageDays=runCatching { Duration.between(Instant.parse(generatedAt),Instant.now()).toDays().coerceAtLeast(0) }.getOrNull()
+    val stale=ageDays==null || ageDays>7
+    val note=when {
+        sample -> "This manifest is marked as sample data. Do not interpret its values as current observations."
+        stale -> "The published catalogue snapshot is ${ageDays ?: "an unknown number of"} days old. Metrics describe that snapshot, not live conditions."
+        observations==null -> "The published file did not contain an observation catalogue."
+        else -> "Published project manifest loaded successfully."
+    }
+    WatchData(observations?.length() ?: 0,processedCount,rasterCount,sources?.length() ?: 0,generatedAt,names,note,stale,sample)
+} catch(_:Exception) { WatchData(note="The downloaded catalogue could not be parsed. The previous cached snapshot is preserved.",isStale=true) }
