@@ -29,6 +29,15 @@ class LocalizationCompletenessTest {
     }
 
     @Test
+    fun discoveryVersusAnalysisStatementIsTranslatedInAllTargetLanguages() {
+        val source = "$key"
+
+        assertEquals("Katalogda veri bulmak, analiz yapmak anlamına gelmez. Uydu kataloğu kayıtları mevcut görüntüleri belirler; çevresel ölçümleri yayımlamadan önce işleme, kalite kontrolü, belirsizlik tahmini ve bağımsız doğrulama gerekir.", tx("TR", source))
+        assertEquals("Katalogdan maglumat tapmak seljerme geçirmek bilen deň däldir. Hemra katalog ýazgylary elýeterli şekilleri görkezýär; daşky gurşaw ölçeglerini çap etmezden öň işlemek, hil gözegçiligi, näbelliligi bahalandyrmak we garaşsyz tassyklamak zerurdyr.", tx("TM", source))
+        assertEquals("Обнаружение данных в каталоге — ещё не анализ. Записи спутникового каталога указывают доступные снимки; перед публикацией экологических измерений необходимы обработка, контроль качества, оценка неопределённости и независимая проверка.", tx("RU", source))
+    }
+
+    @Test
     fun correctedRussianAndTurkmenTranslationsStayInTheirOwnLanguages() {
         val observatorySnapshot = "OBSERVATORY SNAPSHOT"
         val mapLayerInstruction = "Choose a native map layer. The crater marker shows the project location; it is not a surveyed boundary or a live measurement."
