@@ -397,11 +397,24 @@ class MainActivity : ComponentActivity() {
             val c = copy[language] ?: copy.getValue("EN")
             BackHandler(enabled = selected != null) { selected = null }
             suspend fun sync() {
+                if (loading) return
                 loading = true
-                val result = withContext(Dispatchers.IO) { fetchManifest() }
-                if (result != null) { prefs.edit().putString("manifest",result).apply(); data = parseManifest(result) }
-                else data = markOfflineSnapshot(data)
-                loading = false
+                try {
+                    val result = withContext(Dispatchers.IO) { fetchManifest() }
+                    if (result != null) {
+                        val parsed = parseManifest(result)
+                        if (!parsed.isStale || parsed.isSample) {
+                            prefs.edit().putString("manifest",result).apply()
+                            data = parsed
+                        } else {
+                            data = markOfflineSnapshot(data)
+                        }
+                    } else {
+                        data = markOfflineSnapshot(data)
+                    }
+                } finally {
+                    loading = false
+                }
             }
             LaunchedEffect(Unit) { sync() }
             MaterialTheme(colorScheme = darkColorScheme(primary=Gold, secondary=Sage, background=Ink, surface=SurfaceA, onBackground=TextMain, onSurface=TextMain)) {
@@ -1011,6 +1024,15 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
     }
 }
 
+internal const val MAX_MANIFEST_CHARS = 12 * 1024 * 1024
+
+internal fun isValidManifestPayload(raw:String):Boolean = runCatching {
+    val root = JSONObject(raw)
+    val observations = root.opt("observations")
+    val sources = root.opt("sources")
+    observations is org.json.JSONArray && (sources == null || sources is org.json.JSONArray)
+}.getOrDefault(false)
+
 private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
     val urls=listOf("https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true",RAW+"manifest.json")
     for(address in urls) {
@@ -1018,11 +1040,27 @@ private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
         try {
             connection=(URL(address).openConnection() as HttpURLConnection).apply {
                 connectTimeout=9000;readTimeout=15000;requestMethod="GET"
-                setRequestProperty("Accept","application/json");setRequestProperty("User-Agent","DarvazaWatch-Android/3.4.0")
+                setRequestProperty("Accept","application/json")
+                setRequestProperty("User-Agent","DarvazaWatch-Android/3.4.0")
+                setRequestProperty("Cache-Control","no-cache")
             }
             if(connection.responseCode in 200..299) {
-                val body=connection.inputStream.bufferedReader().use{it.readText()}
-                if(body.isNotBlank() && JSONObject(body).has("observations")) return@withContext body
+                val declaredLength = connection.contentLengthLong
+                if (declaredLength > MAX_MANIFEST_CHARS) continue
+                val body=connection.inputStream.bufferedReader(Charsets.UTF_8).use { reader ->
+                    buildString {
+                        val buffer = CharArray(8192)
+                        var total = 0
+                        while (true) {
+                            val count = reader.read(buffer)
+                            if (count < 0) break
+                            total += count
+                            if (total > MAX_MANIFEST_CHARS) throw IllegalStateException("Manifest exceeds the size limit")
+                            append(buffer,0,count)
+                        }
+                    }
+                }
+                if(body.isNotBlank() && isValidManifestPayload(body)) return@withContext body
             }
         } catch(_:Exception) { } finally { connection?.disconnect() }
     }
@@ -1030,6 +1068,7 @@ private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
 }
 
 internal fun parseManifest(raw:String):WatchData = try {
+    require(isValidManifestPayload(raw)) { "Manifest structure is invalid" }
     val root=JSONObject(raw)
     val observations=root.optJSONArray("observations")
     val sources=root.optJSONArray("sources")
