@@ -402,13 +402,8 @@ class MainActivity : ComponentActivity() {
                 try {
                     val result = withContext(Dispatchers.IO) { fetchManifest() }
                     if (result != null) {
-                        val parsed = parseManifest(result)
-                        if (!parsed.isStale || parsed.isSample) {
-                            prefs.edit().putString("manifest",result).apply()
-                            data = parsed
-                        } else {
-                            data = markOfflineSnapshot(data)
-                        }
+                        prefs.edit().putString("manifest",result).apply()
+                        data = parseManifest(result)
                     } else {
                         data = markOfflineSnapshot(data)
                     }
