@@ -1022,10 +1022,24 @@ private fun localizeModule(m:WatchModule,language:String):WatchModule = m.copy(
 internal const val MAX_MANIFEST_CHARS = 12 * 1024 * 1024
 
 internal fun isValidManifestPayload(raw:String):Boolean = runCatching {
+    if(raw.isBlank() || raw.length > MAX_MANIFEST_CHARS) return@runCatching false
     val root = JSONObject(raw)
     val observations = root.opt("observations")
     val sources = root.opt("sources")
-    observations is org.json.JSONArray && (sources == null || sources is org.json.JSONArray)
+    if(observations !is org.json.JSONArray || (sources != null && sources !is org.json.JSONArray)) {
+        return@runCatching false
+    }
+    for(index in 0 until observations.length()) {
+        val item = observations.opt(index)
+        if(item !is JSONObject) return@runCatching false
+    }
+    if(sources is org.json.JSONArray) {
+        for(index in 0 until sources.length()) {
+            val source = sources.opt(index)
+            if(source !is JSONObject) return@runCatching false
+        }
+    }
+    true
 }.getOrDefault(false)
 
 private suspend fun fetchManifest():String? = withContext(Dispatchers.IO) {
