@@ -207,4 +207,22 @@ class ManifestParserTest {
         assertTrue(result.isStale)
         assertTrue(result.note.contains("could not be parsed"))
     }
+    @Test
+    fun manifestPayloadRequiresObservationArrayAndValidOptionalSources() {
+        assertTrue(isValidManifestPayload("""{"observations":[]}"""))
+        assertTrue(isValidManifestPayload("""{"observations":[],"sources":[]}"""))
+        assertFalse(isValidManifestPayload("""{"observations":{}}"""))
+        assertFalse(isValidManifestPayload("""{"observations":[],"sources":{}}"""))
+        assertFalse(isValidManifestPayload("""{"sources":[]}"""))
+        assertFalse(isValidManifestPayload("""not-json"""))
+    }
+
+    @Test
+    fun structurallyInvalidManifestCannotReplaceTheCachedSnapshot() {
+        val result = parseManifest("""{"observations":{ "unexpected": true }}""")
+        assertEquals(0,result.observations)
+        assertTrue(result.isStale)
+        assertTrue(result.note.contains("could not be parsed"))
+    }
+
 }
