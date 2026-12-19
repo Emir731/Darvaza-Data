@@ -199,6 +199,23 @@ class ManifestParserTest {
     }
 
     @Test
+    fun rejectsMalformedObservationAndSourceEntriesInsteadOfSilentlyDroppingThem() {
+        val generated = Instant.now().toString()
+        val malformedObservation = """{"generated_at":"$generated","observations":[null],"sources":[]}"""
+        val malformedSource = """{"generated_at":"$generated","observations":[],"sources":[null]}"""
+
+        assertFalse(isValidManifestPayload(malformedObservation))
+        assertFalse(isValidManifestPayload(malformedSource))
+        assertTrue(isValidManifestPayload("""{"generated_at":"$generated","observations":[],"sources":[]}"""))
+    }
+
+    @Test
+    fun rejectsBlankAndOversizedManifestPayloads() {
+        assertFalse(isValidManifestPayload(""))
+        assertFalse(isValidManifestPayload(" ".repeat(MAX_MANIFEST_CHARS + 1)))
+    }
+
+    @Test
     fun malformedManifestReturnsSafeFallback() {
         val result = parseManifest("{not-json")
 
