@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 import json
 import urllib.request
+import urllib.error
+import socket
+import time
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -58,8 +61,22 @@ services=[
 for endpoint,expected in services:
     url=endpoint+"?service=WMS&request=GetCapabilities&version=1.3.0"
     request=urllib.request.Request(url,headers={"User-Agent":"DarvazaWatch/1.0"})
-    with urllib.request.urlopen(request,timeout=40) as response:
-        xml=response.read()
+    xml=None
+    last_error=None
+    for attempt in range(1,4):
+        try:
+            with urllib.request.urlopen(request,timeout=15) as response:
+                xml=response.read()
+            break
+        except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as error:
+            last_error=error
+            if attempt < 3:
+                time.sleep(attempt * 2)
+    if xml is None:
+        # A temporary upstream outage must not invalidate local source contracts.
+        # Report it explicitly; a successful response with missing layers remains fatal.
+        print(f"WARN: {endpoint} capabilities unavailable after 3 attempts: {last_error}")
+        continue
     root=ET.fromstring(xml)
     names={(node.text or "").strip() for node in root.iter() if node.tag.rsplit("}",1)[-1]=="Name"}
     missing=expected-names
