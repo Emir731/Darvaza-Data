@@ -12,6 +12,7 @@ on:
       - "scripts/build-elevation-cache.py"
       - "geography/catalog.json"
       - ".github/workflows/pages.yml"
+      - ".github/workflows/verify-site.yml"
       - "i18n.js"
       - "app.js"
       - "index.html"
@@ -57,6 +58,20 @@ jobs:
           key: darvaza-verify-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             darvaza-verify-${{ github.ref_name }}-
+      - name: Show restored checkpoint and last failed stage
+        run: |
+          if [ -f .github-checkpoints/verify-site.json ]; then
+            python - <<'PY'
+            import json
+            from pathlib import Path
+            state = json.loads(Path(".github-checkpoints/verify-site.json").read_text(encoding="utf-8"))
+            print("Last checkpoint:", state.get("current", {}))
+            print("Last failure:", state.get("lastFailure"))
+            print("Passed stages:", ", ".join(sorted((state.get("passed") or {}).keys())) or "none")
+            PY
+          else
+            echo "No previous checkpoint found; starting from the first stage."
+          fi
       - name: Fetch canonical live manifest for browser verification
         run: |
           set -euo pipefail
