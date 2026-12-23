@@ -75,7 +75,7 @@ function moduleYearPairs(moduleId){
 }
 function dateParts(value){
  const d=new Date(value);if(Number.isNaN(d.getTime()))return null;
- return {year:d.getUTCFullYear(),month:d.getUTCMonth(),day:d.getUTCDate(),hour:d.getUTCHours(),hasTime:/T\\d{2}:\\d{2}/i.test(String(value))};
+ return {year:d.getUTCFullYear(),month:d.getUTCMonth(),day:d.getUTCDate(),hour:d.getUTCHours(),hasTime:/T\d{2}:\d{2}/i.test(String(value))};
 }
 function pairGranularity(before,after){
  const a=dateParts(before),b=dateParts(after);if(!a||!b)return null;
@@ -120,7 +120,7 @@ function renderModuleYearOptions(){
  }else{
   from.disabled=true;to.disabled=true;from.value="";to.value="";
   const dates=moduleDatePairs(active);
-  if(dateBox&&dateSelect){
+  if(dateBox&&$("ce-date-pair")){
    dateBox.hidden=!dates.length;
    renderDatePairOptions(dates);
    if(dateLabel)dateLabel.textContent=rt("datePairLabel");
@@ -264,6 +264,7 @@ async function load(){
 ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.param;selectedModules.clear();selectedModules.add(active);drawParameter()}));
 $("ce-from-year")?.addEventListener("change",()=>{const y=Number($("ce-from-year").value),pairs=moduleYearPairs(active).filter(p=>p.from===y),to=$("ce-to-year");if(pairs.length&&!pairs.some(p=>p.to===Number(to.value)))to.value=String(pairs[0].to);updateYearComparison()});
 $("ce-to-year")?.addEventListener("change",()=>{const y=Number($("ce-to-year").value),pairs=moduleYearPairs(active).filter(p=>p.to===y),from=$("ce-from-year");if(pairs.length&&!pairs.some(p=>p.from===Number(from.value)))from.value=String(pairs[0].from);updateYearComparison()});
+$("ce-time-granularity")?.addEventListener("change",()=>{renderDatePairOptions(moduleDatePairs(active));updateYearComparison()});
 $("ce-date-pair")?.addEventListener("change",updateYearComparison);
 document.addEventListener("darvaza-language-change",e=>setLanguage(e.detail?.language||document.documentElement.dataset.language||"en"));
 setLanguage(document.documentElement.dataset.language||"en");
