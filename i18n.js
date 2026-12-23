@@ -8758,7 +8758,7 @@
   Object.assign(translations, translationsTMCatalogDisplayNotes);
 
   // Crater evolution workspace — complete static HTML localization coverage.
-  Object.assign(translations, {
+  const translationsTMCraterEvolution = {
     "Crater evolution":"Krateriň ösüşi",
     "MULTI-SATELLITE CRATER OBSERVATORY":"KÖP UÝDULY KRATER GÖZEGÇILIGI",
     "Crater evolution & environmental monitoring":"Krateriň ösüşi we daşky gurşawa gözegçilik",
@@ -8788,8 +8788,8 @@
     "Source and resolution are shown separately; catalogue availability does not mean a processed product exists.":"Çeşme we çözgüt aýratyn görkezilýär; katalogda bolmagy işlenen önümiň bardygyny aňlatmaýar.",
     "Scientific limits":"Ylmy çäklendirmeler",
     "A hotspot is not crater temperature. Sentinel-2 has no thermal band. MODIS and VIIRS pixels are too coarse for precise rim mapping. Candidate segmentation is not a validated crater boundary. Cross-sensor values are never silently substituted or averaged.":"Ot nokady krateriň temperaturasy däldir. Sentinel-2-de termiki zolak ýok. MODIS we VIIRS pikseli krateriň gyrasyny takyk kartalaşdyrmak üçin örän uludyr. Synag segmentasiýasy tassyklanan krater araçägi däldir. Dürli sensorlaryň bahalary gizlin çalşyrylmaýar ýa-da ortaça alynmaýar."
-  });
-  Object.assign(translationsTR, {
+  };
+  const translationsTRCraterEvolution = {
     "Crater evolution":"Krater evrimi",
     "MULTI-SATELLITE CRATER OBSERVATORY":"ÇOK UYDULU KRATER GÖZLEMEVİ",
     "Crater evolution & environmental monitoring":"Krater evrimi ve çevresel izleme",
@@ -8819,8 +8819,8 @@
     "Source and resolution are shown separately; catalogue availability does not mean a processed product exists.":"Kaynak ve çözünürlük ayrı gösterilir; katalog kaydı, işlenmiş ürün bulunduğu anlamına gelmez.",
     "Scientific limits":"Bilimsel sınırlamalar",
     "A hotspot is not crater temperature. Sentinel-2 has no thermal band. MODIS and VIIRS pixels are too coarse for precise rim mapping. Candidate segmentation is not a validated crater boundary. Cross-sensor values are never silently substituted or averaged.":"Bir sıcak nokta krater sıcaklığı değildir. Sentinel-2 termal bant içermez. MODIS ve VIIRS pikselleri krater sınırını hassas haritalamak için kabadır. Aday segmentasyon doğrulanmış krater sınırı değildir. Sensörler arası değerler sessizce değiştirilmez veya ortalanmaz."
-  });
-  Object.assign(translationsRU, {
+  };
+  const translationsRUCEvolution = {
     "Crater evolution":"Эволюция кратера",
     "MULTI-SATELLITE CRATER OBSERVATORY":"МНОГОСПУТНИКОВАЯ ОБСЕРВАТОРИЯ КРАТЕРА",
     "Crater evolution & environmental monitoring":"Эволюция кратера и экологический мониторинг",
@@ -8850,8 +8850,10 @@
     "Source and resolution are shown separately; catalogue availability does not mean a processed product exists.":"Источник и разрешение показаны отдельно; наличие записи каталога не означает наличие обработанного продукта.",
     "Scientific limits":"Научные ограничения",
     "A hotspot is not crater temperature. Sentinel-2 has no thermal band. MODIS and VIIRS pixels are too coarse for precise rim mapping. Candidate segmentation is not a validated crater boundary. Cross-sensor values are never silently substituted or averaged.":"Тепловая точка не является температурой кратера. У Sentinel-2 нет теплового канала. Пиксели MODIS и VIIRS слишком крупные для точного картирования края кратера. Кандидатная сегментация не является подтверждённой границей. Значения разных сенсоров не подменяются и не усредняются скрытно."
-  });
-
+  };
+  Object.assign(translations, translationsTMCraterEvolution);
+  Object.assign(translationsTR, translationsTRCraterEvolution);
+  Object.assign(translationsRU, translationsRUCEvolution);
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
