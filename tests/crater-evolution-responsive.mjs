@@ -26,6 +26,11 @@ try{
    assert.equal(dimensions.buttons,9,"parameter controls missing");
    assert(dimensions.sources>=4,"satellite sources missing");
    assert(dimensions.scrollWidth<=dimensions.clientWidth+1,"horizontal overflow on "+preset.name+": "+JSON.stringify(dimensions));
+   await page.waitForSelector("#ce-map .leaflet-control-layers-toggle",{timeout:30000});
+   await page.locator('[data-param="crater"]').click();
+   assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","crater parameter should activate the experimental map overlay");
+   await page.locator('[data-param="temperature"]').click();
+   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter selection should remain exclusive");
    await page.locator('[data-param="vegetation"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Vegetation|Ösümlikler|Bitki|Растительность/);
    await page.locator("#ce-year-select").selectOption("all");

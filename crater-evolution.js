@@ -41,8 +41,10 @@ async function initMap(){
  if(!root)return;
  if(!window.L){root.innerHTML='<p class="ce-map-fallback">Interactive map library unavailable. Spatial measurements are withheld.</p>';return}
  const craterPoint=[40.25258,58.43933];
- ceMap=L.map(root,{scrollWheelZoom:false,zoomControl:true}).setView(craterPoint,17);
- L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"}).addTo(ceMap);
+ ceMap=L.map(root,{scrollWheelZoom:false,zoomControl:true,preferCanvas:true}).setView(craterPoint,17);
+ const imagery=L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"});
+ const topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"Map data © OpenStreetMap contributors · SRTM | Map style © OpenTopoMap"});
+ imagery.addTo(ceMap);
  L.control.scale({imperial:false,metric:true,position:"bottomleft",maxWidth:110}).addTo(ceMap);
  const locationIcon=L.divIcon({className:"ce-crater-location-icon",html:'<span class="ce-crater-location-pulse"></span><span class="ce-crater-location-core"></span>',iconSize:[28,28],iconAnchor:[14,14]});
  L.marker(craterPoint,{icon:locationIcon,zIndexOffset:1000,keyboard:true,title:t("mapMarker"),alt:t("mapMarker")})
@@ -55,7 +57,8 @@ async function initMap(){
  ceMap.addControl(new NorthControl());
  const scenes=manifest?.time_series?.crater_segmentation?.candidate_scenes||[];
  const palette=["#e1bd73","#68b8a2","#a6b6d6","#d58b6a","#c4a1d8","#8eb8d8"];
- const overlays={},bounds=[];
+ const bounds=[];
+ const candidateGroup=L.featureGroup();
  let shown=0;
  for(let i=0;i<scenes.length;i++){
   const scene=scenes[i],asset=(scene.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"));
@@ -70,6 +73,7 @@ async function initMap(){
    if(layer.getLayers().length){
     const label="Possible edge · "+date;
     ceCandidateLayers.push({year:yearOf(date),date,layer});
+    candidateGroup.addLayer(layer);
     const b=layer.getBounds();if(b.isValid())bounds.push(b);
     shown++;
    }
@@ -79,7 +83,11 @@ async function initMap(){
   const all=L.latLngBounds(bounds);
   if(all.isValid())ceMap.fitBounds(all.pad(.65),{maxZoom:18});
  }
+ candidateGroup.clearLayers();
+ const overlayName=language==="tm"?"Synag krater araçäkleri":language==="tr"?"Deneysel krater sınırları":language==="ru"?"Экспериментальные границы кратера":"Experimental crater-edge candidates";
+ L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:candidateGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
  $("ce-map-note").textContent=shown?t("mapAvailable").replace("{n}",String(shown)):t("mapMissing");
+ drawParameter();
  setTimeout(()=>ceMap.invalidateSize(),120);
 }
 function render(){
@@ -144,6 +152,20 @@ function drawParameter(){
  updateYearComparison(p);
  renderActiveLegend();
 }
+function syncCandidateMap(){
+ if(!ceMap)return;
+ const from=Number($("ce-from-year")?.value),to=Number($("ce-to-year")?.value);
+ const timelineYear=$("ce-year-select")?.value||"all";
+ let years=timelineYear==="all"?[from,to].filter(Boolean):[Number(timelineYear)];
+ years=[...new Set(years)];
+ ceCandidateLayers.forEach(x=>{if(ceMap.hasLayer(x.layer))ceMap.removeLayer(x.layer)});
+ const selected=active==="crater"?ceCandidateLayers.filter(x=>years.includes(x.year)):[];
+ selected.forEach(item=>{
+  const color=years.length>1?(item.year===years[0]?"#e1bd73":"#68b8a2"):"#e1bd73";
+  item.layer.setStyle({color,fillColor:color,weight:3,opacity:.98,fillOpacity:.12,dashArray:"7 5"});
+  item.layer.addTo(ceMap);
+ });
+}
 function updateYearComparison(p){
  const from=$("ce-from-year"),to=$("ce-to-year"),report=$("ce-compare-note");
  if(!from||!to||!report)return;
@@ -168,15 +190,7 @@ function updateYearComparison(p){
   message+="\\n"+t("compareNoMetric");
  }
  report.textContent=message;
- if(ceMap){
-  ceCandidateLayers.forEach(x=>{if(ceMap.hasLayer(x.layer))ceMap.removeLayer(x.layer)});
-  if(p.id==="crater"){
-   [y1,y2].forEach((year,index)=>{
-    const candidate=ceCandidateLayers.filter(x=>x.year===year).sort((a,b)=>b.date.localeCompare(a.date))[0];
-    if(candidate){candidate.layer.setStyle({color:index?"#68b8a2":"#e1bd73",fillColor:index?"#68b8a2":"#e1bd73"});candidate.layer.addTo(ceMap)}
-   });
-  }
- }
+ syncCandidateMap();
 }
 function sourcesName(id){return sourceMap().get(id)?.name||id}
 function setLanguage(next){language=COPY[next]?next:"en";const mapTitle=ROOT.querySelector("[data-ce-copy=\"map\"]");if(mapTitle)mapTitle.textContent=t("map");const mapNote=$("ce-map-note");if(mapNote&&!manifest)mapNote.textContent=t("mapPending");ROOT.querySelectorAll("[data-ce-copy]").forEach(el=>{el.textContent=t(el.dataset.ceCopy)});render()}

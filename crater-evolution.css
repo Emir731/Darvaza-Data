@@ -169,3 +169,20 @@
 #crater-evolution .ce-compare-arrow{padding-bottom:10px;color:var(--accent)}
 #crater-evolution .ce-compare-report{white-space:pre-line;margin:12px 0 0;padding:11px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.7}
 @media(max-width:420px){#crater-evolution .ce-compare-selects{gap:6px}#crater-evolution .ce-compare-selects select{padding:8px;font-size:12px}}
+
+
+/* Crater observatory map controls: readable, touch-sized and restrained. */
+#crater-evolution .leaflet-control-layers{z-index:700;max-width:min(245px,64vw);border:1px solid #778477;border-radius:8px;background:rgba(13,22,17,.96);color:#f5f2e8;box-shadow:0 8px 24px #0005;backdrop-filter:blur(8px)}
+#crater-evolution .leaflet-control-layers-expanded{padding:10px 12px}
+#crater-evolution .leaflet-control-layers label{display:flex;align-items:center;gap:8px;margin:7px 0;color:#f5f2e8;font-size:11px;line-height:1.35}
+#crater-evolution .leaflet-control-layers input{accent-color:#d8b66f}
+#crater-evolution .leaflet-control-layers-separator{border-top-color:#526153}
+#crater-evolution .leaflet-control-layers-toggle{width:38px;height:38px;background-color:#18231c;filter:invert(1);border-radius:6px}
+#crater-evolution .leaflet-control-zoom a{width:34px;height:34px;line-height:34px}
+#crater-evolution .ce-map-note{max-width:100%;line-height:1.6}
+@media(max-width:640px){
+ #crater-evolution .leaflet-control-layers{max-width:min(190px,58vw)}
+ #crater-evolution .leaflet-control-layers-expanded{padding:7px 8px}
+ #crater-evolution .leaflet-control-layers label{font-size:10px;gap:6px}
+ #crater-evolution .leaflet-control-layers-toggle{width:34px;height:34px}
+}
