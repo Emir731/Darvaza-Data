@@ -46,6 +46,8 @@ try{
    assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter toggle should reselect");
    await page.locator('[data-param="vegetation"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Vegetation|Ösümlikler|Bitki|Растительность/);
+   assert.equal(await page.locator('[data-param="vegetation"]').getAttribute("aria-pressed"),"true","only the active module should be selected");
+   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"false","previous module should be deselected");
    const hasComparableYears=await page.locator("#ce-from-year option").count()>0;
    assert.equal(await page.locator("#ce-to-year option").count()>0,hasComparableYears,"both year selectors must contain only comparable years");
    assert.equal(await page.locator("#ce-from-year").isDisabled(),!hasComparableYears,"year selectors should be disabled when no cross-year product exists");
