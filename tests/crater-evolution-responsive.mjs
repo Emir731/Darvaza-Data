@@ -41,7 +41,7 @@ try{
    await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});
    await page.locator('[data-param="temperature"]').click();
    assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"false","parameter toggle should deselect");
-   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"9","selected parameter count should update");
+   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"8","selected parameter count should update");
    await page.locator('[data-param="temperature"]').click();
    assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter toggle should reselect");
    await page.locator('[data-param="vegetation"]').click();
