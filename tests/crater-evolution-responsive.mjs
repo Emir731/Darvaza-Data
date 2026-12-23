@@ -37,6 +37,8 @@ try{
    assert.match(layerOptions,/Satellite imagery|Hemra suraty|Спутниковый снимок|Uydu görüntüsü/i,"satellite basemap option missing");
    assert.match(layerOptions,/Topographic|Ýer relýefi|Topoğrafya|Топографическая/i,"topographic basemap option missing");
    assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"8","all eight useful parameters should be selected initially");
+   assert((await page.locator("#ce-compare-layers .ce-change-result").count())>0,"selected modules should produce readable per-parameter results");
+   await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});
    await page.locator('[data-param="temperature"]').click();
    assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"false","parameter toggle should deselect");
    assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"7","selected parameter count should update");
