@@ -35,7 +35,7 @@ try{
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible",timeout:10000});
    const layerOptions=await layerControl.locator(".leaflet-control-layers-list").innerText();
    assert.match(layerOptions,/Satellite imagery|Hemra suraty|Спутниковый снимок|Uydu görüntüsü/i,"satellite basemap option missing");
-   assert.match(layerOptions,/Topographic|ÝER RELÝEFI|Topografik|Топографическая/i,"topographic basemap option missing");
+   assert.match(layerOptions,/Topographic|Ýer relýefi|Topoğrafya|Топографическая/i,"topographic basemap option missing");
    assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"8","all eight useful parameters should be selected initially");
    await page.locator('[data-param="temperature"]').click();
    assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"false","parameter toggle should deselect");
