@@ -81,7 +81,8 @@ function render(){
   if(pairs.length){
   const first=pairs.sort((a,b)=>a.from-b.from||a.to-b.to)[0];
   from.value=String(first.from);to.value=String(first.to);
- }else{from.innerHTML="";to.innerHTML="";}
+  from.disabled=false;to.disabled=false;
+ }else{from.innerHTML="";to.innerHTML="";from.disabled=true;to.disabled=true;}
  }
  drawParameter();
 }
