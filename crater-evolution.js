@@ -73,21 +73,44 @@ function moduleYearPairs(moduleId){
   .filter(p=>p.from&&p.to&&p.from!==p.to)
   .sort((a,b)=>a.from-b.from||a.to-b.to);
 }
+function dateParts(value){
+ const d=new Date(value);if(Number.isNaN(d.getTime()))return null;
+ return {year:d.getUTCFullYear(),month:d.getUTCMonth(),day:d.getUTCDate(),hour:d.getUTCHours(),hasTime:/T\\d{2}:\\d{2}/i.test(String(value))};
+}
+function pairGranularity(before,after){
+ const a=dateParts(before),b=dateParts(after);if(!a||!b)return null;
+ if(a.year!==b.year)return "Year";
+ if(a.month!==b.month)return "Month";
+ if(a.day!==b.day)return "Day";
+ if(a.hasTime&&b.hasTime&&a.hour!==b.hour)return "Hour";
+ return null;
+}
 function moduleDatePairs(moduleId){
  const types=productTypesFor(moduleId),seen=new Set(),pairs=[];
  (manifest?.change_products||[]).filter(p=>types.includes(String(p.product||"").toLowerCase())).forEach(p=>{
   if(!p.before_date||!p.after_date||p.before_date===p.after_date)return;
+  const level=pairGranularity(p.before_date,p.after_date);if(!level)return;
   const key=p.before_date+"__"+p.after_date;
-  if(seen.has(key))return;seen.add(key);pairs.push({before:p.before_date,after:p.after_date,key});
+  if(seen.has(key))return;seen.add(key);pairs.push({before:p.before_date,after:p.after_date,key,level});
  });
  return pairs.sort((a,b)=>a.before.localeCompare(b.before)||a.after.localeCompare(b.after));
+}
+function renderDatePairOptions(pairs){
+ const granularity=$("ce-time-granularity"),dateSelect=$("ce-date-pair");if(!granularity||!dateSelect)return;
+ const levels=[...new Set(pairs.map(p=>p.level))];
+ granularity.innerHTML=levels.map(level=>'<option value="'+level+'">'+rt("granularity"+level)+'</option>').join("");
+ const selected=levels.includes(granularity.value)?granularity.value:(levels[0]||"");
+ granularity.value=selected;
+ const filtered=pairs.filter(p=>p.level===selected);
+ dateSelect.innerHTML=filtered.map(p=>'<option value="'+p.key+'">'+p.before+' → '+p.after+'</option>').join("");
+ if(filtered.length)dateSelect.value=filtered[0].key;
 }
 function clearComparisonMap(){
  if(ceChangeGroup)ceChangeGroup.clearLayers();
  if(ceMap&&ceChangeGroup&&ceMap.hasLayer(ceChangeGroup))ceMap.removeLayer(ceChangeGroup);
 }
 function renderModuleYearOptions(){
- const from=$("ce-from-year"),to=$("ce-to-year"),dateBox=$("ce-date-compare"),dateSelect=$("ce-date-pair"),dateLabel=$("ce-date-compare-label");
+ const from=$("ce-from-year"),to=$("ce-to-year"),dateBox=$("ce-date-compare"),dateLabel=$("ce-date-compare-label"),granularityLabel=$("ce-time-granularity-label");
  if(!from||!to)return;
  const pairs=moduleYearPairs(active),years=[...new Set(pairs.flatMap(p=>[p.from,p.to]))].sort((a,b)=>a-b);
  from.innerHTML=years.map(y=>'<option value="'+y+'">'+y+'</option>').join("");to.innerHTML=from.innerHTML;
@@ -99,9 +122,9 @@ function renderModuleYearOptions(){
   const dates=moduleDatePairs(active);
   if(dateBox&&dateSelect){
    dateBox.hidden=!dates.length;
-   dateSelect.innerHTML=dates.map(p=>'<option value="'+p.key+'">'+p.before+' → '+p.after+'</option>').join("");
-   if(dates.length)dateSelect.value=dates[0].key;
+   renderDatePairOptions(dates);
    if(dateLabel)dateLabel.textContent=rt("datePairLabel");
+   if(granularityLabel)granularityLabel.textContent=rt("granularityLabel");
   }
  }
 }
@@ -153,10 +176,10 @@ function comparisonPreviewBounds(product){
  return [[lat-dLat,lon-dLon],[lat+dLat,lon+dLon]];
 }
 const RESULT_COPY={
- en:{deltaLayerTitle:"Pixel-difference overlay",noYears:"No comparison years are available.",same:"Choose two different years.",empty:"No directly comparable published product exists for {a} → {b}. Choose a period with published paired analysis; no change is inferred from catalogue scenes.",noModule:"Select at least one monitoring parameter.",title:"Measured change in the selected area",period:"Comparison period",average:"Mean change",sector:"Sector results",north:"North",east:"East",south:"South",west:"West",rise:"increased",fall:"decreased",mixed:"mixed / near zero",map:"The coloured map shows the published pixel-difference preview for this product.",status:"Exploratory result · not independently validated",coverage:"Common valid pixels",resolution:"Pixel size",source:"Source",noMap:"A numeric comparison is available, but no georeferenced preview is published for the map.",indexCaution:"Index change is a satellite signal, not proof of a specific environmental cause.",tempCaution:"This is land-surface temperature change, not flame temperature.",available:"Published comparison available",notAvailable:"No comparable published product"},
- tm:{deltaLayerTitle:"Piksel tapawudynyň karta gatlagy",noYears:"Deňeşdirmek üçin ýyllar ýok.",same:"Deňeşdirmek üçin iki dürli ýyly saýlaň.",empty:"{a} → {b} döwri üçin göni deňeşdirip bolýan çap edilen önüm ýok. Katalog suratlary özbaşdak üýtgeşmäniň subutnamasy däldir.",noModule:"Iň bolmanda bir gözegçilik parametrini saýlaň.",title:"Saýlanan sebitdäki ölçenen üýtgeşme",period:"Deňeşdirilýän döwür",average:"Ortaça üýtgeşme",sector:"Ugurlar boýunça netije",north:"Demirgazyk",east:"Gündogar",south:"Günorta",west:"Günbatar",rise:"artdy",fall:"azaldy",mixed:"garyşyk / üýtgeşme örän az",map:"Reňkli karta çap edilen piksel tapawudynyň deslapky görnüşini görkezýär.",status:"Synag netijesi · garaşsyz tassyklanmady",coverage:"Umumy dogry piksel",resolution:"Piksel ölçegi",source:"Çeşme",noMap:"Sanly deňeşdirme bar, ýöne kartada görkezmek üçin geografik deslapky şekil çap edilmedi.",indexCaution:"Indeksiň üýtgemegi hemra signalydyr; ol daşky gurşaw sebäbini özbaşdak subut etmeýär.",tempCaution:"Bu ýer üstüniň temperaturasynyň üýtgemegidir, alawyň temperaturasy däldir.",available:"Deňeşdirme önümi çap edildi",notAvailable:"Deňeşdirip bolýan çap edilen önüm ýok"},
- tr:{deltaLayerTitle:"Piksel farkı harita katmanı",noYears:"Karşılaştırma yılı bulunamadı.",same:"Karşılaştırmak için iki farklı yıl seçin.",empty:"{a} → {b} dönemi için doğrudan karşılaştırılabilir yayımlanmış ürün yok. Katalog görüntüleri tek başına değişimi kanıtlamaz.",noModule:"En az bir izleme parametresi seçin.",title:"Seçilen alandaki ölçülen değişim",period:"Karşılaştırma dönemi",average:"Ortalama değişim",sector:"Yönlere göre sonuç",north:"Kuzey",east:"Doğu",south:"Güney",west:"Batı",rise:"arttı",fall:"azaldı",mixed:"karma / çok az değişim",map:"Renkli harita, yayımlanmış piksel farkı önizlemesini gösterir.",status:"Deneysel sonuç · bağımsız doğrulanmadı",coverage:"Ortak geçerli piksel",resolution:"Piksel boyutu",source:"Kaynak",noMap:"Sayısal karşılaştırma var; ancak harita için coğrafi önizleme yayımlanmamış.",indexCaution:"İndeks değişimi uydu sinyalidir; tek başına belirli bir çevresel nedeni kanıtlamaz.",tempCaution:"Bu, yüzey sıcaklığı değişimidir; alev sıcaklığı değildir.",available:"Yayımlanmış karşılaştırma mevcut",notAvailable:"Karşılaştırılabilir yayımlanmış ürün yok"},
- ru:{deltaLayerTitle:"Слой попиксельной разницы",noYears:"Нет доступных лет для сравнения.",same:"Выберите два разных года.",empty:"Для периода {a} → {b} нет опубликованного напрямую сопоставимого продукта. Записи каталога сами по себе не доказывают изменения.",noModule:"Выберите хотя бы один параметр мониторинга.",title:"Измеренное изменение в выбранной области",period:"Период сравнения",average:"Среднее изменение",sector:"Результаты по направлениям",north:"Север",east:"Восток",south:"Юг",west:"Запад",rise:"увеличилось",fall:"уменьшилось",mixed:"смешанное / почти без изменений",map:"Цветная карта показывает опубликованную предварительную карту разницы пикселей.",status:"Экспериментальный результат · нет независимой проверки",coverage:"Общие корректные пиксели",resolution:"Размер пикселя",source:"Источник",noMap:"Числовое сравнение доступно, но геопривязанное изображение для карты не опубликовано.",indexCaution:"Изменение индекса — спутниковый сигнал, а не доказательство конкретной экологической причины.",tempCaution:"Это изменение температуры поверхности, а не температура пламени.",available:"Опубликовано сравнение",notAvailable:"Нет сопоставимого опубликованного продукта"}
+ en:{granularityLabel:"Comparison level",granularityYear:"Year to year",granularityMonth:"Month to month",granularityDay:"Day to day",granularityHour:"Hour to hour",datePairLabel:"Available matching dates",deltaLayerTitle:"Pixel-difference overlay",noYears:"No comparison years are available.",same:"Choose two different years.",empty:"No directly comparable published product exists for {a} → {b}. Choose a period with published paired analysis; no change is inferred from catalogue scenes.",noModule:"Select at least one monitoring parameter.",title:"Measured change in the selected area",period:"Comparison period",average:"Mean change",sector:"Sector results",north:"North",east:"East",south:"South",west:"West",rise:"increased",fall:"decreased",mixed:"mixed / near zero",map:"The coloured map shows the published pixel-difference preview for this product.",status:"Exploratory result · not independently validated",coverage:"Common valid pixels",resolution:"Pixel size",source:"Source",noMap:"A numeric comparison is available, but no georeferenced preview is published for the map.",indexCaution:"Index change is a satellite signal, not proof of a specific environmental cause.",tempCaution:"This is land-surface temperature change, not flame temperature.",available:"Published comparison available",notAvailable:"No comparable published product"},
+ tm:{granularityLabel:"Deňeşdirme derejesi",granularityYear:"Ýyldan ýyla",granularityMonth:"Aýdan aýa",granularityDay:"Günden güne",granularityHour:"Sagatdan saga",datePairLabel:"Elýeterli deňeşdirme seneleri",deltaLayerTitle:"Piksel tapawudynyň karta gatlagy",noYears:"Deňeşdirmek üçin ýyllar ýok.",same:"Deňeşdirmek üçin iki dürli ýyly saýlaň.",empty:"{a} → {b} döwri üçin göni deňeşdirip bolýan çap edilen önüm ýok. Katalog suratlary özbaşdak üýtgeşmäniň subutnamasy däldir.",noModule:"Iň bolmanda bir gözegçilik parametrini saýlaň.",title:"Saýlanan sebitdäki ölçenen üýtgeşme",period:"Deňeşdirilýän döwür",average:"Ortaça üýtgeşme",sector:"Ugurlar boýunça netije",north:"Demirgazyk",east:"Gündogar",south:"Günorta",west:"Günbatar",rise:"artdy",fall:"azaldy",mixed:"garyşyk / üýtgeşme örän az",map:"Reňkli karta çap edilen piksel tapawudynyň deslapky görnüşini görkezýär.",status:"Synag netijesi · garaşsyz tassyklanmady",coverage:"Umumy dogry piksel",resolution:"Piksel ölçegi",source:"Çeşme",noMap:"Sanly deňeşdirme bar, ýöne kartada görkezmek üçin geografik deslapky şekil çap edilmedi.",indexCaution:"Indeksiň üýtgemegi hemra signalydyr; ol daşky gurşaw sebäbini özbaşdak subut etmeýär.",tempCaution:"Bu ýer üstüniň temperaturasynyň üýtgemegidir, alawyň temperaturasy däldir.",available:"Deňeşdirme önümi çap edildi",notAvailable:"Deňeşdirip bolýan çap edilen önüm ýok"},
+ tr:{granularityLabel:"Karşılaştırma düzeyi",granularityYear:"Yıldan yıla",granularityMonth:"Aydan aya",granularityDay:"Günden güne",granularityHour:"Saatten saate",datePairLabel:"Mevcut karşılaştırma tarihleri",deltaLayerTitle:"Piksel farkı harita katmanı",noYears:"Karşılaştırma yılı bulunamadı.",same:"Karşılaştırmak için iki farklı yıl seçin.",empty:"{a} → {b} dönemi için doğrudan karşılaştırılabilir yayımlanmış ürün yok. Katalog görüntüleri tek başına değişimi kanıtlamaz.",noModule:"En az bir izleme parametresi seçin.",title:"Seçilen alandaki ölçülen değişim",period:"Karşılaştırma dönemi",average:"Ortalama değişim",sector:"Yönlere göre sonuç",north:"Kuzey",east:"Doğu",south:"Güney",west:"Batı",rise:"arttı",fall:"azaldı",mixed:"karma / çok az değişim",map:"Renkli harita, yayımlanmış piksel farkı önizlemesini gösterir.",status:"Deneysel sonuç · bağımsız doğrulanmadı",coverage:"Ortak geçerli piksel",resolution:"Piksel boyutu",source:"Kaynak",noMap:"Sayısal karşılaştırma var; ancak harita için coğrafi önizleme yayımlanmamış.",indexCaution:"İndeks değişimi uydu sinyalidir; tek başına belirli bir çevresel nedeni kanıtlamaz.",tempCaution:"Bu, yüzey sıcaklığı değişimidir; alev sıcaklığı değildir.",available:"Yayımlanmış karşılaştırma mevcut",notAvailable:"Karşılaştırılabilir yayımlanmış ürün yok"},
+ ru:{granularityLabel:"Уровень сравнения",granularityYear:"Год к году",granularityMonth:"Месяц к месяцу",granularityDay:"День ко дню",granularityHour:"Час к часу",datePairLabel:"Доступные даты сравнения",deltaLayerTitle:"Слой попиксельной разницы",noYears:"Нет доступных лет для сравнения.",same:"Выберите два разных года.",empty:"Для периода {a} → {b} нет опубликованного напрямую сопоставимого продукта. Записи каталога сами по себе не доказывают изменения.",noModule:"Выберите хотя бы один параметр мониторинга.",title:"Измеренное изменение в выбранной области",period:"Период сравнения",average:"Среднее изменение",sector:"Результаты по направлениям",north:"Север",east:"Восток",south:"Юг",west:"Запад",rise:"увеличилось",fall:"уменьшилось",mixed:"смешанное / почти без изменений",map:"Цветная карта показывает опубликованную предварительную карту разницы пикселей.",status:"Экспериментальный результат · нет независимой проверки",coverage:"Общие корректные пиксели",resolution:"Размер пикселя",source:"Источник",noMap:"Числовое сравнение доступно, но геопривязанное изображение для карты не опубликовано.",indexCaution:"Изменение индекса — спутниковый сигнал, а не доказательство конкретной экологической причины.",tempCaution:"Это изменение температуры поверхности, а не температура пламени.",available:"Опубликовано сравнение",notAvailable:"Нет сопоставимого опубликованного продукта"}
 };
 const rt=k=>(RESULT_COPY[language]||RESULT_COPY.en)[k]||RESULT_COPY.en[k]||k;
 function updateYearComparison(){
@@ -168,8 +191,8 @@ function updateYearComparison(){
  if(y1&&y2&&y1!==y2){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  }else if(dateSelect&&!$("ce-date-compare")?.hidden&&dateSelect.value){
-  const pair=dateSelect.value.split("__");matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&x.before_date===pair[0]&&x.after_date===pair[1]);
-  report.textContent=rt("dateComparison")+" · "+pair[0]+" → "+pair[1];
+  const pair=dateSelect.value.split("__"),level=$("ce-time-granularity")?.value||"Month";matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&x.before_date===pair[0]&&x.after_date===pair[1]);
+  report.textContent=rt("granularity"+level)+" · "+pair[0]+" → "+pair[1];
  }else{
   report.textContent=rt("noYears");
   if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+rt("noYearsForModule")+'</p>';
