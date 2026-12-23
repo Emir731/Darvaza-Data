@@ -64,14 +64,7 @@ jobs:
       - name: Show restored checkpoint and last failed stage
         run: |
           if [ -f .github-checkpoints/verify-site.json ]; then
-            python - <<'PY'
-            import json
-            from pathlib import Path
-            state = json.loads(Path(".github-checkpoints/verify-site.json").read_text(encoding="utf-8"))
-            print("Last checkpoint:", state.get("current", {}))
-            print("Last failure:", state.get("lastFailure"))
-            print("Passed stages:", ", ".join(sorted((state.get("passed") or {}).keys())) or "none")
-            PY
+            python -c 'import json,pathlib; s=json.loads(pathlib.Path(".github-checkpoints/verify-site.json").read_text(encoding="utf-8")); print("Last checkpoint:",s.get("current",{})); print("Last failure:",s.get("lastFailure")); print("Passed stages:",", ".join(sorted((s.get("passed") or {}).keys())) or "none")'
           else
             echo "No previous checkpoint found; starting from the first stage."
           fi
