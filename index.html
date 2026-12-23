@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./styles.css?v=20261217-1">
   <link rel="stylesheet" href="./mobile.css?v=20261217-1">
-  <link rel="stylesheet" href="./crater-evolution.css?v=20261223-6">
+  <link rel="stylesheet" href="./crater-evolution.css?v=20261223-7">
   <link rel="stylesheet" href="./country-explorer.css?v=20261214-4">
 </head>
 <body>
@@ -173,14 +173,13 @@
               <span data-ce-copy="mapCoordinates">Reference point · 40.25258° N, 58.43933° E</span>
             </div>
             <div id="ce-map" role="application" aria-label="Satellite map showing the Darvaza gas crater location in Ahal, Turkmenistan"></div>
-            <p id="ce-map-note" class="ce-map-note">Loading dated candidate outlines…</p>
-            <div id="ce-active-legend" class="ce-active-legend" aria-live="polite"><div class="ce-legend-empty">Select a monitoring parameter to see the map symbols and data limitations.</div></div>
+            <p id="ce-map-note" class="ce-map-note">Crater location and published comparison layers.</p>
+            <div id="ce-active-legend" class="ce-active-legend" aria-live="polite"><div class="ce-legend-empty">Select a parameter to compare published changes.</div></div>
           </div>
           <div class="ce-card">
             <h3 data-ce-copy="layers">MONITORING PARAMETERS</h3>
             <div class="ce-parameter-list" id="ce-parameter-list">
-              <button type="button" data-param="crater" aria-pressed="true" data-ce-copy="crater">Crater footprint</button>
-              <button type="button" data-param="temperature" aria-pressed="false" data-ce-copy="temperature">Land-surface temperature</button>
+                            <button type="button" data-param="temperature" aria-pressed="false" data-ce-copy="temperature">Land-surface temperature</button>
               <button type="button" data-param="fire" aria-pressed="false" data-ce-copy="fire">Active-fire detections</button>
               <button type="button" data-param="vegetation" aria-pressed="false" data-ce-copy="vegetation">Vegetation · NDVI</button>
               <button type="button" data-param="moisture" aria-pressed="false" data-ce-copy="moisture">Surface moisture</button>
@@ -192,15 +191,11 @@
             <div class="ce-detail" aria-live="polite">
               <div class="ce-detail-top"><strong id="ce-detail-title">Land-surface temperature</strong><span class="ce-pill" id="ce-detail-status">Catalogue records only</span></div>
               <p id="ce-detail-copy">Loading evidence and limitations…</p>
-              <small id="ce-selected-sources">—</small>
-              <p id="ce-detail-note"></p>
-              <div class="ce-detail-top"><strong data-ce-copy="coverage">Published catalogue coverage</strong><span id="ce-detail-count">—</span></div>
-              <p id="ce-param-status" class="ce-loading" data-ce-copy="loading">Loading published satellite records…</p>
-              <ul class="ce-observations" id="ce-observation-list"></ul>
+              
               <section class="ce-year-compare" aria-labelledby="ce-compare-title">
                 <h4 id="ce-compare-title" data-ce-copy="compareTitle"></h4>
                 <p class="ce-compare-hint" data-ce-copy="compareHint"></p>
-                <p class="ce-compare-selection"><span data-ce-copy="selectedModules"></span> <strong id="ce-compare-selected-count">1</strong> / 9</p>
+                <p class="ce-compare-selection"><span data-ce-copy="selectedModules"></span> <strong id="ce-compare-selected-count">8</strong> / 8</p>
                 <div class="ce-compare-selects">
                   <label><span data-ce-copy="fromYear"></span></span><select id="ce-from-year"></select></label>
                   <span class="ce-compare-arrow" aria-hidden="true">→</span>
@@ -210,21 +205,7 @@
               </section>
             </div>
           </div>
-          <div class="ce-side-stack">
-            <div class="ce-card">
-              <h3 data-ce-copy="timeline">OBSERVATION TIMELINE</h3>
-              <label for="ce-year-select" data-ce-copy="year">Year</label>
-              <select id="ce-year-select" class="ce-year-select"><option value="all">All years</option></select>
-              <div class="ce-timeline" id="ce-timeline"><p class="ce-loading" id="ce-loading" data-ce-copy="loading">Loading published satellite records…</p></div>
-              <p class="ce-loading" data-ce-copy="noCompare">No validated year-to-year crater area comparison is available yet.</p>
-            </div>
-            <div class="ce-card">
-              <h3 data-ce-copy="sources">SATELLITE SOURCES</h3>
-              <div class="ce-source-grid" id="ce-sources"><p class="ce-loading" data-ce-copy="loading">Loading published satellite records…</p></div>
-              <p class="ce-loading" data-ce-copy="sourceNote">Source and resolution are shown separately; catalogue availability does not mean a processed product exists.</p>
-            </div>
-          </div>
-        </div>
+     </div>
         <div class="ce-warning"><strong data-ce-copy="warning">Scientific limits</strong><p data-ce-copy="warningText">A hotspot is not crater temperature. Sentinel-2 has no thermal band. MODIS and VIIRS pixels are too coarse for precise rim mapping. Candidate segmentation is not a validated crater boundary. Cross-sensor values are never silently substituted or averaged.</p></div>
       </section>
 
@@ -414,7 +395,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./i18n.js?v=20261223-4"></script>
   <script src="./app.js?v=20261213-11"></script>
-  <script src="./crater-evolution.js?v=20261223-6"></script>
+  <script src="./crater-evolution.js?v=20261223-7"></script>
   <script src="./country-explorer.js?v=20261223-1"></script>
 </body>
 </html>
