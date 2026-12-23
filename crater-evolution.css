@@ -1,0 +1,44 @@
+#crater-evolution{margin:18px 0 24px;padding:clamp(16px,2.4vw,28px);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#19251f,#151e19);min-width:0}
+.ce-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.ce-heading h2{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}
+.ce-heading p{max-width:760px;color:var(--muted);font-size:12px;margin:0}
+.ce-kicker{font:10px var(--mono);letter-spacing:.1em;color:var(--accent)}
+.ce-summary{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ce-summary span{border:1px solid var(--line);border-radius:5px;padding:8px 10px;color:var(--muted);font:10px var(--mono)}
+.ce-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}
+.ce-card{min-width:0;border:1px solid var(--line);border-radius:7px;background:rgba(9,15,12,.34);padding:16px}
+.ce-card h3{font-size:13px;margin:0 0 12px}
+.ce-parameter-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ce-parameter-list button{min-width:0;min-height:44px;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:#1a241e;color:var(--muted);font:11px var(--body);cursor:pointer}
+.ce-parameter-list button[aria-pressed=true]{border-color:var(--accent);background:#2b3025;color:var(--text)}
+.ce-detail{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:6px;background:#111a15}
+.ce-detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ce-detail-top strong{font-size:14px}
+.ce-pill{font:9px var(--mono);padding:5px 7px;border:1px solid #6b5936;border-radius:4px;color:#e1bd73;white-space:nowrap}
+.ce-detail p{color:var(--muted);font-size:11px;line-height:1.65;margin:10px 0}
+.ce-detail small{display:block;color:var(--dim);font:9px var(--mono);overflow-wrap:anywhere}
+.ce-observations{list-style:none;padding:0;margin:10px 0 0;max-height:220px;overflow:auto}
+.ce-observations li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:3px 10px;padding:9px 0;border-top:1px solid #2a352e;font-size:10px}
+.ce-observations li span{grid-row:span 2;color:var(--accent);font-family:var(--mono)}
+.ce-observations li strong{font-size:10px}
+.ce-observations li small{color:var(--dim);overflow-wrap:anywhere}
+.ce-no-records{display:block!important;color:var(--muted)}
+.ce-side-stack{display:grid;gap:12px;align-content:start}
+.ce-year-select{width:100%;min-height:40px;background:#111a15;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:8px}
+.ce-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px;margin-top:12px}
+.ce-year{display:grid;gap:5px;justify-items:center;border:1px solid var(--line);background:#18221c;border-radius:4px;padding:7px 3px;color:var(--muted);cursor:pointer}
+.ce-year span{font:10px var(--mono);color:var(--text)}
+.ce-year i{display:block;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--ce-count),#344239 var(--ce-count))}
+.ce-year small{font-size:9px}
+.ce-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ce-source{display:grid;gap:4px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:5px}
+.ce-source strong{font-size:11px}
+.ce-source span,.ce-source small{font-size:9px;color:var(--muted);overflow-wrap:anywhere}
+.ce-source-status{font:8px var(--mono);color:var(--green);font-style:normal}
+.ce-warning{margin-top:13px;border-left:2px solid var(--accent);padding:11px 13px;background:rgba(217,164,65,.06)}
+.ce-warning strong{font:9px var(--mono);letter-spacing:.08em;color:var(--accent)}
+.ce-warning p{font-size:10px;color:var(--muted);line-height:1.65;margin:6px 0 0}
+.ce-loading{color:var(--muted);font-size:11px}
+@media(max-width:900px){.ce-heading{display:block}.ce-summary{justify-content:flex-start;margin-top:12px}.ce-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#crater-evolution{padding:13px;margin:12px 0 18px}.ce-parameter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-parameter-list button{font-size:10px;min-height:42px;padding:8px}.ce-source-grid{grid-template-columns:minmax(0,1fr)}.ce-card{padding:12px}.ce-summary span{font-size:8px}.ce-observations li{grid-template-columns:74px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#crater-evolution *{scroll-behavior:auto!important;transition:none!important}}
