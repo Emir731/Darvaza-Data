@@ -91,3 +91,34 @@
 #crater-evolution .ce-selected-layer li span{font-size:10px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 #crater-evolution .ce-selected-layer .ce-layer-map-note{margin:10px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);font-size:10px}
 @media(max-width:640px){#crater-evolution .ce-selected-layer{padding:12px}#crater-evolution .ce-selected-layer h4{font-size:14px}}
+
+
+/* User-first map guide: clearer type, colour/date key and plain-language hierarchy. */
+#crater-evolution .ce-legend-intro{
+ margin:0 0 12px;padding:12px 14px;border:1px solid rgba(225,189,115,.38);
+ border-left:4px solid var(--accent);border-radius:7px;background:rgba(225,189,115,.08);
+ color:var(--text);font-size:13px;line-height:1.65
+}
+#crater-evolution .ce-legend-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#crater-evolution .ce-legend-card{padding:13px;min-width:0}
+#crater-evolution .ce-legend-card-top{align-items:flex-start}
+#crater-evolution .ce-legend-card-top strong{font-size:13px;line-height:1.45}
+#crater-evolution .ce-legend-card p{font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+#crater-evolution .ce-date-legend-card .ce-legend-card-top{align-items:center}
+#crater-evolution .ce-date-legend-card .ce-legend-outline{border-top-width:3px}
+#crater-evolution .ce-selected-layer{padding:16px}
+#crater-evolution .ce-selected-layer-kicker{font-size:10px}
+#crater-evolution .ce-selected-layer h4{font-size:17px}
+#crater-evolution .ce-selected-layer>strong{font-size:13px}
+#crater-evolution .ce-selected-layer p,
+#crater-evolution .ce-selected-layer li span{font-size:12px;line-height:1.7}
+#crater-evolution .ce-selected-layer li strong{font-size:12px}
+#crater-evolution .ce-selected-layer .ce-layer-map-note{font-size:12px;line-height:1.65}
+#crater-evolution .ce-legend-footnote{font-size:12px;line-height:1.65}
+@media(max-width:760px){
+ #crater-evolution .ce-legend-cards{grid-template-columns:1fr;gap:8px}
+ #crater-evolution .ce-legend-card{padding:12px}
+ #crater-evolution .ce-legend-intro{font-size:12px;padding:11px 12px}
+ #crater-evolution .ce-selected-layer{padding:13px}
+ #crater-evolution .ce-selected-layer h4{font-size:16px}
+}
