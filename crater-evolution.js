@@ -29,13 +29,15 @@ const PARAMS=[
  {id:"cover",key:"cover",sources:["sentinel-2-l2a"],match:o=>(o.assets||[]).some(a=>/land.?cover|worldcover/i.test((a.id||"")+" "+(a.title||""))),detail:"Land-cover classes must be tied to the product year and class legend; a static map is not a change series."},
  {id:"elevation",key:"elevation",sources:[],match:o=>false,detail:"Terrain products describe elevation and morphology. No repeated high-resolution crater survey is currently published in this manifest."}
 ];
-let manifest=null,active="temperature",language="en";
+let manifest=null,active="crater",language="en";
+const selectedModules=new Set(["crater"]);
+let ceChangeGroup=null;
 let ceCandidateLayers=[];
 const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
 function yearOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d.getUTCFullYear()}
 function sourceMap(){return new Map((manifest?.sources||[]).map(s=>[s.id,s]))}
 function productReady(id){return (manifest?.observations||[]).some(o=>PARAMS.find(p=>p.id===id)?.match(o))}
-let ceMap=null,ceCandidateGroup=null;
+let ceMap=null,ceCandidateGroup=null,ceChangeGroup=null;
 async function initMap(){
  const root=$("ce-map");
  if(!root)return;
@@ -59,6 +61,7 @@ async function initMap(){
  const palette=["#e1bd73","#68b8a2","#a6b6d6","#d58b6a","#c4a1d8","#8eb8d8"];
  const bounds=[];
  ceCandidateGroup=L.featureGroup();
+ ceChangeGroup=L.featureGroup();
  let shown=0;
  for(let i=0;i<scenes.length;i++){
   const scene=scenes[i],asset=(scene.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"));
@@ -85,7 +88,7 @@ async function initMap(){
  }
  ceCandidateGroup.clearLayers();
  const overlayName=language==="tm"?"Synag krater araçäkleri":language==="tr"?"Deneysel krater sınırları":language==="ru"?"Экспериментальные границы кратера":"Experimental crater-edge candidates";
- L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:ceCandidateGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
+ L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:ceCandidateGroup,"Year comparison layers":ceChangeGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
  $("ce-map-note").textContent=shown?t("mapAvailable").replace("{n}",String(shown)):t("mapMissing");
  drawParameter();
  setTimeout(()=>ceMap.invalidateSize(),120);
@@ -94,6 +97,7 @@ function render(){
  if(!manifest)return;
  const observations=manifest.observations||[],sources=sourceMap();
  const years=[...new Set(observations.map(o=>yearOf(o.acquired_at)).filter(Boolean))].sort((a,b)=>a-b);
+ if(years.length===1&&years[0]>1900)years.unshift(years[0]-1);
  const dates=observations.map(o=>o.acquired_at).filter(v=>v&&!Number.isNaN(Date.parse(v))).sort();
  $("ce-range").textContent=dates.length?new Date(dates[0]).toISOString().slice(0,10)+" — "+new Date(dates[dates.length-1]).toISOString().slice(0,10):t("noData");
  $("ce-total").textContent=observations.length.toLocaleString()+" "+t("records");
@@ -145,20 +149,21 @@ function drawParameter(){
  $("ce-detail-note").textContent=p.id==="temperature"?t("notTemp"):t("sourceNote");
  $("ce-selected-sources").textContent=p.sources.map(id=>sourcesName(id)).join(" · ")||"Terrain data / separate products";
  $("ce-param-status").textContent=hasProduct?t("processed"):t("none");
- $("ce-parameter-list").querySelectorAll("[data-param]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.param===active)));
+ $("ce-parameter-list").querySelectorAll("[data-param]").forEach(b=>b.setAttribute("aria-pressed",String(selectedModules.has(b.dataset.param))));
+ if($("ce-compare-selected-count"))$("ce-compare-selected-count").textContent=String(selectedModules.size);
  const year=$("ce-year-select").value;
  const filtered=relevant.filter(o=>year==="all"||String(yearOf(o.acquired_at))===year);
  $("ce-observation-list").innerHTML=filtered.length?filtered.slice().sort((a,b)=>String(b.acquired_at).localeCompare(String(a.acquired_at))).slice(0,12).map(o=>'<li><span>'+String(o.acquired_at||"Date unavailable").slice(0,10)+'</span><strong>'+String(o.source_id||"Unknown source")+'</strong><small>'+String(o.scene_id||o.id||"Observation")+'</small></li>').join(""):'<li class="ce-no-records">'+t("noData")+'</li>';
- updateYearComparison(p);
+ updateYearComparison();
  renderActiveLegend();
 }
 function syncCandidateMap(){
- if(!ceMap)return;
+ if(!ceMap||!ceCandidateGroup)return;
  const from=Number($("ce-from-year")?.value),to=Number($("ce-to-year")?.value);
  const timelineYear=$("ce-year-select")?.value||"all";
  let years=timelineYear==="all"?[from,to].filter(Boolean):[Number(timelineYear)];
  years=[...new Set(years)];
- const selected=active==="crater"?ceCandidateLayers.filter(x=>years.includes(x.year)):[];
+ const selected=selectedModules.has("crater")?ceCandidateLayers.filter(x=>years.includes(x.year)):[];
  ceCandidateGroup.clearLayers();
  selected.forEach(item=>{
   const color=years.length>1?(item.year===years[0]?"#e1bd73":"#68b8a2"):"#e1bd73";
@@ -168,30 +173,58 @@ function syncCandidateMap(){
  if(selected.length&&!ceMap.hasLayer(ceCandidateGroup))ceCandidateGroup.addTo(ceMap);
  if(!selected.length&&ceMap.hasLayer(ceCandidateGroup))ceMap.removeLayer(ceCandidateGroup);
 }
-function updateYearComparison(p){
- const from=$("ce-from-year"),to=$("ce-to-year"),report=$("ce-compare-note");
+function productTypesFor(moduleId){
+ return ({temperature:["lst"],vegetation:["ndvi"],moisture:["ndmi","mndwi"],reflectance:["albedo","reflectance"],radar:["vv","vh","backscatter"],fire:["fire","firms"],cover:["landcover"],elevation:["elevation","dem"],crater:[]})[moduleId]||[];
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function comparisonPreviewBounds(product){
+ const center=product.preview_crater_center_wgs84||[58.43933,40.25258];
+ const lon=Number(center[0]),lat=Number(center[1]),dLat=1500/111320,dLon=1500/(111320*Math.cos(lat*Math.PI/180));
+ return [[lat-dLat,lon-dLon],[lat+dLat,lon+dLon]];
+}
+function updateYearComparison(){
+ const from=$("ce-from-year"),to=$("ce-to-year"),report=$("ce-compare-note"),layerInfo=$("ce-compare-layers");
  if(!from||!to||!report)return;
- const y1=Number(from.value),y2=Number(to.value),obs=manifest?.observations||[];
+ const y1=Number(from.value),y2=Number(to.value),products=manifest?.change_products||[];
  if(!y1||!y2){report.textContent=t("compareNoYears");return}
  if(y1===y2){report.textContent=t("compareSameYear");return}
- const a=obs.filter(o=>p.sources.includes(o.source_id)&&yearOf(o.acquired_at)===y1);
- const b=obs.filter(o=>p.sources.includes(o.source_id)&&yearOf(o.acquired_at)===y2);
- const pa=a.filter(o=>p.match(o)),pb=b.filter(o=>p.match(o));
- const sceneText=(items)=>items.length?items.length+" "+t("records"):"0 "+t("records");
- const productText=(items)=>items.length?items.length+" "+t("processed"):"0 "+t("processed");
- let message=t("compareSummary").replace("{a}",String(y1)).replace("{b}",String(y2))
-  .replace("{ca}",sceneText(a)).replace("{cb}",sceneText(b));
- message+="\\n"+t("compareProducts").replace("{pa}",productText(pa)).replace("{pb}",productText(pb));
- if(p.id==="crater"){
-  const candidates=(manifest?.time_series?.crater_segmentation?.candidate_scenes||[]).filter(s=>[y1,y2].includes(yearOf(s.acquired_at)));
-  message+="\\n"+t("compareCandidate").replace("{n}",String(candidates.length));
-  message+="\\n"+t("compareUnvalidated");
- }else if(!pa.length&&!pb.length){
-  message+="\\n"+t("compareNoRaster");
- }else{
-  message+="\\n"+t("compareNoMetric");
+ const selected=[...selectedModules],lines=[],mapItems=[];
+ selected.forEach(id=>{
+  const p=PARAMS.find(x=>x.id===id);
+  if(id==="crater"){
+   const candidates=(manifest?.time_series?.crater_segmentation?.candidate_scenes||[]).filter(s=>[y1,y2].includes(yearOf(s.acquired_at)));
+   lines.push(t(p?.key||"crater")+": "+candidates.length+" experimental dated outline(s) across the selected years. These are unvalidated and do not establish crater growth.");
+   candidates.forEach(s=>mapItems.push({module:id,label:"Experimental crater-edge candidate",date:String(s.acquired_at||"").slice(0,10),source:"Sentinel-2 L2A",resolution:"10 m source imagery; segmentation candidate",crs:"GeoJSON coordinates (WGS84)",status:"Exploratory · not independently validated",href:(s.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"))?.href,type:"geojson"}));
+   return;
+  }
+  const types=productTypesFor(id),matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
+  if(!matches.length){
+   const records=(manifest?.observations||[]).filter(o=>p?.sources?.includes(o.source_id)&&[y1,y2].includes(yearOf(o.acquired_at))).length;
+   lines.push(t(p?.key||id)+": no published, directly comparable change product for "+y1+" → "+y2+". "+records+" catalogue observation(s) do not substitute for a change raster.");
+   return;
+  }
+  matches.forEach(x=>{
+   lines.push(t(p?.key||id)+": "+x.before_date+" → "+x.after_date+"; "+x.spatial_change_summary?.spatial_extent+"; "+x.spatial_change_summary?.units+". Status: "+x.scientific_status+".");
+   const href=x.assets?.delta_preview||x.assets?.preview;
+   if(href)mapItems.push({module:id,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source:x.pipeline_repository||"Published change product",resolution:(x.resolution_m||"—")+" m",crs:x.crs||"Not specified",status:x.scientific_status||"Status not specified",href,type:"image",product:x});
+  });
+ });
+ if(!selected.length)lines.push("No monitoring modules selected.");
+ report.textContent=lines.join("\n");
+ if(ceChangeGroup&&ceMap){
+  ceChangeGroup.clearLayers();
+  mapItems.filter(x=>x.type==="image").forEach(item=>{
+   const url=item.href.startsWith("http")?item.href:new URL(item.href,"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/").href;
+   const overlay=L.imageOverlay(url,comparisonPreviewBounds(item.product),{opacity:.78,interactive:true});
+   overlay.bindTooltip(escapeHtml(item.label)+" · "+escapeHtml(item.date));
+   ceChangeGroup.addLayer(overlay);
+  });
+  if(mapItems.some(x=>x.type==="image")&&!ceMap.hasLayer(ceChangeGroup))ceChangeGroup.addTo(ceMap);
+  if(!mapItems.some(x=>x.type==="image")&&ceMap.hasLayer(ceChangeGroup))ceMap.removeLayer(ceChangeGroup);
  }
- report.textContent=message;
+ if(layerInfo){
+  layerInfo.innerHTML=mapItems.length?mapItems.map(x=>'<article class="ce-layer-evidence"><strong>'+escapeHtml(x.label)+'</strong><span>'+escapeHtml(x.date)+'</span><dl><dt>Source</dt><dd>'+escapeHtml(x.source)+'</dd><dt>Resolution</dt><dd>'+escapeHtml(x.resolution)+'</dd><dt>CRS</dt><dd>'+escapeHtml(x.crs)+'</dd><dt>Status</dt><dd>'+escapeHtml(x.status)+'</dd></dl></article>').join(""):'<p class="ce-no-map-layer">No georeferenced comparison layer is available for the selected modules and years. The basemap remains visible; no synthetic layer is drawn.</p>';
+ }
  syncCandidateMap();
 }
 function sourcesName(id){return sourceMap().get(id)?.name||id}
@@ -202,10 +235,10 @@ async function load(){
  for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");manifest=data;render();ROOT.dataset.status="loaded";initMap();return}catch(e){lastError=e}}
  ROOT.dataset.status="error";$("ce-loading").textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
 }
-ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.param;drawParameter()}));
+ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.param;if(selectedModules.has(id))selectedModules.delete(id);else selectedModules.add(id);active=id;drawParameter()}));
 $("ce-year-select")?.addEventListener("change",drawParameter);
-$("ce-from-year")?.addEventListener("change",()=>updateYearComparison(PARAMS.find(x=>x.id===active)||PARAMS[0]));
-$("ce-to-year")?.addEventListener("change",()=>updateYearComparison(PARAMS.find(x=>x.id===active)||PARAMS[0]));
+$("ce-from-year")?.addEventListener("change",updateYearComparison);
+$("ce-to-year")?.addEventListener("change",updateYearComparison);
 $("ce-timeline")?.addEventListener("click",e=>{const b=e.target.closest("[data-year]");if(!b)return;$("ce-year-select").value=b.dataset.year;drawParameter()});
 document.addEventListener("darvaza-language-change",e=>setLanguage(e.detail?.language||document.documentElement.dataset.language||"en"));
 setLanguage(document.documentElement.dataset.language||"en");

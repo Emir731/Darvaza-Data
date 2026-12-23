@@ -186,3 +186,16 @@
  #crater-evolution .leaflet-control-layers label{font-size:10px;gap:6px}
  #crater-evolution .leaflet-control-layers-toggle{width:34px;height:34px}
 }
+
+/* Evidence-first multi-module year comparison. */
+#crater-evolution .ce-compare-hint,#crater-evolution .ce-compare-selection{margin:0 0 9px;color:var(--muted);font-size:11px;line-height:1.55}
+#crater-evolution .ce-compare-selection strong{color:var(--accent);font-variant-numeric:tabular-nums}
+#crater-evolution .ce-parameter-list button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent);border-color:var(--accent);background:#303629;color:var(--text)}
+#crater-evolution .ce-compare-layers{display:grid;gap:8px;margin-top:10px}
+#crater-evolution .ce-layer-evidence{padding:11px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
+#crater-evolution .ce-layer-evidence>strong{display:block;color:var(--text);font-size:12px}
+#crater-evolution .ce-layer-evidence>span{display:block;margin-top:3px;color:var(--accent);font:10px var(--mono)}
+#crater-evolution .ce-layer-evidence dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:5px 8px;margin:9px 0 0;font-size:10px;line-height:1.5}
+#crater-evolution .ce-layer-evidence dt{color:var(--muted)}
+#crater-evolution .ce-layer-evidence dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+#crater-evolution .ce-no-map-layer{margin:0;padding:11px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:11px;line-height:1.6}
