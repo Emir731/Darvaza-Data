@@ -27,9 +27,11 @@ try{
    assert(dimensions.sources>=4,"satellite sources missing");
    assert(dimensions.scrollWidth<=dimensions.clientWidth+1,"horizontal overflow on "+preset.name+": "+JSON.stringify(dimensions));
    await page.waitForSelector("#ce-map .leaflet-control-layers-toggle",{timeout:30000});
-   await page.locator('[data-param="crater"]').click();
-   assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","crater parameter should activate the experimental map overlay");
+   assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","crater module should be selected by default");
    await page.locator('[data-param="temperature"]').click();
+   assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","module selection should be multi-select, not exclusive");
+   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","temperature module should be selected alongside crater");
+   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"2","selected module count should update");
    assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter selection should remain exclusive");
    await page.locator('[data-param="vegetation"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Vegetation|Ösümlikler|Bitki|Растительность/);
