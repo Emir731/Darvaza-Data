@@ -23,6 +23,9 @@ on:
       - "tests/responsive-layout.mjs"
       - "tests/site-smoke.mjs"
       - "scripts/checkpoint-run.mjs"
+      - "scripts/site-contract-check.py"
+      - "scripts/elevation-cache-check.py"
+      - "scripts/check-localization.mjs"
   push:
     branches:
       - feature/landsat-products-ui
@@ -93,7 +96,11 @@ jobs:
           node-version: "22"
       - name: Validate geography source and regression tests
         run: |
-          node scripts/checkpoint-run.mjs source-validation --files app.js i18n.js country-explorer.js crater-evolution.js tests/crater-evolution-responsive.mjs tests/map-layer-review.mjs tests/responsive-layout.mjs tests/national-geography.test.mjs scripts/build-elevation-cache.py scripts/build-provider-legend-cache.py scripts/checkpoint-run.mjs .github/workflows/verify-site.yml -- bash -lc 'set -euo pipefail; node --check app.js; node --check i18n.js; node --check country-explorer.js; node --check crater-evolution.js; node --check tests/crater-evolution-responsive.mjs; node --check tests/map-layer-review.mjs; node --check tests/responsive-layout.mjs; node --check scripts/checkpoint-run.mjs; python -c "import ast, pathlib; ast.parse(pathlib.Path(\"scripts/build-elevation-cache.py\").read_text(encoding=\"utf-8\")); ast.parse(pathlib.Path(\"scripts/build-provider-legend-cache.py\").read_text(encoding=\"utf-8\"))"; node --test tests/national-geography.test.mjs'
+          node scripts/checkpoint-run.mjs source-validation --files app.js i18n.js country-explorer.js crater-evolution.js tests/crater-evolution-responsive.mjs tests/map-layer-review.mjs tests/responsive-layout.mjs tests/national-geography.test.mjs scripts/build-elevation-cache.py scripts/build-provider-legend-cache.py scripts/checkpoint-run.mjs scripts/site-contract-check.py scripts/elevation-cache-check.py .github/workflows/verify-site.yml -- bash -lc 'set -euo pipefail; node --check app.js; node --check i18n.js; node --check country-explorer.js; node --check crater-evolution.js; node --check tests/crater-evolution-responsive.mjs; node --check tests/map-layer-review.mjs; node --check tests/responsive-layout.mjs; node --check scripts/checkpoint-run.mjs; python -c "import ast, pathlib; ast.parse(pathlib.Path(\"scripts/build-elevation-cache.py\").read_text(encoding=\"utf-8\")); ast.parse(pathlib.Path(\"scripts/build-provider-legend-cache.py\").read_text(encoding=\"utf-8\"))"; node --test tests/national-geography.test.mjs'
+      - name: Audit TM, TR and RU localization coverage
+        run: node scripts/checkpoint-run.mjs localization-audit --files scripts/check-localization.mjs i18n.js index.html -- node scripts/check-localization.mjs
+      - name: Verify HTML assets, geography catalogue and public WMS layers
+        run: node scripts/checkpoint-run.mjs site-contracts --files scripts/site-contract-check.py index.html geography/catalog.json -- python scripts/site-contract-check.py
       - name: Install Playwright package
         timeout-minutes: 8
         run: npm install --no-save playwright@1.56.1
@@ -153,6 +160,8 @@ jobs:
         run: python -m pip install --disable-pip-version-check rasterio numpy
       - name: Build country-clipped Copernicus DEM raster mesh
         run: python scripts/build-elevation-cache.py
+      - name: Validate generated Copernicus DEM raster mesh
+        run: node scripts/checkpoint-run.mjs dem-cache-validation --files scripts/elevation-cache-check.py geography/assets/elevation-cache.json -- python scripts/elevation-cache-check.py
       - name: Start local static website
         run: |
           python3 -m http.server 8000 > /tmp/darvaza-site.log 2>&1 &
