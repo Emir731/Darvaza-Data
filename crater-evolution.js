@@ -176,7 +176,7 @@ function updateYearComparison(){
 }
 
 function sourcesName(id){return sourceMap().get(id)?.name||id}
-function setLanguage(next){language=COPY[next]?next:"en";const mapTitle=ROOT.querySelector("[data-ce-copy=\"map\"]");if(mapTitle)mapTitle.textContent=t("map");const mapNote=$("ce-map-note");if(mapNote&&!manifest)mapNote.textContent=t("mapPending");ROOT.querySelectorAll("[data-ce-copy]").forEach(el=>{el.textContent=t(el.dataset.ceCopy)});render()}
+function setLanguage(next){language=COPY[next]?next:"en";refreshMapControl();const mapTitle=ROOT.querySelector("[data-ce-copy=\"map\"]");if(mapTitle)mapTitle.textContent=t("map");const mapNote=$("ce-map-note");if(mapNote&&!manifest)mapNote.textContent=t("mapPending");ROOT.querySelectorAll("[data-ce-copy]").forEach(el=>{el.textContent=t(el.dataset.ceCopy)});render()}
 async function load(){
  const urls=["./manifest-live.json","https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true","./manifest.json"];
  let lastError;
