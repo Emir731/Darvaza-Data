@@ -40,7 +40,7 @@ async function initMap(){
  if(!root)return;
  if(!window.L){root.innerHTML='<p class="ce-map-fallback">Interactive map library unavailable. Spatial measurements are withheld.</p>';return}
  const craterPoint=[40.25258,58.43933];
- ceMap=L.map(root,{scrollWheelZoom:false,zoomControl:true}).setView(craterPoint,15);
+ ceMap=L.map(root,{scrollWheelZoom:false,zoomControl:true}).setView(craterPoint,17);
  L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"}).addTo(ceMap);
  L.control.scale({imperial:false,metric:true,position:"bottomleft",maxWidth:110}).addTo(ceMap);
  const locationIcon=L.divIcon({className:"ce-crater-location-icon",html:'<span class="ce-crater-location-pulse"></span><span class="ce-crater-location-core"></span>',iconSize:[28,28],iconAnchor:[14,14]});
@@ -53,7 +53,8 @@ async function initMap(){
  }});
  ceMap.addControl(new NorthControl());
  const scenes=manifest?.time_series?.crater_segmentation?.candidate_scenes||[];
- const palette=["#e1bd73","#68b8a2","#a6b6d6","#d58b6a"];
+ const palette=["#e1bd73","#68b8a2","#a6b6d6","#d58b6a","#c4a1d8","#8eb8d8"];
+ const overlays={},bounds=[];
  let shown=0;
  for(let i=0;i<scenes.length;i++){
   const scene=scenes[i],asset=(scene.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"));
@@ -61,10 +62,22 @@ async function initMap(){
   try{
    const url=asset.href.startsWith("http")?asset.href:new URL(asset.href,"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/").href;
    const response=await fetch(url);if(!response.ok)continue;
-   const geo=await response.json();
-   const layer=L.geoJSON(geo,{style:{color:palette[i%palette.length],weight:2,fillOpacity:.08,dashArray:"5 4"}});
-   if(layer.getLayers().length){layer.addTo(ceMap);layer.bindTooltip("Exploratory candidate · "+String(scene.acquired_at||"").slice(0,10));shown++}
+   const geo=await response.json(),date=String(scene.acquired_at||"").slice(0,10)||"Date unavailable";
+   const color=palette[i%palette.length];
+   const layer=L.geoJSON(geo,{style:{color,weight:3,opacity:.95,fillColor:color,fillOpacity:.10,dashArray:"7 5"},
+    onEachFeature:(feature,featureLayer)=>featureLayer.bindTooltip("Possible crater edge · "+date)});
+   if(layer.getLayers().length){
+    const label="Possible edge · "+date;
+    overlays[label]=layer;layer.addTo(ceMap);
+    const b=layer.getBounds();if(b.isValid())bounds.push(b);
+    shown++;
+   }
   }catch(error){console.warn("Candidate boundary unavailable:",error)}
+ }
+ if(Object.keys(overlays).length){
+  L.control.layers(null,overlays,{collapsed:false,position:"topright",sortLayers:false}).addTo(ceMap);
+  const all=L.latLngBounds(bounds);
+  if(all.isValid())ceMap.fitBounds(all.pad(.65),{maxZoom:18});
  }
  $("ce-map-note").textContent=shown?t("mapAvailable").replace("{n}",String(shown)):t("mapMissing");
  setTimeout(()=>ceMap.invalidateSize(),120);
