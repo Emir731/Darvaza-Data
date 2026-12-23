@@ -42,3 +42,18 @@
 @media(max-width:900px){.ce-map-card,.ce-map-card+.ce-card,.ce-side-stack{grid-column:auto;grid-row:auto}#ce-map{height:250px}.ce-heading{display:block}.ce-summary{justify-content:flex-start;margin-top:12px}.ce-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#crater-evolution{padding:13px;margin:12px 0 18px}.ce-parameter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-parameter-list button{font-size:10px;min-height:42px;padding:8px}.ce-source-grid{grid-template-columns:minmax(0,1fr)}.ce-card{padding:12px}.ce-summary span{font-size:8px}.ce-observations li{grid-template-columns:74px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#crater-evolution *{scroll-behavior:auto!important;transition:none!important}}
+/* Active map legend, following the national explorer legend hierarchy. */
+.ce-active-legend{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(31,43,35,.92),rgba(20,29,23,.96))}
+.ce-legend-empty{font-size:10px;line-height:1.55;color:var(--muted)}
+.ce-legend-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ce-legend-heading strong{font:9px var(--mono);letter-spacing:.08em;color:var(--text)}
+.ce-legend-heading span{font:9px var(--mono);color:var(--accent);text-align:right}
+.ce-legend-item{padding-top:9px;border-top:1px solid rgba(95,112,99,.22)}
+.ce-legend-item p{margin:0 0 8px;color:var(--muted);font-size:10px;line-height:1.6}
+.ce-legend-key{display:flex;align-items:center;gap:9px;margin:6px 0;color:var(--muted);font-size:10px;line-height:1.45}
+.ce-legend-symbol{display:inline-block;flex:none;width:25px;height:11px}
+.ce-legend-point{width:10px;height:10px;margin:0 7px;border:2px solid #e1bd73;border-radius:50%;background:#e1bd73;box-shadow:0 0 0 2px rgba(225,189,115,.2)}
+.ce-legend-outline{height:0;border-top:2px dashed var(--ce-legend-color,#e1bd73)}
+.ce-legend-basemap{height:12px;border:1px solid #65766b;border-radius:2px;background:linear-gradient(135deg,#45594a,#78816c 48%,#394d42)}
+.ce-legend-item small{display:block;margin-top:8px;color:var(--dim);font-size:9px;line-height:1.6}
+@media(max-width:640px){.ce-active-legend{padding:11px}.ce-legend-heading{align-items:flex-start;flex-direction:column}.ce-legend-heading span{text-align:left}}
