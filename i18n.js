@@ -8854,6 +8854,18 @@
   Object.assign(translations, translationsTMCraterEvolution);
   Object.assign(translationsTR, translationsTRCraterEvolution);
   Object.assign(translationsRU, translationsRUCEvolution);
+  const translationsTMStaticAudit = {
+    "Select a monitoring parameter to see the map symbols and data limitations.":"Kartadaky belgileri we maglumat çäklendirmelerini görmek üçin gözegçilik parametrini saýlaň."
+  };
+  const translationsTRStaticAudit = {
+    "Select a monitoring parameter to see the map symbols and data limitations.":"Haritadaki işaretleri ve veri sınırlamalarını görmek için bir izleme parametresi seçin."
+  };
+  const translationsRUStaticAudit = {
+    "Select a monitoring parameter to see the map symbols and data limitations.":"Выберите параметр мониторинга, чтобы увидеть обозначения на карте и ограничения данных."
+  };
+  Object.assign(translations, translationsTMStaticAudit);
+  Object.assign(translationsTR, translationsTRStaticAudit);
+  Object.assign(translationsRU, translationsRUStaticAudit);
   const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
