@@ -21,36 +21,37 @@ try{
    await page.waitForFunction(()=>document.querySelector("#crater-evolution")?.dataset.status==="loaded",{timeout:30000});
    const dimensions=await page.evaluate(()=>{
     const r=document.querySelector("#crater-evolution").getBoundingClientRect();
-    return {width:r.width,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,buttons:document.querySelectorAll("#ce-parameter-list button").length,sources:document.querySelectorAll("#ce-sources .ce-source").length};
+    return {width:r.width,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,buttons:document.querySelectorAll("#ce-parameter-list button").length};
    });
-   assert.equal(dimensions.buttons,9,"parameter controls missing");
-   assert(dimensions.sources>=4,"satellite sources missing");
+   assert.equal(dimensions.buttons,8,"eight useful monitoring parameters should remain");
+   assert.equal(await page.locator('[data-param="crater"]').count(),0,"experimental crater-edge parameter must be removed");
+   assert.equal(await page.locator("#ce-sources").count(),0,"catalogue source inventory clutter should be removed from this section");
+   assert.equal(await page.locator("#ce-timeline").count(),0,"raw observation timeline should be removed from this section");
    assert(dimensions.scrollWidth<=dimensions.clientWidth+1,"horizontal overflow on "+preset.name+": "+JSON.stringify(dimensions));
    const layerControl=page.locator("#ce-map .leaflet-control-layers");
    await layerControl.waitFor({state:"visible",timeout:30000});
    const layerToggle=layerControl.locator(".leaflet-control-layers-toggle");
-   if(await layerToggle.isVisible()){
-    // Leaflet expands this control on pointer hover; a pointer click can make
-    // the toggle disappear between Playwright's visibility check and click.
-    // Trigger the native click without moving the pointer, then verify the
-    // actual layer list becomes visible.
-    await layerToggle.evaluate(el=>el.click());
-   }
+   if(await layerToggle.isVisible())await layerToggle.evaluate(el=>el.click());
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible",timeout:10000});
    const layerOptions=await layerControl.locator(".leaflet-control-layers-list").innerText();
    assert.match(layerOptions,/Satellite imagery|Hemra suraty|Спутниковый снимок|Uydu görüntüsü/i,"satellite basemap option missing");
    assert.match(layerOptions,/Topographic|ÝER RELÝEFI|Topografik|Топографическая/i,"topographic basemap option missing");
-   assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","crater module should be selected by default");
+   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"8","all eight useful parameters should be selected initially");
    await page.locator('[data-param="temperature"]').click();
-   assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","module selection should be multi-select, not exclusive");
-   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","temperature module should be selected alongside crater");
-   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"2","selected module count should update");
-   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter selection should remain exclusive");
+   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"false","parameter toggle should deselect");
+   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"7","selected parameter count should update");
+   await page.locator('[data-param="temperature"]').click();
+   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter toggle should reselect");
    await page.locator('[data-param="vegetation"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Vegetation|Ösümlikler|Bitki|Растительность/);
-   await page.locator("#ce-year-select").selectOption("all");
+   assert.equal(await page.locator("#ce-from-year option").count()>0,true,"comparison years should be available");
+   assert.equal(await page.locator("#ce-to-year option").count()>0,true,"comparison years should be available");
    await page.locator('[data-language="tr"]').click();
-   assert.match(await page.locator("#ce-detail-title").textContent(),/Yüzey sıcaklığı|Bitki örtüsü|Krater alanı/);
+   assert.match(await page.locator("#ce-detail-title").textContent(),/Bitki örtüsü/,"Turkish module title should be translated");
+   await page.locator('[data-language="ru"]').click();
+   assert.match(await page.locator("#ce-detail-title").textContent(),/Растительность/,"Russian module title should be translated");
+   await page.locator('[data-language="tm"]').click();
+   assert.match(await page.locator("#ce-detail-title").textContent(),/Ösümlikler/,"Turkmen module title should be translated");
    assert.deepEqual(errors,[],"browser errors: "+errors.join("; "));
    console.log("PASS round "+round+" · "+preset.name+" · "+JSON.stringify(dimensions));
    await context.close();
