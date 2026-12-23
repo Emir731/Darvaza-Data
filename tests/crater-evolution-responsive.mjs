@@ -26,7 +26,16 @@ try{
    assert.equal(dimensions.buttons,9,"parameter controls missing");
    assert(dimensions.sources>=4,"satellite sources missing");
    assert(dimensions.scrollWidth<=dimensions.clientWidth+1,"horizontal overflow on "+preset.name+": "+JSON.stringify(dimensions));
-   await page.waitForSelector("#ce-map .leaflet-control-layers-toggle",{timeout:30000});
+   const layerControl=page.locator("#ce-map .leaflet-control-layers");
+   await layerControl.waitFor({state:"visible",timeout:30000});
+   const layerToggle=layerControl.locator(".leaflet-control-layers-toggle");
+   if(await layerToggle.isVisible()){
+    await layerToggle.click();
+   }
+   await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible",timeout:10000});
+   const layerOptions=await layerControl.locator(".leaflet-control-layers-list").innerText();
+   assert.match(layerOptions,/Satellite imagery/,"satellite basemap option missing");
+   assert.match(layerOptions,/Topographic/,"topographic basemap option missing");
    assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","crater module should be selected by default");
    await page.locator('[data-param="temperature"]').click();
    assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","module selection should be multi-select, not exclusive");
