@@ -1,4 +1,4 @@
-import { chromium, devices } from "playwright";
+import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const base=process.env.BASE_URL||"http://127.0.0.1:8000/";
 const presets=[
@@ -10,7 +10,8 @@ const browser=await chromium.launch({headless:true});
 try{
  for(let round=1;round<=3;round++){
   for(const preset of presets){
-   const context=await browser.newContext(preset);
+   const {name,...contextOptions}=preset;
+   const context=await browser.newContext(contextOptions);
    const page=await context.newPage();
    const errors=[];
    page.on("pageerror",e=>errors.push(e.message));
