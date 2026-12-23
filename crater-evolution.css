@@ -221,3 +221,13 @@
 #crater-evolution .ce-change-result .ce-result-status{margin:0;font-size:10px;color:var(--accent)}
 #crater-evolution .ce-map-result-note{padding:10px;border-radius:6px;background:var(--surface-2);font-size:11px;color:var(--accent)}
 @media(max-width:980px){#crater-evolution .ce-layout{grid-template-columns:1fr}}
+
+/* Module-specific comparison detail and map-layer interpretation. */
+#crater-evolution .ce-result-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+#crater-evolution .ce-result-meta span{font-size:10px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+#crater-evolution .ce-result-meta b{color:var(--text);font-weight:600}
+#crater-evolution .ce-result-sector-detail{grid-template-columns:70px 65px minmax(0,1fr);align-items:start;gap:8px}
+#crater-evolution .ce-result-sector-detail small{line-height:1.5;text-align:right}
+#crater-evolution .ce-map-result-note{line-height:1.6}
+#crater-evolution .ce-map-result-note p{margin:5px 0 0;color:var(--muted)}
+@media(max-width:420px){#crater-evolution .ce-result-meta{grid-template-columns:1fr}#crater-evolution .ce-result-sector-detail{grid-template-columns:58px 60px minmax(0,1fr);gap:5px}#crater-evolution .ce-result-sector-detail small{font-size:9px}}
