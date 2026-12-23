@@ -37,7 +37,7 @@ const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
 function yearOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d.getUTCFullYear()}
 function sourceMap(){return new Map((manifest?.sources||[]).map(s=>[s.id,s]))}
 function productReady(id){return (manifest?.observations||[]).some(o=>PARAMS.find(p=>p.id===id)?.match(o))}
-let ceMap=null,ceCandidateGroup=null,ceChangeGroup=null;
+let ceMap=null,ceCandidateGroup=null;
 async function initMap(){
  const root=$("ce-map");
  if(!root)return;
