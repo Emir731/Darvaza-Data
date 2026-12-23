@@ -9008,7 +9008,7 @@
     "SOURCE CODE": "ИСХОДНЫЙ КОД",
     "Locked three-dimensional Earth globe focused on the Darvaza gas crater in Turkmenistan": "Зафиксированный трёхмерный глобус Земли с центром на газовом кратере Дарваза в Туркменистане",
     "Earlier Landsat observation": "Более раннее наблюдение Landsat",
-    "Later Landsat observation": "Более позднее наблюдение Landsat"
+    "Later Landsat observation": "Более позднее наблюдение Landsat",
     "3 km x 3 km window centred on Darvaza crater": "Окно 3 × 3 км с центром у кратера Дарваза",
   };
   Object.assign(translationsRU, translationsRUFullStaticCoverage);
