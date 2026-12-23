@@ -167,8 +167,10 @@ async function reviewPersona(persona, pass) {
   page.setDefaultTimeout(12000);
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  const macrostratTileFailures = new Set();
   page.on("console", message => {
     if (message.type() === "warning" && message.text().includes("MAP TILE REQUEST FAILED")) {
+      macrostratTileFailures.add(message.text());
       console.warn(message.text());
     }
   });
@@ -307,6 +309,9 @@ async function reviewPersona(persona, pass) {
     });
     if (!analysisVisible) failures.push(persona.label + " pass " + pass + ": Darvaza analysis action did not navigate to its section");
     if (pageErrors.length) failures.push(persona.label + " pass " + pass + ": browser errors: " + pageErrors.join("; "));
+    if (macrostratTileFailures.size) {
+      failures.push(persona.label + " pass " + pass + ": Macrostrat geology tile requests failed: " + [...macrostratTileFailures].join(" | "));
+    }
     console.log("PERSONA PASS | " + persona.label + " | " + pass + "/3 | 16 map entries reviewed");
   } catch (error) {
     failures.push(persona.label + " pass " + pass + ": unexpected browser failure: " + error.message);
