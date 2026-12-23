@@ -34,6 +34,33 @@ const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
 function yearOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d.getUTCFullYear()}
 function sourceMap(){return new Map((manifest?.sources||[]).map(s=>[s.id,s]))}
 function productReady(id){return (manifest?.observations||[]).some(o=>PARAMS.find(p=>p.id===id)?.match(o))}
+let ceMap=null;
+async function initMap(){
+ const root=$("ce-map");
+ if(!root)return;
+ if(!window.L){root.innerHTML='<p class="ce-map-fallback">Interactive map library unavailable. Spatial measurements are withheld.</p>';return}
+ ceMap=L.map(root,{scrollWheelZoom:false}).setView([40.25258,58.43933],16);
+ L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"}).addTo(ceMap);
+ L.circleMarker([40.25258,58.43933],{radius:4,color:"#e1bd73",weight:2,fillColor:"#e1bd73",fillOpacity:1}).addTo(ceMap).bindTooltip("Darvaza gas crater · reference centre");
+ const scenes=manifest?.time_series?.crater_segmentation?.candidate_scenes||[];
+ const palette=["#e1bd73","#68b8a2","#a6b6d6","#d58b6a"];
+ let shown=0;
+ for(let i=0;i<scenes.length;i++){
+  const scene=scenes[i],asset=(scene.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"));
+  if(!asset)continue;
+  try{
+   const url=asset.href.startsWith("http")?asset.href:new URL(asset.href,"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/").href;
+   const response=await fetch(url);if(!response.ok)continue;
+   const geo=await response.json();
+   const layer=L.geoJSON(geo,{style:{color:palette[i%palette.length],weight:2,fillOpacity:.08,dashArray:"5 4"}});
+   if(layer.getLayers().length){layer.addTo(ceMap);layer.bindTooltip("Exploratory candidate · "+String(scene.acquired_at||"").slice(0,10));shown++}
+  }catch(error){console.warn("Candidate boundary unavailable:",error)}
+ }
+ $("ce-map-note").textContent=shown
+  ?"Exploratory candidate outlines from "+shown+" dated Sentinel-2 scenes. They are unstable and not a validated crater rim or area."
+  :"No spatial boundary product is available. The marker shows only the crater reference location.";
+ setTimeout(()=>ceMap.invalidateSize(),120);
+}
 function render(){
  if(!manifest)return;
  const observations=manifest.observations||[],sources=sourceMap();
@@ -69,7 +96,7 @@ function setLanguage(next){language=COPY[next]?next:"en";ROOT.querySelectorAll("
 async function load(){
  const urls=["./manifest-live.json","https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true","./manifest.json"];
  let lastError;
- for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");manifest=data;render();ROOT.dataset.status="loaded";return}catch(e){lastError=e}}
+ for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");manifest=data;render();ROOT.dataset.status="loaded";initMap();return}catch(e){lastError=e}}
  ROOT.dataset.status="error";$("ce-loading").textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
 }
 ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.param;drawParameter()}));
