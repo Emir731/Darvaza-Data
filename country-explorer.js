@@ -866,6 +866,17 @@
     const action=document.querySelector('[data-module-action="'+CSS.escape(id)+'"]');
     if(!record||!map){if(checkbox)checkbox.checked=false;return;}
     if(enabled){
+      // Keep the map readable: only one thematic overlay may be active at a time.
+      // Base-map imagery/topography is managed separately and is not affected.
+      for(const other of layerRecords){
+        if(other.id===id)continue;
+        const otherLayer=activeLayers.get(other.id);
+        if(otherLayer&&map.hasLayer(otherLayer))map.removeLayer(otherLayer);
+        const otherCheckbox=document.querySelector('[data-layer-toggle="'+CSS.escape(other.id)+'"]');
+        if(otherCheckbox)otherCheckbox.checked=false;
+        const otherAction=document.querySelector('[data-module-action="'+CSS.escape(other.id)+'"]');
+        if(otherAction)otherAction.textContent=other.actionLabel||"SHOW LAYER";
+      }
       let layer=activeLayers.get(id);
       if(!layer){layer=makeLayer(record);if(layer)activeLayers.set(id,layer);}
       if(!layer){
