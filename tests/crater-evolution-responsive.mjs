@@ -48,6 +48,9 @@ try{
    if(!hasComparableYears){
     assert.equal(await page.locator("#ce-date-compare").isVisible(),true,"published same-year image-date pairs should be offered separately");
     assert((await page.locator("#ce-date-pair option").count())>0,"available image-date pairs should be selectable");
+    assert.equal(await page.locator("#ce-time-granularity").inputValue(),"Month","published same-year pairs should be classified at month granularity");
+    assert.match(await page.locator("#ce-time-granularity").locator("option:checked").textContent(),/Month to month|Aydan aya|Aýdan aýa|Месяц к месяцу/i,"temporal granularity label should be localized");
+
     assert((await page.locator("#ce-compare-layers .ce-change-result").count())>0,"date-pair comparison should show measured results");
     await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});
    }
