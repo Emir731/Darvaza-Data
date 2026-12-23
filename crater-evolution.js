@@ -1,0 +1,82 @@
+(() => {
+"use strict";
+const ROOT=document.getElementById("crater-evolution");
+if(!ROOT)return;
+const $=id=>document.getElementById(id);
+const SOURCES={
+ "landsat-c2-l2":{name:"Landsat 8/9",group:"optical-thermal",note:"Optical indices and thermal infrared; LST is surface temperature, not flame temperature."},
+ "sentinel-2-l2a":{name:"Sentinel-2",group:"optical",note:"Multispectral surface reflectance; no thermal band."},
+ "sentinel-1-grd":{name:"Sentinel-1 GRD",group:"radar",note:"C-band SAR backscatter; not a temperature measurement."},
+ "sentinel-1-rtc":{name:"Sentinel-1 RTC",group:"radar",note:"Terrain-corrected VV/VH backscatter."},
+ "viirs-375m":{name:"VIIRS",group:"thermal-detection",note:"375 m active-fire detections; not a thermal image or crater temperature."},
+ "modis-thermal":{name:"MODIS",group:"thermal-detection",note:"Active-fire detections; coarse pixels cannot define the crater rim."},
+ "aster":{name:"ASTER",group:"optical-thermal",note:"Multispectral and thermal archive; no local product is assumed until published."}
+};
+const COPY={
+ en:{eyebrow:"MULTI-SATELLITE CRATER OBSERVATORY",title:"Crater evolution & environmental monitoring",intro:"Track the crater and its surroundings through independent satellite archives. Every result is tied to a published observation; missing measurements stay missing.",layers:"MONITORING PARAMETERS",crater:"Crater footprint",temperature:"Land-surface temperature",fire:"Active-fire detections",vegetation:"Vegetation · NDVI",moisture:"Surface moisture",reflectance:"Surface reflectance & albedo",radar:"Radar backscatter",cover:"Land cover",elevation:"Terrain & elevation",timeline:"OBSERVATION TIMELINE",sources:"SATELLITE SOURCES",coverage:"Published catalogue coverage",none:"No validated measurement is currently published for this parameter.",catalogue:"Catalogue records only",processed:"Processed raster published",validated:"Independent validation complete",limited:"Limited / complementary source",status:"DATA STATUS",warning:"Scientific limits",warningText:"A hotspot is not crater temperature. Sentinel-2 has no thermal band. MODIS and VIIRS pixels are too coarse for precise rim mapping. Candidate segmentation is not a validated crater boundary. Cross-sensor values are never silently substituted or averaged.",range:"Observed date range",records:"catalogue records",noData:"No observations available in the loaded manifest.",loading:"Loading published satellite records…",error:"Satellite catalogue could not be loaded. Measurements are withheld.",sourceNote:"Source and resolution are shown separately; catalogue availability does not mean a processed product exists.",year:"Year",all:"All years",earlier:"Earlier",later:"Later",compare:"Compare selected years",noCompare:"No validated year-to-year crater area comparison is available yet.",notTemp:"No direct crater or flame temperature is inferred from these data.",layersHint:"Select a parameter to inspect its evidence and limitations."},
+ tm:{eyebrow:"KÖP UÝDULY KRATER GÖZEGÇILIGI",title:"Krateriň ösüşi we daşky gurşawa gözegçilik",intro:"Krateri we onuň töweregini dürli hemra arhiwleri arkaly öwreniň. Her netije çap edilen gözegçilik bilen baglanyşykly; ýok maglumatlar oýlanyp tapylmaýar.",layers:"GÖZEGÇILIK PARAMETRLERI",crater:"Krateriň meýdany",temperature:"Ýer üstüniň temperaturasy",fire:"Ot çeşmesiniň anyklamalary",vegetation:"Ösümlikler · NDVI",moisture:"Ýerüsti çyglylyk",reflectance:"Ýer üstüniň şöhle serpikdirmesi",radar:"Radar yzyna serpikmesi",cover:"Ýer örtügi",elevation:"Relýef we beýiklik",timeline:"GÖZEGÇILIK WAGT ÇIZGISI",sources:"HEMRA ÇEŞMELERI",coverage:"Çap edilen katalog maglumatlary",none:"Bu parametr üçin tassyklanan ölçeg çap edilmedi.",catalogue:"Diňe katalog ýazgylary",processed:"Işlenen raster çap edildi",validated:"Garaşsyz tassyklama tamamlandy",limited:"Çäklendirilen / goşmaça çeşme",status:"MAGLUMAT ÝAGDAÝY",warning:"Ylmy çäklendirmeler",warningText:"Ot nokady krateriň temperaturasy däldir. Sentinel-2-de termiki zolak ýok. MODIS we VIIRS pikseli krateriň gyrasyny takyk kartalaşdyrmak üçin örän uludyr. Synag segmentasiýasy tassyklanan araçäk däldir. Dürli sensorlaryň bahalary gizlin çalşyrylmaýar ýa-da ortaça alynmaýar.",range:"Gözegçilik seneleri",records:"katalog ýazgysy",noData:"Ýüklenen sanawda gözegçilik ýok.",loading:"Çap edilen hemra ýazgylary ýüklenýär…",error:"Hemra katalogy ýüklenmedi. Ölçegler görkezilmeýär.",sourceNote:"Çeşme we çözgüt aýratyn görkezilýär; katalogda bolmagy işlenen önümiň bardygyny aňlatmaýar.",year:"Ýyl",all:"Ähli ýyllar",earlier:"Öňki",later:"Soňky",compare:"Saýlanan ýyllary deňeşdir",noCompare:"Krater meýdanynyň ýyllar boýunça tassyklanan deňeşdirmesi entek ýok.",notTemp:"Bu maglumatlardan krateriň ýa-da alawyň göni temperaturasy çykarylmaýar.",layersHint:"Subutnamalary we çäklendirmeleri görmek üçin parametri saýlaň."},
+ tr:{eyebrow:"ÇOK UYDULU KRATER GÖZLEMEVİ",title:"Krater evrimi ve çevresel izleme",intro:"Krateri ve çevresini farklı uydu arşivleriyle takip edin. Her sonuç yayımlanmış bir gözleme dayanır; eksik ölçümler uydurulmaz.",layers:"İZLEME PARAMETRELERİ",crater:"Krater alanı",temperature:"Yüzey sıcaklığı",fire:"Aktif yangın tespitleri",vegetation:"Bitki örtüsü · NDVI",moisture:"Yüzey nemi",reflectance:"Yüzey yansıtımı ve albedo",radar:"Radar geri saçılımı",cover:"Arazi örtüsü",elevation:"Arazi ve yükseklik",timeline:"GÖZLEM ZAMAN ÇİZELGESİ",sources:"UYDU KAYNAKLARI",coverage:"Yayımlanmış katalog kapsamı",none:"Bu parametre için doğrulanmış ölçüm yayımlanmadı.",catalogue:"Yalnızca katalog kayıtları",processed:"İşlenmiş raster yayımlandı",validated:"Bağımsız doğrulama tamamlandı",limited:"Sınırlı / tamamlayıcı kaynak",status:"VERİ DURUMU",warning:"Bilimsel sınırlamalar",warningText:"Bir sıcak nokta krater sıcaklığı değildir. Sentinel-2 termal bant içermez. MODIS ve VIIRS pikselleri krater sınırını hassas haritalamak için kabadır. Aday segmentasyon doğrulanmış krater sınırı değildir. Sensörler arası değerler sessizce değiştirilmez veya ortalanmaz.",range:"Gözlem tarih aralığı",records:"katalog kaydı",noData:"Yüklenen manifestte gözlem bulunmuyor.",loading:"Yayımlanmış uydu kayıtları yükleniyor…",error:"Uydu kataloğu yüklenemedi. Ölçümler gösterilmiyor.",sourceNote:"Kaynak ve çözünürlük ayrı gösterilir; katalog kaydı, işlenmiş ürün bulunduğu anlamına gelmez.",year:"Yıl",all:"Tüm yıllar",earlier:"Önceki",later:"Sonraki",compare:"Seçilen yılları karşılaştır",noCompare:"Henüz doğrulanmış yıllar arası krater alanı karşılaştırması yok.",notTemp:"Bu verilerden kraterin veya alevin doğrudan sıcaklığı çıkarılmaz.",layersHint:"Kanıtları ve sınırlamaları incelemek için bir parametre seçin."},
+ ru:{eyebrow:"МНОГОСПУТНИКОВАЯ ОБСЕРВАТОРИЯ КРАТЕРА",title:"Эволюция кратера и экологический мониторинг",intro:"Наблюдайте за кратером и его окрестностями по архивам разных спутников. Каждый результат связан с опубликованным наблюдением; отсутствующие измерения не выдумываются.",layers:"ПАРАМЕТРЫ МОНИТОРИНГА",crater:"Площадь кратера",temperature:"Температура поверхности",fire:"Обнаружения активного горения",vegetation:"Растительность · NDVI",moisture:"Влажность поверхности",reflectance:"Отражательная способность и альбедо",radar:"Радиолокационное обратное рассеяние",cover:"Земной покров",elevation:"Рельеф и высота",timeline:"ВРЕМЕННАЯ ШКАЛА НАБЛЮДЕНИЙ",sources:"СПУТНИКОВЫЕ ИСТОЧНИКИ",coverage:"Опубликованный охват каталога",none:"Для этого параметра нет опубликованного подтверждённого измерения.",catalogue:"Только записи каталога",processed:"Опубликован обработанный растр",validated:"Независимая проверка завершена",limited:"Ограниченный / дополнительный источник",status:"СТАТУС ДАННЫХ",warning:"Научные ограничения",warningText:"Тепловая точка не является температурой кратера. У Sentinel-2 нет теплового канала. Пиксели MODIS и VIIRS слишком крупные для точного картирования края кратера. Кандидатная сегментация не является подтверждённой границей. Значения разных сенсоров не подменяются и не усредняются скрытно.",range:"Диапазон дат наблюдений",records:"записей каталога",noData:"В загруженном манифесте нет наблюдений.",loading:"Загрузка опубликованных спутниковых записей…",error:"Не удалось загрузить спутниковый каталог. Измерения скрыты.",sourceNote:"Источник и разрешение показаны отдельно; наличие записи каталога не означает наличие обработанного продукта.",year:"Год",all:"Все годы",earlier:"Ранее",later:"Позже",compare:"Сравнить выбранные годы",noCompare:"Подтверждённое сравнение площади кратера по годам пока отсутствует.",notTemp:"По этим данным нельзя определить прямую температуру кратера или пламени.",layersHint:"Выберите параметр, чтобы изучить его доказательства и ограничения."}
+};
+const PARAMS=[
+ {id:"crater",key:"crater",sources:["sentinel-2-l2a"],match:o=>false,detail:"Sentinel-2 candidate masks exist in the manifest, but the current candidates are unstable and independently unvalidated. No crater area or growth class is published."},
+ {id:"temperature",key:"temperature",sources:["landsat-c2-l2"],match:o=>!!(o.surface_temperature_c||(o.assets||[]).some(a=>a.role==="preview"&&/lst|temperature/i.test((a.id||"")+" "+(a.title||"")))),detail:"Only processed Landsat ST products can support numeric land-surface-temperature summaries. They do not measure flame temperature."},
+ {id:"fire",key:"fire",sources:["viirs-375m","modis-thermal"],match:o=>!!(o.processing_version||"").startsWith("firms-discovery/"),detail:"VIIRS/MODIS FIRMS detections are point detections with overpass, confidence and pixel-size limits; they are not temperature rasters."},
+ {id:"vegetation",key:"vegetation",sources:["sentinel-2-l2a","landsat-c2-l2"],match:o=>(o.assets||[]).some(a=>/ndvi/i.test((a.id||"")+" "+(a.title||""))),detail:"NDVI requires a published, quality-screened raster or numeric series. A catalogue scene alone is not a vegetation-change measurement."},
+ {id:"moisture",key:"moisture",sources:["sentinel-2-l2a","landsat-c2-l2"],match:o=>(o.assets||[]).some(a=>/ndmi|moisture/i.test((a.id||"")+" "+(a.title||""))),detail:"Surface-moisture indices are proxies and are affected by soil, vegetation and acquisition conditions. They are not groundwater measurements."},
+ {id:"reflectance",key:"reflectance",sources:["sentinel-2-l2a","landsat-c2-l2"],match:o=>(o.assets||[]).some(a=>/albedo|reflectance/i.test((a.id||"")+" "+(a.title||""))),detail:"Reflectance products require atmospheric correction, consistent processing and comparable acquisition conditions."},
+ {id:"radar",key:"radar",sources:["sentinel-1-grd","sentinel-1-rtc"],match:o=>(o.assets||[]).some(a=>/backscatter|rtc|vv|vh/i.test((a.id||"")+" "+(a.title||""))),detail:"Radar backscatter can support surface-change screening but is affected by geometry, moisture, incidence angle and processing."},
+ {id:"cover",key:"cover",sources:["sentinel-2-l2a"],match:o=>(o.assets||[]).some(a=>/land.?cover|worldcover/i.test((a.id||"")+" "+(a.title||""))),detail:"Land-cover classes must be tied to the product year and class legend; a static map is not a change series."},
+ {id:"elevation",key:"elevation",sources:[],match:o=>false,detail:"Terrain products describe elevation and morphology. No repeated high-resolution crater survey is currently published in this manifest."}
+];
+let manifest=null,active="temperature",language="en";
+const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
+function yearOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d.getUTCFullYear()}
+function sourceMap(){return new Map((manifest?.sources||[]).map(s=>[s.id,s]))}
+function productReady(id){return (manifest?.observations||[]).some(o=>PARAMS.find(p=>p.id===id)?.match(o))}
+function render(){
+ if(!manifest)return;
+ const observations=manifest.observations||[],sources=sourceMap();
+ const years=[...new Set(observations.map(o=>yearOf(o.acquired_at)).filter(Boolean))].sort((a,b)=>a-b);
+ const dates=observations.map(o=>o.acquired_at).filter(Boolean).sort();
+ $("ce-range").textContent=dates.length?new Date(dates[0]).toISOString().slice(0,10)+" — "+new Date(dates[dates.length-1]).toISOString().slice(0,10):t("noData");
+ $("ce-total").textContent=observations.length.toLocaleString()+" "+t("records");
+ $("ce-year-select").innerHTML='<option value="all">'+t("all")+'</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join("");
+ $("ce-timeline").innerHTML=years.length?years.map(y=>{const n=observations.filter(o=>yearOf(o.acquired_at)===y).length;return '<button type="button" class="ce-year" data-year="'+y+'" aria-label="'+t("year")+' '+y+'"><span>'+y+'</span><i style="--ce-count:'+Math.max(8,Math.round(n/Math.max(1,...years.map(z=>observations.filter(o=>yearOf(o.acquired_at)===z).length))*100))+'%"></i><small>'+n+'</small></button>'}).join(""):'<p>'+t("noData")+'</p>';
+ $("ce-sources").innerHTML=(manifest.sources||[]).map(s=>'<article class="ce-source"><strong>'+String(s.name||s.id)+'</strong><span>'+String(s.provider||"Provider not specified")+'</span><small>'+Number(s.scene_count||0).toLocaleString()+' scenes · '+(s.native_resolution_m? s.native_resolution_m+" m":"resolution varies")+'</small><em class="ce-source-status">'+(s.status==="healthy"?"CATALOGUE HEALTHY":"STATUS: "+String(s.status||"UNKNOWN").toUpperCase())+'</em></article>').join("");
+ drawParameter();
+}
+function drawParameter(){
+ const p=PARAMS.find(x=>x.id===active)||PARAMS[0],obs=manifest?.observations||[];
+ const relevant=obs.filter(o=>p.sources.includes(o.source_id));
+ const products=relevant.filter(o=>p.match(o));
+ const hasProduct=products.length>0;
+ $("ce-detail-title").textContent=t(p.key);
+ $("ce-detail-count").textContent=hasProduct?products.length+" processed observation(s)":relevant.length+" catalogue scene(s)";
+ $("ce-detail-status").textContent=hasProduct?t("processed"):t("catalogue");
+ $("ce-detail-copy").textContent=p.detail;
+ $("ce-detail-note").textContent=p.id==="temperature"?t("notTemp"):t("sourceNote");
+ $("ce-selected-sources").textContent=p.sources.map(id=>sourcesName(id)).join(" · ")||"Terrain data / separate products";
+ $("ce-param-status").textContent=hasProduct?t("processed"):t("none");
+ $("ce-parameter-list").querySelectorAll("[data-param]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.param===active)));
+ const year=$("ce-year-select").value;
+ const filtered=relevant.filter(o=>year==="all"||String(yearOf(o.acquired_at))===year);
+ $("ce-observation-list").innerHTML=filtered.length?filtered.slice().sort((a,b)=>String(b.acquired_at).localeCompare(String(a.acquired_at))).slice(0,12).map(o=>'<li><span>'+String(o.acquired_at||"Date unavailable").slice(0,10)+'</span><strong>'+String(o.source_id||"Unknown source")+'</strong><small>'+String(o.scene_id||o.id||"Observation")+'</small></li>').join(""):'<li class="ce-no-records">'+t("noData")+'</li>';
+ $("ce-compare-note").textContent=p.id==="crater"?t("noCompare"):t("layersHint");
+}
+function sourcesName(id){return sourceMap().get(id)?.name||id}
+function setLanguage(next){language=COPY[next]?next:"en";ROOT.querySelectorAll("[data-ce-copy]").forEach(el=>{el.textContent=t(el.dataset.ceCopy)});render()}
+async function load(){
+ const urls=["./manifest-live.json","https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true","./manifest.json"];
+ let lastError;
+ for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");manifest=data;render();ROOT.dataset.status="loaded";return}catch(e){lastError=e}}
+ ROOT.dataset.status="error";$("ce-loading").textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
+}
+ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.param;drawParameter()}));
+$("ce-year-select")?.addEventListener("change",drawParameter);
+$("ce-timeline")?.addEventListener("click",e=>{const b=e.target.closest("[data-year]");if(!b)return;$("ce-year-select").value=b.dataset.year;drawParameter()});
+document.addEventListener("darvaza-language-change",e=>setLanguage(e.detail?.language||document.documentElement.dataset.language||"en"));
+setLanguage(document.documentElement.dataset.language||"en");
+$("ce-loading").textContent=t("loading");
+load();
+})();
