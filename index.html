@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./styles.css?v=20261217-1">
   <link rel="stylesheet" href="./mobile.css?v=20261217-1">
+  <link rel="stylesheet" href="./crater-evolution.css?v=20261223-1">
   <link rel="stylesheet" href="./country-explorer.css?v=20261214-4">
 </head>
 <body>
@@ -33,6 +34,7 @@
         <a class="nav-link" href="#country-explorer"><i class="ph ph-globe-hemisphere-west"></i><span>Turkmenistan Explorer</span></a>
         <a class="nav-link" href="#sources"><i class="ph ph-database"></i><span>Data sources</span></a>
         <a class="nav-link" href="#analysis"><i class="ph ph-chart-line"></i><span>Analysis</span></a>
+        <a class="nav-link" href="#crater-evolution"><i class="ph ph-chart-line-up"></i><span>Crater evolution</span></a>
         <a class="nav-link" href="#method"><i class="ph ph-flask"></i><span>Methodology</span></a>
         <a class="nav-link" href="#design-lab"><i class="ph ph-squares-four"></i><span>Design lab</span></a>
         <a class="nav-link" href="#crater-guide"><i class="ph ph-flame"></i><span>Darvaza gas crater</span></a>
@@ -158,6 +160,53 @@
   </div>
 </section>
 <div class="analysis-grid"><article class="analysis-card" id="thermal-card"><div class="analysis-card-head"><span>THERMAL ACTIVITY</span><i class="ph ph-thermometer"></i></div><div id="thermal-panel" class="analysis-panel-content"><div class="analysis-empty"><i class="ph ph-chart-line"></i><strong>Loading published ST_B10 products</strong><p>Reading the latest Landsat surface-temperature previews and COGs from the live manifest.</p></div></div><span class="analysis-foot">LANDSAT ST_B10 · LAND-SURFACE TEMPERATURE · 30 M</span></article><article class="analysis-card" id="footprint-card"><div class="analysis-card-head"><span>CRATER FOOTPRINT</span><i class="ph ph-target"></i></div><div id="footprint-panel" class="analysis-panel-content"><div class="analysis-empty"><i class="ph ph-ruler"></i><strong>Footprint assessment not published</strong><p>A defensible boundary requires a dedicated high-resolution segmentation and uncertainty assessment. No area is inferred from coarse Landsat pixels.</p></div></div><span class="analysis-foot">SENTINEL-2 · 10 M CANDIDATE INPUT · SEGMENTATION NOT VALIDATED</span></article><article class="analysis-card" id="change-card"><div class="analysis-card-head"><span>SURFACE CHANGE</span><i class="ph ph-waves"></i></div><div id="surface-change-panel" class="analysis-panel-content"><div class="analysis-empty"><i class="ph ph-chart-scatter"></i><strong>Loading co-registered comparisons</strong><p>Reading published before/after products and shared-valid-pixel coverage.</p></div></div><span class="analysis-foot">LANDSAT · CO-REGISTERED 30 M DATE-PAIR SCREENING</span></article></div><div id="raster-products" class="raster-products" aria-live="polite"><div class="raster-empty"><i class="ph ph-image"></i><div><strong>Loading published raster products</strong><p>Exploratory raster previews will appear here when available in the public manifest.</p></div></div></div></section>
+      <section id="crater-evolution" data-status="loading" aria-labelledby="ce-title">
+        <div class="ce-heading">
+          <div><div class="ce-kicker" data-ce-copy="eyebrow">MULTI-SATELLITE CRATER OBSERVATORY</div><h2 id="ce-title" data-ce-copy="title">Crater evolution & environmental monitoring</h2><p data-ce-copy="intro">Track the crater and its surroundings through independent satellite archives. Every result is tied to a published observation; missing measurements stay missing.</p></div>
+          <div class="ce-summary"><span id="ce-total">—</span><span id="ce-range">—</span></div>
+        </div>
+        <div class="ce-layout">
+          <div class="ce-card">
+            <h3 data-ce-copy="layers">MONITORING PARAMETERS</h3>
+            <div class="ce-parameter-list" id="ce-parameter-list">
+              <button type="button" data-param="crater" aria-pressed="false" data-ce-copy="crater">Crater footprint</button>
+              <button type="button" data-param="temperature" aria-pressed="true" data-ce-copy="temperature">Land-surface temperature</button>
+              <button type="button" data-param="fire" aria-pressed="false" data-ce-copy="fire">Active-fire detections</button>
+              <button type="button" data-param="vegetation" aria-pressed="false" data-ce-copy="vegetation">Vegetation · NDVI</button>
+              <button type="button" data-param="moisture" aria-pressed="false" data-ce-copy="moisture">Surface moisture</button>
+              <button type="button" data-param="reflectance" aria-pressed="false" data-ce-copy="reflectance">Surface reflectance & albedo</button>
+              <button type="button" data-param="radar" aria-pressed="false" data-ce-copy="radar">Radar backscatter</button>
+              <button type="button" data-param="cover" aria-pressed="false" data-ce-copy="cover">Land cover</button>
+              <button type="button" data-param="elevation" aria-pressed="false" data-ce-copy="elevation">Terrain & elevation</button>
+            </div>
+            <div class="ce-detail" aria-live="polite">
+              <div class="ce-detail-top"><strong id="ce-detail-title">Land-surface temperature</strong><span class="ce-pill" id="ce-detail-status">Catalogue records only</span></div>
+              <p id="ce-detail-copy">Loading evidence and limitations…</p>
+              <small id="ce-selected-sources">—</small>
+              <p id="ce-detail-note"></p>
+              <div class="ce-detail-top"><strong data-ce-copy="coverage">Published catalogue coverage</strong><span id="ce-detail-count">—</span></div>
+              <p id="ce-param-status" class="ce-loading" data-ce-copy="loading">Loading published satellite records…</p>
+              <ul class="ce-observations" id="ce-observation-list"></ul>
+            </div>
+          </div>
+          <div class="ce-side-stack">
+            <div class="ce-card">
+              <h3 data-ce-copy="timeline">OBSERVATION TIMELINE</h3>
+              <label for="ce-year-select" data-ce-copy="year">Year</label>
+              <select id="ce-year-select" class="ce-year-select"><option value="all">All years</option></select>
+              <div class="ce-timeline" id="ce-timeline"><p class="ce-loading" id="ce-loading" data-ce-copy="loading">Loading published satellite records…</p></div>
+              <p class="ce-loading" data-ce-copy="noCompare">No validated year-to-year crater area comparison is available yet.</p>
+            </div>
+            <div class="ce-card">
+              <h3 data-ce-copy="sources">SATELLITE SOURCES</h3>
+              <div class="ce-source-grid" id="ce-sources"><p class="ce-loading" data-ce-copy="loading">Loading published satellite records…</p></div>
+              <p class="ce-loading" data-ce-copy="sourceNote">Source and resolution are shown separately; catalogue availability does not mean a processed product exists.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ce-warning"><strong data-ce-copy="warning">Scientific limits</strong><p data-ce-copy="warningText">A hotspot is not crater temperature. Sentinel-2 has no thermal band. MODIS and VIIRS pixels are too coarse for precise rim mapping. Candidate segmentation is not a validated crater boundary. Cross-sensor values are never silently substituted or averaged.</p></div>
+      </section>
+
       <section class="panel sources-panel" id="sources">
         <div class="panel-heading"><div><div class="eyebrow">DATA INFRASTRUCTURE</div><h2>Source network</h2><p class="section-description">Catalogue connectivity and raster-processing readiness are reported separately; catalogue access does not mean imagery has been analysed.</p></div><span class="panel-index">04 / SOURCES</span></div>
         <div id="source-grid" class="source-grid">
@@ -344,6 +393,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./i18n.js?v=20261217-6"></script>
   <script src="./app.js?v=20261213-11"></script>
+  <script src="./crater-evolution.js?v=20261223-1"></script>
   <script src="./country-explorer.js?v=20261214-4"></script>
 </body>
 </html>
