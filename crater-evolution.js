@@ -192,13 +192,13 @@ async function load(){
  const urls=["./manifest-live.json","https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true","./manifest.json"];
  let lastError;
  for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");manifest=data;render();ROOT.dataset.status="loaded";initMap();return}catch(e){lastError=e}}
- ROOT.dataset.status="error";$("ce-loading").textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
+ ROOT.dataset.status="error";const loading=$("ce-loading");if(loading)loading.textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
 }
 ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.param;if(selectedModules.has(id))selectedModules.delete(id);else selectedModules.add(id);active=id;drawParameter()}));
 $("ce-from-year")?.addEventListener("change",()=>{const from=Number($("ce-from-year").value),pairs=(manifest?.change_products||[]).map(p=>({from:yearOf(p.before_date),to:yearOf(p.after_date)})).filter(p=>p.from===from&&p.to&&p.to!==from);const to=$("ce-to-year");if(pairs.length&&!pairs.some(p=>p.to===Number(to.value)))to.value=String(pairs[0].to);updateYearComparison()});
 $("ce-to-year")?.addEventListener("change",()=>{const to=Number($("ce-to-year").value),pairs=(manifest?.change_products||[]).map(p=>({from:yearOf(p.before_date),to:yearOf(p.after_date)})).filter(p=>p.to===to&&p.from&&p.from!==to);const from=$("ce-from-year");if(pairs.length&&!pairs.some(p=>p.from===Number(from.value)))from.value=String(pairs[0].from);updateYearComparison()});
 document.addEventListener("darvaza-language-change",e=>setLanguage(e.detail?.language||document.documentElement.dataset.language||"en"));
 setLanguage(document.documentElement.dataset.language||"en");
-$("ce-loading").textContent=t("loading");
+const loading=$("ce-loading");if(loading)loading.textContent=t("loading");
 load();
 })();
