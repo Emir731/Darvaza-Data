@@ -40,6 +40,8 @@ async function reviewLayer(page, persona, pass, spec) {
   }
 
   await toggle.check();
+  const activeCount = await page.locator("#country-layer-list input[data-layer-toggle]:checked").count();
+  if (activeCount !== 1) failures.push(persona + " pass " + pass + ": selecting " + spec.id + " left " + activeCount + " thematic overlays active; expected exactly one");
   await page.waitForFunction(id => {
     const legend = document.querySelector("#country-active-legend .active-legend-item");
     return legend && legend.querySelector("p")?.textContent?.trim().length > 30;
