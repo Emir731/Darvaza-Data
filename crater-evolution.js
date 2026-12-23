@@ -147,7 +147,7 @@ function updateYearComparison(){
  const from=$("ce-from-year"),to=$("ce-to-year"),report=$("ce-compare-note"),layerInfo=$("ce-compare-layers");
  if(!from||!to||!report)return;
  const y1=Number(from.value),y2=Number(to.value),products=manifest?.change_products||[];
- if(!y1||!y2||y1===y2){report.textContent=rt("noYears");if(layerInfo)layerInfo.innerHTML="";clearComparisonMap();return}
+ if(!y1||!y2||y1===y2){report.textContent=rt("noYears");if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+rt("noYearsForModule")+"</p>";clearComparisonMap();return}
  const p=PARAMS.find(x=>x.id===active)||PARAMS[0],types=productTypesFor(active);
  const matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  if(!matches.length){
