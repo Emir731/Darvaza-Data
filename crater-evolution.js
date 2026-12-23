@@ -85,7 +85,8 @@ function renderActiveLegend(){
  const processed=obs.filter(o=>p.match(o)).length>0;
  const sources=p.sources.map(id=>{const src=sourceMap().get(id);return src?'<li><strong>'+sourcesName(id)+'</strong><span>'+String(src.provider||"Provider not specified")+' · '+(src.native_resolution_m?src.native_resolution_m+' m':"resolution varies")+'</span></li>':'<li><strong>'+sourcesName(id)+'</strong></li>'}).join("");
  const meaning=t("meaning"+p.id.charAt(0).toUpperCase()+p.id.slice(1));
- const selected='<section class="ce-selected-layer"><div class="ce-selected-layer-kicker">'+t("layerSelected")+'</div><h4>'+t(p.key)+'</h4><strong>'+t("layerMeaning")+'</strong><p>'+meaning+'</p><strong>'+t("layerSources")+'</strong><ul>'+(sources||'<li>'+t("layerNoSource")+'</li>')+'</ul><strong>'+t("layerAvailability")+'</strong><p>'+ (processed?t("layerProcessed"):t("layerCatalogue"))+'</p><p class="ce-layer-map-note">'+t("layerNoOverlay")+'</p></section>';
+ const availability=processed?t("layerProcessed"):(obs.length?t("layerCatalogue"):t("layerNoSource"));
+ const selected='<section class="ce-selected-layer"><div class="ce-selected-layer-kicker">'+t("layerSelected")+'</div><h4>'+t(p.key)+'</h4><strong>'+t("layerMeaning")+'</strong><p>'+meaning+'</p><strong>'+t("layerSources")+'</strong><ul>'+(sources||'<li>'+t("layerNoSource")+'</li>')+'</ul><strong>'+t("layerAvailability")+'</strong><p>'+ availability+'</p><p class="ce-layer-map-note">'+t("layerNoOverlay")+'</p></section>';
  root.innerHTML='<div class="ce-legend-heading"><strong>'+t("legend")+'</strong><span>'+t(p.key)+'</span></div><div class="ce-legend-cards">'+cards+'</div>'+
   (candidates.length?'<p class="ce-legend-caution">'+t("legendCandidateNote")+'</p>':'')+selected+
   '<p class="ce-legend-footnote">'+t("legendNotMapped")+'</p>';
