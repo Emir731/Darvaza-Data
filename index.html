@@ -197,7 +197,15 @@
               <div class="ce-detail-top"><strong data-ce-copy="coverage">Published catalogue coverage</strong><span id="ce-detail-count">—</span></div>
               <p id="ce-param-status" class="ce-loading" data-ce-copy="loading">Loading published satellite records…</p>
               <ul class="ce-observations" id="ce-observation-list"></ul>
-              <p id="ce-compare-note" class="ce-loading">No validated year-to-year crater area comparison is available yet.</p>
+              <section class="ce-year-compare" aria-labelledby="ce-compare-title">
+                <h4 id="ce-compare-title" data-ce-copy="compareTitle">YEAR-TO-YEAR CHANGE ANALYSIS</h4>
+                <div class="ce-compare-selects">
+                  <label><span data-ce-copy="fromYear">First year</span><select id="ce-from-year" aria-label="First comparison year"></select></label>
+                  <span class="ce-compare-arrow" aria-hidden="true">→</span>
+                  <label><span data-ce-copy="toYear">Second year</span><select id="ce-to-year" aria-label="Second comparison year"></select></label>
+                </div>
+                <p id="ce-compare-note" class="ce-compare-report" aria-live="polite">Select a module and two years to inspect the available evidence.</p>
+              </section>
             </div>
           </div>
           <div class="ce-side-stack">

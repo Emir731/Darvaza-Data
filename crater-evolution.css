@@ -159,3 +159,13 @@
  #crater-evolution .leaflet-control-layers-expanded{padding:7px}
  #crater-evolution .leaflet-control-layers label{font-size:9px}
 }
+
+/* Two-year, module-driven comparison controls and evidence report. */
+#crater-evolution .ce-year-compare{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2)}
+#crater-evolution .ce-year-compare h4{margin:0 0 11px;color:var(--text);font:10px var(--mono);letter-spacing:.07em}
+#crater-evolution .ce-compare-selects{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px}
+#crater-evolution .ce-compare-selects label{display:grid;gap:5px;color:var(--muted);font-size:11px}
+#crater-evolution .ce-compare-selects select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);font:inherit}
+#crater-evolution .ce-compare-arrow{padding-bottom:10px;color:var(--accent)}
+#crater-evolution .ce-compare-report{white-space:pre-line;margin:12px 0 0;padding:11px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:420px){#crater-evolution .ce-compare-selects{gap:6px}#crater-evolution .ce-compare-selects select{padding:8px;font-size:12px}}
