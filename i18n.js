@@ -8963,7 +8963,7 @@
     "SOURCE CODE": "KAYNAK KODU",
     "Locked three-dimensional Earth globe focused on the Darvaza gas crater in Turkmenistan": "Türkmenistan'daki Darvaza gaz kraterine odaklanmış, görünümü sabitlenmiş üç boyutlu Dünya küresi",
     "Earlier Landsat observation": "Önceki Landsat gözlemi",
-    "Later Landsat observation": "Sonraki Landsat gözlemi"
+    "Later Landsat observation": "Sonraki Landsat gözlemi",
     "3 km x 3 km window centred on Darvaza crater": "Darvaza krater merkezli 3 km × 3 km alan",
   };
   Object.assign(translationsTR, translationsTRFullStaticCoverage);
