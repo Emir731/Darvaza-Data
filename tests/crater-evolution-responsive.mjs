@@ -30,7 +30,11 @@ try{
    await layerControl.waitFor({state:"visible",timeout:30000});
    const layerToggle=layerControl.locator(".leaflet-control-layers-toggle");
    if(await layerToggle.isVisible()){
-    await layerToggle.click();
+    // Leaflet expands this control on pointer hover; a pointer click can make
+    // the toggle disappear between Playwright's visibility check and click.
+    // Trigger the native click without moving the pointer, then verify the
+    // actual layer list becomes visible.
+    await layerToggle.evaluate(el=>el.click());
    }
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible",timeout:10000});
    const layerOptions=await layerControl.locator(".leaflet-control-layers-list").innerText();
