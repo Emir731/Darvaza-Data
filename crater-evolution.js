@@ -32,10 +32,15 @@ let manifest=null,active="temperature",language="en";
 const selectedModules=new Set(["temperature","fire","vegetation","moisture","reflectance","radar","cover","elevation"]);
 let ceChangeGroup=null;
 const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
+function refreshMapControl(){
+ if(!ceMap||!ceImagery||!ceTopo||!ceChangeGroup)return;
+ if(ceLayerControl)ceMap.removeControl(ceLayerControl);
+ ceLayerControl=L.control.layers({[t("satelliteBasemap")]:ceImagery,[t("topographicBasemap")]:ceTopo},{[t("yearComparison")]:ceChangeGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
+}
 function yearOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d.getUTCFullYear()}
 function sourceMap(){return new Map((manifest?.sources||[]).map(s=>[s.id,s]))}
 function productReady(id){return (manifest?.observations||[]).some(o=>PARAMS.find(p=>p.id===id)?.match(o))}
-let ceMap=null;
+let ceMap=null,ceLayerControl=null,ceImagery=null,ceTopo=null;
 async function initMap(){
  const root=$("ce-map");
  if(!root)return;
@@ -56,7 +61,7 @@ async function initMap(){
  }});
  ceMap.addControl(new NorthControl());
  ceChangeGroup=L.featureGroup();
- L.control.layers({[t("satelliteBasemap")]:imagery,[t("topographicBasemap")]:topo},{[t("yearComparison")]:ceChangeGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
+ ceImagery=imagery;ceTopo=topo;refreshMapControl();
  drawParameter();
  setTimeout(()=>ceMap.invalidateSize(),120);
 }
