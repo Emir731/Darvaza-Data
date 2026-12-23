@@ -36,14 +36,8 @@ try{
    const layerOptions=await layerControl.locator(".leaflet-control-layers-list").innerText();
    assert.match(layerOptions,/Satellite imagery|Hemra suraty|Спутниковый снимок|Uydu görüntüsü/i,"satellite basemap option missing");
    assert.match(layerOptions,/Topographic|Ýer relýefi|Topoğrafya|Топографическая/i,"topographic basemap option missing");
-   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"9","all nine parameters should be selected initially");
-   assert((await page.locator("#ce-compare-layers .ce-change-result").count())>0,"selected modules should produce readable per-parameter results");
-   await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});
-   await page.locator('[data-param="temperature"]').click();
-   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"false","parameter toggle should deselect");
-   assert.equal(await page.locator("#ce-compare-selected-count").textContent(),"8","selected parameter count should update");
-   await page.locator('[data-param="temperature"]').click();
-   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","parameter toggle should reselect");
+   assert.equal(await page.locator('[data-param="temperature"]').getAttribute("aria-pressed"),"true","one monitoring parameter should be active initially");
+   assert.equal(await page.locator('[aria-pressed="true"][data-param]').count(),1,"exactly one module should drive the comparison");
    await page.locator('[data-param="vegetation"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Vegetation|Ösümlikler|Bitki|Растительность/);
    assert.equal(await page.locator('[data-param="vegetation"]').getAttribute("aria-pressed"),"true","only the active module should be selected");
@@ -51,7 +45,7 @@ try{
    const hasComparableYears=await page.locator("#ce-from-year option").count()>0;
    assert.equal(await page.locator("#ce-to-year option").count()>0,hasComparableYears,"both year selectors must contain only comparable years");
    assert.equal(await page.locator("#ce-from-year").isDisabled(),!hasComparableYears,"year selectors should be disabled when no cross-year product exists");
-   if(!hasComparableYears)assert.match(await page.locator("#ce-compare-note").textContent(),/No comparison years|Deňeşdirmek üçin ýyllar ýok|Karşılaştırma yılı bulunamadı|Нет лет для сравнения/i,"missing comparable years should be explained");
+   if(!hasComparableYears)assert.match(await page.locator("#ce-compare-layers").textContent(),/no published comparison|çap edilen deňeşdirme ýok|yayımlanmış bir karşılaştırma çifti yok|нет опубликованной пары сравнения/i,"module-specific lack of cross-year data should be explained");
    await page.locator('[data-language="tr"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Bitki örtüsü/,"Turkish module title should be translated");
    let mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
