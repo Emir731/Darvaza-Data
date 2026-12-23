@@ -8855,13 +8855,19 @@
   Object.assign(translationsTR, translationsTRCraterEvolution);
   Object.assign(translationsRU, translationsRUCEvolution);
   const translationsTMStaticAudit = {
-    "Select a monitoring parameter to see the map symbols and data limitations.":"Kartadaky belgileri we maglumat çäklendirmelerini görmek üçin gözegçilik parametrini saýlaň."
+    "Select a monitoring parameter to see the map symbols and data limitations.":"Kartadaky belgileri we maglumat çäklendirmelerini görmek üçin gözegçilik parametrini saýlaň.",
+    "DARVAZA GAS CRATER · AHAL, TURKMENISTAN":"DERWEZE GAZ KRATERI · AHAL, TÜRKMENISTAN",
+    "Reference point · 40.25258° N, 58.43933° E":"Salgylanma nokady · 40.25258° N, 58.43933° E"
   };
   const translationsTRStaticAudit = {
-    "Select a monitoring parameter to see the map symbols and data limitations.":"Haritadaki işaretleri ve veri sınırlamalarını görmek için bir izleme parametresi seçin."
+    "Select a monitoring parameter to see the map symbols and data limitations.":"Haritadaki işaretleri ve veri sınırlamalarını görmek için bir izleme parametresi seçin.",
+    "DARVAZA GAS CRATER · AHAL, TURKMENISTAN":"DARVAZA GAZ KRATERİ · AHAL, TÜRKMENİSTAN",
+    "Reference point · 40.25258° N, 58.43933° E":"Referans noktası · 40.25258° N, 58.43933° E"
   };
   const translationsRUStaticAudit = {
-    "Select a monitoring parameter to see the map symbols and data limitations.":"Выберите параметр мониторинга, чтобы увидеть обозначения на карте и ограничения данных."
+    "Select a monitoring parameter to see the map symbols and data limitations.":"Выберите параметр мониторинга, чтобы увидеть обозначения на карте и ограничения данных.",
+    "DARVAZA GAS CRATER · AHAL, TURKMENISTAN":"ГАЗОВЫЙ КРАТЕР ДАРВАЗА · АХАЛ, ТУРКМЕНИСТАН",
+    "Reference point · 40.25258° N, 58.43933° E":"Опорная точка · 40.25258° N, 58.43933° E"
   };
   Object.assign(translations, translationsTMStaticAudit);
   Object.assign(translationsTR, translationsTRStaticAudit);
