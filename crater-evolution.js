@@ -68,14 +68,18 @@ async function initMap(){
     onEachFeature:(feature,featureLayer)=>featureLayer.bindTooltip("Possible crater edge · "+date)});
    if(layer.getLayers().length){
     const label="Possible edge · "+date;
-    overlays[label]=layer;layer.addTo(ceMap);
+    overlays[label]=layer;
     const b=layer.getBounds();if(b.isValid())bounds.push(b);
     shown++;
    }
   }catch(error){console.warn("Candidate boundary unavailable:",error)}
  }
  if(Object.keys(overlays).length){
-  L.control.layers(null,overlays,{collapsed:false,position:"topright",sortLayers:false}).addTo(ceMap);
+  // Dated outlines are mutually exclusive radio layers; the satellite basemap stays visible.
+  const datedLayers=Object.entries(overlays);
+  L.control.layers(overlays,null,{collapsed:false,position:"topright",sortLayers:false}).addTo(ceMap);
+  const initialLayer=datedLayers[0]?.[1];
+  if(initialLayer)initialLayer.addTo(ceMap);
   const all=L.latLngBounds(bounds);
   if(all.isValid())ceMap.fitBounds(all.pad(.65),{maxZoom:18});
  }
