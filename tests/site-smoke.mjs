@@ -354,7 +354,10 @@ try {
       failures.push(`${viewport.name}: same-origin Darvaza close-up reference photograph did not render`);
     });
     if (viewport.name === "desktop") {
-      await page.locator('[data-layer-toggle="desertification"]').check({ force: true });
+      const desertificationToggle = page.locator('[data-layer-toggle="desertification"]');
+      const desertificationTouchTarget = page.locator('[data-layer-id="desertification"] .layer-check-wrap');
+      if (!(await desertificationToggle.isChecked())) await desertificationTouchTarget.click();
+      if (!(await desertificationToggle.isChecked())) throw new Error("desertification layer checkbox did not activate from its visible label");
       await page.waitForFunction(() => {
         const image = document.querySelector('[data-provider-legend="desertification"] img');
         return !!image && image.complete && image.naturalWidth > 0 &&
@@ -382,7 +385,7 @@ try {
           failures.push("desktop: expected enabled map checkbox for " + layerId);
           continue;
         }
-        await toggle.check({ force: true });
+        if (!(await toggle.isChecked())) await page.locator('[data-layer-id="' + layerId + '"] .layer-check-wrap').click();
         if (!await toggle.isChecked()) {
           failures.push("desktop: " + layerId + " checkbox did not remain enabled after selection");
           continue;
