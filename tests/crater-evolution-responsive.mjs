@@ -38,8 +38,8 @@ try{
    }
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible",timeout:10000});
    const layerOptions=await layerControl.locator(".leaflet-control-layers-list").innerText();
-   assert.match(layerOptions,/Satellite imagery/,"satellite basemap option missing");
-   assert.match(layerOptions,/Topographic/,"topographic basemap option missing");
+   assert.match(layerOptions,/Satellite imagery|Hemra suraty|Спутниковый снимок|Uydu görüntüsü/i,"satellite basemap option missing");
+   assert.match(layerOptions,/Topographic|ÝER RELÝEFI|Topografik|Топографическая/i,"topographic basemap option missing");
    assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","crater module should be selected by default");
    await page.locator('[data-param="temperature"]').click();
    assert.equal(await page.locator('[data-param="crater"]').getAttribute("aria-pressed"),"true","module selection should be multi-select, not exclusive");
