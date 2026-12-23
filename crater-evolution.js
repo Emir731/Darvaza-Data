@@ -95,7 +95,8 @@ function renderActiveLegend(){
 function drawParameter(){
  const p=PARAMS.find(x=>x.id===active)||PARAMS[0];
  $("ce-detail-title").textContent=t(p.key);
- $("ce-detail-status").textContent=rt("notAvailable");
+ const available=(manifest?.change_products||[]).some(x=>productTypesFor(p.id).includes(String(x.product||"").toLowerCase()));
+ $("ce-detail-status").textContent=available?rt("available"):rt("notAvailable");
  $("ce-detail-copy").textContent=t("meaning"+p.id.charAt(0).toUpperCase()+p.id.slice(1));
  $("ce-parameter-list").querySelectorAll("[data-param]").forEach(b=>b.setAttribute("aria-pressed",String(selectedModules.has(b.dataset.param))));
  if($("ce-compare-selected-count"))$("ce-compare-selected-count").textContent=String(selectedModules.size);
@@ -179,10 +180,8 @@ async function load(){
  ROOT.dataset.status="error";$("ce-loading").textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
 }
 ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.param;if(selectedModules.has(id))selectedModules.delete(id);else selectedModules.add(id);active=id;drawParameter()}));
-$("ce-year-select")?.addEventListener("change",drawParameter);
 $("ce-from-year")?.addEventListener("change",updateYearComparison);
 $("ce-to-year")?.addEventListener("change",updateYearComparison);
-$("ce-timeline")?.addEventListener("click",e=>{const b=e.target.closest("[data-year]");if(!b)return;$("ce-year-select").value=b.dataset.year;drawParameter()});
 document.addEventListener("darvaza-language-change",e=>setLanguage(e.detail?.language||document.documentElement.dataset.language||"en"));
 setLanguage(document.documentElement.dataset.language||"en");
 $("ce-loading").textContent=t("loading");
