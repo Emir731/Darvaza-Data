@@ -80,8 +80,7 @@ function render(){
 function renderActiveLegend(){
  const root=$("ce-active-legend");if(!root)return;
  const p=PARAMS.find(x=>x.id===active)||PARAMS[0];
- const obs=(manifest?.observations||[]).filter(o=>p.sources.includes(o.source_id));
- const products=obs.filter(o=>p.match(o));
+ const products=(manifest?.change_products||[]).filter(x=>productTypesFor(p.id).includes(String(x.product||"").toLowerCase()));
  const meaning=t("meaning"+p.id.charAt(0).toUpperCase()+p.id.slice(1));
  const item=(symbol,title,description)=>'<article class="ce-legend-card"><div class="ce-legend-card-top"><span class="ce-legend-symbol '+symbol+'"></span><strong>'+title+'</strong></div><p>'+description+'</p></article>';
  root.innerHTML='<div class="ce-legend-heading"><strong>'+t("legend")+'</strong><span>'+t(p.key)+'</span></div>'+
