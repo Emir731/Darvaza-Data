@@ -35,7 +35,7 @@ const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
 function yearOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d.getUTCFullYear()}
 function sourceMap(){return new Map((manifest?.sources||[]).map(s=>[s.id,s]))}
 function productReady(id){return (manifest?.observations||[]).some(o=>PARAMS.find(p=>p.id===id)?.match(o))}
-let ceMap=null;
+let ceMap=null,ceCandidateGroup=null;
 async function initMap(){
  const root=$("ce-map");
  if(!root)return;
@@ -58,7 +58,7 @@ async function initMap(){
  const scenes=manifest?.time_series?.crater_segmentation?.candidate_scenes||[];
  const palette=["#e1bd73","#68b8a2","#a6b6d6","#d58b6a","#c4a1d8","#8eb8d8"];
  const bounds=[];
- const candidateGroup=L.featureGroup();
+ ceCandidateGroup=L.featureGroup();
  let shown=0;
  for(let i=0;i<scenes.length;i++){
   const scene=scenes[i],asset=(scene.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"));
@@ -73,7 +73,7 @@ async function initMap(){
    if(layer.getLayers().length){
     const label="Possible edge · "+date;
     ceCandidateLayers.push({year:yearOf(date),date,layer});
-    candidateGroup.addLayer(layer);
+    ceCandidateGroup.addLayer(layer);
     const b=layer.getBounds();if(b.isValid())bounds.push(b);
     shown++;
    }
@@ -83,9 +83,9 @@ async function initMap(){
   const all=L.latLngBounds(bounds);
   if(all.isValid())ceMap.fitBounds(all.pad(.65),{maxZoom:18});
  }
- candidateGroup.clearLayers();
+ ceCandidateGroup.clearLayers();
  const overlayName=language==="tm"?"Synag krater araçäkleri":language==="tr"?"Deneysel krater sınırları":language==="ru"?"Экспериментальные границы кратера":"Experimental crater-edge candidates";
- L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:candidateGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
+ L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:ceCandidateGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
  $("ce-map-note").textContent=shown?t("mapAvailable").replace("{n}",String(shown)):t("mapMissing");
  drawParameter();
  setTimeout(()=>ceMap.invalidateSize(),120);
@@ -158,13 +158,15 @@ function syncCandidateMap(){
  const timelineYear=$("ce-year-select")?.value||"all";
  let years=timelineYear==="all"?[from,to].filter(Boolean):[Number(timelineYear)];
  years=[...new Set(years)];
- ceCandidateLayers.forEach(x=>{if(ceMap.hasLayer(x.layer))ceMap.removeLayer(x.layer)});
  const selected=active==="crater"?ceCandidateLayers.filter(x=>years.includes(x.year)):[];
+ ceCandidateGroup.clearLayers();
  selected.forEach(item=>{
   const color=years.length>1?(item.year===years[0]?"#e1bd73":"#68b8a2"):"#e1bd73";
   item.layer.setStyle({color,fillColor:color,weight:3,opacity:.98,fillOpacity:.12,dashArray:"7 5"});
-  item.layer.addTo(ceMap);
+  ceCandidateGroup.addLayer(item.layer);
  });
+ if(selected.length&&!ceMap.hasLayer(ceCandidateGroup))ceCandidateGroup.addTo(ceMap);
+ if(!selected.length&&ceMap.hasLayer(ceCandidateGroup))ceMap.removeLayer(ceCandidateGroup);
 }
 function updateYearComparison(p){
  const from=$("ce-from-year"),to=$("ce-to-year"),report=$("ce-compare-note");
