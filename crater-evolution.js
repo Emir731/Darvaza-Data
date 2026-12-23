@@ -62,6 +62,10 @@ async function initMap(){
  const bounds=[];
  ceCandidateGroup=L.featureGroup();
  ceChangeGroup=L.featureGroup();
+ // Add the map controls before loading dated GeoJSON candidates. Candidate
+ // downloads are optional and may be slow; they must never block map access.
+ const overlayName=language==="tm"?"Synag krater araçäkleri":language==="tr"?"Deneysel krater sınırları":language==="ru"?"Экспериментальные границы кратера":"Experimental crater-edge candidates";
+ L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:ceCandidateGroup,"Year comparison layers":ceChangeGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
  let shown=0;
  for(let i=0;i<scenes.length;i++){
   const scene=scenes[i],asset=(scene.assets||[]).find(a=>String(a.href||"").endsWith("candidate-boundaries.geojson"));
@@ -87,8 +91,6 @@ async function initMap(){
   if(all.isValid())ceMap.fitBounds(all.pad(.65),{maxZoom:18});
  }
  ceCandidateGroup.clearLayers();
- const overlayName=language==="tm"?"Synag krater araçäkleri":language==="tr"?"Deneysel krater sınırları":language==="ru"?"Экспериментальные границы кратера":"Experimental crater-edge candidates";
- L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{[overlayName]:ceCandidateGroup,"Year comparison layers":ceChangeGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
  $("ce-map-note").textContent=shown?t("mapAvailable").replace("{n}",String(shown)):t("mapMissing");
  drawParameter();
  setTimeout(()=>ceMap.invalidateSize(),120);
