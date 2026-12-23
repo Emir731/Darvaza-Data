@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "country-explorer.js"
+      - "crater-evolution.js"
+      - "crater-evolution.css"
+      - "tests/crater-evolution-responsive.mjs"
       - "scripts/build-elevation-cache.py"
       - "geography/catalog.json"
       - ".github/workflows/pages.yml"
@@ -70,6 +73,8 @@ jobs:
           node --check app.js
           node --check i18n.js
           node --check country-explorer.js
+          node --check crater-evolution.js
+          node --check tests/crater-evolution-responsive.mjs
           node --check tests/map-layer-review.mjs
           node --check tests/responsive-layout.mjs
           python -c "import ast, pathlib; ast.parse(pathlib.Path('scripts/build-elevation-cache.py').read_text(encoding='utf-8')); ast.parse(pathlib.Path('scripts/build-provider-legend-cache.py').read_text(encoding='utf-8'))"
@@ -148,6 +153,8 @@ jobs:
         run: node tests/site-smoke.mjs
       - name: Run responsive layout checks ten times
         run: node tests/responsive-layout.mjs
+      - name: Run crater evolution browser checks three rounds across phone, tablet and desktop
+        run: node tests/crater-evolution-responsive.mjs
       - name: Verify deployed GitHub Pages ten times
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
@@ -174,6 +181,8 @@ jobs:
           node tests/site-smoke.mjs
           echo "Ten responsive layout rounds on live GitHub Pages"
           node tests/responsive-layout.mjs
+          echo "Three crater evolution rounds across phone, tablet and desktop on live GitHub Pages"
+          node tests/crater-evolution-responsive.mjs
       - name: Review all geography layers with three personas, three passes each on live Pages
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
