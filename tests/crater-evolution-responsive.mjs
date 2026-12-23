@@ -45,7 +45,12 @@ try{
    const hasComparableYears=await page.locator("#ce-from-year option").count()>0;
    assert.equal(await page.locator("#ce-to-year option").count()>0,hasComparableYears,"both year selectors must contain only comparable years");
    assert.equal(await page.locator("#ce-from-year").isDisabled(),!hasComparableYears,"year selectors should be disabled when no cross-year product exists");
-   if(!hasComparableYears)assert.match(await page.locator("#ce-compare-layers").textContent(),/no published comparison|çap edilen deňeşdirme ýok|yayımlanmış bir karşılaştırma çifti yok|нет опубликованной пары сравнения/i,"module-specific lack of cross-year data should be explained");
+   if(!hasComparableYears){
+    assert.equal(await page.locator("#ce-date-compare").isVisible(),true,"published same-year image-date pairs should be offered separately");
+    assert((await page.locator("#ce-date-pair option").count())>0,"available image-date pairs should be selectable");
+    assert((await page.locator("#ce-compare-layers .ce-change-result").count())>0,"date-pair comparison should show measured results");
+    await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});
+   }
    await page.locator('[data-language="tr"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Bitki örtüsü/,"Turkish module title should be translated");
    let mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
