@@ -222,4 +222,5 @@ jobs:
           path: .github-checkpoints/verify-site.json
           if-no-files-found: warn
           retention-days: 30
+          include-hidden-files: true
 
