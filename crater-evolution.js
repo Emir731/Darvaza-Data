@@ -55,7 +55,8 @@ async function initMap(){
   return div;
  }});
  ceMap.addControl(new NorthControl());
- L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{},{collapsed:true,position:"topright"}).addTo(ceMap);
+ ceChangeGroup=L.featureGroup();
+ L.control.layers({"Satellite imagery":imagery,"Topographic":topo},{"Year comparison":ceChangeGroup},{collapsed:true,position:"topright"}).addTo(ceMap);
  drawParameter();
  setTimeout(()=>ceMap.invalidateSize(),120);
 }
