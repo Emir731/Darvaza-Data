@@ -223,8 +223,8 @@ function updateYearComparison(preferDate=false){
   const summary=x.spatial_change_summary||{},sectors=summary.sectors||{};
   const sectorValues=Object.values(sectors).filter(v=>Number.isFinite(Number(v.mean_delta)));
   const totalPixels=sectorValues.reduce((sum,v)=>sum+Number(v.pixel_count||0),0);
-  const avg=sectorValues.length?(totalPixels?sectorValues.reduce((sum,v)=>sum+Number(v.mean_delta)*Number(v.pixel_count||0),0)/totalPixels:sectorValues.reduce((sum,v)=>sum+Number(v.mean_delta),0)/sectorValues.length):null;
-  const units=summary.units||"",precision=units==="index"?3:2;
+  const avg=sectorValues.length?(totalPixels?sectorValues.reduce((sum,v)=>sum+Number(v.mean_delta)*Number(v.pixel_count||0),0)/totalPixels:sectorValues.reduce((sum,v)=>sum+Number(v.mean_delta),0)/sectorValues.length):(Number.isFinite(Number(x.mean_delta))?Number(x.mean_delta):null);
+  const units=summary.units||x.units||(String(x.product||"").includes("reflectance")?"reflectance fraction":String(x.product||"").includes("backscatter")||["vv","vh"].includes(x.product)?"dB":["ndvi","ndmi","mndwi"].includes(x.product)?"index":""),precision=units==="index"?3:2;
   const fmt=v=>(v>0?"+":"")+Number(v).toFixed(precision)+(units==="index"?"":(units?" "+units:""));
   const sectorRows=["north","east","south","west"].map(k=>{
    const v=sectors[k];if(!v||!Number.isFinite(Number(v.mean_delta)))return "";
