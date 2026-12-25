@@ -52,7 +52,7 @@ async function globe(){
   root.innerHTML=
     '<div class="map-visual map-detail"><div id="crater-satellite" aria-label="Satellite imagery centred on the Darvaza gas crater"></div><div class="satellite-tag"><span class="satellite-live-dot"></span> DARVAZA · SATELLITE VIEW <span>40.25258 N / 58.43933 E</span></div></div>'+
     '<div class="map-visual map-globe"><div id="earth-globe" aria-label="3D Earth context view focused on Darvaza"></div><div class="globe-tag">3D EARTH · LOCKED TO DARVAZA</div></div>'+
-    '<figure class="map-visual crater-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Darvaza_Gas_Crater_(42435082502).jpg" alt="Close-up field photograph of the Darvaza gas crater" loading="eager" decoding="async"><figcaption>CRATER REFERENCE · FIELD PHOTOGRAPH <a href="https://commons.wikimedia.org/wiki/File:Darvaza_Gas_Crater_(42435082502).jpg" target="_blank" rel="noopener noreferrer">John Pavelka · CC BY 2.0</a></figcaption></figure>';
+    '<figure class="map-visual crater-photo"><img src="./site-assets/darvaza-crater-reference.jpg" alt="Close-up field photograph of the Darvaza gas crater" loading="eager" decoding="async"><figcaption>CRATER REFERENCE · FIELD PHOTOGRAPH <a href="https://commons.wikimedia.org/wiki/File:Darvaza_Gas_Crater_(42435082502).jpg" target="_blank" rel="noopener noreferrer">John Pavelka · CC BY 2.0</a></figcaption></figure>';
   root.dataset.view="darvaza-locked";
   const detail=$("crater-satellite");
   if(window.L){
