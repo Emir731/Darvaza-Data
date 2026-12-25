@@ -183,6 +183,9 @@ function productTypesFor(moduleId){
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function comparisonPreviewBounds(product){
+ const bounds=product.preview_bounds_wgs84;
+ if(Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite))
+  return [[Number(bounds[1]),Number(bounds[0])],[Number(bounds[3]),Number(bounds[2])]];
  const center=product.preview_crater_center_wgs84||[58.43933,40.25258];
  const lon=Number(center[0]),lat=Number(center[1]),dLat=1500/111320,dLon=1500/(111320*Math.cos(lat*Math.PI/180));
  return [[lat-dLat,lon-dLon],[lat+dLat,lon+dLon]];
