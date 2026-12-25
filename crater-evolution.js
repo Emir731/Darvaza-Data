@@ -179,7 +179,7 @@ function drawParameter(){
 }
 
 function productTypesFor(moduleId){
- return ({temperature:["lst"],vegetation:["ndvi"],moisture:["ndmi","mndwi"],reflectance:["albedo","reflectance"],radar:["vv","vh","backscatter"],fire:["fire","firms"],cover:["landcover"],elevation:["elevation","dem"],crater:[]})[moduleId]||[];
+ return ({temperature:["lst"],vegetation:["ndvi"],moisture:["ndmi","mndwi","soil_moisture"],reflectance:["albedo","reflectance","reflectance_red","reflectance_nir"],radar:["vv","vh","backscatter"],fire:["fire","firms"],cover:["landcover"],elevation:["elevation","dem"],crater:["crater_morphology"]})[moduleId]||[];
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function comparisonPreviewBounds(product){
