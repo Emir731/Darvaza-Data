@@ -210,12 +210,12 @@ function updateYearComparison(preferDate=false){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  }else{
   report.textContent=rt("noYears");
-  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+rt("noYearsForModule")+'</p>';
+  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>';
   clearComparisonMap();return;
  }
  if(!matches.length){
   report.textContent=rt("noPairForYears").replace("{a}",y1).replace("{b}",y2);
-  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+rt("noYearsForModule")+'</p>';
+  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>';
   clearComparisonMap();return;
  }
  const cards=[],mapItems=[];
