@@ -131,6 +131,7 @@ function renderModuleYearOptions(){
   if(dateLabel)dateLabel.textContent=rt("datePairLabel");
   if(granularityLabel)granularityLabel.textContent=rt("granularityLabel");
  }
+}
 function render(){
  if(!manifest)return;
  const observations=manifest.observations||[],products=publishedChangeProducts();
