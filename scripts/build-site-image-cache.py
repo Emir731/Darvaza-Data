@@ -50,7 +50,7 @@ def download(job):
     match = re.search(r"/assets/landsat-processing/change/([^/]+)$", urllib.parse.urlparse(url).path)
     if match:
         filename = match.group(1)
-        date_match = re.match(r"(\\d{4})-(\\d{2})-\\d{2}_", filename)
+        date_match = re.match(r"(\d{4})-(\d{2})-\d{2}_", filename)
         if date_match:
             year, month = date_match.groups()
             candidates.append(urllib.parse.urljoin(
