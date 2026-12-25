@@ -90,15 +90,23 @@ function pairGranularity(before,after){
  if(a.hasTime&&b.hasTime&&a.hour!==b.hour)return "Hour";
  return null;
 }
+function productAcquisitionTime(product,side){
+ return product?.[side+"_acquired_at"]||product?.[side+"_date"]||"";
+}
 function moduleDatePairs(moduleId){
  const types=productTypesFor(moduleId),seen=new Set(),pairs=[];
  publishedChangeProducts().filter(p=>types.includes(String(p.product||"").toLowerCase())).forEach(p=>{
-  if(!p.before_date||!p.after_date||p.before_date===p.after_date)return;
-  const level=pairGranularity(p.before_date,p.after_date);if(!level)return;
-  const key=p.before_date+"__"+p.after_date;
-  if(seen.has(key))return;seen.add(key);pairs.push({before:p.before_date,after:p.after_date,key,level});
+  const before=productAcquisitionTime(p,"before"),after=productAcquisitionTime(p,"after");
+  if(!before||!after||before===after)return;
+  const level=pairGranularity(before,after);if(!level)return;
+  const key=before+"__"+after;
+  if(seen.has(key))return;seen.add(key);pairs.push({before,after,key,level});
  });
  return pairs.sort((a,b)=>a.before.localeCompare(b.before)||a.after.localeCompare(b.after));
+}
+function displayPairDate(value){
+ const raw=String(value||"");
+ return raw.includes("T")?raw.replace("T"," ").slice(0,16):raw.slice(0,10);
 }
 function renderDatePairOptions(pairs){
  const granularity=$("ce-time-granularity"),dateSelect=$("ce-date-pair");if(!granularity||!dateSelect)return;
@@ -107,7 +115,7 @@ function renderDatePairOptions(pairs){
  const selected=levels.includes(granularity.value)?granularity.value:(levels[0]||"");
  granularity.value=selected;
  const filtered=pairs.filter(p=>p.level===selected);
- dateSelect.innerHTML=filtered.map(p=>'<option value="'+p.key+'">'+p.before+' → '+p.after+'</option>').join("");
+ dateSelect.innerHTML=filtered.map(p=>'<option value="'+p.key+'">'+displayPairDate(p.before)+' → '+displayPairDate(p.after)+'</option>').join("");
  if(filtered.length)dateSelect.value=filtered[0].key;
 }
 function clearComparisonMap(){
@@ -196,7 +204,7 @@ function updateYearComparison(preferDate=false){
  if(!preferDate&&yearPairAvailable){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  }else if(dateSelect&&!$("ce-date-compare")?.hidden&&dateSelect.value){
-  const pair=dateSelect.value.split("__"),level=$("ce-time-granularity")?.value||"Month";matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&x.before_date===pair[0]&&x.after_date===pair[1]);
+  const pair=dateSelect.value.split("__"),level=$("ce-time-granularity")?.value||"Month";matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&productAcquisitionTime(x,"before")===pair[0]&&productAcquisitionTime(x,"after")===pair[1]);
   report.textContent=rt("granularity"+level)+" · "+pair[0]+" → "+pair[1];
  }else if(yearPairAvailable){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
