@@ -240,7 +240,9 @@ function updateYearComparison(preferDate=false){
  if(ceChangeGroup&&ceMap){
   ceChangeGroup.clearLayers();
   mapItems.forEach(item=>{
-   const url=item.href.startsWith("http")?item.href:new URL(item.href,"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/").href;
+   const url=/^https?:\/\//i.test(item.href)?item.href:
+    (/^(\.\/)?site-assets\//.test(item.href)?new URL(item.href,document.baseURI).href:
+     new URL(item.href,"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/").href);
    const overlay=L.imageOverlay(url,comparisonPreviewBounds(item.product),{opacity:.9,interactive:true});
    overlay.on("load",()=>{ceMap.getContainer().dataset.changeLayerStatus="loaded";});
    overlay.on("error",()=>{ceMap.getContainer().dataset.changeLayerStatus="error";console.warn("Published change preview failed to load:",url);});
