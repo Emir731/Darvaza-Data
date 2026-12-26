@@ -55,7 +55,7 @@ permissions:
 jobs:
   browser-verification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Restore verification checkpoints
@@ -73,12 +73,12 @@ jobs:
             echo "No previous checkpoint found; starting from the first stage."
           fi
       - name: Wait for Darvaza Pipeline publishers to finish
-        timeout-minutes: 110
+        timeout-minutes: 350
         shell: bash
         run: |
           set -euo pipefail
           quiet_rounds=0
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 175); do
             response="$(curl --fail --silent --show-error --retry 2 --retry-delay 5 \
               -H "Accept: application/vnd.github+json" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
