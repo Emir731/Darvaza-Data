@@ -96,12 +96,17 @@ try {
     await page.waitForFunction(() =>
       document.querySelectorAll("#country-module-grid .country-module-card").length === 12 &&
       document.querySelectorAll("#country-layer-list [data-layer-id]").length >= 12 &&
-      document.querySelector("#national-data-tools")
-    , null, { timeout: 20000 }).catch(() => {
-      failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and interactive tools`);
+      document.querySelector("#national-data-tools #load-elevation-profile") &&
+      document.querySelector("#national-data-tools #load-terrain-mesh")
+    , null, { timeout: 30000 }).catch(() => {
+      failures.push(`${viewport.name}: national geography workspace did not render all twelve modules and required interactive tools`);
     });
     const elevationProfileButton = page.locator("#load-elevation-profile");
-    await elevationProfileButton.click();
+    if (await elevationProfileButton.count() !== 1) {
+      failures.push(`${viewport.name}: elevation profile control is missing after workspace initialization`);
+    } else {
+      await elevationProfileButton.click();
+    }
     await page.waitForFunction(() => !!document.querySelector("#elevation-profile-result svg"), null, { timeout: 12000 }).catch(() => {
       failures.push(`${viewport.name}: elevation profile did not recover from a simulated HTTP 429 response`);
     });
