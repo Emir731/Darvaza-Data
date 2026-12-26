@@ -641,6 +641,10 @@ try {
       const processed = (m.observations || []).filter(x => x.processed_at && !["catalogue-discovery/","firms-discovery/"].some(prefix => String(x.processing_version || "").startsWith(prefix)));
       const candidateScenes = ((m.time_series || {}).crater_segmentation || {}).candidate_scenes || [];
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
+      const usablePairs = pairs.filter(p => {
+        const a = p.assets || {};
+        return [a.before_preview, a.after_preview, a.delta_preview].every(v => typeof v === "string" && v.trim().length > 0);
+      });
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
       const candidateAssets = candidateScenes.flatMap(x => x.assets || []);
       const candidatePreviews = candidateAssets.filter(a => String(a.href || "").toLowerCase().endsWith(".png")).length;
@@ -673,7 +677,7 @@ try {
       if (rtcRange.status !== 206 || !rtcContentRange || !rtcContentRange.startsWith("bytes 0-")) {
         throw new Error("Hugging Face LFS RTC byte-range check failed: HTTP " + rtcRange.status + " · Content-Range " + rtcContentRange);
       }
-      return { observations: (m.observations || []).length, processed: processed.length + candidateScenes.length, rasterSceneCount: sceneCards.length, scenePreviewCount, rasterAssets, pairCount: pairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
+      return { observations: (m.observations || []).length, processed: processed.length + candidateScenes.length, rasterSceneCount: sceneCards.length, scenePreviewCount, rasterAssets, pairCount: usablePairs.length, cogRangeStatus: range.status, cogContentRange: contentRange, rtcLfsRangeStatus: rtcRange.status, rtcLfsContentRange: rtcContentRange };
     });
     const state = await page.evaluate(() => {
       const count = selector => Number((document.querySelector(selector)?.textContent || "").replace(/[^0-9]/g, "")) || 0;
