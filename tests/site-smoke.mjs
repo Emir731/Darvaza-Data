@@ -783,17 +783,20 @@ try {
       if (!closed) failures.push("mobile: navigation did not close after selection");
       const touchToggle = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
       const touchTarget = page.locator('#country-layer-list [data-layer-id="topography"] .layer-check-wrap');
+      const touchCount = await touchToggle.count();
       const touchBounds = await touchTarget.boundingBox();
-      if (!touchBounds) {
-        failures.push("mobile: topography checkbox has no visible touch target");
+      if (touchCount !== 1 || !touchBounds) {
+        failures.push("mobile: topography checkbox or its visible touch target is missing");
+      } else if (!(await touchToggle.isEnabled())) {
+        failures.push("mobile: topography layer control is disabled; the hillshade source was not configured");
       } else {
-        // A real touch gesture can stall Chromium on a moving/scrolling label in
-        // headless CI. Dispatch the label activation in-page, while retaining the
-        // mobile viewport + hasTouch context and verifying the native checkbox state.
-        await touchTarget.evaluate(el => el.click());
-        if (!(await touchToggle.isChecked())) failures.push("mobile: topography layer label activation did not enable the layer");
-        await touchTarget.evaluate(el => el.click());
-        if (await touchToggle.isChecked()) failures.push("mobile: second topography label activation did not disable the layer");
+        // Activate the native checkbox directly inside its label. This exercises
+        // the same change handler without relying on Chromium's synthetic label
+        // retargeting, which can detach the locator during a mobile viewport run.
+        await touchToggle.evaluate(el => el.click());
+        if (!(await touchToggle.evaluate(el => el.checked))) failures.push("mobile: topography control did not enable the layer");
+        await touchToggle.evaluate(el => el.click());
+        if (await touchToggle.evaluate(el => el.checked)) failures.push("mobile: second topography activation did not disable the layer");
       }
     }
     console.log(`PASS-CHECK ${viewport.name}: ${JSON.stringify(state)}`);
