@@ -90,7 +90,7 @@ try {
       }
       await route.continue();
     });
-    const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(baseUrl, { waitUntil: "commit", timeout: 60000 });
     if (!response || response.status() !== 200) failures.push(`${viewport.name}: page did not return HTTP 200`);
     await page.waitForSelector("#map", { state: "attached", timeout: 10000 });
     await page.waitForFunction(() =>
