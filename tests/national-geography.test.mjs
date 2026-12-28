@@ -70,9 +70,13 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20\d{6}-[a-z0-9-]+/);
-  assert.match(html, /country-explorer\.js\?v=20\d{6}-[a-z0-9-]+/);
-  assert.match(html, /app\.js\?v=20\d{6}-[a-z0-9-]+/);
+  const versionedAssets = [
+    html.match(/country-explorer\\.css\\?v=(20\\d{6}-[a-z0-9-]+)/)?.[1],
+    html.match(/country-explorer\\.js\\?v=(20\\d{6}-[a-z0-9-]+)/)?.[1],
+    html.match(/app\\.js\\?v=(20\\d{6}-[a-z0-9-]+)/)?.[1]
+  ];
+  assert.ok(versionedAssets.every(Boolean), "all explorer and app assets must have date-based cache versions");
+  assert.equal(new Set(versionedAssets).size, versionedAssets.length, "each independently updated asset must have its own cache version");
 });
 
 test("live data feeds bypass stale CDN caches", () => {
