@@ -43,6 +43,7 @@ on:
       - feature/finalize-live-geography-tools
     paths:
       - "tests/national-geography.test.mjs"
+      - "tests/map-layer-review.mjs"
       - "app.js"
       - "i18n.js"
       - "crater-evolution.js"
