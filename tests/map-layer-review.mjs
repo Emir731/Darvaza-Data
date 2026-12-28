@@ -167,6 +167,7 @@ async function reviewPersona(persona, pass) {
   page.setDefaultTimeout(12000);
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  // Only count failed requests from Macrostrat; NASA GIBS and other providers are audited separately.
   const macrostratTileFailures = new Set();
   page.on("console", message => {
     if (message.type() === "warning" && message.text().includes("MAP TILE REQUEST FAILED") && message.text().includes("tiles.macrostrat.org/carto")) {
