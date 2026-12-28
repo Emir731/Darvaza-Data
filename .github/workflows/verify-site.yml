@@ -41,6 +41,16 @@ on:
       - feature/terrain-country-mask-judge-polish
       - feature/13-judge-climate-comparison
       - feature/finalize-live-geography-tools
+    paths:
+      - "*.js"
+      - "*.css"
+      - "*.json"
+      - "*.geojson"
+      - "index.html"
+      - "geography/**"
+      - "assets/**"
+      - "images/**"
+      - "data/**"
   workflow_dispatch:
 
 concurrency:
