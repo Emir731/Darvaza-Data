@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "country-explorer.js"
+      - "tests/national-geography.test.mjs"
       - "crater-evolution.js"
       - "crater-evolution.css"
       - "scripts/build-elevation-cache.py"
