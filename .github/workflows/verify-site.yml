@@ -47,7 +47,6 @@ on:
       - "*.css"
       - "*.json"
       - "*.geojson"
-      - "index.html"
       - "geography/**"
       - "assets/**"
       - "images/**"
