@@ -402,7 +402,18 @@ try {
         }, layerId, { timeout: 20000 }).catch(() => {
           failures.push("desktop: " + layerId + " did not load its complete archived legend");
         });
-        await toggle.uncheck({ force: true });
+        // A manifest-backed layer can finish hydrating while the test is
+        // moving between controls. Re-check the live state before clicking,
+        // and record a genuine failure without aborting the remaining smoke tests.
+        if (await toggle.isChecked()) {
+          try {
+            await toggle.uncheck({ force: true, timeout: 5000 });
+          } catch (error) {
+            if (await toggle.isChecked()) {
+              failures.push("desktop: " + layerId + " checkbox could not be disabled: " + error.message);
+            }
+          }
+        }
         if (await toggle.isChecked()) {
           failures.push("desktop: " + layerId + " checkbox did not remain disabled after deselection");
         }
