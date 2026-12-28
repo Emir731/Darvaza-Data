@@ -1,0 +1,24 @@
+name: Dispatch Darvaza Watch verification after data recovery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/dispatch-verify-site.yml"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Dispatch the previously failed site verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run verify-site.yml --ref main
+          echo "Dispatched responsive and live GitHub Pages verification against the recovered canonical dataset."
