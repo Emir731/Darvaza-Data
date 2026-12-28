@@ -1335,6 +1335,7 @@
       {name:"Mary",coordinates:"37.6000,61.8333"},
       {name:"Turkmenabat",coordinates:"39.0733,63.5786"}
     ];
+    // climate-timeout-scope-v2
     let climateTimeout;
     try{
       const end=new Date(Date.now()-5*86400000),start=new Date(end);start.setUTCDate(start.getUTCDate()-364);
