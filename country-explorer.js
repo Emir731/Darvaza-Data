@@ -1348,7 +1348,7 @@
         daily:"temperature_2m_mean,precipitation_sum",
         timezone:"Asia/Ashgabat",models:"era5_land"
       });
-      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString());
+      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error("Climate API HTTP "+response.status);
       const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
       if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);

@@ -1,10 +1,11 @@
-name: Recover failed and skipped live Darvaza browser checks
+name: Recover failed live climate verification only
 
 on:
   push:
     branches: [main]
     paths:
-      - "tests/crater-evolution-responsive.mjs"
+      - "country-explorer.js"
+      - "tests/climate-series-live.mjs"
       - ".github/workflows/recover-site-verification.yml"
   workflow_dispatch:
 
@@ -12,17 +13,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: darvaza-live-browser-recovery
+  group: darvaza-live-climate-recovery
   cancel-in-progress: false
 
 jobs:
-  recover-live-verification:
+  verify-climate-only:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 90
     env:
       BASE_URL: https://emir731.github.io/Darvaza-Data/
     steps:
-      - name: Checkout site and test sources
+      - name: Checkout site and focused climate test
         uses: actions/checkout@v4
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -33,34 +34,31 @@ jobs:
       - name: Install Chromium
         run: npx playwright install chromium
 
-      # The Pages deployment #1102 already succeeded. Verify it; do not rebuild
-      # or redeploy the site for a browser-test-only correction.
-      - name: Verify the existing Pages deployment ten times
+      # A country-explorer.js change triggers the normal Pages deploy. Wait for
+      # that exact changed script to be served before testing; do not redeploy.
+      - name: Wait for the corrected climate script to reach existing Pages
         shell: bash
         run: |
           set -euo pipefail
-          expected_script="$(grep -oE 'country-explorer\.js\?v=[^"]+' index.html | head -n 1)"
+          expected_script="$(grep -oE 'country-explorer\\.js\\?v=[^"]+' index.html | head -n 1)"
           test -n "$expected_script"
-          for attempt in $(seq 1 10); do
-            html="$(curl --fail --silent --show-error --retry 3 --retry-delay 2 "$BASE_URL")"
-            printf '%s' "$html" | grep -Fq "$expected_script"
-            echo "LIVE PAGES PASS $attempt/10"
-            sleep 2
+          for attempt in $(seq 1 120); do
+            html="$(curl --fail --silent --show-error --retry 2 --retry-delay 2 "$BASE_URL" || true)"
+            if printf '%s' "$html" | grep -Fq "$expected_script"; then
+              script="$(curl --fail --silent --show-error --retry 2 --retry-delay 2 "$BASE_URL$expected_script" || true)"
+              if printf '%s' "$script" | grep -Fq 'signal:AbortSignal.timeout(20000)'; then
+                echo "Corrected climate script is live."
+                exit 0
+              fi
+            fi
+            echo "Waiting for Pages deployment of corrected climate script ($attempt/120)."
+            sleep 10
           done
+          echo "Corrected climate script did not reach Pages within 20 minutes."
+          exit 1
 
-      # These checks were skipped only because the preceding crater test failed.
-      - name: Run full functional smoke check on live Pages
-        timeout-minutes: 20
-        run: node tests/site-smoke.mjs
-
-      - name: Run ten responsive layout rounds on live Pages
-        timeout-minutes: 25
-        run: node tests/responsive-layout.mjs
-
-      - name: Run three crater evolution rounds across phone tablet and desktop
-        timeout-minutes: 25
-        run: node tests/crater-evolution-responsive.mjs
-
-      - name: Review every geography layer with three personas and three passes
-        timeout-minutes: 90
-        run: node tests/map-layer-review.mjs
+      # Only the previously failed climate API interaction is retried.
+      # Deployment, responsive, crater and other map-layer checks are not rerun.
+      - name: Verify five-city climate data or explicit API fallback
+        timeout-minutes: 15
+        run: node tests/climate-series-live.mjs
