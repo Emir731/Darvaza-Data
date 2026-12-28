@@ -1335,7 +1335,7 @@
       {name:"Mary",coordinates:"37.6000,61.8333"},
       {name:"Turkmenabat",coordinates:"39.0733,63.5786"}
     ];
-    // climate-timeout-scope-v2
+    // climate-timeout-body-v3
     let climateTimeout;
     try{
       const end=new Date(Date.now()-5*86400000),start=new Date(end);start.setUTCDate(start.getUTCDate()-364);
@@ -1351,12 +1351,15 @@
         timezone:"Asia/Ashgabat",models:"era5_land"
       });
       const climateController=new AbortController();
-      const response=await Promise.race([
-        fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:climateController.signal}),
+      const payload=await Promise.race([
+        (async()=>{
+          const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:climateController.signal});
+          if(!response.ok)throw new Error("Climate API HTTP "+response.status);
+          return response.json();
+        })(),
         new Promise((_,reject)=>{climateTimeout=setTimeout(()=>{climateController.abort();reject(new Error("Climate API request timed out after 15 seconds"));},15000);})
       ]);
-      if(!response.ok)throw new Error("Climate API HTTP "+response.status);
-      const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
+      const records=Array.isArray(payload)?payload:[payload];
       if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
       const series=records.map((data,index)=>{
         const days=data.daily?.time||[],temps=data.daily?.temperature_2m_mean||[],rain=data.daily?.precipitation_sum||[];
