@@ -169,7 +169,7 @@ async function reviewPersona(persona, pass) {
   page.on("pageerror", error => pageErrors.push(error.message));
   const macrostratTileFailures = new Set();
   page.on("console", message => {
-    if (message.type() === "warning" && message.text().includes("MAP TILE REQUEST FAILED")) {
+    if (message.type() === "warning" && message.text().includes("MAP TILE REQUEST FAILED") && message.text().includes("tiles.macrostrat.org/carto")) {
       macrostratTileFailures.add(message.text());
       console.warn(message.text());
     }
