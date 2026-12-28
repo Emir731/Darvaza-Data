@@ -42,6 +42,7 @@ on:
       - feature/13-judge-climate-comparison
       - feature/finalize-live-geography-tools
     paths:
+      - "tests/national-geography.test.mjs"
       - "app.js"
       - "i18n.js"
       - "crater-evolution.js"
