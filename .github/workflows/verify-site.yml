@@ -13,7 +13,6 @@ on:
       - ".github/workflows/pages.yml"
       - "i18n.js"
       - "app.js"
-      - "index.html"
       - "styles.css"
       - "mobile.css"
       - "country-explorer.css"

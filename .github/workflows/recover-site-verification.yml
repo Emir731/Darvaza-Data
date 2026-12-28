@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "country-explorer.js"
+      - "index.html"
       - "tests/climate-series-live.mjs"
       - ".github/workflows/recover-site-verification.yml"
   workflow_dispatch:
