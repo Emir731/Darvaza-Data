@@ -7,6 +7,7 @@ on:
       - "country-explorer.js"
       - "index.html"
       - "tests/climate-series-live.mjs"
+      - "tests/national-geography.test.mjs"
       - ".github/workflows/recover-site-verification.yml"
   workflow_dispatch:
 
@@ -15,7 +16,7 @@ permissions:
 
 concurrency:
   group: darvaza-live-climate-recovery
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   verify-climate-only:
@@ -58,8 +59,11 @@ jobs:
           echo "Corrected climate script did not reach Pages within 20 minutes."
           exit 1
 
-      # Only the previously failed climate API interaction is retried.
+      # Re-run only the failed source-validation suite and climate interaction.
       # Deployment, responsive, crater and other map-layer checks are not rerun.
+      - name: Recheck national geography source regression tests
+        run: node --test tests/national-geography.test.mjs
+
       - name: Verify five-city climate data or explicit API fallback
         timeout-minutes: 15
         run: node tests/climate-series-live.mjs

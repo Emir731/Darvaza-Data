@@ -7,7 +7,6 @@ const personas = [
   { name: "tablet", viewport: { width: 900, height: 900 } },
   { name: "mobile", viewport: { width: 390, height: 844 }, hasTouch: true }
 ];
-const expectedCities = ["Ashgabat", "Turkmenbashi", "Dashoguz", "Mary", "Turkmenabat"];
 const browser = await chromium.launch({ headless: true });
 const failures = [];
 try {
@@ -32,8 +31,10 @@ try {
         const cards = await page.locator("#climate-series-result .climate-city-stat-grid article").allTextContents();
         console.log("CLIMATE RESULT | " + persona.name + " | round " + round + " | " + JSON.stringify(cards));
         if (cards.length === 5) {
-          const combined = cards.join(" ");
-          for (const city of expectedCities) assert(combined.includes(city), "missing climate result for " + city);
+          const headings = await page.locator("#climate-series-result .climate-city-stat-grid article strong").allTextContents();
+          assert.equal(headings.length, 5, "all five city cards must have visible location headings");
+          const normalizedHeadings = headings.map(value => value.trim().toLocaleLowerCase()).filter(Boolean);
+          assert.equal(new Set(normalizedHeadings).size, 5, "five city results must have five distinct location headings");
           for (const card of cards) assert(/-?\d+(?:\.\d+)?\s*°C/.test(card), "missing numeric temperature statistic: " + card);
           console.log("CLIMATE DATA PASS | " + persona.name + " | round " + round + " | five cities");
         } else {

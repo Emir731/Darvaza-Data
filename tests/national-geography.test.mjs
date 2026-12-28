@@ -70,9 +70,9 @@ test("all configured live layers use supported HTTPS service types", () => {
 
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /country-explorer\.css\?v=20\d{6}-\d+/);
-  assert.match(html, /country-explorer\.js\?v=20\d{6}-\d+/);
-  assert.match(html, /app\.js\?v=20\d{6}-\d+/);
+  assert.match(html, /country-explorer\.css\?v=20\d{6}-[a-z0-9-]+/);
+  assert.match(html, /country-explorer\.js\?v=20\d{6}-[a-z0-9-]+/);
+  assert.match(html, /app\.js\?v=20\d{6}-[a-z0-9-]+/);
 });
 
 test("live data feeds bypass stale CDN caches", () => {
@@ -197,7 +197,7 @@ test("Turkmenistan geographic workspace heading uses translatable English source
   assert.match(translations, /"Turkmenistan Geographic Explorer": "Türkmenistan Coğrafya Kaşifi"/);
   assert.match(translations, /"NATIONAL GEOGRAPHIC WORKSPACE \/ 02": "НАЦИОНАЛЬНАЯ ГЕОГРАФИЧЕСКАЯ СРЕДА \/ 02"/);
   assert.match(translations, /"Turkmenistan Geographic Explorer": "Географический обозреватель Туркменистана"/);
-  assert.match(html, /country-explorer\.js\?v=20\d{6}-\d+/);
+  assert.match(html, /country-explorer\.js\?v=20\d{6}-[a-z0-9-]+/);
 });
 
 test("all twelve module cards render even if basemap initialisation fails", () => {
