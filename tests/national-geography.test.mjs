@@ -77,6 +77,7 @@ test("website loads the explorer stylesheet and versioned script", () => {
   ];
   assert.ok(versionedAssets.every(Boolean), "all explorer and app assets must have date-based cache versions");
   assert.equal(new Set(versionedAssets).size, versionedAssets.length, "each independently updated asset must have its own cache version");
+  assert.ok(versionedAssets.every(version => /^20\\d{6}-[a-z0-9-]+$/.test(version)), "asset versions must retain the documented date-and-label format");
 });
 
 test("live data feeds bypass stale CDN caches", () => {
