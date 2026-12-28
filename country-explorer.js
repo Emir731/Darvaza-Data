@@ -1335,6 +1335,7 @@
       {name:"Mary",coordinates:"37.6000,61.8333"},
       {name:"Turkmenabat",coordinates:"39.0733,63.5786"}
     ];
+    let climateTimeout;
     try{
       const end=new Date(Date.now()-5*86400000),start=new Date(end);start.setUTCDate(start.getUTCDate()-364);
       const iso=d=>d.toISOString().slice(0,10),selected=$("climate-location")?.value||cities[0].coordinates;
@@ -1349,7 +1350,6 @@
         timezone:"Asia/Ashgabat",models:"era5_land"
       });
       const climateController=new AbortController();
-      let climateTimeout;
       const response=await Promise.race([
         fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:climateController.signal}),
         new Promise((_,reject)=>{climateTimeout=setTimeout(()=>{climateController.abort();reject(new Error("Climate API request timed out after 15 seconds"));},15000);})
