@@ -24,6 +24,12 @@ try {
         await page.locator("#load-climate-series").waitFor({ state: "attached", timeout: 15000 });
         await page.locator('#country-module-grid [data-module-action="climate"]').click();
         await page.waitForFunction(() => {
+          const button = document.querySelector("#load-climate-series");
+          const root = document.querySelector("#climate-series-result");
+          return button?.disabled || document.querySelectorAll("#climate-series-result .climate-city-stat-grid article").length === 5 ||
+            (root?.textContent || "").includes("Climate series unavailable:");
+        }, null, { timeout: 10000 });
+        await page.waitForFunction(() => {
           const root = document.querySelector("#climate-series-result");
           return document.querySelectorAll("#climate-series-result .climate-city-stat-grid article").length === 5 ||
             (root?.textContent || "").includes("Climate series unavailable:");

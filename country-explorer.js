@@ -1348,7 +1348,12 @@
         daily:"temperature_2m_mean,precipitation_sum",
         timezone:"Asia/Ashgabat",models:"era5_land"
       });
-      const response=await fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:AbortSignal.timeout(20000)});
+      const climateController=new AbortController();
+      let climateTimeout;
+      const response=await Promise.race([
+        fetch("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),{signal:climateController.signal}),
+        new Promise((_,reject)=>{climateTimeout=setTimeout(()=>{climateController.abort();reject(new Error("Climate API request timed out after 15 seconds"));},15000);})
+      ]);
       if(!response.ok)throw new Error("Climate API HTTP "+response.status);
       const payload=await response.json(),records=Array.isArray(payload)?payload:[payload];
       if(records.length!==targets.length)throw new Error("Climate API returned "+records.length+" locations; expected "+targets.length);
@@ -1374,7 +1379,7 @@
         output.innerHTML='<div class="climate-city-stat-grid">'+stats+'</div><div class="climate-chart-title"><strong>Monthly mean 2 m air temperature</strong><small>Shared vertical scale: '+min+' to '+max+' °C</small></div><svg viewBox="0 0 720 220" role="img" aria-label="Monthly mean air temperature comparison for five Turkmenistan cities">'+paths+'<text x="30" y="212">'+esc(series[0].months[0].month)+'</text><text x="650" y="212">'+esc(series[0].months[series[0].months.length-1].month)+'</text></svg><div class="climate-comparison-legend">'+legend+'</div><small>Five city series · '+series[0].valid.length+' daily records per city · '+esc(series[0].valid[0].date)+' to '+esc(series[0].valid[series[0].valid.length-1].date)+' · ERA5-Land ~0.1° reanalysis · Open-Meteo. Line patterns distinguish cities; all use one shared temperature scale.</small>';
       }
     }catch(error){output.textContent="Climate series unavailable: "+error.message;}
-    finally{button.disabled=false;}
+    finally{if(climateTimeout)clearTimeout(climateTimeout);button.disabled=false;}
   }
   async function loadCatalog(){
     document.documentElement.dataset.geographyCatalogStatus="loading";

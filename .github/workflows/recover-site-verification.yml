@@ -48,7 +48,7 @@ jobs:
             html="$(curl --fail --silent --show-error --retry 2 --retry-delay 2 "$BASE_URL" || true)"
             if printf '%s' "$html" | grep -Fq "$expected_script"; then
               script="$(curl --fail --silent --show-error --retry 2 --retry-delay 2 "$BASE_URL$expected_script" || true)"
-              if printf '%s' "$script" | grep -Fq 'signal:AbortSignal.timeout(20000)'; then
+              if printf '%s' "$script" | grep -Fq 'Climate API request timed out after 15 seconds'; then
                 echo "Corrected climate script is live."
                 exit 0
               fi
