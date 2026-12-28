@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const translations = {
+    "Red surface reflectance":"Gyzyl diapazondaky ýerüsti şöhle serpikdirmesi",
+    "NIR surface reflectance":"Ýakyn infragyzyl diapazondaky ýerüsti şöhle serpikdirmesi",
     "MAP LEGEND · WHAT YOU ARE SEEING":"KARTA ŞERTLI BELGILERI · GÖRKEZILÝÄN MAGLUMATLAR",
     "Hillshade shows terrain shape using light and shadow. It is not an elevation-value map: dark does not automatically mean low.":"Kölegeli relýef ýagtylyk we kölege arkaly ýeriň görnüşini görkezýär. Ol beýiklik bahalarynyň kartasy däldir: garaňky ýer hökmany suratda pes däldir.",
     "Use the elevation profile or 3D preview for sampled elevation values in metres.":"Metr bilen ölçenen beýiklik bahalary üçin beýiklik profilini ýa-da 3D deslapky görnüşini ulanyň.",
@@ -1562,6 +1564,8 @@
 
 
   const translationsTR = {
+    "Red surface reflectance":"Kırmızı yüzey yansıtımı",
+    "NIR surface reflectance":"Yakın kızılötesi yüzey yansıtımı",
     "OBSERVATORY":"GÖZLEMEVİ",
     "OVERVIEW":"GENEL BAKIŞ",
     "Observations":"Gözlemler",
@@ -1667,6 +1671,8 @@
     "City":"Şehir"
   };
   const translationsRU = {
+    "Red surface reflectance":"Отражение поверхности в красном диапазоне",
+    "NIR surface reflectance":"Отражение поверхности в ближнем инфракрасном диапазоне",
     "OBSERVATORY":"ОБСЕРВАТОРИЯ",
     "OVERVIEW":"ОБЗОР",
     "Observations":"Наблюдения",
