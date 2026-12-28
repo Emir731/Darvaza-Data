@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Dispatch the previously failed site verification
+      - name: Dispatch the previously failed site verification once after recovery
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
