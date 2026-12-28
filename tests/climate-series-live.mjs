@@ -30,6 +30,7 @@ try {
             (root?.textContent || "").includes("Climate series unavailable:");
         }, null, { timeout: 30000 });
         const cards = await page.locator("#climate-series-result .climate-city-stat-grid article").allTextContents();
+        console.log("CLIMATE RESULT | " + persona.name + " | round " + round + " | " + JSON.stringify(cards));
         if (cards.length === 5) {
           const combined = cards.join(" ");
           for (const city of expectedCities) assert(combined.includes(city), "missing climate result for " + city);
