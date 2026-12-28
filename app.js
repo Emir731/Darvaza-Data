@@ -311,12 +311,21 @@ function renderAnalysisPanels(m){
  const changeRoot=$("surface-change-panel");
  if(changeRoot){
   const pairs=(m.change_products&&m.change_products.length?m.change_products:m.before_after_pairs)||[];
-  const valid=pairs.filter(p=>p.assets&&p.assets.preview&&assetUrl(p.assets.preview));
+  const cardPreview=p=>{
+   const assets=p.assets||{},layers=p.layer_previews||assets.layer_previews||{};
+   const before=assets.before_preview||layers.before||null;
+   const after=assets.after_preview||layers.after||null;
+   const delta=assets.delta_preview||layers.delta||null;
+   if(before&&after&&delta)return before;
+   return assets.preview||null;
+  };
+  const valid=pairs.map(p=>({...p,_cardPreview:cardPreview(p)}))
+   .filter(p=>p._cardPreview&&assetUrl(p._cardPreview));
   const latestPair=[...valid].sort((a,b)=>String(b.after_date||"").localeCompare(String(a.after_date||"")))[0];
   if(!latestPair){
    changeRoot.innerHTML='<div class="analysis-empty"><i class="ph ph-chart-scatter"></i><strong>No published date-pair previews</strong><p>The public manifest currently has no usable co-registered comparison preview. No change claim is made.</p></div>';
   }else{
-   const preview=assetUrl(latestPair.assets.preview);
+   const preview=assetUrl(latestPair._cardPreview);
    changeRoot.innerHTML='<div class="analysis-data-summary"><strong>'+fmt(valid.length)+' CO-REGISTERED PRODUCTS</strong><span>'+fmt(new Set(valid.map(p=>p.id)).size)+' date-pair/index records · exploratory</span></div><a class="change-card-preview" href="'+esc(preview)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(preview)+'" loading="eager" alt="Darvaza before and after comparison '+esc(latestPair.before_date)+' to '+esc(latestPair.after_date)+'"></a><div class="change-card-meta"><strong>'+esc(latestPair.before_date)+' → '+esc(latestPair.after_date)+'</strong><span>'+esc(String(latestPair.product||"").toUpperCase())+' · '+esc(latestPair.common_valid_pixel_pct)+'% common valid pixels · '+esc(latestPair.resolution_m)+' m</span></div><a class="analysis-action" href="#change-viewer">OPEN BEFORE / AFTER EXPLORER <i class="ph ph-arrow-up-right"></i></a><p class="analysis-note">Continuous index / LST differences are exploratory screening signals, not validated crater growth, fire intensity or causal environmental change.</p>';
   }
  }
