@@ -1,0 +1,66 @@
+name: Recover failed and skipped live Darvaza browser checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/crater-evolution-responsive.mjs"
+      - ".github/workflows/recover-site-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darvaza-live-browser-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover-live-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      BASE_URL: https://emir731.github.io/Darvaza-Data/
+    steps:
+      - name: Checkout site and test sources
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install chromium
+
+      # The Pages deployment #1102 already succeeded. Verify it; do not rebuild
+      # or redeploy the site for a browser-test-only correction.
+      - name: Verify the existing Pages deployment ten times
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected_script="$(grep -oE 'country-explorer\\.js\\?v=[^"]+' index.html | head -n 1)"
+          test -n "$expected_script"
+          for attempt in $(seq 1 10); do
+            html="$(curl --fail --silent --show-error --retry 3 --retry-delay 2 "$BASE_URL")"
+            printf '%s' "$html" | grep -Fq "$expected_script"
+            echo "LIVE PAGES PASS $attempt/10"
+            sleep 2
+          done
+
+      # These checks were skipped only because the preceding crater test failed.
+      - name: Run full functional smoke check on live Pages
+        timeout-minutes: 20
+        run: node tests/site-smoke.mjs
+
+      - name: Run ten responsive layout rounds on live Pages
+        timeout-minutes: 25
+        run: node tests/responsive-layout.mjs
+
+      - name: Run three crater evolution rounds across phone tablet and desktop
+        timeout-minutes: 25
+        run: node tests/crater-evolution-responsive.mjs
+
+      - name: Review every geography layer with three personas and three passes
+        timeout-minutes: 90
+        run: node tests/map-layer-review.mjs

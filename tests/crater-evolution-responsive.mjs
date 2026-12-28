@@ -48,8 +48,24 @@ try{
    if(!hasComparableYears){
     assert.equal(await page.locator("#ce-date-compare").isVisible(),true,"published same-year image-date pairs should be offered separately");
     assert((await page.locator("#ce-date-pair option").count())>0,"available image-date pairs should be selectable");
-    assert.equal(await page.locator("#ce-time-granularity").inputValue(),"Month","published same-year pairs should be classified at month granularity");
-    assert.match(await page.locator("#ce-time-granularity").locator("option:checked").textContent(),/Month to month|Aydan aya|Aýdan aýa|Месяц к месяцу/i,"temporal granularity label should be localized");
+    const selectedPair = await page.locator("#ce-date-pair").inputValue();
+    const [beforeValue, afterValue] = selectedPair.split("__");
+    const beforeDate = new Date(beforeValue);
+    const afterDate = new Date(afterValue);
+    assert(!Number.isNaN(beforeDate.getTime()) && !Number.isNaN(afterDate.getTime()),"selected published pair must contain valid acquisition dates");
+    let expectedGranularity = null;
+    if (beforeDate.getUTCFullYear() !== afterDate.getUTCFullYear()) expectedGranularity = "Year";
+    else if (beforeDate.getUTCMonth() !== afterDate.getUTCMonth()) expectedGranularity = "Month";
+    else if (beforeDate.getUTCDate() !== afterDate.getUTCDate()) expectedGranularity = "Day";
+    else if (/T\\d{2}:\\d{2}/i.test(beforeValue) && /T\\d{2}:\\d{2}/i.test(afterValue) && beforeDate.getUTCHours() !== afterDate.getUTCHours()) expectedGranularity = "Hour";
+    assert(expectedGranularity,"distinct published acquisition dates must have a supported temporal granularity");
+    assert.equal(await page.locator("#ce-time-granularity").inputValue(),expectedGranularity,"published date pairs must use their actual temporal granularity");
+    const granularityLabels = {
+     Month: /Month to month|Aydan aya|Aýdan aýa|Месяц к месяцу/i,
+     Day: /Day to day|Günden güne|Günden güne|День ко дню/i,
+     Hour: /Hour to hour|Sagatdan saga|Час к часу/i
+    };
+    assert.match(await page.locator("#ce-time-granularity").locator("option:checked").textContent(),granularityLabels[expectedGranularity],"temporal granularity label should match the selected acquisition dates and be localized");
 
     assert((await page.locator("#ce-compare-layers .ce-change-result").count())>0,"date-pair comparison should show measured results");
     await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});

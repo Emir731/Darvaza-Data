@@ -3,6 +3,16 @@ name: Deploy Darvaza Watch
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "*.js"
+      - "*.css"
+      - "*.json"
+      - "*.geojson"
+      - "geography/**"
+      - "assets/**"
+      - "images/**"
+      - "data/**"
   schedule:
     - cron: "11 */6 * * *"
   workflow_dispatch:
