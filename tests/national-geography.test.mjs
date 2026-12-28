@@ -71,13 +71,13 @@ test("all configured live layers use supported HTTPS service types", () => {
 test("website loads the explorer stylesheet and versioned script", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const versionedAssets = [
-    html.match(/country-explorer\\.css\\?v=(20\\d{6}-[a-z0-9-]+)/)?.[1],
-    html.match(/country-explorer\\.js\\?v=(20\\d{6}-[a-z0-9-]+)/)?.[1],
-    html.match(/app\\.js\\?v=(20\\d{6}-[a-z0-9-]+)/)?.[1]
+    html.match(/country-explorer\.css\?v=(20\d{6}-[a-z0-9-]+)/)?.[1],
+    html.match(/country-explorer\.js\?v=(20\d{6}-[a-z0-9-]+)/)?.[1],
+    html.match(/app\.js\?v=(20\d{6}-[a-z0-9-]+)/)?.[1]
   ];
   assert.ok(versionedAssets.every(Boolean), "all explorer and app assets must have date-based cache versions");
   assert.equal(new Set(versionedAssets).size, versionedAssets.length, "each independently updated asset must have its own cache version");
-  assert.ok(versionedAssets.every(version => /^20\\d{6}-[a-z0-9-]+$/.test(version)), "asset versions must retain the documented date-and-label format");
+  assert.ok(versionedAssets.every(version => /^20\d{6}-[a-z0-9-]+$/.test(version)), "asset versions must retain the documented date-and-label format");
 });
 
 test("live data feeds bypass stale CDN caches", () => {
