@@ -7,8 +7,6 @@ on:
       - "country-explorer.js"
       - "index.html"
       - "tests/climate-series-live.mjs"
-      - "tests/national-geography.test.mjs"
-      - ".github/workflows/recover-site-verification.yml"
   workflow_dispatch:
 
 permissions:
