@@ -881,8 +881,8 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
    i18n.js remains the single source of truth for actual language changes. */
 .language-switch--neon{position:relative;isolation:isolate;padding:4px;border:1px solid rgba(217,164,65,.38);border-radius:11px;background:linear-gradient(145deg,#111916,#17231d 55%,#101713);box-shadow:0 5px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.055);transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
 .language-switch--neon::before,.language-switch--neon::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none}
-.language-switch--neon::before{padding:1px;background:conic-gradient(from 0deg,#d9a441,#8fc8a0,#72b9d1,#b49be8,#e7a3bd,#d9a441);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dw-language-orbit 5.8s linear infinite}
-.language-switch--neon::after{inset:-3px;background:conic-gradient(from 0deg,rgba(217,164,65,.38),rgba(143,200,160,.28),rgba(114,185,209,.3),rgba(180,155,232,.3),rgba(231,163,189,.3),rgba(217,164,65,.38));filter:blur(8px);opacity:.48;animation:dw-language-orbit 5.8s linear infinite}
+.language-switch--neon::before{padding:1px;background:conic-gradient(from 0deg,#d9a441,#8fc8a0,#72b9d1,#b49be8,#e7a3bd,#d9a441);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:none}
+.language-switch--neon::after{inset:-3px;background:conic-gradient(from 0deg,rgba(217,164,65,.38),rgba(143,200,160,.28),rgba(114,185,209,.3),rgba(180,155,232,.3),rgba(231,163,189,.3),rgba(217,164,65,.38));filter:blur(8px);opacity:.32;animation:none}
 @keyframes dw-language-orbit{to{transform:rotate(360deg)}}
 .language-switch--neon .language-switch-track{position:relative;display:flex;align-items:center;gap:2px;isolation:isolate}
 .language-switch--neon .language-switch-track::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:32px;height:27px;border-radius:7px;background:linear-gradient(135deg,#e7bd62,#c98d32);box-shadow:0 2px 10px rgba(217,164,65,.42),0 0 17px rgba(217,164,65,.2);transition:transform .42s cubic-bezier(.18,.9,.25,1.25),background .32s,box-shadow .32s}
@@ -925,3 +925,6 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 .language-switch--neon:has([data-language="ja"].is-active) .language-switch-track::before{transform:translateX(144px)}
 }
 @media(prefers-reduced-motion:reduce){.language-switch--neon,.language-switch--neon::before,.language-switch--neon::after,.language-switch--neon .language-switch-track::before,.language-switch--neon .language-option{animation:none!important;transition:none!important}}
+
+/* Keep the neon language frame luminous but stationary: no orbiting border or glow. */
+.language-switch--neon::before,.language-switch--neon::after{animation:none!important;transform:none!important}
