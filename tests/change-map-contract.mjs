@@ -56,9 +56,10 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /delta_preview_type==="transparent-georeferenced-raster"/);
   assert.match(crater, /delta_overlay_preview/);
   assert.match(crater, /deltaScaleRange/);
-  assert.match(crater, /ce-map-popup-counts/);
-  assert.match(crater, /ce-map-popup-sectors/);
-  assert.match(crater, /ce-map-popup-measure/);
+  assert.match(crater, /ce-change-result/);
+  assert.match(crater, /ce-result-sectors/);
+  assert.match(crater, /ce-result-average/);
+  assert.doesNotMatch(crater, /overlay\.bindPopup/);
   const copyStart = crater.indexOf("const COPY = {");
   const copyEnd = crater.indexOf("const PARAMS", copyStart);
   const copy = crater.slice(copyStart, copyEnd);
