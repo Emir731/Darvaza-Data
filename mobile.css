@@ -174,3 +174,38 @@
     outline-offset: 3px;
   }
 }
+
+/* Stable seven-language neon frame and readable mobile breadcrumb. */
+.language-switch--neon::before,
+.language-switch--neon::after {
+  animation: none !important;
+  transform: none !important;
+}
+@media (max-width: 900px) {
+  .breadcrumb {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .breadcrumb strong {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar-right {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+}
+@media (max-width: 390px) {
+  .topbar-right .live-label {
+    display: none;
+  }
+  .breadcrumb strong {
+    font-size: 8px;
+    letter-spacing: .035em;
+  }
+}
