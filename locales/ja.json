@@ -1577,5 +1577,12 @@
   "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "公開ラスターキャッシュはスキーマ、寸法、有限値、ソースの解像度、および可燃性国家標高範囲で検証されます。",
   "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "ナショナル720 × 540の概要グリッドは、約1.75キロ間隔です。 ソース製品解像度は、レンダリングされたマップ解像度を等しくしません。 Copernicus DEMはデジタル表面モデルであり、ベアアース調査の高度化ではありません。",
   "This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.": "このマップは、公開されたコペルニクスDEMラスターサンプルから直接レンダリングされます。 カラーズは、メートルにサンプルされた高度をエンコードします。 地図をクリックして、最も近いグリッド値を確認します。",
-  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "色のスケールは、NASA GIBS によって供給され、ハッギング面でアーカイブされます。 局所発明のスウォッチやスクリーンカラーだけで数値温度を推論しないでください。"
+  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "色のスケールは、NASA GIBS によって供給され、ハッギング面でアーカイブされます。 局所発明のスウォッチやスクリーンカラーだけで数値温度を推論しないでください。",
+  "Optical indices and thermal infrared; LST is surface temperature, not flame temperature.": "光学インデックスおよび熱赤外線;LSTは表面温度、炎の温度です。",
+  "Multispectral surface reflectance; no thermal band.": "多スペクトル表面反射;熱バンド無し。",
+  "C-band SAR backscatter; not a temperature measurement.": "CバンドSARバックスキャッタ;温度測定ではありません。",
+  "Terrain-corrected VV/VH backscatter.": "テライン補正されたVV/VHバックスキャッタ。",
+  "375 m active-fire detections; not a thermal image or crater temperature.": "375 m の能火の検出; 熱イメージかクレーターの温度ではないです。",
+  "Active-fire detections; coarse pixels cannot define the crater rim.": "アクティブファイア検出; 粗いピクセルはクレーターリムを定義できません。",
+  "Multispectral and thermal archive; no local product is assumed until published.": "多面的および熱アーカイブ; 公開されるまでローカル プロダクトは仮定しません。"
 }
