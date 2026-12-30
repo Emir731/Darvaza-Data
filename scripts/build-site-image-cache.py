@@ -135,7 +135,23 @@ def main():
                 collect(a.get("href"))
 
     pairs = manifest.get("change_products") or manifest.get("before_after_pairs") or []
-    for pair in pairs:
+    # Mirror the newest three pairs per product plus the requested MNDWI pair.
+    # Older published products remain in the manifest and continue to use their
+    # canonical Hugging Face URLs; they are not removed or replaced.
+    required_id = "2026-09-24_2026-10-26_mndwi"
+    selected_pairs = []
+    counts = {}
+    required_pair = next((pair for pair in pairs if pair.get("id") == required_id), None)
+    if required_pair:
+        selected_pairs.append(required_pair)
+    for pair in sorted(pairs, key=lambda item: str(item.get("after_date", "")), reverse=True):
+        product = str(pair.get("product", "")).lower()
+        if counts.get(product, 0) >= 3:
+            continue
+        counts[product] = counts.get(product, 0) + 1
+        if pair not in selected_pairs:
+            selected_pairs.append(pair)
+    for pair in selected_pairs:
         assets = pair.get("assets") or {}
         for key in ("preview", "before_preview", "after_preview", "delta_preview"):
             collect(assets.get(key), optional=True)
