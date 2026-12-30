@@ -286,6 +286,13 @@
   }
   function makeElevationRasterLayer(record){
     const group=L.layerGroup();
+    const initialRow=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');
+    if(initialRow){
+      initialRow.dataset.status="loading";
+      initialRow.dataset.elevationSamples="";
+      const initialStatus=initialRow.querySelector(".layer-status");
+      if(initialStatus)initialStatus.textContent="LOADING COPERNICUS DEM RASTER…";
+    }
     let clickHandler=null;
     group.on("add",()=>{if(clickHandler)map.on("click",clickHandler);});
     group.on("remove",()=>{if(clickHandler)map.off("click",clickHandler);map.closePopup();});
