@@ -1,3 +1,4 @@
+// Final branch regression gate: do not publish map layers without measured values and explanations.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
