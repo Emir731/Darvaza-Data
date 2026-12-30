@@ -83,3 +83,24 @@ test("main comparison viewer restores exact-ID published four-sector metrics fro
   assert.match(app, /delta_preview/);
   assert.match(app, /mergedAssets=\{\.\.\.fallbackAssets,\.\.\.liveAssets\}/);
 });
+
+test("published September to October MNDWI pair includes georeferenced delta preview and measured directions", () => {
+  const pair = (manifest.change_products || []).find(p => p.id === "2026-09-24_2026-10-26_mndwi");
+  assert.ok(pair, "published MNDWI date pair should exist");
+  assert.equal(pair.before_date, "2026-09-24");
+  assert.equal(pair.after_date, "2026-10-26");
+  assert.ok(pair.assets?.before_preview);
+  assert.ok(pair.assets?.after_preview);
+  assert.ok(pair.assets?.delta_preview);
+  assert.ok(pair.spatial_change_summary?.sectors);
+});
+test("live comparison fallback restores exact-ID preview paths and locale unit strings are translated", () => {
+  assert.match(app, /const fallbackAssets=fallback\.assets\|\|\{\}/);
+  assert.match(app, /mergedAssets=\{\.\.\.fallbackAssets,\.\.\.liveAssets\}/);
+  assert.match(crater, /function localizeResultUnits\(value\)/);
+  assert.match(crater, /per\\s\+source-sized/);
+  for (const locale of ["tm","tr","ru","de","fr","ja"]) {
+    const data = JSON.parse(readFileSync(new URL("../locales/" + locale + ".json", import.meta.url), "utf8"));
+    assert.ok(data["per source-sized cell"], locale + " missing source-resolution unit translation");
+  }
+});
