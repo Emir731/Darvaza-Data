@@ -217,6 +217,9 @@ function hasFourDirectionalMetrics(pair){
    sector.median_delta!==null&&sector.median_delta!==undefined&&sector.median_delta!==""&&Number.isFinite(Number(sector.median_delta));
  });
 }
+function hasScalarChangeMetric(pair){
+ return pair?.mean_delta!==null&&pair?.mean_delta!==undefined&&pair?.mean_delta!==""&&Number.isFinite(Number(pair.mean_delta));
+}
 function hasFireCountMetrics(pair){
  return String(pair?.product||"").toLowerCase()==="fire"&&
   [pair.before_detection_count,pair.after_detection_count,pair.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)));
