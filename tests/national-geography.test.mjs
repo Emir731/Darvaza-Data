@@ -289,7 +289,7 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   assert.doesNotMatch(builder, /api.opentopodata.org/);
   const deploy = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
   assert.match(deploy, /Build country-clipped Copernicus DEM raster mesh/);
-  assert.match(deploy, /Install raster reader for public Copernicus DEM COG tiles/);
+  assert.match(deploy, /Install raster readers and colour mapping for public COG assets/);
   assert.doesNotMatch(deploy, /continue-on-error: true/);
 });
 
