@@ -9493,7 +9493,7 @@
   }
   rebuildTranslationPattern();
   async function ensureLocale(locale){
-    if(translationMaps[locale])return;
+    if(locale==="en"||translationMaps[locale])return;
     const filename=localeFiles[locale];
     if(!filename)throw new Error("Unsupported language: "+locale);
     const response=await fetch("./locales/"+filename+"?v=20261230-locale-v1",{cache:"force-cache"});
