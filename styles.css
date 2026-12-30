@@ -860,3 +860,16 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
   .language-switch-track:has(.language-option[data-language="tr"].is-active)::before{transform:translateX(58px)}
   .language-switch-track:has(.language-option[data-language="ru"].is-active)::before{transform:translateX(87px)}
 }
+
+/* Quantitative key for the published before/after comparison viewer. */
+.change-delta-key{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);font-size:11px;line-height:1.55}
+.change-delta-key>strong{display:block;margin-bottom:8px}
+.change-delta-ramp{height:14px;border-radius:3px;background:linear-gradient(90deg,#2166ac 0%,#f7f7f7 50%,#b2182b 100%)}
+.change-delta-labels{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:9px}
+.change-delta-key p{margin:8px 0 0;color:var(--muted)}
+.fire-detection-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
+.fire-detection-counts span{display:grid;gap:4px;color:var(--muted);font-size:9px;line-height:1.4}
+.fire-detection-counts strong{color:var(--text);font:600 17px var(--mono)}
+.change-overall-delta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:6px}
+.change-overall-delta span{color:var(--muted);font-size:10px}.change-overall-delta strong{font:600 17px var(--mono);color:var(--text)}
+@media(max-width:480px){.fire-detection-counts strong{font-size:14px}.change-delta-labels{font-size:8px}}

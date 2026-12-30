@@ -98,37 +98,41 @@ jobs:
           local_manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
           local_products = local_manifest.get("change_products") or local_manifest.get("before_after_pairs") or []
           live_products = manifest.get("change_products") or []
+          def has_four_direction_metrics(item):
+              sectors = ((item.get("spatial_change_summary") or {}).get("sectors") or {})
+              directions = ("north", "east", "south", "west")
+              return all(
+                  isinstance(sectors.get(direction), dict)
+                  and isinstance(sectors[direction].get("pixel_count"), (int, float))
+                  and sectors[direction].get("pixel_count", 0) > 0
+                  and isinstance(sectors[direction].get("mean_delta"), (int, float))
+                  and isinstance(sectors[direction].get("median_delta"), (int, float))
+                  for direction in directions
+              )
+
+          eligible_local = [item for item in local_products if item.get("id") and has_four_direction_metrics(item)]
+          live_ids = {item.get("id") for item in live_products if item.get("id")}
+          additions = [item for item in eligible_local if item.get("id") not in live_ids]
           if not live_products:
-              manifest["change_products"] = local_products
-              print(f"Restored {len(local_products)} published comparison products from repository manifest.")
+              manifest["change_products"] = eligible_local
           else:
-              local_by_id = {item.get("id"): item for item in local_products if item.get("id")}
-              restored = 0
-              for item in live_products:
-                  summary = item.get("spatial_change_summary") or {}
-                  sectors = summary.get("sectors") or {}
-                  has_sector_metrics = any(
-                      isinstance(sector, dict)
-                      and isinstance(sector.get("pixel_count"), (int, float))
-                      and sector.get("pixel_count", 0) > 0
-                      and isinstance(sector.get("mean_delta"), (int, float))
-                      for sector in sectors.values()
-                  )
-                  fallback = local_by_id.get(item.get("id"))
-                  fallback_summary = (fallback or {}).get("spatial_change_summary") or {}
-                  fallback_sectors = fallback_summary.get("sectors") or {}
-                  fallback_has_metrics = any(
-                      isinstance(sector, dict)
-                      and isinstance(sector.get("pixel_count"), (int, float))
-                      and sector.get("pixel_count", 0) > 0
-                      and isinstance(sector.get("mean_delta"), (int, float))
-                      for sector in fallback_sectors.values()
-                  )
-                  if not has_sector_metrics and fallback_has_metrics:
-                      item["spatial_change_summary"] = fallback_summary
-                      item.setdefault("common_valid_pixel_pct", fallback.get("common_valid_pixel_pct"))
-                      restored += 1
-              print(f"Restored spatial sector metrics for {restored} live comparison product(s).")
+              manifest["change_products"] = live_products + additions
+
+          local_by_id = {item.get("id"): item for item in eligible_local}
+          restored = 0
+          for item in manifest["change_products"]:
+              if has_four_direction_metrics(item):
+                  continue
+              fallback = local_by_id.get(item.get("id"))
+              if fallback:
+                  item["spatial_change_summary"] = fallback["spatial_change_summary"]
+                  if item.get("common_valid_pixel_pct") is None:
+                      item["common_valid_pixel_pct"] = fallback.get("common_valid_pixel_pct")
+                  restored += 1
+          print(
+              f"Published {len(additions)} exact-ID-independent local comparison fallback(s); "
+              f"restored {restored} exact-ID sector summary record(s)."
+          )
 
           processed = 0
           raster_assets = 0
