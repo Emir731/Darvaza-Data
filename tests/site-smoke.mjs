@@ -240,7 +240,8 @@ try {
       const demState = await page.waitForFunction(() => {
         const row = document.querySelector('[data-layer-id="topography"]');
         if (!row) return false;
-        if (row.dataset.status === "available" || row.dataset.status === "error") {
+        const samples = Number(row.dataset.elevationSamples || 0);
+        if (row.dataset.status === "error" || (row.dataset.status === "available" && samples >= 5000)) {
           return {
             status: row.dataset.status,
             detail: row.querySelector(".layer-status")?.title || "",
@@ -251,6 +252,7 @@ try {
         return false;
       }, null, { timeout: 45000 }).then(handle => handle.jsonValue()).catch(() => null);
       const demReady = demState?.status === "available" &&
+        Number(demState.samples) >= 5000 &&
         demState.label.includes("COPERNICUS DEM") &&
         await page.locator("#country-active-legend .dem-legend").count() === 1 &&
         await topographyToggle.isChecked();
