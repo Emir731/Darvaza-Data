@@ -58,7 +58,7 @@ test("crater map explains signed changes and validates all four directional sect
   for (const locale of ["en","tm","tr","ru","de","fr","ja"]) {
     assert.match(copy, new RegExp("\\n  " + locale + ": \\{"));
   }
-  assert.match(crater, /overlay\\.bindPopup\\(popup/);
+  assert.match(crater, /overlay\.bindPopup\(popup/);
   assert.match(crater, /mapScaleTitle/);
   assert.match(crater, /const noProductHtml=active==="fire"/);
   assert.match(crater, /t\("fireMapMeaning"\)/);
