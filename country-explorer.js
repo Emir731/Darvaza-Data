@@ -35,6 +35,7 @@
   let providerLegendRevision="3";
   const statusLabel = item => {
     const hasLiveLayer = item.type && item.url && ["tile","wms","arcgis-export","geojson","manifest"].includes(item.type) && isHttps(item.url);
+    if(item.type==="dem")return "COPERNICUS DEM · NUMERIC RASTER";
     if (hasLiveLayer) return item.status === "partial" ? "LIVE MAP · PARTIAL EVIDENCE" : "LIVE MAP LAYER";
     if (["terrain","climate","compare"].includes(item.action)) return "INTERACTIVE TOOL";
     if (item.status === "available") return "PUBLISHED DATASET";
@@ -60,6 +61,7 @@
   }
   let publishedElevationCachePromise = null;
   let publishedElevationCacheError = null;
+  let elevationMapMeta = null;
   async function loadPublishedElevationCache() {
     if (!publishedElevationCachePromise) {
       publishedElevationCachePromise = (async () => {
@@ -198,7 +200,9 @@
     return east>=52 && west<=67.5 && north>=35 && south<=43;
   }
   function makeLayer(record){
-    if(!isHttps(record.url)||!map)return null;
+    if(!map)return null;
+    if(record.id==="topography"||record.type==="dem")return makeElevationRasterLayer(record);
+    if(!isHttps(record.url))return null;
     const attribution=esc(record.attribution||record.source||"Data provider");
     if(record.type==="tile")return L.tileLayer(record.url,{maxZoom:record.max_zoom||18,maxNativeZoom:record.max_native_zoom||record.max_zoom||18,opacity:Number.isFinite(record.opacity)?record.opacity:0.82,pane:"raster-overlay",updateWhenIdle:true,keepBuffer:2,attribution});
     if(record.type==="arcgis-export"){
@@ -280,6 +284,87 @@
     }
     return null;
   }
+  function makeElevationRasterLayer(record){
+    const group=L.layerGroup();
+    let clickHandler=null;
+    group.on("add",()=>{if(clickHandler)map.on("click",clickHandler);});
+    group.on("remove",()=>{if(clickHandler)map.off("click",clickHandler);map.closePopup();});
+    (async()=>{
+      try{
+        const cache=await loadPublishedElevationCache();
+        if(!cache?.mesh)throw new Error("Published Copernicus DEM raster cache is unavailable: "+(publishedElevationCacheError?.message||"asset could not be loaded"));
+        const boundaryResult=await loadNationalBoundary();
+        const geometry=boundaryResult.feature.type==="Feature"?boundaryResult.feature.geometry:boundaryResult.feature;
+        if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))throw new Error("Country outline geometry is unavailable");
+        const mesh=cache.mesh,width=mesh.width,height=mesh.height,bounds=mesh.bounds,values=mesh.elevations.map(Number);
+        if(values.length!==width*height||values.some(value=>!Number.isFinite(value)))throw new Error("Published DEM raster has invalid dimensions or elevation values");
+        const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+        const context=canvas.getContext("2d",{willReadFrequently:true});
+        const mask=document.createElement("canvas");mask.width=width;mask.height=height;
+        const maskContext=mask.getContext("2d",{willReadFrequently:true});
+        if(!context||!maskContext)throw new Error("Browser canvas is unavailable for DEM rendering");
+        const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+        maskContext.beginPath();
+        for(const rings of polygons)for(const ring of rings){
+          if(!ring.length)continue;
+          ring.forEach((point,index)=>{
+            const x=(Number(point[0])-bounds.west)/(bounds.east-bounds.west)*(width-1);
+            const y=(bounds.north-Number(point[1]))/(bounds.north-bounds.south)*(height-1);
+            if(index===0)maskContext.moveTo(x,y);else maskContext.lineTo(x,y);
+          });
+          maskContext.closePath();
+        }
+        maskContext.fillStyle="#fff";maskContext.fill("evenodd");
+        const maskPixels=maskContext.getImageData(0,0,width,height).data;
+        const pixels=context.createImageData(width,height),rgba=pixels.data;
+        let minimum=Infinity,maximum=-Infinity,validCount=0;
+        const rowValues=new Float64Array(height*width);
+        for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+          const pixel=y*width+x,sourceIndex=(height-1-y)*width+x;
+          if(maskPixels[pixel*4+3]===0)continue;
+          const value=values[sourceIndex];if(!Number.isFinite(value))continue;
+          rowValues[pixel]=value;minimum=Math.min(minimum,value);maximum=Math.max(maximum,value);validCount++;
+        }
+        if(validCount<5000||!Number.isFinite(minimum)||!Number.isFinite(maximum))throw new Error("Too few valid in-country DEM pixels for a national relief map");
+        const stops=[[0,[218,198,157]],[.28,[178,177,128]],[.52,[132,157,125]],[.76,[104,133,139]],[1,[224,226,218]]];
+        const span=maximum-minimum||1;
+        for(let pixel=0;pixel<width*height;pixel++){
+          const offset=pixel*4;if(maskPixels[offset+3]===0)continue;
+          const t=Math.max(0,Math.min(1,(rowValues[pixel]-minimum)/span));
+          let left=stops[0],right=stops[stops.length-1];
+          for(let i=1;i<stops.length;i++)if(t<=stops[i][0]){left=stops[i-1];right=stops[i];break;}
+          const f=(t-left[0])/(right[0]-left[0]||1);
+          rgba[offset]=Math.round(left[1][0]+(right[1][0]-left[1][0])*f);
+          rgba[offset+1]=Math.round(left[1][1]+(right[1][1]-left[1][1])*f);
+          rgba[offset+2]=Math.round(left[1][2]+(right[1][2]-left[1][2])*f);
+          rgba[offset+3]=235;
+        }
+        context.putImageData(pixels,0,0);
+        group.addLayer(L.imageOverlay(canvas.toDataURL("image/png"),[[bounds.south,bounds.west],[bounds.north,bounds.east]],{opacity:.92,interactive:false,alt:"Copernicus DEM elevation raster of Turkmenistan"}));
+        elevationMapMeta={minimum,maximum,validCount,source:cache.source,resolutions:(cache.source_resolutions_m||[]).join(" / "),spacing:mesh.approx_spacing_km,width,height,bounds,maskPixels};
+        clickHandler=event=>{
+          const lat=event.latlng.lat,lon=event.latlng.lng;
+          if(lon<bounds.west||lon>bounds.east||lat<bounds.south||lat>bounds.north)return;
+          const x=Math.max(0,Math.min(width-1,Math.round((lon-bounds.west)/(bounds.east-bounds.west)*(width-1))));
+          const y=Math.max(0,Math.min(height-1,Math.round((bounds.north-lat)/(bounds.north-bounds.south)*(height-1))));
+          if(maskPixels[(y*width+x)*4+3]===0)return;
+          const value=values[(height-1-y)*width+x];if(!Number.isFinite(value))return;
+          L.popup().setLatLng(event.latlng).setContent("<strong>"+value.toFixed(0)+" m</strong><br>Copernicus DEM · sampled grid value").openOn(map);
+        };
+        if(group._map)map.on("click",clickHandler);
+        const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');
+        if(row){row.dataset.status="available";const status=row.querySelector(".layer-status");if(status)status.textContent="COPERNICUS DEM · RASTER READY";}
+        const card=document.querySelector('[data-module-id="'+CSS.escape(record.id)+'"]');
+        if(card){card.dataset.status="available";const badge=card.querySelector(".country-module-card-top span");if(badge)badge.textContent="COPERNICUS DEM · RASTER READY";}
+        renderActiveLegend();
+      }catch(error){
+        console.error("COPERNICUS DEM 2D RELIEF FAILED",error);
+        setLayerError(record.id,"DEM DATA UNAVAILABLE",error.message);
+        if(group._map)group.remove();
+      }
+    })();
+    return group;
+  }
   async function loadGeoJsonRecord(record){
     try{
       const response=await fetch(record.url,{cache:"force-cache"});
@@ -319,7 +404,7 @@
   }
   function legendDefinition(record){
     const id=record.id;
-    if(id==="topography")return {kind:"relief",description:"Esri World Hillshade is a rendered shaded-relief service. Its light and shadow encode terrain form, not numeric elevation.",keys:[],note:"The provider-published Esri legend is downloaded once and archived on Hugging Face. Use the elevation profile or 3D preview for sampled elevation values in metres."};
+    if(id==="topography")return {kind:"relief",description:"This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.",keys:[],note:elevationMapMeta?"Source: "+elevationMapMeta.source+" · source resolution(s): "+elevationMapMeta.resolutions+" m · national overview grid: "+elevationMapMeta.width+" × "+elevationMapMeta.height+" · approximately "+elevationMapMeta.spacing+" km spacing. This is a generalised national overview, not a 30 m map.":"Loading the published Copernicus DEM raster and country boundary…"};
     if(id==="rivers")return {kind:"vector",description:"Blue lines and filled shapes use the application feature style. These are mapped water features, not live flow measurements.",keys:[]};
     if(id==="geology")return {kind:"vector",description:"Red dashed lines are fault traces recorded in the GEM global reference database. They are not every fault in Turkmenistan and do not forecast earthquakes.",keys:[],note:"Select a line to inspect its available attributes."};
     if(id==="geology-lithology")return {kind:"generic",description:"Macrostrat Carto is a pre-rendered global geological map. Its tile colours show compiled map units, but this tile endpoint does not publish a matching class legend or a single nationwide colour-to-rock key.",keys:[],note:"No colour swatches are shown here because the rendered tile service does not expose a verified class legend. Do not identify a rock type from tile colour alone; source-map units, scale and age vary by location. This is not a hazard map."};
@@ -575,8 +660,9 @@
         const shape=record.id==="rivers"?(index===0?"water-line":"water-area"):record.id==="geology"?"fault-line":record.id==="darvaza"?"point-swatch":definition.kind==="relief"?"relief-swatch":"raster-swatch";
         return '<div class="active-legend-key"><span class="legend-symbol '+shape+'" style="--legend-color:'+color+'"></span><span>'+esc(label)+'</span></div>';
       }).join("");
-      const providerLegend='<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading archived map key from Hugging Face…</small></div>';
-      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+'</article>';
+      const providerLegend=record.id==="topography"?"":'<div class="provider-legend" data-provider-legend="'+esc(record.id)+'"><small>Loading archived map key from Hugging Face…</small></div>';
+      const demRamp=record.id==="topography"&&elevationMapMeta?'<div class="dem-legend"><div class="dem-legend-ramp"></div><div class="dem-legend-values"><span>'+elevationMapMeta.minimum.toFixed(0)+' m · lower</span><span>'+elevationMapMeta.maximum.toFixed(0)+' m · higher</span></div><small>Click inside the country to inspect the nearest DEM grid sample.</small></div>':"";
+      return '<article class="active-legend-item"><div class="active-legend-title">'+esc(record.name)+'</div><p>'+esc(definition.description)+'</p>'+symbols+demRamp+(definition.note?'<small>'+esc(definition.note)+'</small>':"")+providerLegend+'</article>';
     }).join("");
     root.querySelectorAll("[data-provider-legend]").forEach(slot=>{
       const record=layerRecords.find(item=>item.id===slot.dataset.providerLegend);
@@ -689,12 +775,14 @@
       const remoteLayers=Array.isArray(remote.additional_layers)?remote.additional_layers:[];
       const fallbackLayers=FALLBACK_ADDITIONAL_LAYERS.filter(layer=>layer.parentModuleId===base.id);
       const remoteIds=new Set(remoteLayers.map(layer=>layer.id));
-      return {...base,...remote,additional_layers:[...remoteLayers,...fallbackLayers.filter(layer=>!remoteIds.has(layer.id))],plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};
+      const mergedRecord={...base,...remote,additional_layers:[...remoteLayers,...fallbackLayers.filter(layer=>!remoteIds.has(layer.id))],plain:base.plain,action:base.action,actionLabel:base.actionLabel,status:remote.status||"planned"};
+      if(base.id==="topography")Object.assign(mergedRecord,{type:"dem",url:null,status:"available",source:"Copernicus DEM GLO-30 public COG · GLO-90 fallback",attribution:"Copernicus DEM · ESA / Copernicus"});
+      return mergedRecord;
     });
     const additionalLayers=merged.flatMap(module=>(Array.isArray(module.additional_layers)?module.additional_layers:[]).map(layer=>({...layer,parentModuleId:module.id,status:layer.status||module.status})));
     layerRecords=[...merged,...additionalLayers];
     list.innerHTML=layerRecords.map(item=>{
-      const hasLayer=["available","partial"].includes(item.status)&&isHttps(item.url)&&["tile","wms","arcgis-export","geojson","manifest"].includes(item.type);
+      const hasLayer=["available","partial"].includes(item.status)&&(item.type==="dem"||(isHttps(item.url)&&["tile","wms","arcgis-export","geojson","manifest"].includes(item.type)));
       const timeControl=item.time_enabled?'<input class="layer-date" type="date" data-layer-date="'+esc(item.id)+'" aria-label="Select imagery date">':"";
       return '<div class="country-layer-row" data-layer-id="'+esc(item.id)+'" data-status="'+esc(item.status)+'"><label class="layer-check-wrap"><input type="checkbox" data-layer-toggle="'+esc(item.id)+'" aria-label="Toggle '+esc(item.name)+' map layer"'+(hasLayer?"":" disabled")+'><span class="layer-checkmark"></span></label><span class="layer-copy"><strong>'+esc(item.name)+'</strong><small><span>'+esc(item.source||item.attribution||"Source metadata unavailable")+'</span>'+(item.display_note?'<span>'+esc(item.display_note)+'</span>':"")+'</small>'+timeControl+'</span><span class="layer-status">'+esc(statusLabel(item))+'</span></div>';
     }).join("");
