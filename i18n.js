@@ -9535,6 +9535,18 @@
   "Multispectral and thermal archive; no local product is assumed until published.": "Мультиспектральный и термальный архив; до опубликования локальный продукт не предполагается."
 };
   Object.assign(translationsRU, translationsRUSatelliteSourceNotes);
+  const translationsTMDEMExplorerLabels = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Türkmenistanyň sanly Copernicus DEM beýiklik rasterini öwreniň.",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 açyk COG · GLO-90 ätiýaçlyk çeşmesi",
+  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Türkmenistanyň çäginde metr bilen berlen beýiklik nusgalaryny öwreniň. Milli umumy görnüş rasteri umumylaşdyrylandyr we 30 m çözgütli karta däldir."
+};
+  Object.assign(translations, translationsTMDEMExplorerLabels);
+  const translationsRUDEMExplorerLabels = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Исследуйте числовой растр высоты Коперника DEM для Туркменистана.",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 public COG · GLO-90 fallback",
+  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Исследуйте высоту в метрах по всему Туркменистану. Национальный обзорный растр обобщен и не представляет собой 30-метровый дисплей."
+};
+  Object.assign(translationsRU, translationsRUDEMExplorerLabels);
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
