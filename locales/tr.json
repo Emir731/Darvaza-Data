@@ -1446,5 +1446,8 @@
   "The crater's history contains stories that are not fully confirmed. The scientific study gives us stronger evidence about what satellites saw, but some underground details and the best long-term solution remain unknown.": "Kraterin geçmişindeki bazı anlatılar tam olarak doğrulanmamıştır. Bilimsel çalışma, uyduların gördükleri hakkında daha güçlü kanıtlar sunuyor; ancak yer altındaki bazı ayrıntılar ve en iyi uzun vadeli çözüm hâlâ bilinmiyor.",
   "MAP · CRATER AND SURROUNDING AREA": "HARİTA · KRATER VE ÇEVRESİ",
   "DATA STATUS": "VERİ DURUMU",
-  "Available image-date comparison": "Mevcut görüntü tarihi karşılaştırması"
+  "Available image-date comparison": "Mevcut görüntü tarihi karşılaştırması",
+  "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Harita, seçilen dönemlerde kaynak piksel boyutundaki hücre başına FIRMS sıcak nokta tespit sayısı farklarını gösterir; yangın sınırı veya ısı haritası değildir.",
+  "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Tespit sayıları uydu geçişlerine, bulut örtüsüne, sensör çözünürlüğüne ve algılama eşiklerine bağlıdır. Sıfır tespit yangın olmadığı anlamına gelmez.",
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Bu önizleme, döndürülen koordinat çevresindeki yaklaşık 9 km'lik bir ERA5-Land grid hücresini temsil eder. Bölgesel yeniden analiz bağlamı sağlar; krater ölçeğinde nem haritası değildir."
 }
