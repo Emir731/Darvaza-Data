@@ -43,6 +43,7 @@ on:
       - feature/terrain-country-mask-judge-polish
       - feature/13-judge-climate-comparison
       - feature/finalize-live-geography-tools
+      - work/finalize-geography-and-locales
     paths:
       - "tests/national-geography.test.mjs"
       - "tests/map-layer-review.mjs"
