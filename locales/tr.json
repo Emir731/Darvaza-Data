@@ -1581,7 +1581,7 @@
   "Optical indices and thermal infrared; LST is surface temperature, not flame temperature.": "Optik indeksler ve termal kızılötesi; LST yüzey sıcaklığı, alev sıcaklığı değil.",
   "Multispectral surface reflectance; no thermal band.": "Multispectral yüzeyi yansıtma; termal bant yok.",
   "C-band SAR backscatter; not a temperature measurement.": "C-band SAR backscatter; sıcaklık ölçümü değil.",
-  "Terrain-corrected VV/VH backscatter.": "Terrain-corrected VV/VH backscatter.",
+  "Terrain-corrected VV/VH backscatter.": "Arazi düzeltmesi uygulanmış VV/VH geri saçılımı.",
   "375 m active-fire detections; not a thermal image or crater temperature.": "375 m aktif yangın algılamaları; termal bir görüntü veya krater sıcaklığı değil.",
   "Active-fire detections; coarse pixels cannot define the crater rim.": "Aktif yangın algılamaları; koarse pikseli krater rim tanımlayamaz.",
   "Multispectral and thermal archive; no local product is assumed until published.": "Multispectral ve termal arşiv; yayınlanmaya kadar yerel bir ürün kabul edilmez.",
