@@ -6,6 +6,8 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const crater = readFileSync(new URL("../crater-evolution.js", import.meta.url), "utf8");
 const pages = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+const mobile = readFileSync(new URL("../mobile.css", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
 
 test("main comparison viewer only offers products with quantitative metadata", () => {
@@ -51,6 +53,9 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /return false;/);
   assert.match(crater, /overlay\.bindTooltip/);
   assert.doesNotMatch(crater, /overlay\.bindPopup/);
+  assert.match(crater, /delta_preview_type==="transparent-georeferenced-raster"/);
+  assert.match(crater, /delta_overlay_preview/);
+  assert.match(crater, /deltaScaleRange/);
   assert.match(crater, /ce-map-popup-counts/);
   assert.match(crater, /ce-map-popup-sectors/);
   assert.match(crater, /ce-map-popup-measure/);
@@ -63,6 +68,7 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /overlay\.bindTooltip/);
   assert.doesNotMatch(crater, /overlay\.bindPopup/);
   assert.match(crater, /mapScaleTitle/);
+  assert.match(crater, /delta_scale_limit_98pct/);
   assert.match(crater, /const noProductHtml=active==="fire"/);
   assert.match(crater, /t\("fireMapMeaning"\)/);
   assert.match(crater, /t\("fireMapCaution"\)/);
@@ -102,5 +108,24 @@ test("live comparison fallback restores exact-ID preview paths and locale unit s
   for (const locale of ["tm","tr","ru","de","fr","ja"]) {
     const data = JSON.parse(readFileSync(new URL("../locales/" + locale + ".json", import.meta.url), "utf8"));
     assert.ok(data["per source-sized cell"], locale + " missing source-resolution unit translation");
+  }
+});
+
+test("Pages creates transparent delta rasters with real bounds and a measured 98th-percentile scale", () => {
+  assert.match(pages, /build-change-overlay-cache\.py/);
+  const builder = readFileSync(new URL("../scripts/build-change-overlay-cache.py", import.meta.url), "utf8");
+  assert.match(builder, /delta_overlay_preview/);
+  assert.match(builder, /preview_bounds_wgs84/);
+  assert.match(builder, /delta_scale_limit_98pct/);
+  assert.match(builder, /np\.nanpercentile\(np\.abs\(values\[valid\]\),98\)/);
+  assert.match(builder, /transparent-georeferenced-raster/);
+});
+test("seven-language selector stays static and translated overview wraps on mobile", () => {
+  assert.match(styles, /\.language-switch--neon::before,\.language-switch--neon::after\{animation:none!important/);
+  assert.match(mobile, /\.breadcrumb strong\{[^}]*white-space:normal/);
+  assert.match(mobile, /overflow-wrap:anywhere/);
+  for (const locale of ["tm","tr","ru","de","fr","ja"]) {
+    const data = JSON.parse(readFileSync(new URL("../locales/" + locale + ".json", import.meta.url), "utf8"));
+    assert.ok(data.OVERVIEW, locale + " missing translated overview breadcrumb");
   }
 });
