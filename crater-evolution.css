@@ -236,3 +236,18 @@
 #crater-evolution .ce-date-compare[hidden]{display:none}
 #crater-evolution .ce-date-compare label{display:grid;gap:5px;color:var(--muted);font-size:11px}
 #crater-evolution .ce-date-compare select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);font:inherit}
+
+/* Quantitative map interpretation: signed delta ramp and directional value labels. */
+#crater-evolution .ce-map-quantitative-key{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);font-size:11px;line-height:1.55}
+#crater-evolution .ce-map-quantitative-key>strong{display:block;margin-bottom:8px;color:var(--text)}
+#crater-evolution .ce-delta-ramp{height:13px;border-radius:3px;background:linear-gradient(90deg,#2166ac 0%,#f7f7f7 50%,#b2182b 100%)}
+#crater-evolution .ce-delta-ramp-labels{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:10px}
+#crater-evolution .ce-map-quantitative-key p{margin:8px 0 0;color:var(--muted)}
+#crater-evolution .ce-fire-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+#crater-evolution .ce-fire-counts span{display:grid;gap:4px;color:var(--muted);font-size:10px}
+#crater-evolution .ce-fire-counts strong{color:var(--text);font:600 17px var(--mono)}
+#crater-evolution .ce-sector-map-icon{background:transparent;border:0}
+#crater-evolution .ce-sector-map-icon span{display:grid;gap:2px;justify-items:center;padding:5px 7px;border:1px solid rgba(255,255,255,.55);border-radius:5px;background:rgba(17,25,23,.88);box-shadow:0 1px 5px rgba(0,0,0,.28);color:#fff;white-space:nowrap}
+#crater-evolution .ce-sector-map-icon b{font:700 9px var(--mono);letter-spacing:.04em}
+#crater-evolution .ce-sector-map-icon strong{font:600 10px var(--mono)}
+@media(max-width:420px){#crater-evolution .ce-fire-counts strong{font-size:14px}#crater-evolution .ce-sector-map-icon span{padding:4px 5px}#crater-evolution .ce-sector-map-icon strong{font-size:9px}}
