@@ -1346,7 +1346,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    fireCounts+
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
-  const href=x.assets?.delta_preview||x.layer_previews?.delta||x.preview;
+  const href=x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview;
   if(href)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href,product:x,meanDelta:avg,units});
  });
  report.textContent=matches.length+" "+t("matchingProducts");
