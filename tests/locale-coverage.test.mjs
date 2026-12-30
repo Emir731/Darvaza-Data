@@ -20,7 +20,7 @@ test("German, French, Japanese, Turkish and Russian dictionaries are substantive
   const referenceKeys = Object.keys(dictionaries.en || dictionaries.de).sort();
   for (const name of ["tm","tr","ru","de","fr","ja"]) {
     const dictionary = dictionaries[name];
-    assert.equal(Object.keys(dictionary).length, 1598, name + " translation catalogue is incomplete");
+    assert.equal(Object.keys(dictionary).length, referenceKeys.length, name + " translation catalogue is incomplete");
     assert.deepEqual(Object.keys(dictionary).sort(), referenceKeys, name + " source-key coverage differs from the complete catalogue");
     assert.ok(Object.values(dictionary).every(value => typeof value === "string" && value.trim()), name + " contains empty translations");
   }

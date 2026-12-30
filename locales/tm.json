@@ -1596,5 +1596,19 @@
   "in-country samples:": "Ýurt içindäki nusgalar:",
   "elevation range:": "Beýiklik aralygy:",
   "This is a generalised national overview, not a 30 m map.": "Bu umumylaşdyrylan milli umumy görnüşdir, 30 m çözgütli karta däldir.",
-  "Loading the published Copernicus DEM raster and country boundary…": "Çap edilen Copernicus DEM rasteri we ýurt araçägi ýüklenýär…"
+  "Loading the published Copernicus DEM raster and country boundary…": "Çap edilen Copernicus DEM rasteri we ýurt araçägi ýüklenýär…",
+  "BEFORE DETECTIONS": "ÖŇÜNDEN ANYKLAMALAR",
+  "AFTER DETECTIONS": "SOŇUNDAN ANYKLAMALAR",
+  "NET CHANGE": "ARASSA ÜÝTGEŞME",
+  "MAP COLOUR SCALE": "KARTANYŇ REŇK ŞKALASY",
+  "LESS / NEGATIVE": "AZALMA / OTRISATEL",
+  "NO CHANGE": "ÜÝTGEŞME ÝOK",
+  "MORE / POSITIVE": "KÖPELME / OŇYN",
+  "PIXELS": "PIKSELLER",
+  "FIRMS hotspot detections are counts per source-sized grid cell, not a fire perimeter or heat map. Zero detections do not prove that no fire occurred.": "FIRMS gyzgyn nokat anyklamalary çeşmäniň piksel ölçegine laýyk öýjüklerdäki sanlardyr; olar ýangynyň araçägi ýa-da ýylylyk kartasy däldir. Anyklamalaryň nola deň bolmagy ýangynyň bolmandygyny subut etmeýär.",
+  "Blue = fewer detections · white = no net change · red = more detections. The intensity is normalized to the 98th percentile of absolute per-cell count change.": "Gök = anyklamalar az · ak = arassa üýtgeşme ýok · gyzyl = anyklamalar köp. Reňk güýji öýjüklerdäki san tapawudynyň absolýut bahalarynyň 98-nji percentiline görä kadalaşdyrylýar.",
+  "RdBu_r · −15 to +15 °C · after − before.": "RdBu_r · −15-den +15 °C çenli · soňky ölçeg − öňki ölçeg.",
+  "RdBu_r · −0.5 to +0.5 index · after − before.": "RdBu_r · −0,5-den +0,5 indeks aralygy · soňky ölçeg − öňki ölçeg.",
+  "Blue = negative · white = zero · red = positive (after − before).": "Gök = otrisatel · ak = nol · gyzyl = oňyn (soňky ölçeg − öňki ölçeg).",
+  "Positive and negative values describe the selected satellite metric. They do not automatically mean improvement, damage, or crater growth. A reliable expansion direction requires validated boundaries for both dates.": "Oňyn we otrisatel bahalar saýlanan hemra ölçeginiň tapawudyny görkezýär. Olar öz-özünden gowulaşma, zyýan ýa-da krateriň ulalmagy diýmek däldir. Giňelme ugruny ygtybarly kesgitlemek üçin iki senäniň hem tassyklanan araçäkleri gerek."
 }
