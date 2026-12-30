@@ -52,6 +52,11 @@ on:
       - work/finalize-geography-and-locales
     paths:
       - "tests/national-geography.test.mjs"
+      - ".github/workflows/verify-site.yml"
+      - ".github/workflows/recover-site-verification.yml"
+      - "tests/climate-series-live.mjs"
+      - "scripts/build-site-image-cache.py"
+      - "scripts/build-change-overlay-cache.py"
       - "tests/map-layer-review.mjs"
       - "tests/change-map-contract.mjs"
       - "app.js"
