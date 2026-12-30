@@ -873,3 +873,6 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 .change-overall-delta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:6px}
 .change-overall-delta span{color:var(--muted);font-size:10px}.change-overall-delta strong{font:600 17px var(--mono);color:var(--text)}
 @media(max-width:480px){.fire-detection-counts strong{font-size:14px}.change-delta-labels{font-size:8px}}
+
+/* Seven-language switcher: keep all options usable on narrow screens. */
+@media(max-width:600px){.language-option{min-width:23px!important;padding:0 3px!important;font-size:7px!important;letter-spacing:0!important}.language-switch{gap:0!important}}

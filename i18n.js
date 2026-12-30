@@ -9018,23 +9018,40 @@
     "3 km x 3 km window centred on Darvaza crater": "Окно 3 × 3 км с центром у кратера Дарваза",
   };
   Object.assign(translationsRU, translationsRUFullStaticCoverage);
-  const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
+  let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
     tm: translationByKey,
-    tr: new Map(Object.entries(translationsTR).map(([source,target]) => [source.toLocaleLowerCase("en"),target])),
     ru: new Map(Object.entries(translationsRU).map(([source,target]) => [source.toLocaleLowerCase("en"),target]))
   };
-  const translationPattern = new RegExp(
-    sourceKeys.map(source => {
-      let escaped = source;
-      for (const special of ["\\", ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]"]) escaped = escaped.split(special).join("\\" + special);
-      const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
-      const right = /[A-Za-z0-9]$/.test(source) ? "(?![A-Za-z0-9])" : "";
-      return left + escaped + right;
-    }).join("|"),
-    "giu"
-  );
+  const localeFiles = {tr:"tr.json",de:"de.json",fr:"fr.json",ja:"ja.json"};
+  let translationPattern;
+  function rebuildTranslationPattern(){
+    translationPattern = new RegExp(
+      sourceKeys.map(source => {
+        let escaped = source;
+        for (const special of ["\\", ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]"]) escaped = escaped.split(special).join("\\" + special);
+        const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
+        const right = /[A-Za-z0-9]$/.test(source) ? "(?![A-Za-z0-9])" : "";
+        return left + escaped + right;
+      }).join("|"),
+      "giu"
+    );
+  }
+  rebuildTranslationPattern();
+  async function ensureLocale(locale){
+    if(translationMaps[locale])return;
+    const filename=localeFiles[locale];
+    if(!filename)throw new Error("Unsupported language: "+locale);
+    const response=await fetch("./locales/"+filename+"?v=20261230-locale-v1",{cache:"force-cache"});
+    if(!response.ok)throw new Error("Locale "+locale+" returned HTTP "+response.status);
+    const dictionary=await response.json();
+    const entries=Object.entries(dictionary||{}).filter(([key,value])=>typeof key==="string"&&typeof value==="string"&&value.trim());
+    if(entries.length<1100)throw new Error("Locale "+locale+" is incomplete: "+entries.length+" strings");
+    translationMaps[locale]=new Map(entries.map(([source,target])=>[source.toLocaleLowerCase("en"),target]));
+    sourceKeys=[...new Set([...sourceKeys,...entries.map(([source])=>source)])].sort((a,b)=>b.length-a.length);
+    rebuildTranslationPattern();
+  }
   const originals = new WeakMap();
   const lastApplied = new WeakMap();
   const attrOriginals = new WeakMap();
@@ -9099,28 +9116,56 @@
     }
   }
 
-  function setLanguage(next) {
-    language = ["en","tm","tr","ru"].includes(next) ? next : "en";
-    document.documentElement.lang = language === "tm" ? "tk" : language;
-    document.documentElement.dataset.language = language;
-    document.title = ({en:"Darvaza Watch — Environmental Observatory",tm:"Derweze Watch — Daşky gurşaw gözegçiligi",tr:"Darvaza Watch — Çevresel Gözlemevi",ru:"Darvaza Watch — Экологическая обсерватория"})[language];
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = ({tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",tr:"Darvaza gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan."})[language];
-    walk(document.body);
-    // Dynamic analysis panels can finish rendering in the same task as a language click.
-    // Repeat the translation walk after the DOM mutation queue settles so generated tables
-    // (including climate normals) switch language immediately and deterministically.
-    queueMicrotask(() => {
+  let languageRequest=0;
+  async function setLanguage(next) {
+    const request=++languageRequest;
+    const allowed=["en","tm","tr","ru","de","fr","ja"];
+    const target=allowed.includes(next)?next:"en";
+    try{await ensureLocale(target);}catch(error){
+      console.error("Language catalogue could not be loaded:",target,error);
+      if(request!==languageRequest)return;
+      language="en";
+      document.documentElement.lang="en";
+      document.documentElement.dataset.language="en";
       walk(document.body);
-      const climateHeader = document.querySelector("#climate-normals-result .climate-rainfall-table thead th");
-      if (climateHeader) climateHeader.textContent = ({tm:"Şäher",tr:"Şehir",ru:"Город",en:"City"})[language];
+      return;
+    }
+    if(request!==languageRequest)return;
+    language=target;
+    const htmlLanguage=({tm:"tk",en:"en",tr:"tr",ru:"ru",de:"de",fr:"fr",ja:"ja"})[language];
+    document.documentElement.lang=htmlLanguage;
+    document.documentElement.dataset.language=language;
+    document.title=({
+      en:"Darvaza Watch — Environmental Observatory",
+      tm:"Derweze Watch — Daşky gurşaw gözegçiligi",
+      tr:"Darvaza Watch — Çevresel Gözlemevi",
+      ru:"Darvaza Watch — Экологическая обсерватория",
+      de:"Darvaza Watch — Umweltobservatorium",
+      fr:"Darvaza Watch — Observatoire environnemental",
+      ja:"Darvaza Watch — 環境観測所"
+    })[language];
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta)meta.content=({
+      tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",
+      tr:"Darvaza gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",
+      ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",
+      en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan.",
+      de:"Satellitenbeobachtung und Umweltüberwachung des Gaskraters Darvaza in Turkmenistan.",
+      fr:"Observation satellitaire et suivi environnemental du cratère de gaz de Darvaza au Turkménistan.",
+      ja:"トルクメニスタンのダルヴァザ・ガスクレーター周辺の衛星観測と環境モニタリング。"
+    })[language];
+    walk(document.body);
+    queueMicrotask(()=>{
+      walk(document.body);
+      const climateHeader=document.querySelector("#climate-normals-result .climate-rainfall-table thead th");
+      if(climateHeader)climateHeader.textContent=({tm:"Şäher",tr:"Şehir",ru:"Город",en:"City",de:"Stadt",fr:"Ville",ja:"都市"})[language];
     });
-    document.querySelectorAll("[data-language]").forEach(button => {
-      const active = button.dataset.language === language;
+    document.querySelectorAll("[data-language]").forEach(button=>{
+      const active=button.dataset.language===language;
       button.classList.toggle("is-active",active);
       button.setAttribute("aria-pressed",String(active));
     });
-    try { localStorage.setItem("darvaza-watch-language",language); } catch (_) {}
+    try{localStorage.setItem("darvaza-watch-language",language);}catch(_){}
     document.dispatchEvent(new CustomEvent("darvaza-language-change",{detail:{language}}));
   }
 
@@ -9144,7 +9189,7 @@
       }
     } catch (_) {}
     if (saved === "tk") saved = "tm";
-    if (!["en","tm","tr","ru"].includes(saved)) saved = "tm";
+    if (!["en","tm","tr","ru","de","fr","ja"].includes(saved)) saved = "tm";
     setLanguage(saved);
     const observer = new MutationObserver(records => {
       if (translating) return;
