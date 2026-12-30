@@ -247,6 +247,23 @@ async function restoreLocalChangeProducts(manifest){
     for(const key of ["before_detection_count","after_detection_count","net_detection_change"])if(product[key]==null)product[key]=fallback[key];
     restored++;
    }
+   // The live manifest may carry metrics but omit the locally published preview paths.
+   // Merge only missing fields from the exact same product ID; never substitute another date pair.
+   const fallbackAssets=fallback.assets||{},liveAssets=product.assets||{};
+   const mergedAssets={...fallbackAssets,...liveAssets};
+   for(const key of ["before_preview","after_preview","delta_preview","before","after","delta","preview"]){
+    if(!liveAssets[key]&&fallbackAssets[key])mergedAssets[key]=fallbackAssets[key];
+   }
+   if(Object.keys(mergedAssets).length)product.assets=mergedAssets;
+   const fallbackLayers=fallback.layer_previews||{},liveLayers=product.layer_previews||{};
+   const mergedLayers={...fallbackLayers,...liveLayers};
+   for(const key of ["before","after","delta"])if(!liveLayers[key]&&fallbackLayers[key])mergedLayers[key]=fallbackLayers[key];
+   if(Object.keys(mergedLayers).length)product.layer_previews=mergedLayers;
+   if(!product.preview&&fallback.preview)product.preview=fallback.preview;
+   if(!product.label&&fallback.label)product.label=fallback.label;
+   if(!product.resolution_m&&fallback.resolution_m)product.resolution_m=fallback.resolution_m;
+   if(!product.crs&&fallback.crs)product.crs=fallback.crs;
+   if(!product.common_valid_pixel_pct&&fallback.common_valid_pixel_pct!=null)product.common_valid_pixel_pct=fallback.common_valid_pixel_pct;
   }
   const ids=new Set(live.map(item=>item?.id).filter(Boolean));
   const additions=eligible.filter(item=>!ids.has(item.id));
