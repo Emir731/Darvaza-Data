@@ -30,7 +30,7 @@
       ],
       "type": "dem",
       "attribution": "Copernicus DEM · ESA / Copernicus",
-      "display_note": "The active 2D relief layer is rendered from published Copernicus DEM raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.",
+      "display_note": "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson",
       "opacity": 0.92,
       "source_strategy": {
