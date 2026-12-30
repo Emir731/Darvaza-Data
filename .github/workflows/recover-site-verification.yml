@@ -7,6 +7,7 @@ on:
       - "country-explorer.js"
       - "index.html"
       - "tests/climate-series-live.mjs"
+      - "tests/national-geography.test.mjs"
   workflow_dispatch:
 
 permissions:
