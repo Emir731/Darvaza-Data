@@ -52,6 +52,13 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /ce-map-popup-counts/);
   assert.match(crater, /ce-map-popup-sectors/);
   assert.match(crater, /ce-map-popup-measure/);
+  const copyStart = crater.indexOf("const COPY = {");
+  const copyEnd = crater.indexOf("const PARAMS", copyStart);
+  const copy = crater.slice(copyStart, copyEnd);
+  for (const locale of ["en","tm","tr","ru","de","fr","ja"]) {
+    assert.match(copy, new RegExp("\\n  " + locale + ": \\{"));
+  }
+  assert.match(crater, /overlay\\.bindPopup\\(popup/);
   assert.match(crater, /mapScaleTitle/);
   assert.match(crater, /const noProductHtml=active==="fire"/);
   assert.match(crater, /t\("fireMapMeaning"\)/);
