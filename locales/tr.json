@@ -358,7 +358,7 @@
   "Individual scene rasters are available. This comparison viewer will populate when the pipeline publishes co-registered before/after products with shared valid-pixel coverage.": "Tekil sahne rasterleri kullanılabilir. Veri hattı, ortak geçerli piksel kapsamına sahip eş kaydı yapılmış önce/sonra ürünlerini yayımladığında bu karşılaştırma görüntüleyicisi doldurulacaktır.",
   "DATE PAIR": "TARİH ÇİFTİ",
   "HIDE DIFFERENCE": "FARKI GİZLE",
-  "MOVE COMPARISON DIVIDER": "KARŞILAŞTIRMA AYIRICISINI TAŞI",
+  "MOVE COMPARISON DIVIDER": "KARŞILAŞTIRMA AYIRICISINI HAREKET ETTİR",
   "BEFORE": "ÖNCE",
   "AFTER": "SONRA",
   "SENTINEL-2 · 10 M CANDIDATE INPUT · SEGMENTATION NOT VALIDATED": "SENTINEL-2 · 10 M ADAY GİRDİ · SEGMENTASYON DOĞRULANMADI",
@@ -400,7 +400,7 @@
   "SOUTH": "GÜNEY",
   "WEST": "BATI",
   "MEDIAN": "MEDYAN",
-  "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW": "YÖNE GÖRE YÜZEY DEĞİŞİMİ · KRATER MERKEZLİ 3 KM × 3 KM PENCERE",
+  "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW": "YÖNLERE GÖRE YÜZEY DEĞİŞİMİ · KRATER MERKEZLİ 3 KM × 3 KM ALAN",
   "3 km x 3 km window centred on Darvaza crater": "Darvaza krater merkezli 3 km × 3 km alan",
   "Positive/negative areas count pixels with signed index or temperature differences. They do not measure crater-rim movement. A reliable expansion direction requires validated boundaries for both dates.": "Pozitif/negatif alanlar, işaretli indeks veya sıcaklık farkına sahip pikselleri sayar. Krater kenarının hareketini ölçmez. Güvenilir bir genişleme yönü belirlemek için her iki tarihe ait doğrulanmış sınırlar gerekir.",
   "SCIENTIFIC VALIDATION REGISTER": "BİLİMSEL DOĞRULAMA KAYDI",
@@ -1612,5 +1612,7 @@
   "Blue = negative · white = zero · red = positive (after − before).": "Mavi = negatif · beyaz = sıfır · kırmızı = pozitif (sonraki − önceki).",
   "Positive and negative values describe the selected satellite metric. They do not automatically mean improvement, damage, or crater growth. A reliable expansion direction requires validated boundaries for both dates.": "Pozitif ve negatif değerler seçilen uydu ölçütünün değişimini gösterir. Bunlar kendiliğinden iyileşme, hasar veya krater büyümesi anlamına gelmez. Güvenilir bir genişleme yönü için her iki tarihin de doğrulanmış sınırları gerekir.",
   "Mapped rivers, canals, streams and water bodies are shown with application-defined line and fill symbols. This is a reference hydrography layer, not a live flow measurement.": "Haritalanmış nehirler, kanallar, akarsular ve su kütleleri uygulamanın çizgi ve dolgu sembolleriyle gösterilir. Bu bir referans hidrografya katmanıdır; anlık akış ölçümü değildir.",
-  "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "MODIS Terra NDVI, ölçülmüş bir değişim haritası olarak değil, bitki örtüsü indeksi bağlam katmanı olarak gösterilir. NASA ölçeği değişimin miktarını veya nedenini değil, bitki örtüsü indeksi değerlerini açıklar."
+  "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "MODIS Terra NDVI, ölçülmüş bir değişim haritası olarak değil, bitki örtüsü indeksi bağlam katmanı olarak gösterilir. NASA ölçeği değişimin miktarını veya nedenini değil, bitki örtüsü indeksi değerlerini açıklar.",
+  "MEAN CHANGE": "ORTALAMA DEĞİŞİM",
+  "per source-sized cell": "kaynak çözünürlüğündeki her hücre için"
 }
