@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const crater = readFileSync(new URL("../crater-evolution.js", import.meta.url), "utf8");
+const pages = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+
+test("main comparison viewer only offers products with quantitative metadata", () => {
+  assert.match(app, /function hasFourDirectionalMetrics/);
+  assert.match(app, /hasFourDirectionalMetrics\(p\)/);
+  assert.doesNotMatch(app, /NO VALID PIXELS/);
+  assert.match(app, /change-delta-key/);
+  assert.match(app, /before_detection_count/);
+  assert.match(app, /after_detection_count/);
+  assert.match(app, /net_detection_change/);
+});
+
+test("repository comparison products publish all four measured directions", () => {
+  const products = (manifest.change_products || []).filter(p => p.spatial_change_summary?.sectors);
+  assert.ok(products.length > 0, "at least one directional comparison product should be published");
+  for (const product of products) {
+    for (const direction of ["north", "east", "south", "west"]) {
+      const sector = product.spatial_change_summary.sectors[direction];
+      assert.ok(sector, product.id + " missing " + direction);
+      assert.ok(Number(sector.pixel_count) > 0, product.id + " has no valid " + direction + " pixels");
+      assert.ok(Number.isFinite(Number(sector.mean_delta)), product.id + " missing mean delta for " + direction);
+      assert.ok(Number.isFinite(Number(sector.median_delta)), product.id + " missing median delta for " + direction);
+    }
+  }
+});
+
+test("Pages includes local valid comparisons omitted from the upstream manifest", () => {
+  assert.match(pages, /def has_four_direction_metrics/);
+  assert.match(pages, /eligible_local = \[item for item in local_products if item.get\("id"\) and has_four_direction_metrics\(item\)\]/);
+  assert.match(pages, /additions = \[item for item in eligible_local if item.get\("id"\) not in live_ids\]/);
+});
+
+test("crater map explains signed changes and validates all four directional sectors", () => {
+  assert.match(crater, /\["north","east","south","west"\]\.every/);
+  assert.match(crater, /ce-map-quantitative-key/);
+  assert.match(crater, /before_detection_count/);
+  assert.match(crater, /net_detection_change/);
+  assert.match(crater, /fireScaleNote/);
+});
