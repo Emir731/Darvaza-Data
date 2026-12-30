@@ -10,7 +10,7 @@ const personas = [
 ];
 
 const layers = [
-  { id: "topography", kind: "image", match: "World_Hillshade", providerLegend: true },
+  { id: "topography", kind: "dem", match: "elevation-cache.json" },
   { id: "desertification", kind: "image", match: "gibs.earthdata.nasa.gov", providerLegend: true },
   { id: "rivers", kind: "geojson", match: ["turkmenistan-waterways.geojson", "overpass-api.de/api/interpreter", "overpass.kumi.systems/api/interpreter"] },
   { id: "water", kind: "image", match: "storage.googleapis.com/water-world/tiles2024/occurrence", providerLegend: true },
@@ -54,6 +54,37 @@ async function reviewLayer(page, persona, pass, spec) {
   if (!legendCopy || legendCopy.trim().length < 30 || /^(This layer|Blue lines|Use the|Hillshade shows)/i.test(legendCopy.trim())) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
   }
+  if (spec.kind === "dem") {
+    await page.waitForFunction(id => {
+      const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+      return row?.dataset.status === "available" || row?.dataset.status === "error";
+    }, spec.id, { timeout: 90000 }).catch(() => {});
+    const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
+      status: row.dataset.status,
+      samples: Number(row.dataset.elevationSamples || 0),
+      minimum: Number(row.dataset.elevationMin),
+      maximum: Number(row.dataset.elevationMax),
+      width: Number(row.dataset.elevationWidth || 0),
+      height: Number(row.dataset.elevationHeight || 0),
+      label: row.querySelector(".layer-status")?.textContent || ""
+    }));
+    if (state.status !== "available" || state.samples < 5000 ||
+        !Number.isFinite(state.minimum) || !Number.isFinite(state.maximum) ||
+        state.maximum <= state.minimum || state.width !== 720 || state.height !== 540) {
+      failures.push(persona + " pass " + pass + ": numeric 2D Copernicus DEM did not load a valid national raster (" + JSON.stringify(state) + ")");
+    }
+    const raster = await page.locator("#country-map img.leaflet-image-layer").evaluateAll(images =>
+      images.map(image => ({ loaded: image.complete && image.naturalWidth > 0, width: image.naturalWidth, height: image.naturalHeight, src: image.src.slice(0, 40) }))
+    );
+    if (!raster.some(image => image.loaded && image.width === 720 && image.height === 540 && image.src.startsWith("data:image/png"))) {
+      failures.push(persona + " pass " + pass + ": the 720 × 540 numeric elevation raster is not rendered as a 2D map overlay");
+    }
+    const legend = (await page.locator("#country-active-legend").textContent().catch(() => "")) || "";
+    if (!legend.includes("Copernicus DEM") || !legend.includes("m")) {
+      failures.push(persona + " pass " + pass + ": numeric relief legend is missing its DEM source or metre units");
+    }
+  }
+
   if (spec.providerLegend) {
     const selector = '#country-active-legend [data-provider-legend="' + spec.id + '"]';
     await page.waitForFunction(selector => {

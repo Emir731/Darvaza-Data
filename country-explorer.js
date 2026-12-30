@@ -353,7 +353,7 @@
         };
         if(group._map)map.on("click",clickHandler);
         const row=document.querySelector('[data-layer-id="'+CSS.escape(record.id)+'"]');
-        if(row){row.dataset.status="available";const status=row.querySelector(".layer-status");if(status)status.textContent="COPERNICUS DEM · RASTER READY";}
+        if(row){row.dataset.status="available";row.dataset.elevationSamples=String(validCount);row.dataset.elevationMin=String(minimum);row.dataset.elevationMax=String(maximum);row.dataset.elevationWidth=String(width);row.dataset.elevationHeight=String(height);const status=row.querySelector(".layer-status");if(status)status.textContent="COPERNICUS DEM · RASTER READY";}
         const card=document.querySelector('[data-module-id="'+CSS.escape(record.id)+'"]');
         if(card){card.dataset.status="available";const badge=card.querySelector(".country-module-card-top span");if(badge)badge.textContent="COPERNICUS DEM · RASTER READY";}
         renderActiveLegend();
