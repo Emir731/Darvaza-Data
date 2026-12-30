@@ -1312,17 +1312,16 @@ function updateYearComparison(preferDate=false){
  if(!raw)return "";
  const key=language||"en";
  const labels={
-  en:"per source-sized cell",
-  tm:"çeşmäniň ölçegindäki her öýjük üçin",
-  tr:"kaynak çözünürlüğündeki her hücre için",
-  ru:"на каждую ячейку исходного разрешения",
-  de:"pro Rasterzelle in Quellauflösung",
-  fr:"par cellule à la résolution de la source",
-  ja:"元データ解像度の各セルあたり"
+  en:"detections per source-sized cell",
+  tm:"her çeşmäniň ölçegindäki öýjük üçin anyklama",
+  tr:"kaynak çözünürlüğündeki hücre başına tespit",
+  ru:"обнаружений на ячейку исходного разрешения",
+  de:"Erkennungen pro Rasterzelle in Quellauflösung",
+  fr:"détections par cellule à la résolution de la source",
+  ja:"元データ解像度の各セルあたりの検出数"
  };
  if(/(?:detections?|detection)?\s*per\s+source-sized(?:\s+grid)?\s+cells?/i.test(raw)){
-  const noun={en:"detections",tm:"anyklama",tr:"tespit",ru:"обнаружений",de:"Erkennungen",fr:"détections",ja:"検出"}[key]||"detections";
-  return noun+" "+(labels[key]||labels.en);
+  return labels[key]||labels.en;
  }
  if(/source-sized/i.test(raw))return labels[key]||labels.en;
  return raw;
@@ -1346,7 +1345,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    fireCounts+
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
-  const href=x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview;
+  const href=x.delta_preview_type==="transparent-georeferenced-raster"?x.assets?.delta_overlay_preview:null;
   if(href)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href,product:x,meanDelta:avg,units});
  });
  report.textContent=matches.length+" "+t("matchingProducts");
@@ -1364,7 +1363,6 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    const scaleLimit=Number(item.product.delta_scale_limit_98pct);
    const scaleUnit=String(item.product.product||"")==="lst"?"°C":"index";
    const scaleText=isFire?t("fireScaleNote"):(Number.isFinite(scaleLimit)&&scaleLimit>0?t("deltaScaleRange").replace("{limit}",scaleLimit.toFixed(scaleUnit==="°C"?2:3)).replace("{unit}",scaleUnit):t("deltaLayerMeaning"));
-   overlay.bindTooltip(escapeHtml(item.label)+" · "+escapeHtml(item.date)+" · "+escapeHtml(item.source)+" · "+escapeHtml(item.resolution)+" · "+escapeHtml(scaleText));
    const product=item.product,summary=product.spatial_change_summary||{},sectors=summary.sectors||{};
    const unit=item.units||"";
    const meanHtml=Number.isFinite(item.meanDelta)?'<div class="ce-map-popup-measure"><span>'+rt("average")+'</span><strong>'+((item.meanDelta>0?"+":"")+Number(item.meanDelta).toFixed(unit==="index"?3:2))+(unit==="index"?"":" "+escapeHtml(unit))+'</strong></div>':"";
