@@ -226,7 +226,7 @@ test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset wi
   for (const id of ["topography", "elevation-3d"]) {
     const module = catalog.modules.find(item => item.id === id);
     assert.equal(module.boundary_asset_path, "geography/assets/turkmenistan-adm0.geojson");
-    assert.match(module.display_note, /geoBoundaries ADM0 administrative reference boundary/);
+    assert.match(module.display_note, /geoBoundaries ADM0 administrative reference/);
   }
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /turkmenistan-adm0\.geojson/);
@@ -277,7 +277,7 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /new URL\("geography\/assets\/elevation-cache\.json", document\.baseURI\)/);
   assert.match(script, /cache:"no-store"/);
-  assert.match(script, /20261209-dem-720x540-v5/);
+  assert.match(script, /20261230-dem-720x540-v6/);
   assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
@@ -481,7 +481,7 @@ test("active map legend explains terrain, water, faults and satellite raster sem
   assert.match(html, /id="country-active-legend"/);
   assert.match(script, /function legendDefinition/);
   assert.match(script, /function renderActiveLegend/);
-  assert.match(script, /Esri World Hillshade is a rendered shaded-relief service/);
+  assert.match(script, /This map is rendered directly from the published Copernicus DEM raster samples/);
   assert.match(script, /Blue lines and filled shapes use the application feature style/);
   assert.match(script, /Red dashed lines are fault traces recorded in the GEM global reference database/);
   assert.match(script, /NDVI ranges from −1 to \+1/);
