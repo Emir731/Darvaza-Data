@@ -1318,7 +1318,7 @@ function updateYearComparison(preferDate=false){
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
   const href=x.assets?.delta_preview||x.layer_previews?.delta||x.preview;
-  if(href)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href,product:x});
+  if(href)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href,product:x,meanDelta:avg,units});
  });
  report.textContent=matches.length+" "+rt("matchingProducts");
  if(layerInfo)layerInfo.innerHTML=cards.join("");
@@ -1331,8 +1331,26 @@ function updateYearComparison(preferDate=false){
    const overlay=L.imageOverlay(url,comparisonPreviewBounds(item.product),{opacity:.9,interactive:true});
    overlay.on("load",()=>{ceMap.getContainer().dataset.changeLayerStatus="loaded";});
    overlay.on("error",()=>{ceMap.getContainer().dataset.changeLayerStatus="error";console.warn("Published change preview failed to load:",url);});
-   const scaleText=String(item.product.product||"")==="fire"?rt("fireScaleNote"):String(item.product.product||"")==="lst"?"RdBu_r · −15 to +15 °C · after − before":["ndvi","ndmi","mndwi"].includes(String(item.product.product||""))?"RdBu_r · −0.5 to +0.5 index · after − before":"RdBu_r · negative / zero / positive · after − before";
+   const isFire=String(item.product.product||"").toLowerCase()==="fire";
+   const scaleText=isFire?rt("fireScaleNote"):String(item.product.product||"")==="lst"?"RdBu_r · −15 to +15 °C · after − before":["ndvi","ndmi","mndwi"].includes(String(item.product.product||""))?"RdBu_r · −0.5 to +0.5 index · after − before":"RdBu_r · negative / zero / positive · after − before";
    overlay.bindTooltip(escapeHtml(item.label)+" · "+escapeHtml(item.date)+" · "+escapeHtml(item.source)+" · "+escapeHtml(item.resolution)+" · "+escapeHtml(scaleText));
+   const product=item.product,summary=product.spatial_change_summary||{},sectors=summary.sectors||{};
+   const unit=item.units||"";
+   const meanHtml=Number.isFinite(item.meanDelta)?'<div class="ce-map-popup-measure"><span>'+rt("average")+'</span><strong>'+((item.meanDelta>0?"+":"")+Number(item.meanDelta).toFixed(unit==="index"?3:2))+(unit==="index"?"":" "+escapeHtml(unit))+'</strong></div>':"";
+   const fireHtml=isFire?'<div class="ce-map-popup-counts"><span>'+rt("beforeCount")+' <b>'+Number(product.before_detection_count).toLocaleString()+'</b></span><span>'+rt("afterCount")+' <b>'+Number(product.after_detection_count).toLocaleString()+'</b></span><span>'+rt("netCount")+' <b>'+((Number(product.net_detection_change)>0?"+":"")+Number(product.net_detection_change).toLocaleString())+'</b></span></div>':"";
+   const sectorHtml=["north","east","south","west"].map(direction=>{
+    const sector=sectors[direction];
+    if(!sector||!Number.isFinite(Number(sector.mean_delta))||!(Number(sector.pixel_count)>0))return "";
+    const value=Number(sector.mean_delta),precision=unit==="index"?3:2;
+    return '<div class="ce-map-popup-sector"><span>'+rt(direction)+'</span><b>'+((value>0?"+":"")+value.toFixed(precision))+(unit==="index"?"":" "+escapeHtml(unit))+'</b><small>'+Number(sector.pixel_count).toLocaleString()+" "+rt("validPixels")+'</small></div>';
+   }).join("");
+   const coverage=Number.isFinite(Number(product.common_valid_pixel_pct))?Number(product.common_valid_pixel_pct).toFixed(1)+"%":"—";
+   const explanation=isFire?t("fireMapMeaning"):t("deltaLayerMeaning"),caution=isFire?t("fireMapCaution"):t("deltaLayerCaution");
+   const popup='<div class="ce-map-popup"><strong>'+escapeHtml(item.label)+'</strong><p>'+escapeHtml(item.date)+'</p>'+meanHtml+fireHtml+
+    '<dl><dt>'+rt("source")+'</dt><dd>'+escapeHtml(item.source)+'</dd><dt>'+rt("resolution")+'</dt><dd>'+escapeHtml(item.resolution)+'</dd><dt>'+rt("validCoverage")+'</dt><dd>'+coverage+'</dd><dt>CRS</dt><dd>'+escapeHtml(item.crs)+'</dd></dl>'+
+    (sectorHtml?'<div class="ce-map-popup-sectors">'+sectorHtml+'</div>':"")+
+    '<div class="ce-map-popup-scale"><b>'+rt("mapScaleTitle")+'</b><span>'+escapeHtml(scaleText)+'</span></div><p>'+escapeHtml(explanation)+'</p><p>'+escapeHtml(caution)+'</p></div>';
+   overlay.bindPopup(popup,{maxWidth:340});
    ceChangeGroup.addLayer(overlay);
   });
   const directionalProduct=mapItems.find(item=>hasPublishedSectorMetrics(item.product));
