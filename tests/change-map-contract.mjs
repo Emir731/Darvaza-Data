@@ -15,8 +15,9 @@ test("main comparison viewer only offers products with quantitative metadata", (
   assert.match(app, /before_detection_count/);
   assert.match(app, /after_detection_count/);
   assert.match(app, /net_detection_change/);
-  assert.match(app, /function hasScalarChangeMetric/);
-  assert.match(app, /hasFourDirectionalMetrics\(p\)\|\|hasFireCountMetrics\(p\)\|\|hasScalarChangeMetric\(p\)/);
+  assert.match(app, /function hasFireCountMetrics/);
+  assert.match(app, /hasFourDirectionalMetrics\(p\)\|\|hasFireCountMetrics\(p\)/);
+  assert.match(app, /\["north","east","south","west"\]\.every/);
 });
 
 test("repository comparison products publish all four measured directions", () => {
