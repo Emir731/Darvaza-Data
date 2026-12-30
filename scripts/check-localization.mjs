@@ -113,8 +113,9 @@ if (untranslated.length) throw new Error("Untranslated static HTML text: " + unt
 
 const attributes = [...html.matchAll(/\b(?:placeholder|title|alt|aria-label)\s*=\s*"([^"]+)"/g)].map(m => m[1]);
 const protectedTurkmenAttributes = new Set(["Milli ýüzlenme","Türkmenistanyň Döwlet baýdagy","Türkmenistanyň resmi portreti","Türkmenistanyň Döwlet tugrasy"]);
+const nativeLanguageNames = new Set(["English","Türkmençe","Türkçe","Русский","Deutsch","Français","日本語"]);
 const untranslatedAttributes = attributes.flatMap(value => {
-  if (protectedTurkmenAttributes.has(value)) return [];
+  if (protectedTurkmenAttributes.has(value) || nativeLanguageNames.has(value)) return [];
   const words = untranslatedWords(value);
   return words.length ? [{ value, words }] : [];
 });
