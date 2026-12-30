@@ -62,7 +62,7 @@ def main():
     if required is not None: selected.append(required)
     for p in eligible:
         key=str(p.get("product","")).lower()
-        if counts.get(key,0)>=8: continue
+        if counts.get(key,0)>=3: continue
         counts[key]=counts.get(key,0)+1
         if p not in selected: selected.append(p)
     failures=[]; required_failure=None
