@@ -77,12 +77,19 @@ def download(job):
                 if exc.code == 404:
                     break
                 if attempt < 4:
-                    time.sleep(2 ** attempt)
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    try:
+                        delay = min(90, max(2 ** (attempt + 1), int(retry_after))) if retry_after else min(90, 2 ** (attempt + 1))
+                    except (TypeError, ValueError):
+                        delay = min(90, 2 ** (attempt + 1))
+                    time.sleep(delay)
             except Exception as exc:
                 errors.append(f"{candidate}: {exc}")
                 if attempt < 4:
-                    time.sleep(2 ** attempt)
-    if optional and all("HTTP 404" in error for error in errors):
+                    time.sleep(min(60, 2 ** (attempt + 1)))
+    # Optional change-pair previews must not block publication when the CDN
+    # rate-limits them; keep the canonical remote href as the fallback.
+    if optional and all(("HTTP 404" in error or "HTTP 429" in error or "HTTP 5" in error) for error in errors):
         return url, None
     raise RuntimeError(f"image mirror failed for {url}: {'; '.join(errors[-4:])}")
 
@@ -151,7 +158,7 @@ def main():
     requested[CRATER_PHOTO_URL] = "./site-assets/darvaza-crater-reference.jpg"
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     results = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         futures = [pool.submit(download, (url, fixed, url in optional_urls)) for url, fixed in requested.items()]
         for future in concurrent.futures.as_completed(futures):
             url, name = future.result()
