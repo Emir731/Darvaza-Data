@@ -278,10 +278,49 @@ function sourceForProduct(product){
 
 function sourcesName(id){return sourceMap().get(id)?.name||id}
 function setLanguage(next){language=COPY[next]?next:"en";refreshMapControl();const mapTitle=ROOT.querySelector("[data-ce-copy=\"map\"]");if(mapTitle)mapTitle.textContent=t("map");const mapNote=$("ce-map-note");if(mapNote&&!manifest)mapNote.textContent=t("mapPending");ROOT.querySelectorAll("[data-ce-copy]").forEach(el=>{el.textContent=t(el.dataset.ceCopy)});render()}
+function hasPublishedSectorMetrics(product){
+ const sectors=product?.spatial_change_summary?.sectors||{};
+ return Object.values(sectors).some(sector=>
+  sector&&Number.isFinite(Number(sector.pixel_count))&&Number(sector.pixel_count)>0&&
+  Number.isFinite(Number(sector.mean_delta))
+ );
+}
+async function restoreLocalSectorMetrics(data){
+ const liveProducts=Array.isArray(data.change_products)?data.change_products:[];
+ const needsFallback=!liveProducts.length||liveProducts.some(product=>!hasPublishedSectorMetrics(product));
+ if(!needsFallback)return data;
+ try{
+  const response=await fetch("./manifest.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Local comparison manifest HTTP "+response.status);
+  const local=await response.json();
+  const localProducts=local.change_products||local.before_after_pairs||[];
+  if(!Array.isArray(localProducts)||!localProducts.length)return data;
+  const localById=new Map(localProducts.filter(item=>item?.id).map(item=>[item.id,item]));
+  if(!liveProducts.length){
+   data.change_products=localProducts;
+   console.info("Restored published comparison products from the repository manifest.");
+   return data;
+  }
+  let restored=0;
+  for(const product of liveProducts){
+   if(hasPublishedSectorMetrics(product))continue;
+   const fallback=localById.get(product?.id);
+   if(fallback&&hasPublishedSectorMetrics(fallback)){
+    product.spatial_change_summary=fallback.spatial_change_summary;
+    if(product.common_valid_pixel_pct==null)product.common_valid_pixel_pct=fallback.common_valid_pixel_pct;
+    restored++;
+   }
+  }
+  if(restored)console.info("Restored valid sector summaries for "+restored+" comparison product(s).");
+ }catch(error){
+  console.warn("Local sector-summary fallback unavailable; missing values remain missing.",error);
+ }
+ return data;
+}
 async function load(){
  const urls=["./manifest-live.json","https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/manifest.json?download=true","./manifest.json"];
  let lastError;
- for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");manifest=data;render();ROOT.dataset.status="loaded";initMap();return}catch(e){lastError=e}}
+ for(const url of urls){try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let data=await r.json();if(!Array.isArray(data.observations)||!Array.isArray(data.sources))throw Error("Manifest schema mismatch");data=await restoreLocalSectorMetrics(data);manifest=data;render();ROOT.dataset.status="loaded";initMap();return}catch(e){lastError=e}}
  ROOT.dataset.status="error";const loading=$("ce-loading");if(loading)loading.textContent=t("error");console.warn("Crater evolution catalogue unavailable",lastError);
 }
 ROOT.querySelectorAll("[data-param]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.param;selectedModules.clear();selectedModules.add(active);drawParameter()}));
