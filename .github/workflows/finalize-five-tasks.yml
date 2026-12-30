@@ -1,0 +1,153 @@
+name: Finalize five Darvaza Watch tasks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/finalize-five-tasks.yml"
+      - "index.html"
+      - "*.js"
+      - "*.css"
+      - "*.json"
+      - "locales/**"
+      - "geography/**"
+      - "assets/**"
+      - "scripts/**"
+      - "tests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: darvaza-finalize-five-tasks
+  cancel-in-progress: false
+
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BASE_URL: https://emir731.github.io/Darvaza-Data/
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out the exact source revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Restore stage checkpoints
+        uses: actions/cache/restore@v4
+        with:
+          path: .github-checkpoints/verify-site.json
+          key: darvaza-verify-${{ github.ref_name }}-finalize-${{ github.run_id }}
+          restore-keys: |
+            darvaza-verify-${{ github.ref_name }}-
+
+      - name: Wait for the matching existing Pages deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/Emir731/Darvaza-Data/actions/runs?branch=main&per_page=100"
+          target_run=""
+          candidates=("${GITHUB_SHA}")
+          if [ -n "${GITHUB_EVENT_BEFORE:-}" ] && [ "${GITHUB_EVENT_BEFORE}" != "0000000000000000000000000000000000000000" ]; then
+            candidates+=("${GITHUB_EVENT_BEFORE}")
+          fi
+          for candidate in "${candidates[@]}"; do
+            response="$(curl --fail --silent --show-error --retry 3 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "$api")"
+            target_run="$(printf '%s' "$response" | jq -r --arg sha "$candidate" '[.workflow_runs[] | select(.path == ".github/workflows/pages.yml" and .head_sha == $sha)] | .[0].id // empty')"
+            if [ -n "$target_run" ]; then
+              echo "Found the existing Pages run $target_run for source revision $candidate."
+              break
+            fi
+          done
+          if [ -z "$target_run" ]; then
+            echo "No Pages run matched this push or its parent. Refusing to test against an unknown deployment."
+            exit 1
+          fi
+          for attempt in $(seq 1 240); do
+            run="$(curl --fail --silent --show-error --retry 2 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Emir731/Darvaza-Data/actions/runs/$target_run")"
+            status="$(printf '%s' "$run" | jq -r '.status')"
+            conclusion="$(printf '%s' "$run" | jq -r '.conclusion // empty')"
+            if [ "$status" = "completed" ]; then
+              echo "Pages run $target_run completed with conclusion: $conclusion"
+              echo "PAGES_RUN_ID=$target_run" >> "$GITHUB_ENV"
+              if [ "$conclusion" != "success" ]; then
+                jobs="$(curl --fail --silent --show-error -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Emir731/Darvaza-Data/actions/runs/$target_run/jobs")"
+                printf '%s' "$jobs" | jq -r '.jobs[]? | "Job: (.name) · status=(.status) · conclusion=(.conclusion)"'
+                echo "Pages failed. Only its failed/cancelled job(s) should be retried; successful jobs must remain untouched."
+                exit 1
+              fi
+              exit 0
+            fi
+            echo "Waiting for existing Pages run $target_run ($status; attempt $attempt/240)."
+            sleep 10
+          done
+          echo "Pages run $target_run did not finish within 40 minutes."
+          exit 1
+
+      - name: Download and validate the deployed Copernicus elevation cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p geography/assets
+          curl --location --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 20 --max-time 240 \
+            "$BASE_URL/geography/assets/elevation-cache.json" \
+            --output geography/assets/elevation-cache.json
+          node scripts/checkpoint-run.mjs relief-elevation --files scripts/elevation-cache-check.py scripts/build-elevation-cache.py geography/assets/elevation-cache.json -- python scripts/elevation-cache-check.py
+
+      - name: Verify crater map explanations and quantitative legend
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/checkpoint-run.mjs crater-map-meaning --files app.js crater-evolution.js i18n.js tests/change-map-contract.mjs -- node --test --test-name-pattern="crater map explains signed changes" tests/change-map-contract.mjs
+          node --check app.js
+          node --check crater-evolution.js
+
+      - name: Verify all seven language catalogues
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/checkpoint-run.mjs seven-language-coverage --files i18n.js index.html locales/en.json locales/tm.json locales/tr.json locales/ru.json locales/de.json locales/fr.json locales/ja.json tests/locale-coverage.test.mjs -- node --test tests/locale-coverage.test.mjs
+
+      - name: Audit translation leakage and untranslated interface text
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/checkpoint-run.mjs translation-isolation --files scripts/check-localization.mjs i18n.js index.html locales/tm.json locales/tr.json locales/ru.json locales/de.json locales/fr.json locales/ja.json geography/catalog.json -- node scripts/check-localization.mjs
+
+      - name: Verify real north east south west change metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --location --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 20 --max-time 240 \
+            "$BASE_URL/manifest-live.json" --output manifest-live.json
+          node scripts/checkpoint-run.mjs directional-pixels --files app.js crater-evolution.js manifest.json manifest-live.json tests/change-map-contract.mjs -- bash -euo pipefail -c '
+            node --test --test-name-pattern="main comparison viewer only|repository comparison products|Pages includes local valid comparisons" tests/change-map-contract.mjs
+            python -c '"'"'import json; d=json.load(open("manifest-live.json",encoding="utf-8")); ps=[p for p in d.get("change_products",[]) if (p.get("spatial_change_summary") or {}).get("sectors")]; dirs=("north","east","south","west"); assert ps,"live manifest has no published directional comparison products"; bad=[p.get("id","unknown") for p in ps if not all(isinstance((p.get("spatial_change_summary") or {}).get("sectors",{}).get(k),dict) and (p["spatial_change_summary"]["sectors"][k].get("pixel_count") or 0)>0 and isinstance(p["spatial_change_summary"]["sectors"][k].get("mean_delta"),(int,float)) and isinstance(p["spatial_change_summary"]["sectors"][k].get("median_delta"),(int,float)) for k in dirs)]; assert not bad,"invalid directional sectors: "+", ".join(bad); print("PASS:",len(ps),"live products have measured N/E/S/W pixel counts and mean/median deltas")'"'"'
+          '
+
+      - name: Install Playwright and Chromium for final desktop/mobile checks
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Verify deployed interface on desktop and mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 2 "$BASE_URL" --output .github-checkpoints/live-index.html
+          node scripts/checkpoint-run.mjs live-desktop-mobile --files .github-checkpoints/live-index.html tests/map-layer-review.mjs tests/responsive-layout.mjs tests/site-smoke.mjs app.js crater-evolution.js i18n.js -- bash -euo pipefail -c '
+            BASE_URL="$BASE_URL" node tests/map-layer-review.mjs
+            BASE_URL="$BASE_URL" node tests/responsive-layout.mjs
+            BASE_URL="$BASE_URL" node tests/site-smoke.mjs
+          '
+
+      - name: Save checkpoints even when a later stage fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .github-checkpoints/verify-site.json
+          key: darvaza-verify-${{ github.ref_name }}-finalize-${{ github.run_id }}
