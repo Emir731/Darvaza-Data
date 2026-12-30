@@ -1575,5 +1575,7 @@
   "coverage_fallback_only": "coverage_fallback_onlyの特長",
   "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.": "GLO-90 は、欠落した GLO-30 raster サンプルだけを埋めるために使用されます。それは同等の高解像度ソースとして提示されていません。",
   "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "公開ラスターキャッシュはスキーマ、寸法、有限値、ソースの解像度、および可燃性国家標高範囲で検証されます。",
-  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "ナショナル720 × 540の概要グリッドは、約1.75キロ間隔です。 ソース製品解像度は、レンダリングされたマップ解像度を等しくしません。 Copernicus DEMはデジタル表面モデルであり、ベアアース調査の高度化ではありません。"
+  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "ナショナル720 × 540の概要グリッドは、約1.75キロ間隔です。 ソース製品解像度は、レンダリングされたマップ解像度を等しくしません。 Copernicus DEMはデジタル表面モデルであり、ベアアース調査の高度化ではありません。",
+  "This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.": "このマップは、公開されたコペルニクスDEMラスターサンプルから直接レンダリングされます。 カラーズは、メートルにサンプルされた高度をエンコードします。 地図をクリックして、最も近いグリッド値を確認します。",
+  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "色のスケールは、NASA GIBS によって供給され、ハッギング面でアーカイブされます。 局所発明のスウォッチやスクリーンカラーだけで数値温度を推論しないでください。"
 }
