@@ -1355,7 +1355,8 @@ function updateYearComparison(preferDate=false){
    overlay.bindPopup(popup,{maxWidth:340});
    ceChangeGroup.addLayer(overlay);
   });
-  const directionalProduct=mapItems.find(item=>hasPublishedSectorMetrics(item.product));
+  // Draw north/east/south/west values only from products that passed the published-pixel gate.
+ const directionalProduct=mapItems.find(item=>hasPublishedSectorMetrics(item.product));
   if(directionalProduct){
    const product=directionalProduct.product,center=product.preview_crater_center_wgs84||[58.43933,40.25258],lat=Number(center[1]),lon=Number(center[0]);
    const offsets={north:[900/111320,0],east:[0,900/(111320*Math.cos(lat*Math.PI/180))],south:[-900/111320,0],west:[0,-900/(111320*Math.cos(lat*Math.PI/180))]};
