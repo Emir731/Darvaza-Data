@@ -26,7 +26,7 @@
   "River / canal / stream line": "Derýa / kanal / akar çyzygy",
   "Water body / reservoir polygon": "Suw meýdany / suw howdany poligony",
   "Mapped fault trace": "Kartalaşdyrylan jaýryk çyzygy",
-  "This layer displays MODIS Terra NDVI, not a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Bu gatlak ölçenen üýtgeşme kartasy däl-de, MODIS Terra NDVI maglumatlaryny görkezýär. NASA üpjün edijisiniň reňk şkalasy ösümlik indeksiniň bahalaryny görkezýär; üýtgeşmäniň möçberini ýa-da sebäbini däl.",
+  "This layer displays MODIS Terra NDVI, not a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Bu gatlak ölçenen üýtgeşme kartasy däl-de, MODIS Terra NDVI maglumatlaryny görkezýär. NASA-nyň şkalasy üýtgeşmäniň möçberini ýa-da sebäbini däl-de, ösümlik indeksiniň bahalaryny görkezýär.",
   "Use the provider-published scale below. Compare matching seasons; a colour difference alone is not a validated environmental-change measurement.": "Aşakdaky üpjün edijiniň resmi reňk şkalasyny ulanyň. Birmeňzeş pasyllary deňeşdiriň; diňe reňk tapawudy daşky gurşawdaky üýtgeşmäniň tassyklanan ölçegi däldir.",
   "The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "NASA üpjün edijisiniň şkalasy ösümlik indeksiniň bahalaryny görkezýär; üýtgeşmäniň mukdaryny ýa-da sebäbini däl.",
   "The colour scale is supplied by NASA GIBS. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Reňk şkalasy NASA GIBS tarapyndan berilýär. Ýerli döredilen reňk nusgasyna ýa-da diňe ekrandaky reňke seredip temperatura bahasyny çaklamaň.",
