@@ -68,3 +68,12 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /fireMapMeaning: "The map shows FIRMS hotspot detection-count/);
   assert.doesNotMatch(crater.slice(copyStart, copyEnd).match(/en: \{[\s\S]*?\n  \},\n  tm:/)?.[0] || "", /Карта показывает/);
 });
+
+test("main comparison viewer restores exact-ID published four-sector metrics from repository manifest", () => {
+  assert.match(app, /async function restoreLocalChangeProducts\(manifest\)/);
+  assert.match(app, /fetch\("\.\/manifest\.json"/);
+  assert.match(app, /localById\.get\(product\?\.id\)/);
+  assert.match(app, /manifest\.change_products=\[\.\.\.live,\.\.\.additions\]/);
+  assert.match(app, /m=await restoreLocalChangeProducts\(m\)/);
+  assert.match(app, /manifest=await restoreLocalChangeProducts\(manifest\)/);
+});
