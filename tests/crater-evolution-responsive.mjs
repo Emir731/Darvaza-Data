@@ -7,6 +7,18 @@ const presets=[
  {name:"desktop",viewport:{width:1440,height:900},deviceScaleFactor:1,isMobile:false,hasTouch:false}
 ];
 const browser=await chromium.launch({headless:true});
+// The selected change layer must explain both its signed colour scale and the
+// numeric summaries used to interpret the map. Fire products are detection-count
+// grids, not thermal rasters or crater perimeters.
+const craterScript = await (await import("node:fs/promises")).readFile(new URL("../crater-evolution.js", import.meta.url), "utf8");
+assert.match(craterScript, /function hasComparableProductMetrics/);
+assert.match(craterScript, /before_detection_count/);
+assert.match(craterScript, /after_detection_count/);
+assert.match(craterScript, /net_detection_change/);
+assert.match(craterScript, /fireScaleNote/);
+assert.match(craterScript, /ce-map-quantitative-key/);
+assert.match(craterScript, /ce-sector-map-icon/);
+
 try{
  for(let round=1;round<=3;round++){
   for(const preset of presets){
@@ -69,6 +81,11 @@ try{
 
     assert((await page.locator("#ce-compare-layers .ce-change-result").count())>0,"date-pair comparison should show measured results");
     await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:15000});
+    assert.equal(await page.locator("#ce-map .ce-sector-map-icon").count(),4,"all four measured directional values should appear on the map");
+    assert.equal(await page.locator("#ce-compare-layers .ce-map-quantitative-key").count(),1,"the selected raster layer should have a quantitative legend");
+    assert.equal(await page.locator("#ce-compare-layers .ce-delta-ramp").count(),1,"the signed difference colour ramp should be visible");
+    const craterScript=await page.locator("#crater-evolution").evaluate(()=>true);
+    assert.equal(craterScript,true,"crater comparison module should remain mounted");
    }
    await page.locator('[data-language="tr"]').click();
    assert.match(await page.locator("#ce-detail-title").textContent(),/Bitki örtüsü/,"Turkish module title should be translated");
