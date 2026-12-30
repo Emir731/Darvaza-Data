@@ -1381,16 +1381,16 @@ function hasPublishedSectorMetrics(product){
  return ["north","east","south","west"].every(direction=>{
   const sector=sectors[direction];
   return sector&&sector.pixel_count!==null&&sector.pixel_count!==undefined&&sector.pixel_count!==""&&Number.isFinite(Number(sector.pixel_count))&&Number(sector.pixel_count)>0&&
-   sector.mean_delta!==null&&sector.mean_delta!==undefined&&sector.mean_delta!==""&&Number.isFinite(Number(sector.mean_delta));
+   sector.mean_delta!==null&&sector.mean_delta!==undefined&&sector.mean_delta!==""&&Number.isFinite(Number(sector.mean_delta))&&
+   sector.median_delta!==null&&sector.median_delta!==undefined&&sector.median_delta!==""&&Number.isFinite(Number(sector.median_delta));
  });
 }
 function hasComparableProductMetrics(product){
  if(String(product?.product||"").toLowerCase()==="fire"){
   return [product.before_detection_count,product.after_detection_count,product.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
  }
- if(hasPublishedSectorMetrics(product))return true;
- const mean=product?.mean_delta;
- return mean!==null&&mean!==undefined&&mean!==""&&Number.isFinite(Number(mean))&&Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
+ if(hasPublishedSectorMetrics(product))return Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
+ return false;
 }
 async function restoreLocalSectorMetrics(data){
  const liveProducts=Array.isArray(data.change_products)?data.change_products:[];
