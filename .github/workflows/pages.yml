@@ -158,8 +158,10 @@ jobs:
           PY
       - name: Mirror analysis previews to same-origin Pages assets
         run: python scripts/build-site-image-cache.py
-      - name: Install raster reader for public Copernicus DEM COG tiles
-        run: python -m pip install --disable-pip-version-check rasterio numpy
+      - name: Install raster readers and colour mapping for public COG assets
+        run: python -m pip install --disable-pip-version-check rasterio numpy matplotlib pillow
+      - name: Build transparent crater-centred change overlays from published delta COGs
+        run: python scripts/build-change-overlay-cache.py
       - name: Build country-clipped Copernicus DEM raster mesh
         run: python scripts/build-elevation-cache.py
       - name: Configure Pages
