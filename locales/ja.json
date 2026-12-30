@@ -1561,5 +1561,8 @@
   "No comparable published product": "比較可能な公開製品はありません",
   "MAP · CRATER AND SURROUNDING AREA": "地図 · クレーターと周辺地域",
   "DATA STATUS": "データの状態",
-  "Available image-date comparison": "利用可能な画像日付の比較"
+  "Available image-date comparison": "利用可能な画像日付の比較",
+  "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "この地図は、選択した期間について、ソースピクセル相当のグリッドセルごとのFIRMSホットスポット検出数の差を示します。火災の境界線や熱画像ではありません。",
+  "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "検出数は衛星の通過、雲量、センサーの解像度、検出しきい値によって変わります。検出数がゼロでも、火災がなかったことの証明にはなりません。",
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "このプレビューは、返された座標周辺の約9 kmのERA5-Landグリッドセルを表します。地域的な再解析情報であり、クレーター規模の水分マップではありません。"
 }
