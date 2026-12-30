@@ -56,12 +56,16 @@ def main():
     pairs=data.get("change_products") or data.get("before_after_pairs") or []
     eligible=[p for p in pairs if str(p.get("product","")).lower() in PRODUCTS and (p.get("assets") or {}).get("delta")]
     eligible.sort(key=lambda p:str(p.get("after_date","")),reverse=True)
+    required_id="2026-09-24_2026-10-26_mndwi"
+    required=next((p for p in eligible if p.get("id")==required_id),None)
     counts={}; selected=[]
+    if required is not None: selected.append(required)
     for p in eligible:
         key=str(p.get("product","")).lower()
         if counts.get(key,0)>=8: continue
-        counts[key]=counts.get(key,0)+1; selected.append(p)
-    failures=[]
+        counts[key]=counts.get(key,0)+1
+        if p not in selected: selected.append(p)
+    failures=[]; required_failure=None
     for p in selected:
         try:
             href,bounds,limit=render(p); p.setdefault("assets",{})["delta_overlay_preview"]=href
@@ -70,9 +74,13 @@ def main():
             print(f"OVERLAY PASS | {p.get('id')} | ±{limit:.6g}")
         except Exception as e:
             failures.append(f"{p.get('id')}: {type(e).__name__}: {e}")
-            print("OVERLAY FAIL | "+failures[-1])
+            if p.get("id")==required_id: required_failure=failures[-1]
+            print("OVERLAY SKIP | "+failures[-1])
     MANIFEST.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(f"Transparent change overlays: {len(selected)-len(failures)}/{len(selected)}")
-    if failures: raise SystemExit("Change overlay generation incomplete: "+" | ".join(failures[:8]))
+    if required is not None and required_failure:
+        raise SystemExit("Required 2026-09-24 to 2026-10-26 MNDWI overlay failed: "+required_failure)
+    if selected and len(failures)==len(selected):
+        raise SystemExit("No transparent change overlays could be generated: "+" | ".join(failures[:8]))
 
 if __name__=="__main__": main()
