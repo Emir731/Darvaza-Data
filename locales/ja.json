@@ -1561,5 +1561,19 @@
   "Available image-date comparison": "利用可能な画像日付の比較",
   "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "この地図は、選択した期間について、ソースピクセル相当のグリッドセルごとのFIRMSホットスポット検出数の差を示します。火災の境界線や熱画像ではありません。",
   "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "検出数は衛星の通過、雲量、センサーの解像度、検出しきい値によって変わります。検出数がゼロでも、火災がなかったことの証明にはなりません。",
-  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "このプレビューは、返された座標周辺の約9 kmのERA5-Landグリッドセルを表します。地域的な再解析情報であり、クレーター規模の水分マップではありません。"
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "このプレビューは、返された座標周辺の約9 kmのERA5-Landグリッドセルを表します。地域的な再解析情報であり、クレーター規模の水分マップではありません。",
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan, with sampled metre values and a colour scale.": "トルクメニスタンの数値 Copernicus DEM の上昇のラスターを、サンプルされたメートルの値と色スケールで探索してください。",
+  "30 m source raster; published national overview mesh 720 × 540 (~1.65 km spacing); GLO-90 fills uncovered source samples": "30 m ソース raster; 公開全国概要メッシュ 720 × 540 (~1.65 km 間隔); GLO-90 は、未発見のソース サンプルを満たします",
+  "Static digital surface model product; acquisition dates vary by source tile": "静的デジタル表面モデル製品;取得日は、ソースタイルによって異なります",
+  "Copernicus DEM product terms; see provider documentation": "Copernicus DEM製品用語;プロバイダーの文書を参照してください",
+  "The live 2D map is rendered from numeric raster samples. The 720 × 540 national overview is generalised (~1.65 km grid spacing), not a 30 m display or an engineering/survey surface. GLO-90 is used only where GLO-30 source coverage is missing.": "ライブ2Dマップは数値ラスターサンプルからレンダリングされます。 720 × 540の全国概要は、~1.65 kmディスプレイやエンジニアリング/監視面ではなく、一般化(~1.65 kmグリッド間隔)です。 GLO-90 は、GLO-30 ソースのカバレッジが欠落しているところのみ使用されます。",
+  "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.": "アクティブ2Dリリーフレイヤーは、公開されたCopernicus DEM数値ラスター標高からメートルにレンダリングされます。 トルクメニスタンの内側をクリックして、最も近いグリッドサンプルを検査します。 公表された国民の概観の網は720 × 540 (~1.65 kmの間隔)です;源のサンプルはGLO-90とGLO-30のカバレッジが欠落しているところだけ使用します。 これは30 m国民の表示か調査等級の地形モデルではないです。 国の概略は、一般的なgeoBoundaries ADM0管理参照です。",
+  "numeric-digital-surface-model": "numeric-digital-surface-modelの特長",
+  "30 m source raster; national mesh ~1.65 km": "30 mの源のraster;国民の網~1.65 km",
+  "integrated_numeric_2d_raster": "integrated_numeric_2d_rasterの特長",
+  "90 m source raster": "90 mソースラスター",
+  "coverage_fallback_only": "coverage_fallback_onlyの特長",
+  "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.": "GLO-90 は、欠落した GLO-30 raster サンプルだけを埋めるために使用されます。それは同等の高解像度ソースとして提示されていません。",
+  "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "公開ラスターキャッシュはスキーマ、寸法、有限値、ソースの解像度、および可燃性国家標高範囲で検証されます。",
+  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "ナショナル720 × 540の概要グリッドは、約1.75キロ間隔です。 ソース製品解像度は、レンダリングされたマップ解像度を等しくしません。 Copernicus DEMはデジタル表面モデルであり、ベアアース調査の高度化ではありません。"
 }
