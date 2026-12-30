@@ -1610,5 +1610,7 @@
   "RdBu_r · −15 to +15 °C · after − before.": "RdBu_r · −15～+15 °C · 後の値−前の値。",
   "RdBu_r · −0.5 to +0.5 index · after − before.": "RdBu_r · −0.5～+0.5の指数 · 後の値−前の値。",
   "Blue = negative · white = zero · red = positive (after − before).": "青＝負の値・白＝ゼロ・赤＝正の値（後の値−前の値）。",
-  "Positive and negative values describe the selected satellite metric. They do not automatically mean improvement, damage, or crater growth. A reliable expansion direction requires validated boundaries for both dates.": "正負の値は、選択した衛星指標の変化を示します。それだけで改善、損傷、またはクレーターの拡大を意味するものではありません。拡大方向を確実に判断するには、両方の日付の境界が検証されている必要があります。"
+  "Positive and negative values describe the selected satellite metric. They do not automatically mean improvement, damage, or crater growth. A reliable expansion direction requires validated boundaries for both dates.": "正負の値は、選択した衛星指標の変化を示します。それだけで改善、損傷、またはクレーターの拡大を意味するものではありません。拡大方向を確実に判断するには、両方の日付の境界が検証されている必要があります。",
+  "Mapped rivers, canals, streams and water bodies are shown with application-defined line and fill symbols. This is a reference hydrography layer, not a live flow measurement.": "地図上の河川、運河、小川、水域は、アプリケーション定義の線と塗りつぶし記号で表示されます。これは水文地物の参照レイヤーであり、リアルタイムの流量測定ではありません。",
+  "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "MODIS Terra NDVIは植生指数の参考レイヤーとして表示され、変化量を測定した地図ではありません。NASAの凡例は植生指数の値を示し、変化の量や原因を示すものではありません。"
 }
