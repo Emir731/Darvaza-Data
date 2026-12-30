@@ -9018,6 +9018,33 @@
     "3 km x 3 km window centred on Darvaza crater": "Окно 3 × 3 км с центром у кратера Дарваза",
   };
   Object.assign(translationsRU, translationsRUFullStaticCoverage);
+  const translationsTMCopyAudit = {
+    "MAP · CRATER AND SURROUNDING AREA": "KARTA · KRATER WE ONUŇ TÖWEREGI",
+    "DATA STATUS": "MAGLUMAT ÝAGDAÝY",
+    "Available image-date comparison": "Elýeterli hemra suratlarynyň seneleri boýunça deňeşdirme",
+    "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Karta saýlanan döwürlerde FIRMS tarapyndan anyklanan ot nokatlarynyň çeşmäniň piksel ölçegine laýyk öýjükler boýunça sanynyň tapawudyny görkezýär; bu ýangynyň araçägi ýa-da ýylylyk kartasy däldir.",
+    "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Anyklanan nokatlaryň sany hemranyň geçişine, bulutlara, sensor çözgüdine we anyklaýyş çäklerine baglydyr. Nol anyklama ýangynyň bolmandygyny subut etmeýär.",
+    "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Bu deslapky görnüş gaýtarylan koordinatyň töweregindäki takmynan 9 km ölçegli bir ERA5-Land gözenek öýjügini görkezýär. Bu sebitleýin gaýtadan seljeriş maglumatydyr, krater ölçegindäki çyglylyk kartasy däldir."
+  };
+  Object.assign(translations, translationsTMCopyAudit);
+  const translationsTRCopyAudit = {
+    "MAP · CRATER AND SURROUNDING AREA": "HARİTA · KRATER VE ÇEVRESİ",
+    "DATA STATUS": "VERİ DURUMU",
+    "Available image-date comparison": "Mevcut görüntü tarihi karşılaştırması",
+    "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Harita, seçilen dönemlerde kaynak piksel boyutundaki hücre başına FIRMS sıcak nokta tespit sayısı farklarını gösterir; yangın sınırı veya ısı haritası değildir.",
+    "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Tespit sayıları uydu geçişlerine, bulut örtüsüne, sensör çözünürlüğüne ve algılama eşiklerine bağlıdır. Sıfır tespit yangın olmadığı anlamına gelmez.",
+    "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Bu önizleme, döndürülen koordinat çevresindeki yaklaşık 9 km'lik bir ERA5-Land grid hücresini temsil eder. Bölgesel yeniden analiz bağlamı sağlar; krater ölçeğinde nem haritası değildir."
+  };
+  Object.assign(translationsTR, translationsTRCopyAudit);
+  const translationsRUCopyAudit = {
+    "MAP · CRATER AND SURROUNDING AREA": "КАРТА · КРАТЕР И ОКРЕСТНОСТИ",
+    "DATA STATUS": "СТАТУС ДАННЫХ",
+    "Available image-date comparison": "Сравнение доступных дат снимков",
+    "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Карта показывает разницу количества обнаружений FIRMS по ячейкам размером с исходный пиксель за выбранные периоды; это не граница пожара и не тепловая карта.",
+    "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Количество обнаружений зависит от пролётов спутника, облачности, разрешения сенсора и порогов обнаружения. Нулевое число обнаружений не доказывает отсутствие пожара.",
+    "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Этот предварительный просмотр показывает приблизительную ячейку ERA5-Land (~9 км) вокруг полученных координат. Это региональный контекст реанализа, а не карта влажности в масштабе кратера."
+  };
+  Object.assign(translationsRU, translationsRUCopyAudit);
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
