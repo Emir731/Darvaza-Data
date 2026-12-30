@@ -55,9 +55,16 @@ async function reviewLayer(page, persona, pass, spec) {
     failures.push(persona + " pass " + pass + ": " + spec.id + " active legend is missing or untranslated (" + legendCopy + ")");
   }
   if (spec.kind === "dem") {
+    // The catalogue initially labels this published dataset "available" before
+    // the asynchronous DEM fetch, numeric validation and canvas render finish.
+    // Wait for real raster metrics (or an explicit error), not that initial label.
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
-      return row?.dataset.status === "available" || row?.dataset.status === "error";
+      if (!row) return false;
+      if (row.dataset.status === "error") return true;
+      return Number(row.dataset.elevationSamples || 0) >= 5000 &&
+        Number(row.dataset.elevationWidth || 0) === 720 &&
+        Number(row.dataset.elevationHeight || 0) === 540;
     }, spec.id, { timeout: 90000 }).catch(() => {});
     const state = await page.locator('[data-layer-id="' + spec.id + '"]').evaluate(row => ({
       status: row.dataset.status,
@@ -66,7 +73,8 @@ async function reviewLayer(page, persona, pass, spec) {
       maximum: Number(row.dataset.elevationMax),
       width: Number(row.dataset.elevationWidth || 0),
       height: Number(row.dataset.elevationHeight || 0),
-      label: row.querySelector(".layer-status")?.textContent || ""
+      label: row.querySelector(".layer-status")?.textContent || "",
+      error: row.querySelector(".layer-status")?.title || ""
     }));
     if (state.status !== "available" || state.samples < 5000 ||
         !Number.isFinite(state.minimum) || !Number.isFinite(state.maximum) ||
