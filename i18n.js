@@ -1563,6 +1563,39 @@
   };
 
 
+  const translationsTMFieldGuide = {
+    "Darvaza gas crater":"Derweze gaz krateri",
+    "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"MEÝDAN GOLLANMASY · GEOLOGIÝA WE ATMOSFERA",
+    "The Darvaza Gas Crater":"Derweze gaz krateri",
+    "A natural-gas release site shaped by drilling, subsurface geology and decades of combustion.":"Buraw işleri, ýerasty geologiýa we onlarça ýyl bäri dowam edýän ýanma täsir eden tebigy gaz çykýan ýer.",
+    "Central Karakum Desert, Turkmenistan":"Türkmenistan, Merkezi Garagum çöli",
+    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Derweze gaz krateri Garagum çölüniň gazly sebitinde emele gelen uly ýer çökgünligidir. Ol köplenç «Jähennem gapysy» diýlip atlandyrylýar. Onuň tegelek görnüşi wulkan sebäpli däl-de, ýerasty çökmek we gazyň çykmagynyň dowam etmegi bilen baglydyr.",
+    "HOW IT FORMED":"NÄDIP EMELE GELDI",
+    "A collapse above a gas-bearing formation":"Gaz saklaýan geologik gatlagyň üstündäki çökgünlik",
+    "Accounts differ on whether the collapse occurred in 1963 or 1971. A 2026 peer-reviewed satellite study confirms that the crater was already visible in Landsat imagery on 25 October 1972, but cannot establish the exact formation year. The commonly repeated story describes a drilling-related collapse into an underground cavity.":"Çökgünligiň 1963-nji ýa-da 1971-nji ýylda bolandygy barada maglumatlar tapawutlanýar. 2026-njy ýylda çap edilen, deň-duşlar tarapyndan seljerilen hemra barlagy krateriň 1972-nji ýylyň 25-nji oktýabryndaky Landsat şekilinde eýýäm görünýändigini tassyklaýar, ýöne onuň anyk emele gelen ýylyny kesgitläp bilmeýär. Giň ýaýran gürrüňde buraw işleri bilen bagly ýerasty boşlugyň çökmegi beýan edilýär.",
+    "WHY IT BURNS":"NÄME ÜÇIN ÝANÝAR",
+    "Fuel continues to reach the surface":"Ýangyç gaz ýeriň ýüzüne çykmagyny dowam etdirýär",
+    "The flames are sustained by methane-rich natural gas migrating upward through the subsurface and escaping through openings in the crater. Methane burns when it mixes with oxygen and an ignition source is present. The visible flame is not the gas reservoir itself; it is combustion of gas reaching the surface.":"Alawlar ýerasty gatlaklardan ýokary galyp, krateriň açyk ýerlerinden çykýan metana baý tebigy gaz bilen dowam edýär. Metan kislorod bilen garyşyp, ot almagyna sebäp bolýan şert bar bolan ýagdaýynda ýanýar. Görünýän alaw gaz gorunyň özi däl; ol ýeriň ýüzüne çykýan gazyň ýanmagydyr.",
+    "WHEN THE FIRE STARTED":"ÝANMA HAÇAN BAŞLANDY",
+    "The ignition date is not the formation date":"Ýanmagyň başlan senesi krateriň emele gelen senesi däldir",
+    "Historical Landsat observations indicate no persistent thermal signature in the examined images through 20 September 1987, while an image from 27 February 1988 shows active flaring. This constrains the start of sustained burning to between those dates. It does not prove the exact day or who lit it.":"Taryhy Landsat gözegçiliklerinde 1987-nji ýylyň 20-nji sentýabryna çenli öwrenilen şekillerde dowamly ýylylyk alamaty görünmeýär, 1988-nji ýylyň 27-nji fewralyndaky şekilde bolsa işjeň ýanma görünýär. Bu maglumatlar dowamly ýanmagyň başlan wagtyny şol iki senäniň aralygy bilen çäklendirýär. Emma anyk güni ýa-da kimiň otlandygyny subut etmeýär.",
+    "WHY IT HAS LASTED":"NÄME ÜÇIN UZAK WAGT DOWAM EDÝÄR",
+    "Ongoing gas supply, not a single stored flame":"Bir gezeklik alaw däl, üznüksiz gaz üpjünçiligi",
+    "The fire can continue as long as enough combustible gas reaches the surface and mixes with air. The subsurface geology appears to permit gas migration from more than one contributing zone. Simply extinguishing the visible flame would not stop the gas from escaping; unburned methane could then enter the atmosphere.":"Ýanýan gaz ýeterlik mukdarda ýeriň ýüzüne çykyp, howa bilen garyşýança ýanma dowam edip biler. Ýerasty geologik gurluş gazyň birnäçe zolakdan hereket etmegine mümkinçilik berýän ýaly görünýär. Diňe görünýän alawy öçürmek gazyň çykmagyny duruzmaz; ýanmadyk metan atmosfera düşüp biler.",
+    "COULD IT BE STOPPED?":"ONY DURUZMAK MÜMKINMI?",
+    "In principle, yes—but extinguishing is not the same as controlling emissions":"Teoriýa taýdan mümkin, ýöne alawy öçürmek zyňyndylary dolandyrmak bilen deň däldir",
+    "At a high level, a safe engineering programme would first characterise the gas pathways, pressure, composition and subsurface structure. Specialists could then assess whether the gas flow can be isolated, redirected into controlled collection, or reduced through engineered wells and pressure management. These are conceptual approaches, not a proven design for this site. An uncontrolled attempt to cap or smother the crater could redirect gas, increase pressure or create new hazards.":"Umumy derejede, howpsuz inženerçilik maksatnamasy ilki bilen gazyň hereket edýän ýollaryny, basyşyny, düzümini we ýerasty gurluşy öwrenmelidir. Soňra hünärmenler gaz akymyny izolirlemegiň, gözegçilikli ýygnamak ulgamyna gönükdirmegiň ýa-da inženerçilik çözgütleri arkaly azaltmagyň mümkinçiligine baha berip bilerler. Bular diňe düşünje derejesindäki çemeleşmelerdir, bu ýer üçin tassyklanan taslama däldir. Krateri gözegçiliksiz ýapmaga synanyşmak gazy başga tarapa gönükdirip, basyşy artdyryp ýa-da täze howplary döredip biler.",
+    "ENVIRONMENTAL EFFECT":"DAŞKY GURŞAWA TÄSIRI",
+    "Combustion does not remove all methane":"Ýanma metanyň hemmesini ýok etmeýär",
+    "Burning methane converts much of the methane that actually combusts into carbon dioxide and water, but incomplete combustion and unburned gas can remain. A 2026 satellite study detected methane plumes during 2020–2025 and estimated substantial emissions. Satellite plume estimates are observations with uncertainty, not continuous ground measurements.":"Metan ýananda, hakykatda ýanan böleginiň köpüsi kömürturşy gazyna we suwa öwrülýär, ýöne doly däl ýanma we ýanmadyk gaz galyp biler. 2026-njy ýyldaky hemra barlagy 2020–2025-nji ýyllarda metan bulutlaryny anyklady we ep-esli zyňyndylary çaklady. Hemra arkaly alnan bulut bahalandyrmalary näbelliligi bolan gözegçiliklerdir, üznüksiz ýerüsti ölçegler däldir.",
+    "WHAT IS KNOWN / UNKNOWN":"NÄME BELLİ / NÄME NÄBELLI",
+    "Separate observations from popular stories":"Gözegçilikleri giň ýaýran gürrüňlerden tapawutlandyryň",
+    "Satellite images can constrain when the crater was present and when sustained flaring became visible. They cannot by themselves reveal every drilling decision, the exact underground geometry, or a safe intervention plan. Formation year, detailed reservoir connectivity and the feasibility of permanently stopping the gas flow remain uncertain.":"Hemra şekilleri krateriň haçan bardygyny we dowamly ýanmagyň haçan görünendigini kesgitlemäge kömek edip biler. Emma olar buraw işleri baradaky ähli kararlary, ýerasty gurluşyň anyk görnüşini ýa-da howpsuz çäreleriň meýilnamasyny özbaşdak açyp görkezmeýär. Krateriň emele gelen ýyly, ýerasty gaz gorlarynyň özara baglanyşygy we gaz akymyny hemişelik duruzmagyň mümkinçiligi heniz näbellidir.",
+    "Scientific note:":"Ylmy bellik:",
+    "This guide distinguishes satellite observations from historical accounts and engineering hypotheses. It does not provide operational instructions for approaching or intervening at the crater.":"Bu gollanma hemra gözegçiliklerini taryhy gürrüňlerden we inženerçilik çaklamalaryndan tapawutlandyrýar. Ol krateriň ýanyna barmak ýa-da oňa täsir etmek boýunça amaly görkezmeleri bermeýär.",
+    "RESEARCH & SOURCES":"BARLAGLAR WE ÇEŞMELER"
+  };
+  Object.assign(translations, translationsTMFieldGuide);
   const translationsTR = {
     "Red surface reflectance":"Kırmızı yüzey yansıtımı",
     "NIR surface reflectance":"Yakın kızılötesi yüzey yansıtımı",
@@ -9596,7 +9629,7 @@
     if(locale==="en"||translationMaps[locale])return;
     const filename=localeFiles[locale];
     if(!filename)throw new Error("Unsupported language: "+locale);
-    const response=await fetch("./locales/"+filename+"?v=20261230-locale-v1",{cache:"force-cache"});
+    const response=await fetch("./locales/"+filename+"?v=20261230-locale-v2",{cache:"force-cache"});
     if(!response.ok)throw new Error("Locale "+locale+" returned HTTP "+response.status);
     const dictionary=await response.json();
     const entries=Object.entries(dictionary||{}).filter(([key,value])=>typeof key==="string"&&typeof value==="string"&&value.trim());
