@@ -1561,5 +1561,8 @@
   "No comparable published product": "Kein vergleichbares veröffentlichtes Produkt",
   "MAP · CRATER AND SURROUNDING AREA": "KARTE · KRATER UND UMGEBUNG",
   "DATA STATUS": "DATENSTATUS",
-  "Available image-date comparison": "Verfügbare Bilddatumsvergleiche"
+  "Available image-date comparison": "Verfügbare Bilddatumsvergleiche",
+  "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Die Karte zeigt für die ausgewählten Zeiträume die Unterschiede der FIRMS-Hotspot-Erkennungszahlen pro Rasterzelle in Quellpixelgröße; sie zeigt weder eine Feuergrenze noch eine Wärmekarte.",
+  "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Die Erkennungszahlen hängen von Satellitenüberflügen, Wolkenbedeckung, Sensorauflösung und Erkennungsschwellen ab. Null Erkennungen beweisen nicht, dass es kein Feuer gab.",
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Diese Vorschau zeigt eine ungefähre ERA5-Land-Rasterzelle (~9 km) um die zurückgegebene Koordinate. Sie bietet regionalen Reanalyse-Kontext und ist keine Feuchtigkeitskarte im Kratermaßstab."
 }
