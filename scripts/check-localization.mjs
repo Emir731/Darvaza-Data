@@ -57,15 +57,23 @@ for (const name of names) {
   if (name.startsWith("translationsTR")) Object.assign(locales.tr, values);
   if (name.startsWith("translationsRU")) Object.assign(locales.ru, values);
 }
-const sourceKeys = Object.keys(locales.tm);
-for (const locale of ["tr", "ru"]) {
+for (const locale of ["tr","de","fr","ja"]) {
+  locales[locale] = JSON.parse(fs.readFileSync("locales/"+locale+".json", "utf8"));
+}
+const sourceKeys = [...new Set([...Object.keys(locales.tm),...Object.keys(locales.tr),...Object.keys(locales.ru),...Object.keys(locales.de),...Object.keys(locales.fr),...Object.keys(locales.ja)])];
+const supportedLocales = ["tm","tr","ru","de","fr","ja"];
+for (const locale of supportedLocales) {
   const missing = sourceKeys.filter(key => !(key in locales[locale]) || !String(locales[locale][key]).trim());
   if (missing.length) throw new Error(locale.toUpperCase() + " missing " + missing.length + " translations: " + missing.slice(0, 20).join(" | "));
 }
-for (const locale of ["tm", "tr", "ru"]) {
+for (const locale of supportedLocales) {
   const empty = Object.entries(locales[locale]).filter(([, value]) => !String(value).trim());
   if (empty.length) throw new Error(locale.toUpperCase() + " contains empty translations");
+  const missing = sourceKeys.filter(key => !(key in locales[locale]) || !String(locales[locale][key]).trim());
+  if (missing.length) throw new Error(locale.toUpperCase() + " missing " + missing.length + " source strings: " + missing.slice(0, 20).join(" | "));
 }
+const mixedTurkmen = Object.entries(locales.tm).filter(([, value]) => /[А-Яа-яЁё]/.test(String(value)));
+if (mixedTurkmen.length) throw new Error("Turkmen catalogue contains Cyrillic/Russian-script text: " + mixedTurkmen.slice(0, 12).map(([key]) => key).join(" | "));
 
 const turkishMay = locales.tr["May"];
 if (!turkishMay || turkishMay === "May") {
@@ -80,7 +88,7 @@ function walk(value, path = "") {
   else if (typeof value === "string" && visibleFields.has(path.split(".").at(-1))) catalogStrings.push({ path, value });
 }
 walk(catalog);
-for (const locale of ["tm","tr","ru"]) {
+for (const locale of supportedLocales) {
   const missing = catalogStrings.filter(({value}) => !(value in locales[locale]));
   if (missing.length) throw new Error(locale.toUpperCase() + " catalog UI fields missing " + missing.length + " translations: " + missing.slice(0, 10).map(x => x.path).join(", "));
   const proseFields = new Set(["summary","display_note","limitations","backup_policy","quality_gate","scientific_limitations"]);
@@ -112,6 +120,6 @@ const untranslatedAttributes = attributes.flatMap(value => {
 });
 if (untranslatedAttributes.length) throw new Error("Untranslated HTML attributes: " + untranslatedAttributes.slice(0, 12).map(x => x.value).join(" || "));
 
-console.log("PASS: " + sourceKeys.length + " source keys have complete TM/TR/RU coverage.");
-console.log("PASS: " + catalogStrings.length + " visible catalogue metadata fields are localized in all three languages.");
+console.log("PASS: " + sourceKeys.length + " source keys have complete TM/TR/RU/DE/FR/JA coverage.");
+console.log("PASS: " + catalogStrings.length + " visible catalogue metadata fields are localized in all six non-English languages.");
 console.log("PASS: " + htmlTexts.length + " static HTML text nodes and " + attributes.length + " text attributes contain no untranslated English (protected national message excluded).");
