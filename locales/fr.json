@@ -319,7 +319,7 @@
   "Individual scene rasters are available. This comparison viewer will populate when the pipeline publishes co-registered before/after products with shared valid-pixel coverage.": "Des rasters individuels sont disponibles. Ce visualisateur de comparaison sera rempli lorsque le pipeline publiera des produits co-enregistrés avant/après avec une couverture partagée de pixel valide.",
   "DATE PAIR": "PAIRE DE DATE",
   "HIDE DIFFERENCE": "MASQUER LA DIFFÉRENCE",
-  "MOVE COMPARISON DIVIDER": "DIVIDER DE COMPARAISON MOVE",
+  "MOVE COMPARISON DIVIDER": "DÉPLACER LE SÉPARATEUR",
   "BEFORE": "AVANT",
   "AFTER": "APRÈS",
   "SENTINEL-2 · 10 M CANDIDATE INPUT · SEGMENTATION NOT VALIDATED": "SENTINEL-2 · 10 M CANDIDATE INPUT · SEGMENTATION NON VALIDÉE",
@@ -366,7 +366,7 @@
   "SOUTH": "SUD",
   "WEST": "OUEST",
   "MEDIAN": "MÉDIANE",
-  "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW": "CHANGEMENT DE SURFACE PAR DIRECTION · ZONE DE 3 KM × 3 KM CENTRÉE SUR LE CRATÈRE",
+  "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW": "CHANGEMENT DE SURFACE PAR DIRECTION · ZONE DE 3 × 3 KM CENTRÉE SUR LE CRATÈRE",
   "3 km x 3 km window centred on Darvaza crater": "Fenêtre de 3 km x 3 km centrée sur le cratère Darvaza",
   "Positive/negative areas count pixels with signed index or temperature differences. They do not measure crater-rim movement. A reliable expansion direction requires validated boundaries for both dates.": "Les zones positives/négatives comptent les pixels avec des différences d'indice ou de température signées. Ils ne mesurent pas le mouvement du cratère. Une direction d'expansion fiable nécessite des limites validées pour les deux dates.",
   "SCIENTIFIC VALIDATION REGISTER": "REGISTRE DE VALIDATION SCIENTIFIQUE",
@@ -1599,7 +1599,7 @@
   "Loading the published Copernicus DEM raster and country boundary…": "Chargement du raster Copernicus DEM publié et de la limite du pays…",
   "BEFORE DETECTIONS": "DÉTECTIONS AVANT",
   "AFTER DETECTIONS": "DÉTECTIONS APRÈS",
-  "NET CHANGE": "VARIATION NETTE",
+  "NET CHANGE": "CHANGEMENT NET",
   "MAP COLOUR SCALE": "ÉCHELLE DE COULEURS DE LA CARTE",
   "LESS / NEGATIVE": "DIMINUTION / NÉGATIF",
   "NO CHANGE": "AUCUN CHANGEMENT",
@@ -1612,5 +1612,7 @@
   "Blue = negative · white = zero · red = positive (after − before).": "Bleu = négatif · blanc = zéro · rouge = positif (après moins avant).",
   "Positive and negative values describe the selected satellite metric. They do not automatically mean improvement, damage, or crater growth. A reliable expansion direction requires validated boundaries for both dates.": "Les valeurs positives et négatives décrivent la variation de l’indicateur satellitaire sélectionné. Elles ne signifient pas automatiquement une amélioration, des dégâts ou une croissance du cratère. Une direction d’expansion fiable exige des limites validées pour les deux dates.",
   "Mapped rivers, canals, streams and water bodies are shown with application-defined line and fill symbols. This is a reference hydrography layer, not a live flow measurement.": "Les rivières, canaux, cours d’eau et plans d’eau cartographiés sont représentés par les symboles de lignes et de surfaces de l’application. Il s’agit d’une couche hydrographique de référence, et non d’une mesure du débit en temps réel.",
-  "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Le NDVI de MODIS Terra est présenté comme une couche de contexte de l’indice de végétation, et non comme une carte des changements mesurés. L’échelle de la NASA décrit les valeurs de l’indice, pas l’ampleur ni la cause des changements."
+  "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "Le NDVI de MODIS Terra est présenté comme une couche de contexte de l’indice de végétation, et non comme une carte des changements mesurés. L’échelle de la NASA décrit les valeurs de l’indice, pas l’ampleur ni la cause des changements.",
+  "MEAN CHANGE": "CHANGEMENT MOYEN",
+  "per source-sized cell": "par cellule à la résolution de la source"
 }
