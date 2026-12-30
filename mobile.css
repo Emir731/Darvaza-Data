@@ -209,3 +209,12 @@
     letter-spacing: .035em;
   }
 }
+
+/* Mobile breadcrumb: translated section names may be longer than English. */
+@media(max-width:640px){
+ .topbar{gap:5px}
+ .breadcrumb{flex:1 1 auto;min-width:0;max-width:100%;overflow:visible;white-space:normal;line-height:1.2}
+ .breadcrumb strong{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;font-size:clamp(7px,2.1vw,9px);letter-spacing:.035em}
+ .topbar-right{flex:0 0 auto;min-width:0}
+ .language-switch--neon{max-width:100%;flex:none}
+}
