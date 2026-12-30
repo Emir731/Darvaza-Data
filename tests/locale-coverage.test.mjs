@@ -25,6 +25,17 @@ test("German, French, Japanese, Turkish and Russian dictionaries are substantive
     assert.ok(Object.values(dictionary).every(value => typeof value === "string" && value.trim()), name + " contains empty translations");
   }
   assert.ok(Object.values(dictionaries.tm).every(value => !/[А-Яа-яЁё]/.test(value)), "Turkmen catalogue contains Russian/Cyrillic text");
+  const requiredLiveMapCopy = [
+    "Mapped rivers, canals, streams and water bodies are shown with application-defined line and fill symbols. This is a reference hydrography layer, not a live flow measurement.",
+    "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.",
+    "PUBLISHED AOI · NO SCENE FOOTPRINTS"
+  ];
+  for (const name of ["tm","tr","ru","de","fr","ja"]) {
+    for (const key of requiredLiveMapCopy) {
+      assert.ok(dictionaries[name][key], name + " missing live map explanation: " + key.slice(0, 70));
+      assert.notEqual(dictionaries[name][key], key, name + " leaves live map explanation untranslated: " + key.slice(0, 70));
+    }
+  }
   const dynamicMapLabels = [
     "BEFORE DETECTIONS","AFTER DETECTIONS","NET CHANGE","MAP COLOUR SCALE",
     "LESS / NEGATIVE","NO CHANGE","MORE / POSITIVE","COMMON VALID COVERAGE",
