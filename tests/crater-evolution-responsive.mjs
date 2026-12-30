@@ -40,6 +40,7 @@ try{
    assert.equal(await page.locator("#ce-sources").count(),0,"catalogue source inventory clutter should be removed from this section");
    assert.equal(await page.locator("#ce-timeline").count(),0,"raw observation timeline should be removed from this section");
    assert(dimensions.scrollWidth<=dimensions.clientWidth+1,"horizontal overflow on "+preset.name+": "+JSON.stringify(dimensions));
+   assert.equal(await page.locator("#ce-map .leaflet-popup").count(),0,"map taps must not open a large detail popup over the raster");
    const layerControl=page.locator("#ce-map .leaflet-control-layers");
    await layerControl.waitFor({state:"visible",timeout:30000});
    const layerToggle=layerControl.locator(".leaflet-control-layers-toggle");
