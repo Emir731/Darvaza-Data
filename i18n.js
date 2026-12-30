@@ -9471,6 +9471,40 @@
   "No comparable published product": "Нет сопоставимого опубликованного продукта"
 };
   Object.assign(translationsRU, translationsRUCopyAudit);
+  const translationsTMCopernicusDemAudit = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan, with sampled metre values and a colour scale.": "Türkmenistanyň sanly Copernicus DEM beýiklik rasterini, metr bilen berlen nusga bahalary we reňk şkalasy arkaly öwreniň.",
+  "30 m source raster; published national overview mesh 720 × 540 (~1.65 km spacing); GLO-90 fills uncovered source samples": "30 m çeşme rasteri; çap edilen milli umumy görnüş torunyň ölçegi 720 × 540 (aralygy takmynan 1,65 km); GLO-90 çeşme maglumatlary ýetmeýän ýerleri doldurýar.",
+  "Static digital surface model product; acquisition dates vary by source tile": "Statiki sanly üst modeli önümi; alnan seneler çeşme plitalaryna görä üýtgeýär.",
+  "Copernicus DEM product terms; see provider documentation": "Copernicus DEM önüminiň ulanyş şertleri; üpjün edijiniň resminamalaryna serediň.",
+  "The live 2D map is rendered from numeric raster samples. The 720 × 540 national overview is generalised (~1.65 km grid spacing), not a 30 m display or an engineering/survey surface. GLO-90 is used only where GLO-30 source coverage is missing.": "Janly 2D karta rasteriň sanly nusga bahalaryndan döredilýär. 720 × 540 ölçegli milli umumy görnüş takmynan 1,65 km tor aralygy bilen umumylaşdyrylandyr; ol 30 m çözgütli karta ýa-da inženerçilik/geodeziýa ölçegli üst däldir. GLO-90 diňe GLO-30 çeşmesiniň maglumatlary ýok ýerlerde ulanylýar.",
+  "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.": "Işjeň 2D relýef gatlagy çap edilen Copernicus DEM rasteriniň metr bilen berlen sanly beýiklik bahalaryndan döredilýär. Iň ýakyn tor nusgasynyň bahasyny görmek üçin Türkmenistanyň içindäki nokada basyň. Çap edilen milli umumy görnüş torunyň ölçegi 720 × 540 (aralygy takmynan 1,65 km); çeşme nusgalarynda GLO-30 ulanylýar, GLO-90 bolsa diňe GLO-30 maglumatlary ýetmeýän ýerlerde ulanylýar. Bu 30 m çözgütli milli karta ýa-da geodeziýa takyklygyndaky relýef modeli däldir. Ýurt araçägi umumylaşdyrylan geoBoundaries ADM0 administratiw maglumatydyr.",
+  "numeric-digital-surface-model": "sanly-üst-modeli",
+  "30 m source raster; national mesh ~1.65 km": "30 m çeşme rasteri; milli tor takmynan 1,65 km",
+  "integrated_numeric_2d_raster": "birleşdirilen_sanly_2d_raster",
+  "90 m source raster": "90 m çeşme rasteri",
+  "coverage_fallback_only": "diňe_ýetmezçilikde_doldurma",
+  "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.": "GLO-90 diňe GLO-30 rasterinde ýetmeýän nusgalary doldurmak üçin ulanylýar; ol has ýokary çözgütli çeşmä deň maglumat hökmünde görkezilmeýär.",
+  "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "Çap edilen raster keşi shema, ölçegler, çäkli san bahalary, çeşme çözgütleri we milli beýiklikleriň mümkin bolan aralygy boýunça barlanýar.",
+  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "Milli 720 × 540 umumy görnüş torunyň aralygy takmynan 1,65 km-dir; çeşme önüminiň çözgüdi kartada görkezilýän çözgüt bilen deň däldir. Copernicus DEM sanly üst modelidir, ýalaňaç ýeriň geodeziýa beýikligi däldir."
+};
+  Object.assign(translations, translationsTMCopernicusDemAudit);
+  const translationsRUCopernicusDemAudit = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan, with sampled metre values and a colour scale.": "Исследуйте численный растр высоты Copernicus DEM для Туркменистана с отобранными значениями метра и цветовой шкалой.",
+  "30 m source raster; published national overview mesh 720 × 540 (~1.65 km spacing); GLO-90 fills uncovered source samples": "Растр источника 30 m; опубликованная национальная обзорная сетка 720 × 540 (~1.65 km интервал); GLO-90 заполняет открытые образцы источника",
+  "Static digital surface model product; acquisition dates vary by source tile": "Статическая цифровая модель поверхности продукта; даты приобретения варьируются в зависимости от источника плитки",
+  "Copernicus DEM product terms; see provider documentation": "Условия продукта Copernicus DEM см. документацию поставщика",
+  "The live 2D map is rendered from numeric raster samples. The 720 × 540 national overview is generalised (~1.65 km grid spacing), not a 30 m display or an engineering/survey surface. GLO-90 is used only where GLO-30 source coverage is missing.": "Живая 2D-карта отображается из числовых растровых образцов. Национальный обзор 720 × 540 является обобщенным (расстояние между сетками ~1.65 km), а не дисплеем 30 m или инженерной / поисковой поверхностью. GLO-90 используется только там, где отсутствует покрытие источника GLO-30.",
+  "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.": "Активный 2D-слой рельефа выполнен из опубликованных цифровых растровых высот Copernicus DEM в метрах. Нажмите внутри Туркменистана, чтобы проверить ближайший образец сетки. Опубликованная национальная обзорная сетка 720 × 540 (~1.65 km интервал); исходные образцы используют GLO-30 с GLO-90 только там, где отсутствует покрытие GLO-30. Это не национальный дисплей 30 m или модель местности обзорного класса. Схема страны является обобщенной административной ссылкой geoBoundaries ADM0.",
+  "numeric-digital-surface-model": "numeric-digital-surface-model",
+  "30 m source raster; national mesh ~1.65 km": "Растр источника 30 m; национальная сетка ~1.65 km",
+  "integrated_numeric_2d_raster": "integrated_numeric_2d_raster",
+  "90 m source raster": "Растр источника 90 m",
+  "coverage_fallback_only": "coverage_fallback_only",
+  "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.": "GLO-90 используется только для заполнения недостающих растровых образцов GLO-30; он не представлен в качестве эквивалентного источника с более высоким разрешением.",
+  "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "Опубликованный растровый кэш подтвержден для схемы, размеров, конечных значений, разрешений источников и правдоподобного национального диапазона высот.",
+  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "Национальная обзорная сетка 720 × 540 имеет расстояние примерно 1,65 км; разрешение исходного продукта не соответствует разрешению отображаемой карты. Copernicus DEM - это цифровая модель поверхности, а не голая высота обзора Земли."
+};
+  Object.assign(translationsRU, translationsRUCopernicusDemAudit);
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
