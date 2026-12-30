@@ -29,16 +29,24 @@ test("every module has a source description and a scientifically bounded summary
   }
 });
 
-test("topography metadata identifies the actual Esri hillshade service rather than an unconnected DEM", () => {
+test("topography module exposes the published numeric Copernicus DEM raster", () => {
   const topography = catalogue.modules.find(module => module.id === "topography");
-  assert.equal(topography.datasets[0].name, "Esri World Hillshade");
-  assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
-  assert.match(topography.display_note, /not a numeric DEM/);
-  assert.match(topography.display_note, /Copernicus DEM raster processing is not part of this hillshade layer/);
-  assert.match(topography.display_note, /720 × 540 country-clipped mesh/);
-  assert.match(topography.display_note, /not a 30 m display/);
+  assert.equal(topography.type, "dem");
+  assert.equal(topography.status, "available");
+  assert.equal(topography.datasets[0].name, "Copernicus DEM GLO-30 public COG");
+  assert.match(topography.datasets[0].url, /copernicus-dem-30m/);
+  assert.match(topography.display_note, /numeric raster elevations in metres/);
+  assert.match(topography.display_note, /720 × 540/);
+  assert.match(topography.display_note, /not a 30 m national display/);
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /function makeElevationRasterLayer/);
+  assert.match(script, /record\.id==="topography"\|\|record\.type==="dem"/);
+  assert.match(script, /L\.imageOverlay/);
+  assert.match(script, /COPERNICUS DEM · RASTER READY/);
+  assert.match(script, /DEM DATA UNAVAILABLE/);
+  assert.match(script, /Copernicus DEM · sampled grid value/);
+  assert.match(script, /dem-legend-ramp/);
 });
-
 test("climate catalogue documents the published 1991–2020 normals tool", () => {
   const climate = catalogue.modules.find(module => module.id === "climate");
   assert.match(climate.display_note, /1991–2020 reference climatology/);
@@ -60,8 +68,9 @@ test("GeoJSON country filter retains features whose geometry crosses the country
 
 test("all configured live layers use supported HTTPS service types", () => {
   for (const module of catalogue.modules.filter(item => item.type)) {
-    assert.ok(["tile", "wms", "manifest", "geojson"].includes(module.type), module.id + " unsupported layer type");
-    assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
+    assert.ok(["tile", "wms", "manifest", "geojson", "dem"].includes(module.type), module.id + " unsupported layer type");
+    if (module.type !== "dem") assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
+    if (module.type === "dem") assert.equal(module.id, "topography");
     if (module.type === "wms") assert.ok(module.layers, module.id + " missing WMS layer name");
     if (module.type === "geojson") assert.ok(new URL(module.url).pathname.endsWith(".geojson"), module.id + " missing GeoJSON endpoint");
     if (module.type === "manifest") assert.match(module.url, /manifest\.json/);
@@ -217,7 +226,7 @@ test("topography and 3D terrain prefer the published geoBoundaries ADM0 asset wi
   for (const id of ["topography", "elevation-3d"]) {
     const module = catalog.modules.find(item => item.id === id);
     assert.equal(module.boundary_asset_path, "geography/assets/turkmenistan-adm0.geojson");
-    assert.match(module.display_note, /geoBoundaries ADM0 administrative reference boundary/);
+    assert.match(module.display_note, /geoBoundaries ADM0 administrative reference/);
   }
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /turkmenistan-adm0\.geojson/);
@@ -268,7 +277,7 @@ test("elevation tools prefer a published same-origin DEM cache with explicit sou
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /new URL\("geography\/assets\/elevation-cache\.json", document\.baseURI\)/);
   assert.match(script, /cache:"no-store"/);
-  assert.match(script, /20261209-dem-720x540-v5/);
+  assert.match(script, /20261230-dem-720x540-v6/);
   assert.match(script, /cache\?\.mesh/);
   assert.match(script, /publishedCache\?\.profile/);
   const builder = readFileSync(new URL("../scripts/build-elevation-cache.py", import.meta.url), "utf8");
@@ -472,7 +481,7 @@ test("active map legend explains terrain, water, faults and satellite raster sem
   assert.match(html, /id="country-active-legend"/);
   assert.match(script, /function legendDefinition/);
   assert.match(script, /function renderActiveLegend/);
-  assert.match(script, /Esri World Hillshade is a rendered shaded-relief service/);
+  assert.match(script, /This map is rendered directly from the published Copernicus DEM raster samples/);
   assert.match(script, /Blue lines and filled shapes use the application feature style/);
   assert.match(script, /Red dashed lines are fault traces recorded in the GEM global reference database/);
   assert.match(script, /NDVI ranges from −1 to \+1/);

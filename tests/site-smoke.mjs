@@ -27,6 +27,11 @@ try {
       if (/request=getlegendgraphic|request=getcapabilities|\/legend\?f=pjson/.test(url)) legendProviderRequests++;
     });
     page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error" && /COPERNICUS DEM|Published Copernicus raster cache/i.test(message.text())) {
+        pageErrors.push("browser console: " + message.text());
+      }
+    });
     if (viewport.name === "desktop") {
       await page.route("https://archive-api.open-meteo.com/v1/archive**", async route => {
         const url = new URL(route.request().url());
@@ -58,27 +63,13 @@ try {
       });
     }
     let elevationRequestCount = 0;
-    let elevation429Count = 0;
+    // Keep the shared published DEM cache available to both the 2D relief layer
+    // and elevation profile. The API retry branch is covered by source-level
+    // regression tests; this browser smoke test verifies the production cache path.
     await page.route("https://api.open-meteo.com/v1/elevation**", async route => {
       elevationRequestCount++;
-      if (elevationRequestCount === 1) {
-        elevation429Count++;
-        await route.fulfill({ status: 429, headers: { "Retry-After": "0" }, body: "rate limited" });
-        return;
-      }
-      const url = new URL(route.request().url());
-      const count = (url.searchParams.get("latitude") || "").split(",").length;
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
-      });
+      await route.fulfill({ status: 500, contentType: "text/plain", body: "unexpected API fallback while published DEM cache is available" });
     });
-    // Force the live-API fallback so this test actually exercises the 429 retry path;
-    // production runs should use the published elevation cache when it is available.
-    await page.route("**/geography/assets/elevation-cache.json*", route =>
-      route.fulfill({ status: 404, contentType: "text/plain", body: "cache intentionally unavailable in retry test" })
-    );
     await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi**", async route => {
       const requestUrl = new URL(route.request().url());
       if ((requestUrl.searchParams.get("REQUEST") || "").toLowerCase() === "describedomains") {
@@ -110,13 +101,12 @@ try {
     await page.waitForFunction(() => !!document.querySelector("#elevation-profile-result svg"), null, { timeout: 12000 }).catch(() => {
       failures.push(`${viewport.name}: elevation profile did not recover from a simulated HTTP 429 response`);
     });
-    if (elevation429Count !== 1 || elevationRequestCount < 2) {
-      failures.push(`${viewport.name}: elevation profile did not retry its simulated 429 response (429=${elevation429Count}, requests=${elevationRequestCount})`);
+    if (elevationRequestCount !== 0) {
+      failures.push(`${viewport.name}: published DEM profile unexpectedly fell back to the elevation API (${elevationRequestCount} request(s))`);
     }
-    const elevationRequestsAfterFirstLoad = elevationRequestCount;
     await elevationProfileButton.click();
     await page.waitForTimeout(200);
-    if (elevationRequestCount !== elevationRequestsAfterFirstLoad) {
+    if (elevationRequestCount !== 0) {
       failures.push(`${viewport.name}: cached elevation profile unexpectedly called the API again`);
     }
     if (viewport.name === "desktop") {
@@ -229,6 +219,47 @@ try {
     const allModuleIds = ["topography", "desertification", "rivers", "water", "land-cover", "geology", "elevation-3d", "caspian-coast", "climate", "change-detection", "temperature", "darvaza"];
     const renderedModuleIds = await page.locator("#country-module-grid .country-module-card").evaluateAll(nodes => nodes.map(node => node.dataset.moduleId));
     if (allModuleIds.some(id => !renderedModuleIds.includes(id))) failures.push(`${viewport.name}: one or more named geography modules are missing`);
+    const topographyToggle = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
+    if (await topographyToggle.count() !== 1) {
+      failures.push(`${viewport.name}: numeric Copernicus DEM layer toggle is missing`);
+    } else {
+      const demAssetCheck = await page.evaluate(async () => {
+        try {
+          const response = await fetch("./geography/assets/elevation-cache.json", { cache: "no-store" });
+          return { ok: response.ok, status: response.status, type: response.headers.get("content-type") };
+        } catch (error) { return { ok: false, error: error.message }; }
+      });
+      const boundaryCheck = await page.evaluate(async () => {
+        try {
+          const response = await fetch("./geography/turkmenistan-boundary.geojson", { cache: "no-store" });
+          const feature = response.ok ? await response.json() : null;
+          return { ok: response.ok, status: response.status, type: feature?.type, geometry: feature?.geometry?.type };
+        } catch (error) { return { ok: false, error: error.message }; }
+      });
+      await topographyToggle.click();
+      const demState = await page.waitForFunction(() => {
+        const row = document.querySelector('[data-layer-id="topography"]');
+        if (!row) return false;
+        if (row.dataset.status === "available" || row.dataset.status === "error") {
+          return {
+            status: row.dataset.status,
+            detail: row.querySelector(".layer-status")?.title || "",
+            label: row.querySelector(".layer-status")?.textContent || "",
+            samples: row.dataset.elevationSamples || ""
+          };
+        }
+        return false;
+      }, null, { timeout: 45000 }).then(handle => handle.jsonValue()).catch(() => null);
+      const demReady = demState?.status === "available" &&
+        demState.label.includes("COPERNICUS DEM") &&
+        await page.locator("#country-active-legend .dem-legend").count() === 1 &&
+        await topographyToggle.isChecked();
+      if (!demReady) {
+        const relevantErrors = pageErrors.filter(message => /COPERNICUS DEM|Published Copernicus raster cache/i.test(message));
+        failures.push(`${viewport.name}: numeric DEM 2D layer failed; state=${JSON.stringify(demState)}; asset=${JSON.stringify(demAssetCheck)}; boundary=${JSON.stringify(boundaryCheck)}; browserErrors=${relevantErrors.join(" | ")}`);
+      }
+      if (await topographyToggle.isChecked()) await topographyToggle.uncheck();
+    }
     const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
     if (await whyMapToggle.count() !== 1) {
       failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
@@ -654,7 +685,14 @@ try {
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
       const usablePairs = pairs.filter(p => {
         const a = p.assets || {};
-        return [a.before_preview, a.after_preview, a.delta_preview].every(v => typeof v === "string" && v.trim().length > 0);
+        const previews = [a.before_preview, a.after_preview, a.delta_preview].every(v => typeof v === "string" && v.trim().length > 0);
+        const sectors = p.spatial_change_summary?.sectors || {};
+        const directional = ["north","east","south","west"].every(key => {
+          const s = sectors[key];
+          return s && Number(s.pixel_count) > 0 && Number.isFinite(Number(s.mean_delta)) && Number.isFinite(Number(s.median_delta));
+        });
+        const fire = p.product === "fire" && [p.before_detection_count,p.after_detection_count,p.net_detection_change].every(v => v !== null && v !== undefined && Number.isFinite(Number(v)));
+        return previews && (directional || fire);
       });
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
       const candidateAssets = candidateScenes.flatMap(x => x.assets || []);
@@ -728,6 +766,9 @@ try {
       temperatureValueCount: document.querySelectorAll("#thermal-panel .temperature-summary b").length,
       directionalChangeCount: document.querySelectorAll("#change-metadata .directional-change > span").length,
       changeMetadataText: document.querySelector("#change-metadata")?.textContent || "",
+      changeQuantitativeLegend: !!document.querySelector("#change-metadata .change-delta-key"),
+      changeHasNoDataPlaceholder: /NO VALID PIXELS/i.test(document.querySelector("#change-metadata")?.textContent || ""),
+      fireCountSummary: !!document.querySelector("#change-metadata .fire-detection-counts"),
       aiAttributionLinks: [...document.querySelectorAll("a[href]")].filter(a => /client=chatgpt|source=mcp|utm_source=chatgpt/i.test(a.href)).length,
       thermalImages: document.querySelectorAll("#thermal-panel .analysis-thumb img").length,
       thermalImagesLoaded: [...document.querySelectorAll("#thermal-panel .analysis-thumb img")].filter(img => img.complete && img.naturalWidth > 0).length,
@@ -763,7 +804,9 @@ try {
     if (!state.thermalPanelText.includes("ST_B10") || !state.thermalPanelText.includes("ST_B6") || state.thermalPanelText.includes("Loading published")) failures.push(`${viewport.name}: thermal panel does not identify the Landsat ST_B10/ST_B6 sensor mapping`);
     if (state.temperatureValueCount < 12) failures.push(`${viewport.name}: numeric min/median/mean/max surface temperatures are missing from the three latest scenes`);
     if (state.aiAttributionLinks !== 0) failures.push(`${viewport.name}: public links expose integration/AI attribution parameters`);
-    if (state.changeViewerVisible && state.directionalChangeCount !== 4) failures.push(`${viewport.name}: north/east/south/west change summaries are missing`);
+    if (state.changeViewerVisible && state.changeHasNoDataPlaceholder) failures.push(`${viewport.name}: selected pair still displays a false NO VALID PIXELS placeholder`);
+    if (state.changeViewerVisible && !state.changeQuantitativeLegend) failures.push(`${viewport.name}: selected change layer has no quantitative colour key`);
+    if (state.changeViewerVisible && state.directionalChangeCount !== 4 && !state.fireCountSummary) failures.push(`${viewport.name}: selected product has neither four valid directional summaries nor FIRMS detection totals`);
     if (state.changeViewerVisible && !state.changeMetadataText.includes("3 KM")) failures.push(`${viewport.name}: directional summary does not identify its crater-centred 3 km window`);
     if (state.changeViewerVisible && !state.changeMetadataText.includes("validated boundaries")) failures.push(`${viewport.name}: crater expansion caveat is missing`);
     const footprintReady = state.footprintPanelText.includes("SENTINEL-2 CATALOGUE SCENES") || state.footprintPanelText.includes("SCENES SEGMENTED");

@@ -15,65 +15,48 @@
     {
       "id": "topography",
       "name": "Topographic Explorer",
-      "status": "partial",
-      "summary": "Explore multi-source shaded relief and a coarse national elevation overview; detailed DEM and contour processing are not yet integrated.",
+      "status": "available",
+      "summary": "Explore a numeric Copernicus DEM elevation raster for Turkmenistan, with sampled metre values and a colour scale.",
       "datasets": [
         {
-          "name": "Esri World Hillshade",
-          "provider": "Esri",
-          "resolution": "Multi-source tiled visualisation; no single national pixel size stated",
-          "temporal_coverage": "Service composite; source acquisition dates vary by input dataset",
-          "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer",
-          "license": "Esri service terms; see service metadata",
-          "limitations": "Rendered shaded relief only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM GLO-30 raster processing is not integrated into this module."
+          "name": "Copernicus DEM GLO-30 public COG",
+          "provider": "ESA / Copernicus",
+          "resolution": "30 m source raster; published national overview mesh 720 × 540 (~1.65 km spacing); GLO-90 fills uncovered source samples",
+          "temporal_coverage": "Static digital surface model product; acquisition dates vary by source tile",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "license": "Copernicus DEM product terms; see provider documentation",
+          "limitations": "The live 2D map is rendered from numeric raster samples. The 720 × 540 national overview is generalised (~1.65 km grid spacing), not a 30 m display or an engineering/survey surface. GLO-90 is used only where GLO-30 source coverage is missing."
         }
       ],
-      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
-      "type": "tile",
-      "attribution": "Esri World Hillshade · multi-source elevation visualization",
-      "display_note": "Esri World Hillshade provides multi-source shaded-relief context only. It is not a numeric DEM, contour dataset or slope calculation. Copernicus DEM raster processing is not part of this hillshade layer. The separate 3D preview uses public Copernicus DEM GLO-30 COG raster tiles, with GLO-90 used only where GLO-30 coverage is missing. Its 720 × 540 country-clipped mesh has roughly 1.65 km spacing; it is not a 30 m display or a 30 m slope map. The 3D outline uses a geoBoundaries ADM0 administrative reference boundary; it is generalised and not a legal or survey boundary.",
+      "type": "dem",
+      "attribution": "Copernicus DEM · ESA / Copernicus",
+      "display_note": "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.",
       "boundary_asset_path": "geography/assets/turkmenistan-adm0.geojson",
-      "opacity": 0.48,
+      "opacity": 0.92,
       "source_strategy": {
-        "measurement_group": "shaded-relief-visualization",
+        "measurement_group": "numeric-digital-surface-model",
         "primary": {
-          "id": "ESRI_WORLD_HILLSHADE",
-          "name": "Esri World Hillshade",
-          "provider": "Esri",
-          "resolution": "Multi-source rendered hillshade; no single national pixel size stated",
-          "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer",
-          "integration_status": "connected_primary_layer"
+          "id": "COPERNICUS_DEM_GLO30",
+          "name": "Copernicus DEM GLO-30 public COG",
+          "provider": "ESA / Copernicus",
+          "resolution": "30 m source raster; national mesh ~1.65 km",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "integration_status": "integrated_numeric_2d_raster"
         },
         "backups": [],
         "context_sources": [
           {
-            "id": "COPERNICUS_DEM_GLO30",
-            "name": "Copernicus DEM GLO-30",
-            "provider": "ESA Copernicus / AWS Open Data",
-            "resolution": "30 m DSM source raster; current 720 × 540 national mesh ~1.65 km",
-            "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
-            "integration_status": "context_only_not_a_backup"
-          },
-          {
-            "id": "ALOS_AW3D30",
-            "name": "ALOS World 3D 30m",
-            "provider": "JAXA",
-            "resolution": "~30 m DSM candidate; not yet processed into a comparable hillshade",
-            "url": "https://www.eorc.jaxa.jp/ALOS/en/aw3d30/",
-            "integration_status": "context_only_not_a_backup"
-          },
-          {
-            "id": "NASADEM_HGT",
-            "name": "NASADEM",
-            "provider": "NASA / USGS",
-            "resolution": "30 m elevation model candidate; not yet processed into a comparable hillshade",
-            "url": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
-            "integration_status": "context_only_not_a_backup"
+            "id": "COPERNICUS_DEM_GLO90",
+            "name": "Copernicus DEM GLO-90",
+            "provider": "ESA / Copernicus",
+            "resolution": "90 m source raster",
+            "url": "https://copernicus-dem-90m.s3.amazonaws.com/readme.html",
+            "integration_status": "coverage_fallback_only"
           }
         ],
-        "backup_policy": "No directly comparable backup is currently configured; contextual datasets are not substitutes.",
-        "quality_gate": "The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.",
-        "scientific_limitations": "The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.",
+        "backup_policy": "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.",
+        "quality_gate": "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.",
+        "scientific_limitations": "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.",
         "automatic_substitution": false,
         "provider_health_report_url": "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/geography/source-provider-health.json"
       }

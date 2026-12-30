@@ -208,6 +208,56 @@ function renderRasterProducts(m){
   return '<article class="raster-scene-card"><div class="raster-scene-heading"><div><div class="raster-product-date">'+esc(sensor)+' · '+esc(date(observation.acquired_at))+' · '+esc(metric)+'</div><strong>'+esc(observation.scene_id)+'</strong></div><span>EXPLORATORY</span></div><div class="raster-product-grid">'+previewCards+'</div></article>';
  }).join("")+'</div><p class="raster-disclaimer">Products are sensor-specific. Landsat ST_B10 (Landsat 8/9) or ST_B6 (Landsat 4-7) is land-surface temperature, not flame or crater-core temperature; Sentinel-1 backscatter is not a temperature measurement; Sentinel-2 candidate masks are not independently verified crater boundaries. Products alone do not establish crater-boundary change.</p>';
 }
+function hasFourDirectionalMetrics(pair){
+ const sectors=pair?.spatial_change_summary?.sectors||{};
+ return ["north","east","south","west"].every(direction=>{
+  const sector=sectors[direction];
+  return sector&&sector.pixel_count!==null&&sector.pixel_count!==undefined&&sector.pixel_count!==""&&Number.isFinite(Number(sector.pixel_count))&&Number(sector.pixel_count)>0&&
+   sector.mean_delta!==null&&sector.mean_delta!==undefined&&sector.mean_delta!==""&&Number.isFinite(Number(sector.mean_delta))&&
+   sector.median_delta!==null&&sector.median_delta!==undefined&&sector.median_delta!==""&&Number.isFinite(Number(sector.median_delta));
+ });
+}
+function hasScalarChangeMetric(pair){
+ return pair?.mean_delta!==null&&pair?.mean_delta!==undefined&&pair?.mean_delta!==""&&Number.isFinite(Number(pair.mean_delta));
+}
+function hasFireCountMetrics(pair){
+ return String(pair?.product||"").toLowerCase()==="fire"&&
+  [pair.before_detection_count,pair.after_detection_count,pair.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)));
+}
+async function restoreLocalChangeProducts(manifest){
+ const live=Array.isArray(manifest.change_products)?manifest.change_products:Array.isArray(manifest.before_after_pairs)?manifest.before_after_pairs:[];
+ manifest.change_products=live;
+ try{
+  const response=await fetch("./manifest.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Repository comparison manifest HTTP "+response.status);
+  const local=await response.json();
+  const localProducts=Array.isArray(local.change_products)?local.change_products:Array.isArray(local.before_after_pairs)?local.before_after_pairs:[];
+  const eligible=localProducts.filter(item=>item?.id&&(hasFourDirectionalMetrics(item)||hasFireCountMetrics(item)));
+  const localById=new Map(eligible.map(item=>[item.id,item]));
+  let restored=0;
+  for(const product of live){
+   const fallback=localById.get(product?.id);
+   if(!fallback)continue;
+   if(!hasFourDirectionalMetrics(product)&&hasFourDirectionalMetrics(fallback)){
+    product.spatial_change_summary=fallback.spatial_change_summary;
+    if(product.common_valid_pixel_pct==null)product.common_valid_pixel_pct=fallback.common_valid_pixel_pct;
+    restored++;
+   }
+   if(!hasFireCountMetrics(product)&&hasFireCountMetrics(fallback)){
+    for(const key of ["before_detection_count","after_detection_count","net_detection_change"])if(product[key]==null)product[key]=fallback[key];
+    restored++;
+   }
+  }
+  const ids=new Set(live.map(item=>item?.id).filter(Boolean));
+  const additions=eligible.filter(item=>!ids.has(item.id));
+  manifest.change_products=[...live,...additions];
+  if(restored||additions.length)console.info("Comparison metadata fallback: restored "+restored+" exact-ID record(s); added "+additions.length+" locally published valid product(s).");
+ }catch(error){
+  console.warn("Local comparison metadata fallback unavailable; missing measurements remain missing.",error);
+  manifest.change_products=live;
+ }
+ return manifest;
+}
 function renderChangePairs(m){
  const root=$("change-viewer"),empty=$("change-empty"),select=$("change-pair-select");
  if(!root||!empty||!select)return;
@@ -222,7 +272,8 @@ function renderChangePairs(m){
  };
  const pairs=source.map(p=>({...p,_previews:previewAssets(p)}))
   .filter(p=>p._previews.before&&p._previews.after&&p._previews.delta&&
-   assetUrl(p._previews.before)&&assetUrl(p._previews.after)&&assetUrl(p._previews.delta))
+   assetUrl(p._previews.before)&&assetUrl(p._previews.after)&&assetUrl(p._previews.delta)&&
+   (hasFourDirectionalMetrics(p)||hasFireCountMetrics(p)))
   .sort((a,b)=>String(b.after_date||"").localeCompare(String(a.after_date||"")));
  if(!pairs.length){root.hidden=true;empty.hidden=false;return}
  empty.hidden=true;root.hidden=false;
@@ -239,13 +290,20 @@ function renderChangePairs(m){
   $("change-after-date").textContent="AFTER · "+pair.after_date;
   const sectors=pair.spatial_change_summary&&pair.spatial_change_summary.sectors||{};
   const sectorNames={north:"NORTH",east:"EAST",south:"SOUTH",west:"WEST"};
-  const sectorRows=Object.entries(sectorNames).map(([key,label])=>{
-   const v=sectors[key];
-   if(!v||!v.pixel_count)return '<span>'+label+' · NO VALID PIXELS</span>';
-   const unit=pair.product==="lst"?"°C":"index";
-   return '<span>'+label+' · MEDIAN Δ '+Number(v.median_delta).toFixed(3)+' '+unit+' · + '+Number(v.positive_change_area_km2).toFixed(3)+' / − '+Number(v.negative_change_area_km2).toFixed(3)+' km²</span>';
-  }).join("");
-  $("change-metadata").innerHTML='<div>'+esc(pair.label)+' · '+esc(pair.temporal_gap_days)+' DAYS · '+esc(pair.common_valid_pixel_pct)+'% COMMON VALID COVERAGE · '+esc(pair.crs)+' · '+esc(pair.resolution_m)+' M</div>'+(sectorRows?'<div class="directional-change"><strong>SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW</strong>'+sectorRows+'</div>':'')+'<p class="analysis-note">Positive/negative areas count pixels with signed index or temperature differences. They do not measure crater-rim movement. A reliable expansion direction requires validated boundaries for both dates.</p>';
+  const sectorRows=hasFourDirectionalMetrics(pair)?Object.entries(sectorNames).map(([key,label])=>{
+   const v=sectors[key],unit=pair.spatial_change_summary.units||pair.units||(pair.product==="lst"?"°C":"index");
+   return '<span>'+label+' · MEDIAN Δ '+Number(v.median_delta).toFixed(3)+' '+esc(unit)+' · + '+Number(v.positive_change_area_km2||0).toFixed(3)+' / − '+Number(v.negative_change_area_km2||0).toFixed(3)+' km² · '+fmt(v.pixel_count)+' PIXELS</span>';
+  }).join(""):"";
+  const fire=hasFireCountMetrics(pair);
+  const beforeCount=fire?'<div class="fire-detection-counts"><span>BEFORE DETECTIONS<strong>'+fmt(pair.before_detection_count)+'</strong></span><span>AFTER DETECTIONS<strong>'+fmt(pair.after_detection_count)+'</strong></span><span>NET CHANGE<strong>'+((Number(pair.net_detection_change)>0?"+":"")+fmt(pair.net_detection_change))+'</strong></span></div>':"";
+  const period=Number.isFinite(Number(pair.temporal_gap_days))?fmt(pair.temporal_gap_days)+" DAYS":String(pair.comparison_window||"COMPARISON WINDOW").replaceAll("_"," ").toUpperCase();
+  const scale=fire?"Blue = fewer detections · white = no net change · red = more detections. The intensity is normalized to the 98th percentile of absolute per-cell count change.":pair.product==="lst"?"RdBu_r · −15 to +15 °C · after − before.":["ndvi","ndmi","mndwi"].includes(String(pair.product||""))?"RdBu_r · −0.5 to +0.5 index · after − before.":"Blue = negative · white = zero · red = positive (after − before).";
+  const fireNote="FIRMS hotspot detections are counts per source-sized grid cell, not a fire perimeter or heat map. Zero detections do not prove that no fire occurred.";
+  const note=fire?fireNote+" This does not establish crater growth; a reliable expansion direction requires independently validated boundaries for both dates.":"Positive and negative values describe the selected satellite metric. They do not automatically mean improvement, damage, or crater growth. A reliable expansion direction requires validated boundaries for both dates.";
+  const unit=pair.spatial_change_summary?.units||pair.units||(pair.product==="lst"?"°C":"index");
+  const average=hasScalarChangeMetric(pair)?'<div class="change-overall-delta"><span>MEAN CHANGE</span><strong>'+(Number(pair.mean_delta)>0?"+":"")+Number(pair.mean_delta).toFixed(unit==="index"?3:2)+' '+esc(unit)+'</strong></div>':"";
+  const extent=pair.spatial_extent||"3 km × 3 km crater-centred window";
+  $("change-metadata").innerHTML='<div>'+esc(pair.label)+' · '+esc(period)+' · '+esc(pair.common_valid_pixel_pct??"—")+'% COMMON VALID COVERAGE · '+esc(pair.crs||"—")+' · '+esc(pair.resolution_m||"—")+' M · '+esc(extent)+'</div>'+beforeCount+average+(sectorRows?'<div class="directional-change"><strong>SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW</strong>'+sectorRows+'</div>':'')+'<div class="change-delta-key"><strong>MAP COLOUR SCALE</strong><div class="change-delta-ramp"></div><div class="change-delta-labels"><span>LESS / NEGATIVE</span><span>NO CHANGE</span><span>MORE / POSITIVE</span></div><p>'+esc(scale)+'</p></div><p class="analysis-note">'+esc(note)+'</p>';
   deltaPanel.hidden=true;deltaToggle.setAttribute("aria-pressed","false");deltaToggle.textContent="SHOW DIFFERENCE";
  };
  select.onchange=draw;
@@ -389,8 +447,9 @@ async function refreshCanonicalManifest(){
   if(!response.ok)throw new Error("Manifest HTTP "+response.status+" from Hugging Face");
   const body=await response.text();
   if(!body.trim().startsWith("{"))throw new Error("Hugging Face manifest returned non-JSON content");
-  const manifest=JSON.parse(body);
+  let manifest=JSON.parse(body);
   if(!Array.isArray(manifest.observations)||!Array.isArray(manifest.sources))throw new Error("Manifest schema mismatch");
+  manifest=await restoreLocalChangeProducts(manifest);
   activeManifestUrl=HF_ASSET_BASE;
   manifest._feedSource="Hugging Face live dataset";
   all=manifest.observations;
@@ -403,7 +462,7 @@ async function refreshCanonicalManifest(){
   clearTimeout(timeout);
  }
 }
-async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{const m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");lastManifest=m;all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live";if(m._feedSource==="Repository backup snapshot")refreshCanonicalManifest()}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';const count=$("table-count");if(count)count.textContent="CATALOGUE UNAVAILABLE";const pageLabel=$("page-label");if(pageLabel)pageLabel.textContent="—";const body=$("observations-body");if(body)body.innerHTML='<tr><td colspan="6"><div class="table-empty">Published catalogue unavailable. Refresh after the live feed is restored.</div></td></tr>';const sourceGrid=$("source-grid");if(sourceGrid)sourceGrid.innerHTML='<div class="source-empty">Source status unavailable because the published manifest could not be loaded.</div>';const activity=$("latest-list");if(activity)activity.innerHTML='<div class="empty-state"><strong>Published observation feed unavailable</strong><p>The catalogue is not confirmed empty; the live data source could not be reached.</p></div>';$("page-prev").disabled=true;$("page-next").disabled=true;document.documentElement.dataset.dataStatus="error"}}
+async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{let m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");m=await restoreLocalChangeProducts(m);lastManifest=m;all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live";if(m._feedSource==="Repository backup snapshot")refreshCanonicalManifest()}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';const count=$("table-count");if(count)count.textContent="CATALOGUE UNAVAILABLE";const pageLabel=$("page-label");if(pageLabel)pageLabel.textContent="—";const body=$("observations-body");if(body)body.innerHTML='<tr><td colspan="6"><div class="table-empty">Published catalogue unavailable. Refresh after the live feed is restored.</div></td></tr>';const sourceGrid=$("source-grid");if(sourceGrid)sourceGrid.innerHTML='<div class="source-empty">Source status unavailable because the published manifest could not be loaded.</div>';const activity=$("latest-list");if(activity)activity.innerHTML='<div class="empty-state"><strong>Published observation feed unavailable</strong><p>The catalogue is not confirmed empty; the live data source could not be reached.</p></div>';$("page-prev").disabled=true;$("page-next").disabled=true;document.documentElement.dataset.dataStatus="error"}}
 
 document.addEventListener("darvaza-language-change",()=>{
  if(!lastManifest)return;

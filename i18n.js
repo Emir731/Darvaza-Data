@@ -1563,6 +1563,39 @@
   };
 
 
+  const translationsTMFieldGuide = {
+    "Darvaza gas crater":"Derweze gaz krateri",
+    "FIELD GUIDE · GEOLOGY & ATMOSPHERE":"MEÝDAN GOLLANMASY · GEOLOGIÝA WE ATMOSFERA",
+    "The Darvaza Gas Crater":"Derweze gaz krateri",
+    "A natural-gas release site shaped by drilling, subsurface geology and decades of combustion.":"Buraw işleri, ýerasty geologiýa we onlarça ýyl bäri dowam edýän ýanma täsir eden tebigy gaz çykýan ýer.",
+    "Central Karakum Desert, Turkmenistan":"Türkmenistan, Merkezi Garagum çöli",
+    "The Darvaza gas crater is a large ground collapse in a gas-bearing area of the Karakum Desert. It is commonly called the “Door to Hell”. Its familiar circular appearance is the result of a subsurface collapse and continuing gas release, not a volcanic crater.":"Derweze gaz krateri Garagum çölüniň gazly sebitinde emele gelen uly ýer çökgünligidir. Ol köplenç «Jähennem gapysy» diýlip atlandyrylýar. Onuň tegelek görnüşi wulkan sebäpli däl-de, ýerasty çökmek we gazyň çykmagynyň dowam etmegi bilen baglydyr.",
+    "HOW IT FORMED":"NÄDIP EMELE GELDI",
+    "A collapse above a gas-bearing formation":"Gaz saklaýan geologik gatlagyň üstündäki çökgünlik",
+    "Accounts differ on whether the collapse occurred in 1963 or 1971. A 2026 peer-reviewed satellite study confirms that the crater was already visible in Landsat imagery on 25 October 1972, but cannot establish the exact formation year. The commonly repeated story describes a drilling-related collapse into an underground cavity.":"Çökgünligiň 1963-nji ýa-da 1971-nji ýylda bolandygy barada maglumatlar tapawutlanýar. 2026-njy ýylda çap edilen, deň-duşlar tarapyndan seljerilen hemra barlagy krateriň 1972-nji ýylyň 25-nji oktýabryndaky Landsat şekilinde eýýäm görünýändigini tassyklaýar, ýöne onuň anyk emele gelen ýylyny kesgitläp bilmeýär. Giň ýaýran gürrüňde buraw işleri bilen bagly ýerasty boşlugyň çökmegi beýan edilýär.",
+    "WHY IT BURNS":"NÄME ÜÇIN ÝANÝAR",
+    "Fuel continues to reach the surface":"Ýangyç gaz ýeriň ýüzüne çykmagyny dowam etdirýär",
+    "The flames are sustained by methane-rich natural gas migrating upward through the subsurface and escaping through openings in the crater. Methane burns when it mixes with oxygen and an ignition source is present. The visible flame is not the gas reservoir itself; it is combustion of gas reaching the surface.":"Alawlar ýerasty gatlaklardan ýokary galyp, krateriň açyk ýerlerinden çykýan metana baý tebigy gaz bilen dowam edýär. Metan kislorod bilen garyşyp, ot almagyna sebäp bolýan şert bar bolan ýagdaýynda ýanýar. Görünýän alaw gaz gorunyň özi däl; ol ýeriň ýüzüne çykýan gazyň ýanmagydyr.",
+    "WHEN THE FIRE STARTED":"ÝANMA HAÇAN BAŞLANDY",
+    "The ignition date is not the formation date":"Ýanmagyň başlan senesi krateriň emele gelen senesi däldir",
+    "Historical Landsat observations indicate no persistent thermal signature in the examined images through 20 September 1987, while an image from 27 February 1988 shows active flaring. This constrains the start of sustained burning to between those dates. It does not prove the exact day or who lit it.":"Taryhy Landsat gözegçiliklerinde 1987-nji ýylyň 20-nji sentýabryna çenli öwrenilen şekillerde dowamly ýylylyk alamaty görünmeýär, 1988-nji ýylyň 27-nji fewralyndaky şekilde bolsa işjeň ýanma görünýär. Bu maglumatlar dowamly ýanmagyň başlan wagtyny şol iki senäniň aralygy bilen çäklendirýär. Emma anyk güni ýa-da kimiň otlandygyny subut etmeýär.",
+    "WHY IT HAS LASTED":"NÄME ÜÇIN UZAK WAGT DOWAM EDÝÄR",
+    "Ongoing gas supply, not a single stored flame":"Bir gezeklik alaw däl, üznüksiz gaz üpjünçiligi",
+    "The fire can continue as long as enough combustible gas reaches the surface and mixes with air. The subsurface geology appears to permit gas migration from more than one contributing zone. Simply extinguishing the visible flame would not stop the gas from escaping; unburned methane could then enter the atmosphere.":"Ýanýan gaz ýeterlik mukdarda ýeriň ýüzüne çykyp, howa bilen garyşýança ýanma dowam edip biler. Ýerasty geologik gurluş gazyň birnäçe zolakdan hereket etmegine mümkinçilik berýän ýaly görünýär. Diňe görünýän alawy öçürmek gazyň çykmagyny duruzmaz; ýanmadyk metan atmosfera düşüp biler.",
+    "COULD IT BE STOPPED?":"ONY DURUZMAK MÜMKINMI?",
+    "In principle, yes—but extinguishing is not the same as controlling emissions":"Teoriýa taýdan mümkin, ýöne alawy öçürmek zyňyndylary dolandyrmak bilen deň däldir",
+    "At a high level, a safe engineering programme would first characterise the gas pathways, pressure, composition and subsurface structure. Specialists could then assess whether the gas flow can be isolated, redirected into controlled collection, or reduced through engineered wells and pressure management. These are conceptual approaches, not a proven design for this site. An uncontrolled attempt to cap or smother the crater could redirect gas, increase pressure or create new hazards.":"Umumy derejede, howpsuz inženerçilik maksatnamasy ilki bilen gazyň hereket edýän ýollaryny, basyşyny, düzümini we ýerasty gurluşy öwrenmelidir. Soňra hünärmenler gaz akymyny izolirlemegiň, gözegçilikli ýygnamak ulgamyna gönükdirmegiň ýa-da inženerçilik çözgütleri arkaly azaltmagyň mümkinçiligine baha berip bilerler. Bular diňe düşünje derejesindäki çemeleşmelerdir, bu ýer üçin tassyklanan taslama däldir. Krateri gözegçiliksiz ýapmaga synanyşmak gazy başga tarapa gönükdirip, basyşy artdyryp ýa-da täze howplary döredip biler.",
+    "ENVIRONMENTAL EFFECT":"DAŞKY GURŞAWA TÄSIRI",
+    "Combustion does not remove all methane":"Ýanma metanyň hemmesini ýok etmeýär",
+    "Burning methane converts much of the methane that actually combusts into carbon dioxide and water, but incomplete combustion and unburned gas can remain. A 2026 satellite study detected methane plumes during 2020–2025 and estimated substantial emissions. Satellite plume estimates are observations with uncertainty, not continuous ground measurements.":"Metan ýananda, hakykatda ýanan böleginiň köpüsi kömürturşy gazyna we suwa öwrülýär, ýöne doly däl ýanma we ýanmadyk gaz galyp biler. 2026-njy ýyldaky hemra barlagy 2020–2025-nji ýyllarda metan bulutlaryny anyklady we ep-esli zyňyndylary çaklady. Hemra arkaly alnan bulut bahalandyrmalary näbelliligi bolan gözegçiliklerdir, üznüksiz ýerüsti ölçegler däldir.",
+    "WHAT IS KNOWN / UNKNOWN":"NÄME BELLİ / NÄME NÄBELLI",
+    "Separate observations from popular stories":"Gözegçilikleri giň ýaýran gürrüňlerden tapawutlandyryň",
+    "Satellite images can constrain when the crater was present and when sustained flaring became visible. They cannot by themselves reveal every drilling decision, the exact underground geometry, or a safe intervention plan. Formation year, detailed reservoir connectivity and the feasibility of permanently stopping the gas flow remain uncertain.":"Hemra şekilleri krateriň haçan bardygyny we dowamly ýanmagyň haçan görünendigini kesgitlemäge kömek edip biler. Emma olar buraw işleri baradaky ähli kararlary, ýerasty gurluşyň anyk görnüşini ýa-da howpsuz çäreleriň meýilnamasyny özbaşdak açyp görkezmeýär. Krateriň emele gelen ýyly, ýerasty gaz gorlarynyň özara baglanyşygy we gaz akymyny hemişelik duruzmagyň mümkinçiligi heniz näbellidir.",
+    "Scientific note:":"Ylmy bellik:",
+    "This guide distinguishes satellite observations from historical accounts and engineering hypotheses. It does not provide operational instructions for approaching or intervening at the crater.":"Bu gollanma hemra gözegçiliklerini taryhy gürrüňlerden we inženerçilik çaklamalaryndan tapawutlandyrýar. Ol krateriň ýanyna barmak ýa-da oňa täsir etmek boýunça amaly görkezmeleri bermeýär.",
+    "RESEARCH & SOURCES":"BARLAGLAR WE ÇEŞMELER"
+  };
+  Object.assign(translations, translationsTMFieldGuide);
   const translationsTR = {
     "Red surface reflectance":"Kırmızı yüzey yansıtımı",
     "NIR surface reflectance":"Yakın kızılötesi yüzey yansıtımı",
@@ -9018,23 +9051,591 @@
     "3 km x 3 km window centred on Darvaza crater": "Окно 3 × 3 км с центром у кратера Дарваза",
   };
   Object.assign(translationsRU, translationsRUFullStaticCoverage);
-  const sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
+  const translationsTMCopyAudit = {
+  "How to read the map": "Kartany nähili okamaly",
+  "Fewer after": "Soňra azaldy",
+  "No net change": "Arassa üýtgeşme ýok",
+  "More after": "Soňra artdy",
+  "Before detections": "Öňki anyklamalar",
+  "After detections": "Soňky anyklamalar",
+  "Net change": "Arassa üýtgeşme",
+  "Colour intensity is scaled to the 98th percentile of absolute per-cell change; exact endpoints are not included in the published product.": "Reňkiň güýji öýjüklerdäki mutlak üýtgeşmäniň 98-nji percentiline görä ölçelýär; takyk şkala çäkleri çap edilen önümde berilmeýär.",
+  "detections": "anyklama",
+  "valid pixels": "dogry piksel",
+  "No comparable published product for this parameter in the selected period.": "Saýlanan döwür üçin bu parametr boýunça deňeşdirip bolýan çap edilen önüm ýok.",
+  "Satellite imagery": "Hemra suraty",
+  "Topographic": "Ýer relýefi",
+  "Year comparison": "Ýyl boýunça deňeşdirme",
+  "published comparison product(s)": "çap edilen deňeşdirme önümi",
+  "A published change layer is displayed on the map.": "Çap edilen üýtgeşme gatlagy kartada görkezilýär.",
+  "No published change layer is available for this parameter yet.": "Bu parametr üçin entek çap edilen üýtgeşme gatlagy ýok.",
+  "Possible crater edge (experimental)": "Krateriň mümkin bolan gyrasy (synag)",
+  "MAP · CRATER AND SURROUNDING AREA": "KARTA · KRATER WE ONUŇ TÖWEREGI",
+  "DARVAZA GAS CRATER · AHAL, TURKMENISTAN": "DERWEZE GAZ KRATERI · AHAL, TÜRKMENISTAN",
+  "Reference point · 40.25258° N, 58.43933° E": "Ýerleşýän nokady · 40.25258° D, 58.43933° G",
+  "DARVAZA CRATER · REFERENCE LOCATION": "DERWEZE KRATERI · ÝERLEŞÝÄN ÝERI",
+  "NORTH": "DEMIRGAZYK",
+  "Loading crater map…": "Krater kartasy ýüklenýär…",
+  "The map shows the crater location and published comparison layers.": "Kartada krateriň ýerleşýän ýeri we çap edilen deňeşdirme gatlaklary görkezilýär.",
+  "The map marks the crater location. Published change layers appear when available.": "Karta krateriň ýerleşýän ýerini belleýär. Çap edilen üýtgeşme gatlaklary elýeterli bolanda görkezilýär.",
+  "MULTI-SATELLITE CRATER OBSERVATORY": "KÖP UÝDULY KRATER GÖZEGÇILIGI",
+  "Crater evolution & environmental monitoring": "Krateriň ösüşi we daşky gurşawa gözegçilik",
+  "Track the crater and its surroundings through independent satellite archives. Every result is tied to a published observation; missing measurements stay missing.": "Krateri we onuň töweregini dürli hemra arhiwleri arkaly öwreniň. Her netije çap edilen gözegçilik bilen baglanyşykly; ýok maglumatlar oýlanyp tapylmaýar.",
+  "MONITORING PARAMETERS": "GÖZEGÇILIK PARAMETRLERI",
+  "Land-surface temperature": "Ýer üstüniň temperaturasy",
+  "Active-fire detections": "Ot çeşmesiniň anyklamalary",
+  "Vegetation · NDVI": "Ösümlikler · NDVI",
+  "Surface moisture": "Ýerüsti çyglylyk",
+  "Surface reflectance & albedo": "Ýer üstüniň şöhle serpikdirmesi",
+  "Radar backscatter": "Radar yzyna serpikmesi",
+  "Land cover": "Ýer örtügi",
+  "Terrain & elevation": "Relýef we beýiklik",
+  "OBSERVATION TIMELINE": "GÖZEGÇILIK WAGT ÇIZGISI",
+  "SATELLITE SOURCES": "HEMRA ÇEŞMELERI",
+  "Published catalogue coverage": "Çap edilen katalog maglumatlary",
+  "No validated measurement is currently published for this parameter.": "Bu parametr üçin tassyklanan ölçeg çap edilmedi.",
+  "Catalogue records only": "Diňe katalog ýazgylary",
+  "Processed raster published": "Işlenen raster çap edildi",
+  "Independent validation complete": "Garaşsyz tassyklama tamamlandy",
+  "Limited / complementary source": "Çäklendirilen / goşmaça çeşme",
+  "DATA STATUS": "MAGLUMAT ÝAGDAÝY",
+  "Scientific limits": "Ylmy çäklendirmeler",
+  "Hotspot detections are not crater temperature. Satellite index changes are exploratory signals and do not prove a specific environmental cause. Different sensors are never silently substituted or averaged.": "Ot çeşmesiniň anyklanmagy krateriň temperaturasy däldir. Hemra indeksleriniň üýtgemegi synag signalydyr we belli bir daşky gurşaw sebäbini özbaşdak subut etmeýär. Dürli sensorlaryň maglumatlary gizlin çalşyrylmaýar ýa-da ortaça alynmaýar.",
+  "Observed date range": "Gözegçilik seneleri",
+  "catalogue records": "katalog ýazgysy",
+  "No observations available in the loaded manifest.": "Ýüklenen sanawda gözegçilik ýok.",
+  "Loading published satellite records…": "Çap edilen hemra ýazgylary ýüklenýär…",
+  "Satellite catalogue could not be loaded. Measurements are withheld.": "Hemra katalogy ýüklenmedi. Ölçegler görkezilmeýär.",
+  "Source and resolution are shown separately; catalogue availability does not mean a processed product exists.": "Çeşme we çözgüt aýratyn görkezilýär; katalogda bolmagy işlenen önümiň bardygyny aňlatmaýar.",
+  "Year": "Ýyl",
+  "All years": "Ähli ýyllar",
+  "Earlier": "Öňki",
+  "Later": "Soňky",
+  "Compare selected years": "Saýlanan ýyllary deňeşdir",
+  "No validated year-to-year crater area comparison is available yet.": "Krater meýdanynyň ýyllar boýunça tassyklanan deňeşdirmesi entek ýok.",
+  "No direct crater or flame temperature is inferred from these data.": "Bu maglumatlardan krateriň ýa-da alawyň göni temperaturasy çykarylmaýar.",
+  "Select a parameter to inspect its evidence and limitations.": "Subutnamalary we çäklendirmeleri görmek üçin parametri saýlaň.",
+  "MAP LEGEND · WHAT YOU ARE SEEING": "KARTANYŇ ŞERTLI BELGILERI · GÖRÜNÝÄN MAGLUMATLAR",
+  "SELECTED MONITORING LAYER": "SAÝLANAN GÖZEGÇILIK GATLAŇY",
+  "What does this layer show?": "Bu gatlak nämäni görkezýär?",
+  "Data source(s)": "Maglumat çeşmesi(leri)",
+  "Data availability": "Maglumatyň elýeterliligi",
+  "Satellite images are listed, but a processed analysis map is not available for this topic yet.": "Hemra suratlary katalogda bar, ýöne bu mowzuk üçin işlenen seljeriş kartasy entek ýok.",
+  "Processed data is published for this topic, but it is not automatically drawn as a coloured layer on this map.": "Bu mowzuk üçin işlenen maglumat çap edildi, ýöne ol awtomatik ýagdaýda kartada reňkli gatlak hökmünde görkezilmeýär.",
+  "No matching satellite data source is available for this topic in the current catalogue.": "Häzirki katalogda bu mowzuga degişli hemra maglumat çeşmesi ýok.",
+  "Important: choosing this topic does not recolour the map. The map still shows the satellite photo, the location marker and any available experimental crater-edge lines.": "Üns beriň: bu mowzugy saýlamak kartanyň reňklerini üýtgetmeýär. Kartada hemra suraty, ýerleşýän ýer nokady we bar bolan synag krater çyzyklary görkezilýär.",
+  "Tracks crater morphology and area only when dated, comparable, validated boundary measurements are published. No experimental candidate outlines are shown.": "Sputnik suratlarynda krateriň gyrasy bolup biljek şekilleri gözleýär. Bu çyzyklar öwrenmek üçin çaklamalardyr, ölçenen krater meýdany däldir.",
+  "Shows how warm the ground surface looks to the satellite. It does not show air temperature or the temperature of the flames.": "Hemra üçin ýer üstüniň nähili ýyly görünýändigini görkezýär. Howanyň ýa-da alawyň temperaturasyny görkezmeýär.",
+  "Marks places where a satellite detected a possible active fire. A mark is not the exact fire boundary or flame temperature.": "Hemranyň mümkin bolan işjeň ot hökmünde anyklan ýerlerini belleýär. Bellik otuň takyk araçägi ýa-da alawyň temperaturasy däldir.",
+  "Shows how green the surface looks in the satellite image. It does not by itself prove that plants are healthy or that desertification is happening.": "Hemra suratynda ýeriň nähili ýaşyl görünýändigini görkezýär. Bu ösümlikleriň sagdynlygyny ýa-da çölleşmegiň bolup geçýändigini özbaşdak subut etmeýär.",
+  "Estimates whether the surface looks relatively wet or dry from reflected light. It does not measure groundwater or water deep in the soil.": "Yza serpilen şöhle arkaly ýeriň otnositel çygly ýa-da gurak görünýändigini çaklaýar. Ýerasty suwy ýa-da topragyň çuň gatlagyndaky suwy ölçemeýär.",
+  "Shows how much sunlight the ground reflects. Different surfaces reflect different amounts of light.": "Ýer üstüniň gün şöhlesiniň näçe bölegini yzyna serpikdirýändigini görkezýär. Dürli ýüzler ýagtylygy dürli möçberde serpikdirýär.",
+  "Shows how much of a radar signal bounces back to the satellite. Moisture, roughness and viewing angle can change it, so a difference is not automatically real land change.": "Radar signalynyň näçe böleginiň hemra gaýdyp gelýändigini görkezýär. Çyglylyk, üstüň büdür-südürligi we serediş burçy oňa täsir edýär; şonuň üçin tapawut hemişe ýerdäki hakyky üýtgeşme däldir.",
+  "Labels what covers the ground, such as bare soil, plants or buildings. One dated map cannot show how the land changed.": "Ýeriň üstüni açyk toprak, ösümlik ýa-da jaýlar ýaly görnüşlere bölýär. Diňe bir seneli karta ýeriň nähili üýtgändigini görkezip bilmeýär.",
+  "Shows how high the land is and the shape of the terrain. It does not show how the crater floor changes over time unless repeated surveys are available.": "Ýeriň beýikligini we relýefiň görnüşini görkezýär. Gaýtalanýan ölçegler bolmasa, krateriň düýbüniň wagtyň geçmegi bilen nähili üýtgeýändigini görkezmeýär.",
+  "Crater location marker": "Krateriň ýerleşýän ýerini görkezýän nokat",
+  "Possible edge from a dated satellite image": "Seneli hemra suratyndan tapylan mümkin bolan gyrasy",
+  "Satellite photo (background)": "Fon hökmünde ulanylýan hemra suraty",
+  "The small dot marks the crater's reference location. It is not the crater edge.": "Kiçi nokat krateriň ýerleşýän ýerini görkezýär. Ol krateriň gyrasy däldir.",
+  "Each dashed line is a possible edge detected in a satellite image from a particular date. It has not been confirmed as the real crater edge.": "Her bir nokat çyzyk belli bir senedäki hemra suratyndan tapylan mümkin bolan gyrany görkezýär. Onuň krateriň hakyky gyrasydygy tassyklanmady.",
+  "This is the satellite photo used as the map background; it is not an analysis result.": "Bu, kartanyň fonundaky hemra suratydyr; seljermäniň netijesi däldir.",
+  "The selected topic explains the data below. It does not add a coloured layer to this map unless a map overlay is explicitly available.": "Saýlanan mowzuk aşakdaky maglumatlary düşündirýär. Aýratyn karta gatlagy ýok bolsa, ol bu karta täze reňkli gatlak goşmaýar.",
+  "Dashed colours identify possible outlines from different image dates. Colour does not show danger, heat or how much the crater changed.": "Dürli reňkli nokat çyzyklar dürli senelerdäki suratlaryň mümkin bolan araçäklerini görkezýär. Reňk howpy, ýylylygy ýa-da krateriň näçe üýtgändigini aňlatmaýar.",
+  "Select one monitoring parameter. The year lists show only years with a published, directly comparable pair for that parameter.": "Bir gözegçilik parametrini saýlaň. Ýyl sanawlarynda diňe şol parametr üçin göni deňeşdirip bolýan çap edilen maglumatlary bolan ýyllar görkeziler.",
+  "Selected modules:": "Saýlanan modullar:",
+  "YEAR-TO-YEAR CHANGE ANALYSIS": "ÝYLLAR ARALYGYNDAKY ÜÝTGEŞMÄNIŇ SELJERMESI",
+  "First year": "Birinji ýyl",
+  "Second year": "Ikinji ýyl",
+  "No comparison years are available.": "Deňeşdirmek üçin ýyllar ýok.",
+  "Choose two different years to compare.": "Deňeşdirmek üçin iki dürli ýyly saýlaň.",
+  "{a}: {ca}. {b}: {cb}.": "{a}: {ca}. {b}: {cb}.",
+  "Processed products — {pa}; {pb}.": "Işlenen önümler — {pa}; {pb}.",
+  "Experimental candidate outlines available for these years: {n}.": "Bu ýyllar üçin bar bolan synag araçäkleriniň sany: {n}.",
+  "These outlines are not independently validated; they cannot establish crater growth or area change.": "Bu araçäkler garaşsyz tassyklanmady; krateriň ulalandygyny ýa-da meýdanyň üýtgändigini subut etmeýär.",
+  "No processed, comparable raster products are published for these selected years. A measured change cannot be calculated.": "Saýlanan ýyllar üçin deňeşdirip bolýan işlenen raster çap edilmedi. Ölçenen üýtgeşmäni hasaplap bolmaýar.",
+  "Some processed records exist, but no comparable metric or georeferenced change layer is published for these years.": "Käbir işlenen ýazgylar bar, ýöne bu ýyllar üçin deňeşdirip bolýan ölçeg ýa-da geografik üýtgeşme gatlagy çap edilmedi.",
+  "This parameter has no published comparison pair across different calendar years. Same-year image-date comparisons are not presented as year-to-year change.": "Bu parametr üçin dürli senenama ýyllarynyň arasynda çap edilen deňeşdirme ýok. Bir ýylyň içindäki surat seneleri ýylara üýtgeşme hökmünde görkezilmeýär.",
+  "No published comparison for {a} → {b} in this parameter.": "Bu parametrde {a} → {b} üçin çap edilen deňeşdirme ýok.",
+  "matching published product(s)": "deňeşdirme önümi",
+  "Positive signal area": "Oňyn signal meýdany",
+  "Negative signal area": "Ters signal meýdany",
+  "Common valid pixels": "Umumy dogry piksel",
+  "Analysis area": "Seljeriş meýdany",
+  "Not specified": "Görkezilmedik",
+  "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Karta saýlanan döwürlerde FIRMS tarapyndan anyklanan ot nokatlarynyň çeşmäniň piksel ölçegine laýyk öýjükler boýunça sanynyň tapawudyny görkezýär; bu ýangynyň araçägi ýa-da ýylylyk kartasy däldir.",
+  "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Anyklanan nokatlaryň sany hemranyň geçişine, bulutlara, sensor çözgüdine we anyklaýyş çäklerine baglydyr. Nol anyklama ýangynyň bolmandygyny subut etmeýär.",
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Bu deslapky görnüş gaýtarylan koordinatyň töweregindäki takmynan 9 km ölçegli bir ERA5-Land gözenek öýjügini görkezýär. Bu sebitleýin gaýtadan seljeriş maglumatydyr, krater ölçegindäki çyglylyk kartasy däldir.",
+  "The map overlay is the pixel-by-pixel difference between the two published dates. It covers the documented analysis window, not the entire region.": "Kartadaky gatlak iki çap edilen senäniň piksel boýunça tapawudyny görkezýär. Ol diňe görkezilen seljeriş meýdanyny öz içine alýar, tutuş sebiti däl.",
+  "Positive and negative values describe the selected satellite metric; they do not automatically mean improvement, damage, or crater growth.": "Oňyn we ters bahalar saýlanan hemra ölçeginiň signalyny görkezýär; olar awtomatik ýagdaýda gowulaşma, zyýan ýa-da krateriň ulalmagy diýmek däldir.",
+  "Available image-date comparison": "Elýeterli hemra suratlarynyň seneleri boýunça deňeşdirme",
+  "Published image-date comparison": "Çap edilen surat seneleriniň deňeşdirmesi",
+  "Select a monitoring parameter to see the map symbols and data limitations.": "Kartanyň belgilerini we maglumat çäklendirmelerini görmek üçin parametr saýlaň.",
+  "Comparison level": "Deňeşdirme derejesi",
+  "Year to year": "Ýyldan ýyla",
+  "Month to month": "Aýdan aýa",
+  "Day to day": "Günden güne",
+  "Hour to hour": "Sagatdan saga",
+  "Available matching dates": "Elýeterli deňeşdirme seneleri",
+  "Pixel-difference overlay": "Piksel tapawudynyň karta gatlagy",
+  "Choose two different years.": "Deňeşdirmek üçin iki dürli ýyly saýlaň.",
+  "No directly comparable published product exists for {a} → {b}. Choose a period with published paired analysis; no change is inferred from catalogue scenes.": "{a} → {b} döwri üçin göni deňeşdirip bolýan çap edilen önüm ýok. Katalog suratlary özbaşdak üýtgeşmäniň subutnamasy däldir.",
+  "Select at least one monitoring parameter.": "Iň bolmanda bir gözegçilik parametrini saýlaň.",
+  "Measured change in the selected area": "Saýlanan sebitdäki ölçenen üýtgeşme",
+  "Comparison period": "Deňeşdirilýän döwür",
+  "Mean change": "Ortaça üýtgeşme",
+  "Sector results": "Ugurlar boýunça netije",
+  "North": "Demirgazyk",
+  "East": "Gündogar",
+  "South": "Günorta",
+  "West": "Günbatar",
+  "increased": "artdy",
+  "decreased": "azaldy",
+  "mixed / near zero": "garyşyk / üýtgeşme örän az",
+  "The coloured map shows the published pixel-difference preview for this product.": "Reňkli karta çap edilen piksel tapawudynyň deslapky görnüşini görkezýär.",
+  "Exploratory result · not independently validated": "Synag netijesi · garaşsyz tassyklanmady",
+  "Pixel size": "Piksel ölçegi",
+  "Source": "Çeşme",
+  "A numeric comparison is available, but no georeferenced preview is published for the map.": "Sanly deňeşdirme bar, ýöne kartada görkezmek üçin geografik deslapky şekil çap edilmedi.",
+  "Index change is a satellite signal, not proof of a specific environmental cause.": "Indeksiň üýtgemegi hemra signalydyr; ol daşky gurşaw sebäbini özbaşdak subut etmeýär.",
+  "This is land-surface temperature change, not flame temperature.": "Bu ýer üstüniň temperaturasynyň üýtgemegidir, alawyň temperaturasy däldir.",
+  "Published comparison available": "Deňeşdirme önümi çap edildi",
+  "No comparable published product": "Deňeşdirip bolýan çap edilen önüm ýok"
+};
+  Object.assign(translations, translationsTMCopyAudit);
+  const translationsTRCopyAudit = {
+  "How to read the map": "Harita nasıl okunur",
+  "Fewer after": "Sonra daha az",
+  "No net change": "Net değişim yok",
+  "More after": "Sonra daha fazla",
+  "Before detections": "Önceki tespitler",
+  "After detections": "Sonraki tespitler",
+  "Net change": "Net değişim",
+  "Colour intensity is scaled to the 98th percentile of absolute per-cell change; exact endpoints are not included in the published product.": "Renk yoğunluğu, hücre başına mutlak değişimin 98. yüzdeliğine göre ölçeklenir; kesin uç değerler yayımlanan üründe bulunmaz.",
+  "detections": "tespit",
+  "valid pixels": "geçerli piksel",
+  "No comparable published product for this parameter in the selected period.": "Seçilen dönem için bu parametrede karşılaştırılabilir yayımlanmış ürün yok.",
+  "Satellite imagery": "Uydu görüntüsü",
+  "Topographic": "Topoğrafya",
+  "Year comparison": "Yıl karşılaştırması",
+  "published comparison product(s)": "yayımlanmış karşılaştırma ürünü",
+  "A published change layer is displayed on the map.": "Yayımlanmış değişim katmanı haritada gösteriliyor.",
+  "No published change layer is available for this parameter yet.": "Bu parametre için henüz yayımlanmış değişim katmanı yok.",
+  "Possible crater edge (experimental)": "Olası krater kenarı (deneysel)",
+  "MAP · CRATER AND SURROUNDING AREA": "KRATER KONUM GÖRÜNÜMÜ · UYDU HARİTASI",
+  "DARVAZA GAS CRATER · AHAL, TURKMENISTAN": "DARVAZA GAZ KRATERİ · AHAL, TÜRKMENİSTAN",
+  "Reference point · 40.25258° N, 58.43933° E": "Referans noktası · 40.25258° K, 58.43933° D",
+  "DARVAZA CRATER · REFERENCE LOCATION": "DARVAZA KRATERİ · KONUM NOKTASI",
+  "NORTH": "KUZEY",
+  "Loading crater map…": "Krater haritası yükleniyor…",
+  "The map shows the crater location and published comparison layers.": "Harita kraterin konumunu ve yayımlanmış karşılaştırma katmanlarını gösterir.",
+  "The map marks the crater location. Published change layers appear when available.": "Harita kraterin konumunu işaretler. Yayımlanmış değişim katmanları mevcut olduğunda gösterilir.",
+  "MULTI-SATELLITE CRATER OBSERVATORY": "ÇOK UYDULU KRATER GÖZLEMEVİ",
+  "Crater evolution & environmental monitoring": "Krater evrimi ve çevresel izleme",
+  "Track the crater and its surroundings through independent satellite archives. Every result is tied to a published observation; missing measurements stay missing.": "Krateri ve çevresini farklı uydu arşivleriyle takip edin. Her sonuç yayımlanmış bir gözleme dayanır; eksik ölçümler uydurulmaz.",
+  "MONITORING PARAMETERS": "İZLEME PARAMETRELERİ",
+  "Land-surface temperature": "Yüzey sıcaklığı",
+  "Active-fire detections": "Aktif yangın tespitleri",
+  "Vegetation · NDVI": "Bitki örtüsü · NDVI",
+  "Surface moisture": "Yüzey nemi",
+  "Surface reflectance & albedo": "Yüzey yansıtımı ve albedo",
+  "Radar backscatter": "Radar geri saçılımı",
+  "Land cover": "Arazi örtüsü",
+  "Terrain & elevation": "Arazi ve yükseklik",
+  "OBSERVATION TIMELINE": "GÖZLEM ZAMAN ÇİZELGESİ",
+  "SATELLITE SOURCES": "UYDU KAYNAKLARI",
+  "Published catalogue coverage": "Yayımlanmış katalog kapsamı",
+  "No validated measurement is currently published for this parameter.": "Bu parametre için doğrulanmış ölçüm yayımlanmadı.",
+  "Catalogue records only": "Yalnızca katalog kayıtları",
+  "Processed raster published": "İşlenmiş raster yayımlandı",
+  "Independent validation complete": "Bağımsız doğrulama tamamlandı",
+  "Limited / complementary source": "Sınırlı / tamamlayıcı kaynak",
+  "DATA STATUS": "VERİ DURUMU",
+  "Scientific limits": "Bilimsel sınırlamalar",
+  "Hotspot detections are not crater temperature. Satellite index changes are exploratory signals and do not prove a specific environmental cause. Different sensors are never silently substituted or averaged.": "Bir sıcak nokta krater sıcaklığı değildir. Uydu indekslerindeki değişimler deneysel sinyallerdir ve belirli bir çevresel nedeni tek başına kanıtlamaz. Farklı sensörlerin verileri sessizce birbirinin yerine kullanılmaz veya ortalanmaz.",
+  "Observed date range": "Gözlem tarih aralığı",
+  "catalogue records": "katalog kaydı",
+  "No observations available in the loaded manifest.": "Yüklenen manifestte gözlem bulunmuyor.",
+  "Loading published satellite records…": "Yayımlanmış uydu kayıtları yükleniyor…",
+  "Satellite catalogue could not be loaded. Measurements are withheld.": "Uydu kataloğu yüklenemedi. Ölçümler gösterilmiyor.",
+  "Source and resolution are shown separately; catalogue availability does not mean a processed product exists.": "Kaynak ve çözünürlük ayrı gösterilir; katalog kaydı, işlenmiş ürün bulunduğu anlamına gelmez.",
+  "Year": "Yıl",
+  "All years": "Tüm yıllar",
+  "Earlier": "Önceki",
+  "Later": "Sonraki",
+  "Compare selected years": "Seçilen yılları karşılaştır",
+  "No validated year-to-year crater area comparison is available yet.": "Henüz doğrulanmış yıllar arası krater alanı karşılaştırması yok.",
+  "No direct crater or flame temperature is inferred from these data.": "Bu verilerden kraterin veya alevin doğrudan sıcaklığı çıkarılmaz.",
+  "Select a parameter to inspect its evidence and limitations.": "Kanıtları ve sınırlamaları incelemek için bir parametre seçin.",
+  "MAP LEGEND · WHAT YOU ARE SEEING": "HARİTA LEJANTI · GÖRDÜKLERİNİZ",
+  "SELECTED MONITORING LAYER": "SEÇİLİ İZLEME KATMANI",
+  "What does this layer show?": "Bu katman neyi gösteriyor?",
+  "Data source(s)": "Veri kaynağı/kaynakları",
+  "Data availability": "Veri durumu",
+  "Satellite images are listed, but a processed analysis map is not available for this topic yet.": "Uydu görüntüleri katalogda listeleniyor, ancak bu konu için işlenmiş analiz haritası henüz yok.",
+  "Processed data is published for this topic, but it is not automatically drawn as a coloured layer on this map.": "Bu konu için işlenmiş veri yayımlandı, ancak haritada otomatik olarak renkli bir katman şeklinde gösterilmiyor.",
+  "No matching satellite data source is available for this topic in the current catalogue.": "Mevcut katalogda bu konuyla eşleşen bir uydu veri kaynağı yok.",
+  "Important: choosing this topic does not recolour the map. The map still shows the satellite photo, the location marker and any available experimental crater-edge lines.": "Önemli: bu konuyu seçmek haritanın renklerini değiştirmez. Haritada uydu fotoğrafı, konum işaretçisi ve varsa deneysel krater çizgileri görünür.",
+  "Tracks crater morphology and area only when dated, comparable, validated boundary measurements are published. No experimental candidate outlines are shown.": "Uydu görüntülerinde kraterin kenarı olabilecek şekilleri arar. Bu çizgiler inceleme amaçlı tahminlerdir; ölçülmüş krater alanı değildir.",
+  "Shows how warm the ground surface looks to the satellite. It does not show air temperature or the temperature of the flames.": "Yeryüzünün uyduya ne kadar sıcak göründüğünü gösterir. Hava sıcaklığını veya alevlerin sıcaklığını göstermez.",
+  "Marks places where a satellite detected a possible active fire. A mark is not the exact fire boundary or flame temperature.": "Uydunun olası aktif yangın algıladığı yerleri işaretler. İşaret, yangının kesin sınırı veya alev sıcaklığı değildir.",
+  "Shows how green the surface looks in the satellite image. It does not by itself prove that plants are healthy or that desertification is happening.": "Uydu görüntüsünde yüzeyin ne kadar yeşil göründüğünü gösterir. Tek başına bitkilerin sağlıklı olduğunu veya çölleşme yaşandığını kanıtlamaz.",
+  "Estimates whether the surface looks relatively wet or dry from reflected light. It does not measure groundwater or water deep in the soil.": "Yansıyan ışıktan yüzeyin göreli olarak ıslak mı kuru mu göründüğünü tahmin eder. Yeraltı suyunu veya toprağın derinlerindeki suyu ölçmez.",
+  "Shows how much sunlight the ground reflects. Different surfaces reflect different amounts of light.": "Yerin güneş ışığının ne kadarını geri yansıttığını gösterir. Farklı yüzeyler ışığı farklı miktarda yansıtır.",
+  "Shows how much of a radar signal bounces back to the satellite. Moisture, roughness and viewing angle can change it, so a difference is not automatically real land change.": "Radar sinyalinin ne kadarının uyduya geri döndüğünü gösterir. Nem, yüzey pürüzlülüğü ve bakış açısı bunu değiştirebilir; bu yüzden fark her zaman gerçek arazi değişimi değildir.",
+  "Labels what covers the ground, such as bare soil, plants or buildings. One dated map cannot show how the land changed.": "Yüzeyin çıplak toprak, bitki veya binalar gibi neyle kaplı olduğunu sınıflandırır. Tek tarihli harita arazinin nasıl değiştiğini gösteremez.",
+  "Shows how high the land is and the shape of the terrain. It does not show how the crater floor changes over time unless repeated surveys are available.": "Arazinin yüksekliğini ve şeklini gösterir. Tekrarlanan ölçümler yoksa krater tabanının zamanla nasıl değiştiğini göstermez.",
+  "Crater location marker": "Kraterin konumunu gösteren nokta",
+  "Possible edge from a dated satellite image": "Tarihli uydu görüntüsünde bulunan olası kenar",
+  "Satellite photo (background)": "Arka plandaki uydu fotoğrafı",
+  "The small dot marks the crater's reference location. It is not the crater edge.": "Küçük nokta kraterin konumunu gösterir. Kraterin kenarı değildir.",
+  "Each dashed line is a possible edge detected in a satellite image from a particular date. It has not been confirmed as the real crater edge.": "Her kesikli çizgi, belirli bir tarihteki uydu görüntüsünde bulunan olası kenarı gösterir. Gerçek krater kenarı olduğu doğrulanmamıştır.",
+  "This is the satellite photo used as the map background; it is not an analysis result.": "Bu, haritanın arka planındaki uydu fotoğrafıdır; analiz sonucu değildir.",
+  "The selected topic explains the data below. It does not add a coloured layer to this map unless a map overlay is explicitly available.": "Seçilen konu aşağıdaki verileri açıklar. Harita katmanı ayrıca mevcut değilse haritaya yeni bir renk katmanı eklemez.",
+  "Dashed colours identify possible outlines from different image dates. Colour does not show danger, heat or how much the crater changed.": "Farklı kesikli renkler, farklı tarihlerdeki görüntülerden bulunan olası sınırları gösterir. Renk; tehlike, sıcaklık veya kraterdeki değişim miktarı anlamına gelmez.",
+  "Select one monitoring parameter. The year lists show only years with a published, directly comparable pair for that parameter.": "Tek bir izleme parametresi seçin. Yıl listelerinde yalnızca bu parametre için doğrudan karşılaştırılabilir yayımlanmış verisi bulunan yıllar gösterilir.",
+  "Selected modules:": "Seçili modüller:",
+  "YEAR-TO-YEAR CHANGE ANALYSIS": "YILLAR ARASI DEĞİŞİM ANALİZİ",
+  "First year": "İlk yıl",
+  "Second year": "İkinci yıl",
+  "No comparison years are available.": "Karşılaştırma yılı bulunamadı.",
+  "Choose two different years to compare.": "Karşılaştırmak için iki farklı yıl seçin.",
+  "{a}: {ca}. {b}: {cb}.": "{a}: {ca}. {b}: {cb}.",
+  "Processed products — {pa}; {pb}.": "İşlenmiş ürünler — {pa}; {pb}.",
+  "Experimental candidate outlines available for these years: {n}.": "Bu yıllar için bulunan deneysel aday sınır sayısı: {n}.",
+  "These outlines are not independently validated; they cannot establish crater growth or area change.": "Bu sınırlar bağımsız doğrulanmamıştır; krater büyümesini veya alan değişimini kanıtlayamaz.",
+  "No processed, comparable raster products are published for these selected years. A measured change cannot be calculated.": "Seçilen yıllar için karşılaştırılabilir işlenmiş raster yayımlanmamıştır. Ölçülmüş değişim hesaplanamaz.",
+  "Some processed records exist, but no comparable metric or georeferenced change layer is published for these years.": "İşlenmiş bazı kayıtlar var; ancak bu yıllar için karşılaştırılabilir ölçüm veya coğrafi değişim katmanı yayımlanmamış.",
+  "This parameter has no published comparison pair across different calendar years. Same-year image-date comparisons are not presented as year-to-year change.": "Bu parametre ait farklı takvim yılları arasında yayımlanmış bir karşılaştırma çifti yok. Aynı yıl içindeki görüntü tarihleri yıllar arası değişim olarak sunulmaz.",
+  "No published comparison for {a} → {b} in this parameter.": "Bu parametrede {a} → {b} için yayımlanmış karşılaştırma yok.",
+  "matching published product(s)": "eşleşen yayımlanmış ürün",
+  "Positive signal area": "Pozitif sinyal alanı",
+  "Negative signal area": "Negatif sinyal alanı",
+  "Common valid pixels": "Ortak geçerli piksel",
+  "Analysis area": "Analiz alanı",
+  "Not specified": "Belirtilmemiş",
+  "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Harita, seçilen dönemlerde FIRMS sıcak nokta tespit sayılarının kaynak piksel boyutundaki hücrelere göre farkını gösterir; yangın sınırı veya ısı haritası değildir.",
+  "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Tespit sayıları uydu geçişlerine, bulutlara, sensör çözünürlüğüne ve algılama eşiklerine bağlıdır. Sıfır tespit yangın olmadığını kanıtlamaz.",
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Bu önizleme, dönen koordinat çevresindeki yaklaşık 9 km'lik tek bir ERA5-Land grid hücresini temsil eder. Bölgesel yeniden analiz bağlamıdır; krater ölçeğinde nem haritası değildir.",
+  "The map overlay is the pixel-by-pixel difference between the two published dates. It covers the documented analysis window, not the entire region.": "Harita katmanı, yayımlanmış iki tarih arasındaki piksel bazlı farkı gösterir. Tüm bölgeyi değil, belgelenmiş analiz penceresini kapsar.",
+  "Positive and negative values describe the selected satellite metric; they do not automatically mean improvement, damage, or crater growth.": "Pozitif ve negatif değerler seçilen uydu ölçütünün sinyalini gösterir; otomatik olarak iyileşme, hasar veya krater büyümesi anlamına gelmez.",
+  "Available image-date comparison": "Mevcut görüntü tarihleri karşılaştırması",
+  "Published image-date comparison": "Yayımlanmış görüntü tarihleri karşılaştırması",
+  "Select a monitoring parameter to see the map symbols and data limitations.": "Harita sembollerini ve veri sınırlamalarını görmek için bir parametre seçin.",
+  "Comparison level": "Karşılaştırma düzeyi",
+  "Year to year": "Yıldan yıla",
+  "Month to month": "Aydan aya",
+  "Day to day": "Günden güne",
+  "Hour to hour": "Saatten saate",
+  "Available matching dates": "Mevcut karşılaştırma tarihleri",
+  "Pixel-difference overlay": "Piksel farkı harita katmanı",
+  "Choose two different years.": "Karşılaştırmak için iki farklı yıl seçin.",
+  "No directly comparable published product exists for {a} → {b}. Choose a period with published paired analysis; no change is inferred from catalogue scenes.": "{a} → {b} dönemi için doğrudan karşılaştırılabilir yayımlanmış ürün yok. Katalog görüntüleri tek başına değişimi kanıtlamaz.",
+  "Select at least one monitoring parameter.": "En az bir izleme parametresi seçin.",
+  "Measured change in the selected area": "Seçilen alandaki ölçülen değişim",
+  "Comparison period": "Karşılaştırma dönemi",
+  "Mean change": "Ortalama değişim",
+  "Sector results": "Yönlere göre sonuç",
+  "North": "Kuzey",
+  "East": "Doğu",
+  "South": "Güney",
+  "West": "Batı",
+  "increased": "arttı",
+  "decreased": "azaldı",
+  "mixed / near zero": "karma / çok az değişim",
+  "The coloured map shows the published pixel-difference preview for this product.": "Renkli harita, yayımlanmış piksel farkı önizlemesini gösterir.",
+  "Exploratory result · not independently validated": "Deneysel sonuç · bağımsız doğrulanmadı",
+  "Pixel size": "Piksel boyutu",
+  "Source": "Kaynak",
+  "A numeric comparison is available, but no georeferenced preview is published for the map.": "Sayısal karşılaştırma var; ancak harita için coğrafi önizleme yayımlanmamış.",
+  "Index change is a satellite signal, not proof of a specific environmental cause.": "İndeks değişimi uydu sinyalidir; tek başına belirli bir çevresel nedeni kanıtlamaz.",
+  "This is land-surface temperature change, not flame temperature.": "Bu, yüzey sıcaklığı değişimidir; alev sıcaklığı değildir.",
+  "Published comparison available": "Yayımlanmış karşılaştırma mevcut",
+  "No comparable published product": "Karşılaştırılabilir yayımlanmış ürün yok"
+};
+  Object.assign(translationsTR, translationsTRCopyAudit);
+  const translationsRUCopyAudit = {
+  "How to read the map": "Как читать карту",
+  "Fewer after": "После меньше",
+  "No net change": "Нет чистого изменения",
+  "More after": "После больше",
+  "Before detections": "Обнаружения до",
+  "After detections": "Обнаружения после",
+  "Net change": "Чистое изменение",
+  "Colour intensity is scaled to the 98th percentile of absolute per-cell change; exact endpoints are not included in the published product.": "Интенсивность цвета масштабируется по 98-му процентилю абсолютного изменения на ячейку; точные пределы шкалы в опубликованном продукте не указаны.",
+  "detections": "обнаружения",
+  "valid pixels": "действительных пикселей",
+  "No comparable published product for this parameter in the selected period.": "Для этого параметра за выбранный период нет сопоставимого опубликованного продукта.",
+  "Satellite imagery": "Спутниковый снимок",
+  "Topographic": "Топографическая карта",
+  "Year comparison": "Сравнение по годам",
+  "published comparison product(s)": "опубликованных продуктов сравнения",
+  "A published change layer is displayed on the map.": "Опубликованный слой изменений показан на карте.",
+  "No published change layer is available for this parameter yet.": "Для этого параметра пока нет опубликованного слоя изменений.",
+  "Possible crater edge (experimental)": "Возможный край кратера (экспериментально)",
+  "MAP · CRATER AND SURROUNDING AREA": "ПРОСТРАНСТВЕННЫЙ ВИД КРАТЕРА · СПУТНИКОВАЯ КАРТА",
+  "DARVAZA GAS CRATER · AHAL, TURKMENISTAN": "ГАЗОВЫЙ КРАТЕР ДАРВАЗА · АХАЛ, ТУРКМЕНИСТАН",
+  "Reference point · 40.25258° N, 58.43933° E": "Опорная точка · 40.25258° с. ш., 58.43933° в. д.",
+  "DARVAZA CRATER · REFERENCE LOCATION": "КРАТЕР ДАРВАЗА · МЕСТОПОЛОЖЕНИЕ",
+  "NORTH": "СЕВЕР",
+  "Loading crater map…": "Загрузка карты кратера…",
+  "The map shows the crater location and published comparison layers.": "На карте показано местоположение кратера и опубликованные слои сравнения.",
+  "The map marks the crater location. Published change layers appear when available.": "На карте отмечено местоположение кратера. Опубликованные слои изменений появятся при наличии.",
+  "MULTI-SATELLITE CRATER OBSERVATORY": "МНОГОСПУТНИКОВАЯ ОБСЕРВАТОРИЯ КРАТЕРА",
+  "Crater evolution & environmental monitoring": "Эволюция кратера и экологический мониторинг",
+  "Track the crater and its surroundings through independent satellite archives. Every result is tied to a published observation; missing measurements stay missing.": "Наблюдайте за кратером и его окрестностями по архивам разных спутников. Каждый результат связан с опубликованным наблюдением; отсутствующие измерения не выдумываются.",
+  "MONITORING PARAMETERS": "ПАРАМЕТРЫ МОНИТОРИНГА",
+  "Land-surface temperature": "Температура поверхности",
+  "Active-fire detections": "Обнаружения активного горения",
+  "Vegetation · NDVI": "Растительность · NDVI",
+  "Surface moisture": "Влажность поверхности",
+  "Surface reflectance & albedo": "Отражательная способность и альбедо",
+  "Radar backscatter": "Радиолокационное обратное рассеяние",
+  "Land cover": "Земной покров",
+  "Terrain & elevation": "Рельеф и высота",
+  "OBSERVATION TIMELINE": "ВРЕМЕННАЯ ШКАЛА НАБЛЮДЕНИЙ",
+  "SATELLITE SOURCES": "СПУТНИКОВЫЕ ИСТОЧНИКИ",
+  "Published catalogue coverage": "Опубликованный охват каталога",
+  "No validated measurement is currently published for this parameter.": "Для этого параметра нет опубликованного подтверждённого измерения.",
+  "Catalogue records only": "Только записи каталога",
+  "Processed raster published": "Опубликован обработанный растр",
+  "Independent validation complete": "Независимая проверка завершена",
+  "Limited / complementary source": "Ограниченный / дополнительный источник",
+  "DATA STATUS": "СТАТУС ДАННЫХ",
+  "Scientific limits": "Научные ограничения",
+  "Hotspot detections are not crater temperature. Satellite index changes are exploratory signals and do not prove a specific environmental cause. Different sensors are never silently substituted or averaged.": "Тепловая отметка не является температурой кратера. Изменения спутниковых индексов — экспериментальные сигналы, которые сами по себе не доказывают конкретную экологическую причину. Данные разных сенсоров не подменяются и не усредняются скрытно.",
+  "Observed date range": "Диапазон дат наблюдений",
+  "catalogue records": "записей каталога",
+  "No observations available in the loaded manifest.": "В загруженном манифесте нет наблюдений.",
+  "Loading published satellite records…": "Загрузка опубликованных спутниковых записей…",
+  "Satellite catalogue could not be loaded. Measurements are withheld.": "Не удалось загрузить спутниковый каталог. Измерения скрыты.",
+  "Source and resolution are shown separately; catalogue availability does not mean a processed product exists.": "Источник и разрешение показаны отдельно; наличие записи каталога не означает наличие обработанного продукта.",
+  "Year": "Год",
+  "All years": "Все годы",
+  "Earlier": "Ранее",
+  "Later": "Позже",
+  "Compare selected years": "Сравнить выбранные годы",
+  "No validated year-to-year crater area comparison is available yet.": "Подтверждённое сравнение площади кратера по годам пока отсутствует.",
+  "No direct crater or flame temperature is inferred from these data.": "По этим данным нельзя определить прямую температуру кратера или пламени.",
+  "Select a parameter to inspect its evidence and limitations.": "Выберите параметр, чтобы изучить его доказательства и ограничения.",
+  "MAP LEGEND · WHAT YOU ARE SEEING": "ЛЕГЕНДА КАРТЫ · ЧТО ВЫ ВИДИТЕ",
+  "SELECTED MONITORING LAYER": "ВЫБРАННЫЙ ПАРАМЕТР МОНИТОРИНГА",
+  "What does this layer show?": "Что показывает этот слой?",
+  "Data source(s)": "Источник(и) данных",
+  "Data availability": "Доступность данных",
+  "Satellite images are listed, but a processed analysis map is not available for this topic yet.": "Спутниковые снимки есть в каталоге, но обработанная карта анализа для этой темы пока отсутствует.",
+  "Processed data is published for this topic, but it is not automatically drawn as a coloured layer on this map.": "Для этой темы опубликованы обработанные данные, но они автоматически не отображаются на карте цветным слоем.",
+  "No matching satellite data source is available for this topic in the current catalogue.": "В текущем каталоге нет подходящего спутникового источника данных для этой темы.",
+  "Important: choosing this topic does not recolour the map. The map still shows the satellite photo, the location marker and any available experimental crater-edge lines.": "Важно: выбор этой темы не меняет цвета карты. На карте остаются спутниковый снимок, маркер местоположения и доступные экспериментальные линии кратера.",
+  "Tracks crater morphology and area only when dated, comparable, validated boundary measurements are published. No experimental candidate outlines are shown.": "Ищет на спутниковых снимках формы, которые могут быть краем кратера. Эти линии — предположения для изучения, а не измеренная площадь кратера.",
+  "Shows how warm the ground surface looks to the satellite. It does not show air temperature or the temperature of the flames.": "Показывает, насколько тёплой поверхность земли выглядит со спутника. Это не температура воздуха или пламени.",
+  "Marks places where a satellite detected a possible active fire. A mark is not the exact fire boundary or flame temperature.": "Отмечает места, где спутник обнаружил возможное активное горение. Метка не показывает точную границу огня или температуру пламени.",
+  "Shows how green the surface looks in the satellite image. It does not by itself prove that plants are healthy or that desertification is happening.": "Показывает, насколько зелёной выглядит поверхность на спутниковом снимке. Само по себе это не доказывает здоровье растений или опустынивание.",
+  "Estimates whether the surface looks relatively wet or dry from reflected light. It does not measure groundwater or water deep in the soil.": "По отражённому свету оценивает, выглядит ли поверхность относительно влажной или сухой. Не измеряет грунтовые воды или влагу в глубине почвы.",
+  "Shows how much sunlight the ground reflects. Different surfaces reflect different amounts of light.": "Показывает, какую часть солнечного света отражает поверхность. Разные поверхности отражают разное количество света.",
+  "Shows how much of a radar signal bounces back to the satellite. Moisture, roughness and viewing angle can change it, so a difference is not automatically real land change.": "Показывает, какая часть радиолокационного сигнала возвращается к спутнику. На неё влияют влажность, шероховатость и угол обзора, поэтому различие не обязательно означает реальное изменение поверхности.",
+  "Labels what covers the ground, such as bare soil, plants or buildings. One dated map cannot show how the land changed.": "Показывает, чем покрыта земля: открытой почвой, растительностью или зданиями. Одна карта за одну дату не показывает изменения.",
+  "Shows how high the land is and the shape of the terrain. It does not show how the crater floor changes over time unless repeated surveys are available.": "Показывает высоту и форму рельефа. Без повторных измерений нельзя увидеть, как со временем меняется дно кратера.",
+  "Crater location marker": "Маркер местоположения кратера",
+  "Possible edge from a dated satellite image": "Возможный край по спутниковому снимку с датой",
+  "Satellite photo (background)": "Спутниковый снимок на фоне",
+  "The small dot marks the crater's reference location. It is not the crater edge.": "Маленькая точка показывает местоположение кратера, а не его край.",
+  "Each dashed line is a possible edge detected in a satellite image from a particular date. It has not been confirmed as the real crater edge.": "Каждая пунктирная линия — возможный край, найденный на спутниковом снимке определённой даты. Это не подтверждённая граница кратера.",
+  "This is the satellite photo used as the map background; it is not an analysis result.": "Это спутниковый снимок на фоне карты, а не результат анализа.",
+  "The selected topic explains the data below. It does not add a coloured layer to this map unless a map overlay is explicitly available.": "Выбранная тема объясняет данные ниже. Она не добавляет на карту новый цветной слой, если отдельный слой карты не опубликован.",
+  "Dashed colours identify possible outlines from different image dates. Colour does not show danger, heat or how much the crater changed.": "Разные цвета пунктирных линий обозначают возможные контуры на снимках разных дат. Цвет не показывает опасность, температуру или величину изменения кратера.",
+  "Select one monitoring parameter. The year lists show only years with a published, directly comparable pair for that parameter.": "Выберите один параметр мониторинга. В списках годов будут показаны только годы с опубликованными напрямую сопоставимыми данными этого параметра.",
+  "Selected modules:": "Выбранные модули:",
+  "YEAR-TO-YEAR CHANGE ANALYSIS": "АНАЛИЗ ИЗМЕНЕНИЙ МЕЖДУ ГОДАМИ",
+  "First year": "Первый год",
+  "Second year": "Второй год",
+  "No comparison years are available.": "Нет доступных лет для сравнения.",
+  "Choose two different years to compare.": "Выберите два разных года.",
+  "{a}: {ca}. {b}: {cb}.": "{a}: {ca}. {b}: {cb}.",
+  "Processed products — {pa}; {pb}.": "Обработанные продукты — {pa}; {pb}.",
+  "Experimental candidate outlines available for these years: {n}.": "Число экспериментальных контуров за эти годы: {n}.",
+  "These outlines are not independently validated; they cannot establish crater growth or area change.": "Эти контуры не прошли независимую проверку и не доказывают рост кратера или изменение его площади.",
+  "No processed, comparable raster products are published for these selected years. A measured change cannot be calculated.": "Для выбранных лет не опубликованы сопоставимые обработанные растры. Измеренное изменение рассчитать нельзя.",
+  "Some processed records exist, but no comparable metric or georeferenced change layer is published for these years.": "Некоторые обработанные записи существуют, но сопоставимый показатель или геопривязанный слой изменений за эти годы не опубликован.",
+  "This parameter has no published comparison pair across different calendar years. Same-year image-date comparisons are not presented as year-to-year change.": "Для этого параметра нет опубликованной пары сравнения между разными календарными годами. Даты снимков внутри одного года не выдаются за межгодовые изменения.",
+  "No published comparison for {a} → {b} in this parameter.": "Для этого параметра нет опубликованного сравнения {a} → {b}.",
+  "matching published product(s)": "подходящих опубликованных продуктов",
+  "Positive signal area": "Площадь положительного сигнала",
+  "Negative signal area": "Площадь отрицательного сигнала",
+  "Common valid pixels": "Общие корректные пиксели",
+  "Analysis area": "Область анализа",
+  "Not specified": "Не указано",
+  "The map shows FIRMS hotspot detection-count differences per source-sized grid cell for the selected windows; it is not a fire perimeter or heat map.": "Карта показывает разницу количества обнаружений FIRMS по ячейкам, соответствующим размеру пикселя источника; это не граница пожара и не тепловая карта.",
+  "Detection counts depend on satellite overpasses, cloud cover, sensor resolution and detection thresholds. Zero detections do not prove there was no fire.": "Количество обнаружений зависит от пролётов спутника, облачности, разрешения сенсора и порогов обнаружения. Ноль обнаружений не доказывает отсутствие огня.",
+  "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.": "Предварительный просмотр показывает одну приблизительную ячейку ERA5-Land (~9 км) вокруг возвращённой координаты. Это региональный реанализ, а не карта влажности в масштабе кратера.",
+  "The map overlay is the pixel-by-pixel difference between the two published dates. It covers the documented analysis window, not the entire region.": "Слой на карте показывает попиксельную разницу между двумя опубликованными датами. Он охватывает указанную область анализа, а не весь регион.",
+  "Positive and negative values describe the selected satellite metric; they do not automatically mean improvement, damage, or crater growth.": "Положительные и отрицательные значения описывают сигнал выбранного спутникового показателя; они не означают автоматически улучшение, ущерб или рост кратера.",
+  "Available image-date comparison": "Сравнение доступных дат снимков",
+  "Published image-date comparison": "Сравнение опубликованных дат снимков",
+  "Select a monitoring parameter to see the map symbols and data limitations.": "Выберите параметр, чтобы увидеть условные обозначения и ограничения данных.",
+  "Comparison level": "Уровень сравнения",
+  "Year to year": "Год к году",
+  "Month to month": "Месяц к месяцу",
+  "Day to day": "День ко дню",
+  "Hour to hour": "Час к часу",
+  "Available matching dates": "Доступные даты сравнения",
+  "Pixel-difference overlay": "Слой попиксельной разницы",
+  "Choose two different years.": "Выберите два разных года.",
+  "No directly comparable published product exists for {a} → {b}. Choose a period with published paired analysis; no change is inferred from catalogue scenes.": "Для периода {a} → {b} нет опубликованного напрямую сопоставимого продукта. Записи каталога сами по себе не доказывают изменения.",
+  "Select at least one monitoring parameter.": "Выберите хотя бы один параметр мониторинга.",
+  "Measured change in the selected area": "Измеренное изменение в выбранной области",
+  "Comparison period": "Период сравнения",
+  "Mean change": "Среднее изменение",
+  "Sector results": "Результаты по направлениям",
+  "North": "Север",
+  "East": "Восток",
+  "South": "Юг",
+  "West": "Запад",
+  "increased": "увеличилось",
+  "decreased": "уменьшилось",
+  "mixed / near zero": "смешанное / почти без изменений",
+  "The coloured map shows the published pixel-difference preview for this product.": "Цветная карта показывает опубликованную предварительную карту разницы пикселей.",
+  "Exploratory result · not independently validated": "Экспериментальный результат · нет независимой проверки",
+  "Pixel size": "Размер пикселя",
+  "Source": "Источник",
+  "A numeric comparison is available, but no georeferenced preview is published for the map.": "Числовое сравнение доступно, но геопривязанное изображение для карты не опубликовано.",
+  "Index change is a satellite signal, not proof of a specific environmental cause.": "Изменение индекса — спутниковый сигнал, а не доказательство конкретной экологической причины.",
+  "This is land-surface temperature change, not flame temperature.": "Это изменение температуры поверхности, а не температура пламени.",
+  "Published comparison available": "Опубликовано сравнение",
+  "No comparable published product": "Нет сопоставимого опубликованного продукта"
+};
+  Object.assign(translationsRU, translationsRUCopyAudit);
+  const translationsTMCopernicusDemAudit = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan, with sampled metre values and a colour scale.": "Türkmenistanyň sanly Copernicus DEM beýiklik rasterini, metr bilen berlen nusga bahalary we reňk şkalasy arkaly öwreniň.",
+  "30 m source raster; published national overview mesh 720 × 540 (~1.65 km spacing); GLO-90 fills uncovered source samples": "30 m çeşme rasteri; çap edilen milli umumy görnüş torunyň ölçegi 720 × 540 (aralygy takmynan 1,65 km); GLO-90 çeşme maglumatlary ýetmeýän ýerleri doldurýar.",
+  "Static digital surface model product; acquisition dates vary by source tile": "Statiki sanly üst modeli önümi; alnan seneler çeşme plitalaryna görä üýtgeýär.",
+  "Copernicus DEM product terms; see provider documentation": "Copernicus DEM önüminiň ulanyş şertleri; üpjün edijiniň resminamalaryna serediň.",
+  "The live 2D map is rendered from numeric raster samples. The 720 × 540 national overview is generalised (~1.65 km grid spacing), not a 30 m display or an engineering/survey surface. GLO-90 is used only where GLO-30 source coverage is missing.": "Janly 2D karta rasteriň sanly nusga bahalaryndan döredilýär. 720 × 540 ölçegli milli umumy görnüş takmynan 1,65 km tor aralygy bilen umumylaşdyrylandyr; ol 30 m çözgütli karta ýa-da inženerçilik/geodeziýa ölçegli üst däldir. GLO-90 diňe GLO-30 çeşmesiniň maglumatlary ýok ýerlerde ulanylýar.",
+  "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.": "Işjeň 2D relýef gatlagy çap edilen Copernicus DEM rasteriniň metr bilen berlen sanly beýiklik bahalaryndan döredilýär. Iň ýakyn tor nusgasynyň bahasyny görmek üçin Türkmenistanyň içindäki nokada basyň. Çap edilen milli umumy görnüş torunyň ölçegi 720 × 540 (aralygy takmynan 1,65 km); çeşme nusgalarynda GLO-30 ulanylýar, GLO-90 bolsa diňe GLO-30 maglumatlary ýetmeýän ýerlerde ulanylýar. Bu 30 m çözgütli milli karta ýa-da geodeziýa takyklygyndaky relýef modeli däldir. Ýurt araçägi umumylaşdyrylan geoBoundaries ADM0 administratiw maglumatydyr.",
+  "numeric-digital-surface-model": "sanly-üst-modeli",
+  "30 m source raster; national mesh ~1.65 km": "30 m çeşme rasteri; milli tor takmynan 1,65 km",
+  "integrated_numeric_2d_raster": "birleşdirilen_sanly_2d_raster",
+  "90 m source raster": "90 m çeşme rasteri",
+  "coverage_fallback_only": "diňe_ýetmezçilikde_doldurma",
+  "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.": "GLO-90 diňe GLO-30 rasterinde ýetmeýän nusgalary doldurmak üçin ulanylýar; ol has ýokary çözgütli çeşmä deň maglumat hökmünde görkezilmeýär.",
+  "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "Çap edilen raster keşi shema, ölçegler, çäkli san bahalary, çeşme çözgütleri we milli beýiklikleriň mümkin bolan aralygy boýunça barlanýar.",
+  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "Milli 720 × 540 umumy görnüş torunyň aralygy takmynan 1,65 km-dir; çeşme önüminiň çözgüdi kartada görkezilýän çözgüt bilen deň däldir. Copernicus DEM sanly üst modelidir, ýalaňaç ýeriň geodeziýa beýikligi däldir."
+};
+  Object.assign(translations, translationsTMCopernicusDemAudit);
+  const translationsRUCopernicusDemAudit = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan, with sampled metre values and a colour scale.": "Исследуйте численный растр высоты Copernicus DEM для Туркменистана с отобранными значениями метра и цветовой шкалой.",
+  "30 m source raster; published national overview mesh 720 × 540 (~1.65 km spacing); GLO-90 fills uncovered source samples": "Растр источника 30 m; опубликованная национальная обзорная сетка 720 × 540 (~1.65 km интервал); GLO-90 заполняет открытые образцы источника",
+  "Static digital surface model product; acquisition dates vary by source tile": "Статическая цифровая модель поверхности продукта; даты приобретения варьируются в зависимости от источника плитки",
+  "Copernicus DEM product terms; see provider documentation": "Условия продукта Copernicus DEM см. документацию поставщика",
+  "The live 2D map is rendered from numeric raster samples. The 720 × 540 national overview is generalised (~1.65 km grid spacing), not a 30 m display or an engineering/survey surface. GLO-90 is used only where GLO-30 source coverage is missing.": "Живая 2D-карта отображается из числовых растровых образцов. Национальный обзор 720 × 540 является обобщенным (расстояние между сетками ~1.65 km), а не дисплеем 30 m или инженерной / поисковой поверхностью. GLO-90 используется только там, где отсутствует покрытие источника GLO-30.",
+  "The active 2D relief layer is rendered from published Copernicus DEM numeric raster elevations in metres. Click inside Turkmenistan to inspect the nearest grid sample. The published national overview mesh is 720 × 540 (~1.65 km spacing); source samples use GLO-30 with GLO-90 only where GLO-30 coverage is missing. This is not a 30 m national display or a survey-grade terrain model. The country outline is a generalised geoBoundaries ADM0 administrative reference.": "Активный 2D-слой рельефа выполнен из опубликованных цифровых растровых высот Copernicus DEM в метрах. Нажмите внутри Туркменистана, чтобы проверить ближайший образец сетки. Опубликованная национальная обзорная сетка 720 × 540 (~1.65 km интервал); исходные образцы используют GLO-30 с GLO-90 только там, где отсутствует покрытие GLO-30. Это не национальный дисплей 30 m или модель местности обзорного класса. Схема страны является обобщенной административной ссылкой geoBoundaries ADM0.",
+  "numeric-digital-surface-model": "numeric-digital-surface-model",
+  "30 m source raster; national mesh ~1.65 km": "Растр источника 30 m; национальная сетка ~1.65 km",
+  "integrated_numeric_2d_raster": "integrated_numeric_2d_raster",
+  "90 m source raster": "Растр источника 90 m",
+  "coverage_fallback_only": "coverage_fallback_only",
+  "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source.": "GLO-90 используется только для заполнения недостающих растровых образцов GLO-30; он не представлен в качестве эквивалентного источника с более высоким разрешением.",
+  "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.": "Опубликованный растровый кэш подтвержден для схемы, размеров, конечных значений, разрешений источников и правдоподобного национального диапазона высот.",
+  "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "Национальная обзорная сетка 720 × 540 имеет расстояние примерно 1,65 км; разрешение исходного продукта не соответствует разрешению отображаемой карты. Copernicus DEM - это цифровая модель поверхности, а не голая высота обзора Земли."
+};
+  Object.assign(translationsRU, translationsRUCopernicusDemAudit);
+  const translationsTMGeographyLegend = {
+  "This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.": "Bu karta çap edilen Copernicus DEM raster nusgalaryndan göni döredilýär. Reňkler metr bilen ölçenen beýikligi aňladýar; iň ýakyn öýjük bahasyny görmek üçin karta basyň.",
+  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Reňk şkalasy NASA GIBS tarapyndan üpjün edilýär we Hugging Face-de saklanýar. Ýerli döredilen reňk nusgasyna ýa-da diňe ekrandaky reňke seredip sanly temperaturany çaklamaň."
+};
+  Object.assign(translations, translationsTMGeographyLegend);
+  const translationsRUGeographyLegend = {
+  "This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.": "Эта карта отображается непосредственно из опубликованных растровых образцов Copernicus DEM. Цвета кодируют отобранную высоту в метрах; щелкните карту, чтобы проверить ближайшее значение сетки.",
+  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Цветовая шкала поставляется NASA GIBS и архивируется на Hugging Face. Не делайте выводы о численных температурах из местного образца или только из цвета экрана."
+};
+  Object.assign(translationsRU, translationsRUGeographyLegend);
+  const translationsTMSatelliteSourceNotes = {
+  "Optical indices and thermal infrared; LST is surface temperature, not flame temperature.": "Optiki indeksler we ýylylyk infragyzyl maglumatlary; LST ýer üstüniň temperaturasydyr, alawyň temperaturasy däl.",
+  "Multispectral surface reflectance; no thermal band.": "Köp spektrli ýerüsti şöhle serpikdirmesi; ýylylyk zolagy ýok.",
+  "C-band SAR backscatter; not a temperature measurement.": "C-zolakly SAR yzyna serpikmesi; temperatura ölçegi däl.",
+  "Terrain-corrected VV/VH backscatter.": "Ýer relýefine görä düzedilen VV/VH yzyna serpikmesi.",
+  "375 m active-fire detections; not a thermal image or crater temperature.": "375 m ölçegli işjeň ýangyn anyklamalary; ýylylyk şekili ýa-da krateriň temperaturasy däl.",
+  "Active-fire detections; coarse pixels cannot define the crater rim.": "Işjeň ýangyn anyklamalary; pes çözgüt krateriň gyrasyny kesgitlemäge mümkinçilik bermeýär.",
+  "Multispectral and thermal archive; no local product is assumed until published.": "Köp spektrli we ýylylyk arhiwi; çap edilýänçä ýerli önüm bar diýlip hasap edilmeýär."
+};
+  Object.assign(translations, translationsTMSatelliteSourceNotes);
+  const translationsRUSatelliteSourceNotes = {
+  "Optical indices and thermal infrared; LST is surface temperature, not flame temperature.": "Оптические индексы и тепловой инфракрасный; LST - температура поверхности, а не температура пламени.",
+  "Multispectral surface reflectance; no thermal band.": "Многоспектральное отражение поверхности; нет тепловой полосы.",
+  "C-band SAR backscatter; not a temperature measurement.": "C-диапазон SAR обратно рассеивается, а не измеряет температуру.",
+  "Terrain-corrected VV/VH backscatter.": "Обратный разброс VV/VH.",
+  "375 m active-fire detections; not a thermal image or crater temperature.": "375 м обнаружения активного огня, а не теплового изображения или температуры кратера.",
+  "Active-fire detections; coarse pixels cannot define the crater rim.": "Активное обнаружение огня; грубые пиксели не могут определить края кратера.",
+  "Multispectral and thermal archive; no local product is assumed until published.": "Мультиспектральный и термальный архив; до опубликования локальный продукт не предполагается."
+};
+  Object.assign(translationsRU, translationsRUSatelliteSourceNotes);
+  const translationsTMDEMExplorerLabels = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Türkmenistanyň sanly Copernicus DEM beýiklik rasterini öwreniň.",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 açyk COG · GLO-90 ätiýaçlyk çeşmesi",
+  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Türkmenistanyň çäginde metr bilen berlen beýiklik nusgalaryny öwreniň. Milli umumy görnüş rasteri umumylaşdyrylandyr we 30 m çözgütli karta däldir."
+};
+  Object.assign(translations, translationsTMDEMExplorerLabels);
+  const translationsRUDEMExplorerLabels = {
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Исследуйте числовой растр высот Copernicus DEM для Туркменистана.",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Открытый COG Copernicus DEM GLO-30 · резервное покрытие GLO-90",
+  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Изучайте выборочные значения высоты в метрах по всему Туркменистану. Национальный обзорный растр обобщён и не является картой с разрешением 30 м."
+};
+  Object.assign(translationsRU, translationsRUDEMExplorerLabels);
+  const translationsTMDEMMapLegend = {
+  "Source:": "Çeşme:",
+  "source resolution(s):": "Çeşmäniň çözgüdi:",
+  "national overview grid:": "Milli umumy görnüş torunyň ölçegi:",
+  "approximately": "takmynan",
+  "km spacing": "km tor aralygy",
+  "in-country samples:": "Ýurt içindäki nusgalar:",
+  "elevation range:": "Beýiklik aralygy:",
+  "This is a generalised national overview, not a 30 m map.": "Bu umumylaşdyrylan milli umumy görnüşdir, 30 m çözgütli karta däldir.",
+  "Loading the published Copernicus DEM raster and country boundary…": "Çap edilen Copernicus DEM rasteri we ýurt araçägi ýüklenýär…"
+};
+  Object.assign(translations, translationsTMDEMMapLegend);
+  const translationsRUDEMMapLegend = {
+  "Source:": "Источник:",
+  "source resolution(s):": "разрешение источника:",
+  "national overview grid:": "национальная обзорная сетка:",
+  "approximately": "примерно",
+  "km spacing": "шаг сетки, км",
+  "in-country samples:": "образцы внутри страны:",
+  "elevation range:": "диапазон высот:",
+  "This is a generalised national overview, not a 30 m map.": "Это обобщённая национальная обзорная карта, а не карта с разрешением 30 м.",
+  "Loading the published Copernicus DEM raster and country boundary…": "Загружается опубликованный растр Copernicus DEM и граница страны…"
+};
+  Object.assign(translationsRU, translationsRUDEMMapLegend);
+  let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
-  const translationMaps = {
-    tm: translationByKey,
-    tr: new Map(Object.entries(translationsTR).map(([source,target]) => [source.toLocaleLowerCase("en"),target])),
-    ru: new Map(Object.entries(translationsRU).map(([source,target]) => [source.toLocaleLowerCase("en"),target]))
-  };
-  const translationPattern = new RegExp(
-    sourceKeys.map(source => {
-      let escaped = source;
-      for (const special of ["\\", ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]"]) escaped = escaped.split(special).join("\\" + special);
-      const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
-      const right = /[A-Za-z0-9]$/.test(source) ? "(?![A-Za-z0-9])" : "";
-      return left + escaped + right;
-    }).join("|"),
-    "giu"
-  );
+  // All six non-English catalogues are loaded from complete, audited JSON dictionaries.
+  const translationMaps = {};
+  const localeFiles = {tm:"tm.json",tr:"tr.json",ru:"ru.json",de:"de.json",fr:"fr.json",ja:"ja.json"};
+  let translationPattern;
+  function rebuildTranslationPattern(){
+    translationPattern = new RegExp(
+      sourceKeys.map(source => {
+        let escaped = source;
+        for (const special of ["\\", ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]"]) escaped = escaped.split(special).join("\\" + special);
+        const left = /^[A-Za-z0-9]/.test(source) ? "(?<![A-Za-z0-9])" : "";
+        const right = /[A-Za-z0-9]$/.test(source) ? "(?![A-Za-z0-9])" : "";
+        return left + escaped + right;
+      }).join("|"),
+      "giu"
+    );
+  }
+  rebuildTranslationPattern();
+  async function ensureLocale(locale){
+    if(locale==="en"||translationMaps[locale])return;
+    const filename=localeFiles[locale];
+    if(!filename)throw new Error("Unsupported language: "+locale);
+    const response=await fetch("./locales/"+filename+"?v=20261230-locale-v3",{cache:"force-cache"});
+    if(!response.ok)throw new Error("Locale "+locale+" returned HTTP "+response.status);
+    const dictionary=await response.json();
+    const entries=Object.entries(dictionary||{}).filter(([key,value])=>typeof key==="string"&&typeof value==="string"&&value.trim());
+    if(entries.length<1100)throw new Error("Locale "+locale+" is incomplete: "+entries.length+" strings");
+    translationMaps[locale]=new Map(entries.map(([source,target])=>[source.toLocaleLowerCase("en"),target]));
+    sourceKeys=[...new Set([...sourceKeys,...entries.map(([source])=>source)])].sort((a,b)=>b.length-a.length);
+    rebuildTranslationPattern();
+  }
   const originals = new WeakMap();
   const lastApplied = new WeakMap();
   const attrOriginals = new WeakMap();
@@ -9099,28 +9700,56 @@
     }
   }
 
-  function setLanguage(next) {
-    language = ["en","tm","tr","ru"].includes(next) ? next : "en";
-    document.documentElement.lang = language === "tm" ? "tk" : language;
-    document.documentElement.dataset.language = language;
-    document.title = ({en:"Darvaza Watch — Environmental Observatory",tm:"Derweze Watch — Daşky gurşaw gözegçiligi",tr:"Darvaza Watch — Çevresel Gözlemevi",ru:"Darvaza Watch — Экологическая обсерватория"})[language];
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = ({tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",tr:"Darvaza gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan."})[language];
-    walk(document.body);
-    // Dynamic analysis panels can finish rendering in the same task as a language click.
-    // Repeat the translation walk after the DOM mutation queue settles so generated tables
-    // (including climate normals) switch language immediately and deterministically.
-    queueMicrotask(() => {
+  let languageRequest=0;
+  async function setLanguage(next) {
+    const request=++languageRequest;
+    const allowed=["en","tm","tr","ru","de","fr","ja"];
+    const target=allowed.includes(next)?next:"en";
+    try{await ensureLocale(target);}catch(error){
+      console.error("Language catalogue could not be loaded:",target,error);
+      if(request!==languageRequest)return;
+      language="en";
+      document.documentElement.lang="en";
+      document.documentElement.dataset.language="en";
       walk(document.body);
-      const climateHeader = document.querySelector("#climate-normals-result .climate-rainfall-table thead th");
-      if (climateHeader) climateHeader.textContent = ({tm:"Şäher",tr:"Şehir",ru:"Город",en:"City"})[language];
+      return;
+    }
+    if(request!==languageRequest)return;
+    language=target;
+    const htmlLanguage=({tm:"tk",en:"en",tr:"tr",ru:"ru",de:"de",fr:"fr",ja:"ja"})[language];
+    document.documentElement.lang=htmlLanguage;
+    document.documentElement.dataset.language=language;
+    document.title=({
+      en:"Darvaza Watch — Environmental Observatory",
+      tm:"Derweze Watch — Daşky gurşaw gözegçiligi",
+      tr:"Darvaza Watch — Çevresel Gözlemevi",
+      ru:"Darvaza Watch — Экологическая обсерватория",
+      de:"Darvaza Watch — Umweltobservatorium",
+      fr:"Darvaza Watch — Observatoire environnemental",
+      ja:"Darvaza Watch — 環境観測所"
+    })[language];
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta)meta.content=({
+      tm:"Derweze gaz krateriniň we Türkmenistanyň daşky gurşawynyň hemra arkaly gözegçiligi.",
+      tr:"Darvaza gaz krateri ve Türkmenistan çevresi için uydu tabanlı gözlem.",
+      ru:"Спутниковый мониторинг газового кратера Дарваза и окружающей среды Туркменистана.",
+      en:"Satellite observation and environmental monitoring for the Darvaza gas crater, Turkmenistan.",
+      de:"Satellitenbeobachtung und Umweltüberwachung des Gaskraters Darvaza in Turkmenistan.",
+      fr:"Observation satellitaire et suivi environnemental du cratère de gaz de Darvaza au Turkménistan.",
+      ja:"トルクメニスタンのダルヴァザ・ガスクレーター周辺の衛星観測と環境モニタリング。"
+    })[language];
+    walk(document.body);
+    queueMicrotask(()=>{
+      walk(document.body);
+      const climateHeader=document.querySelector("#climate-normals-result .climate-rainfall-table thead th");
+      if(climateHeader)climateHeader.textContent=({tm:"Şäher",tr:"Şehir",ru:"Город",en:"City",de:"Stadt",fr:"Ville",ja:"都市"})[language];
     });
-    document.querySelectorAll("[data-language]").forEach(button => {
-      const active = button.dataset.language === language;
+    document.querySelectorAll("[data-language]").forEach(button=>{
+      const active=button.dataset.language===language;
       button.classList.toggle("is-active",active);
       button.setAttribute("aria-pressed",String(active));
     });
-    try { localStorage.setItem("darvaza-watch-language",language); } catch (_) {}
+    try{localStorage.setItem("darvaza-watch-language",language);}catch(_){}
     document.dispatchEvent(new CustomEvent("darvaza-language-change",{detail:{language}}));
   }
 
@@ -9144,7 +9773,7 @@
       }
     } catch (_) {}
     if (saved === "tk") saved = "tm";
-    if (!["en","tm","tr","ru"].includes(saved)) saved = "tm";
+    if (!["en","tm","tr","ru","de","fr","ja"].includes(saved)) saved = "tm";
     setLanguage(saved);
     const observer = new MutationObserver(records => {
       if (translating) return;
