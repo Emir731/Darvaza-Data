@@ -661,8 +661,7 @@ try {
           return s && Number(s.pixel_count) > 0 && Number.isFinite(Number(s.mean_delta)) && Number.isFinite(Number(s.median_delta));
         });
         const fire = p.product === "fire" && [p.before_detection_count,p.after_detection_count,p.net_detection_change].every(v => v !== null && v !== undefined && Number.isFinite(Number(v)));
-        const scalar = p.mean_delta !== null && p.mean_delta !== undefined && Number.isFinite(Number(p.mean_delta));
-        return previews && (directional || fire || scalar);
+        return previews && (directional || fire);
       });
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
       const candidateAssets = candidateScenes.flatMap(x => x.assets || []);

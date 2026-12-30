@@ -221,9 +221,6 @@ function hasFireCountMetrics(pair){
  return String(pair?.product||"").toLowerCase()==="fire"&&
   [pair.before_detection_count,pair.after_detection_count,pair.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)));
 }
-function hasScalarChangeMetric(pair){
- return pair?.mean_delta!==null&&pair?.mean_delta!==undefined&&pair?.mean_delta!==""&&Number.isFinite(Number(pair.mean_delta));
-}
 function renderChangePairs(m){
  const root=$("change-viewer"),empty=$("change-empty"),select=$("change-pair-select");
  if(!root||!empty||!select)return;
@@ -239,7 +236,7 @@ function renderChangePairs(m){
  const pairs=source.map(p=>({...p,_previews:previewAssets(p)}))
   .filter(p=>p._previews.before&&p._previews.after&&p._previews.delta&&
    assetUrl(p._previews.before)&&assetUrl(p._previews.after)&&assetUrl(p._previews.delta)&&
-   (hasFourDirectionalMetrics(p)||hasFireCountMetrics(p)||hasScalarChangeMetric(p)))
+   (hasFourDirectionalMetrics(p)||hasFireCountMetrics(p)))
   .sort((a,b)=>String(b.after_date||"").localeCompare(String(a.after_date||"")));
  if(!pairs.length){root.hidden=true;empty.hidden=false;return}
  empty.hidden=true;root.hidden=false;
