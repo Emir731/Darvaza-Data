@@ -261,3 +261,30 @@
 .ce-map-popup dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0}.ce-map-popup dt{color:#63717a}.ce-map-popup dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
 .ce-map-popup-sectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0}.ce-map-popup-sector{display:grid;gap:2px;padding:6px;background:#edf2f4;border-radius:4px}.ce-map-popup-sector span{font-size:9px;color:#63717a;text-transform:uppercase}.ce-map-popup-sector b{font-size:13px;font-variant-numeric:tabular-nums}.ce-map-popup-sector small{font-size:9px;color:#63717a}
 .ce-map-popup-scale{display:grid;gap:3px;margin:8px 0;padding:7px;border:1px solid #d6dfe3;border-radius:4px}.ce-map-popup-scale span{font-size:10px;color:#46545c}
+
+
+/* Mobile map presentation: keep raster inside its frame and put all interpretation below. */
+#crater-evolution .ce-map-card{min-width:0;overflow:hidden}
+#crater-evolution #ce-map{width:100%;max-width:100%;overflow:hidden;isolation:isolate}
+#crater-evolution #ce-map .leaflet-popup{display:none!important}
+#crater-evolution .ce-compare-layers{display:grid;gap:12px;min-width:0;width:100%}
+#crater-evolution .ce-change-result,
+#crater-evolution .ce-map-quantitative-key,
+#crater-evolution .ce-map-result-note{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#crater-evolution .ce-map-quantitative-key{margin:12px 0;padding:14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;background:var(--surface-2)}
+#crater-evolution .ce-map-quantitative-key>strong{display:block;margin-bottom:10px;color:var(--text);font:10px var(--mono);letter-spacing:.07em}
+#crater-evolution .ce-delta-ramp{height:16px;width:100%;border-radius:4px;background:linear-gradient(90deg,#2166ac 0%,#f7f7f7 50%,#b2182b 100%);border:1px solid rgba(0,0,0,.12)}
+#crater-evolution .ce-delta-ramp-labels{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.4}
+#crater-evolution .ce-map-quantitative-key p{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+#crater-evolution .ce-map-quantitative-key b{color:var(--text);font-variant-numeric:tabular-nums}
+#crater-evolution .ce-map-result-note{padding:13px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+#crater-evolution .ce-map-result-note strong{font:10px var(--mono);letter-spacing:.06em;color:var(--text)}
+#crater-evolution .ce-map-result-note p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+@media(max-width:640px){
+ #crater-evolution .ce-map-card{padding:11px}
+ #crater-evolution #ce-map{height:340px;min-height:340px}
+ #crater-evolution .ce-map-quantitative-key{padding:12px}
+ #crater-evolution .ce-delta-ramp-labels{font-size:9px}
+ #crater-evolution .ce-map-quantitative-key p,
+ #crater-evolution .ce-map-result-note p{font-size:11px}
+}
