@@ -26,6 +26,7 @@ on:
       - "scripts/site-contract-check.py"
       - "scripts/elevation-cache-check.py"
       - "scripts/check-localization.mjs"
+      - "locales/**"
   push:
     branches:
       - feature/landsat-products-ui
@@ -58,6 +59,7 @@ on:
       - "assets/**"
       - "images/**"
       - "data/**"
+      - "locales/**"
   workflow_dispatch:
 
 concurrency:
