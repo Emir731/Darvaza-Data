@@ -1306,17 +1306,19 @@ function updateYearComparison(preferDate=false){
  const key=language||"en";
  const labels={
   en:"per source-sized cell",
-  tm:"çeşmäniň ölçegindäki öýjük başyna",
-  tr:"kaynak çözünürlüğündeki hücre başına",
-  ru:"на ячейку исходного разрешения",
-  de:"pro zellengroßer Quellauflösung",
+  tm:"çeşmäniň ölçegindäki her öýjük üçin",
+  tr:"kaynak çözünürlüğündeki her hücre için",
+  ru:"на каждую ячейку исходного разрешения",
+  de:"pro Rasterzelle in Quellauflösung",
   fr:"par cellule à la résolution de la source",
-  ja:"元データの解像度のセルあたり"
+  ja:"元データ解像度の各セルあたり"
  };
- return raw
-  .replace(/detections?\\s+per\\s+source-sized\\s+(?:grid\\s+)?cells?/ig,(labels[key]||labels.en)+" "+(key==="tm"?"anyklama":key==="tr"?"tespit":key==="ru"?"обнаружение":key==="de"?"Detektion":key==="fr"?"détection":key==="ja"?"検出":"detection"))
-  .replace(/per\\s+source-sized\\s+(?:grid\\s+)?cells?/ig,labels[key]||labels.en)
-  .replace(/source-sized\\s+(?:grid\\s+)?cells?/ig,labels[key]||labels.en);
+ if(/^(?:detections?|detection)\\s+per\\s+source-sized(?:\\s+grid)?\\s+cells?$/i.test(raw)){
+  const noun={en:"detections",tm:"anyklama",tr:"tespit",ru:"обнаружений",de:"Erkennungen",fr:"détections",ja:"検出"}[key]||"detections";
+  return noun+" "+(labels[key]||labels.en);
+ }
+ if(/^per\\s+source-sized(?:\\s+grid)?\\s+cells?$/i.test(raw))return labels[key]||labels.en;
+ return raw;
 }
 const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflectance")?"reflectance fraction":String(x.product||"").includes("backscatter")||["vv","vh"].includes(x.product)?"dB":["ndvi","ndmi","mndwi"].includes(x.product)?"index":""),units=localizeResultUnits(rawUnits),precision=units==="index"?3:2;
   const fmt=v=>(v>0?"+":"")+Number(v).toFixed(precision)+(units==="index"?"":(units?" "+units:""));
