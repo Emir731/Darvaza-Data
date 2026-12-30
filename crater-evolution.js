@@ -1288,7 +1288,7 @@ function updateYearComparison(preferDate=false){
   clearComparisonMap();return;
  }
  if(!matches.length){
-  report.textContent=rt("noPairForYears").replace("{a}",y1).replace("{b}",y2);
+  report.textContent=t("noPairForYears").replace("{a}",y1).replace("{b}",y2);
   if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>';
   clearComparisonMap();return;
  }
@@ -1303,24 +1303,24 @@ function updateYearComparison(preferDate=false){
   const sectorRows=["north","east","south","west"].map(k=>{
    const v=sectors[k];if(!v||!Number.isFinite(Number(v.mean_delta)))return "";
    const pos=Number(v.positive_change_area_km2||0),neg=Number(v.negative_change_area_km2||0);
-   return '<div class="ce-result-sector ce-result-sector-detail"><span>'+rt(k)+'</span><strong>'+fmt(v.mean_delta)+'</strong><small>'+rt("positiveSignal")+': '+pos.toFixed(3)+' km² · '+rt("negativeSignal")+': '+neg.toFixed(3)+' km²</small></div>';
+   return '<div class="ce-result-sector ce-result-sector-detail"><span>'+rt(k)+'</span><strong>'+fmt(v.mean_delta)+'</strong><small>'+t("positiveSignal")+': '+pos.toFixed(3)+' km² · '+t("negativeSignal")+': '+neg.toFixed(3)+' km²</small></div>';
   }).join("");
   const caution=active==="temperature"?rt("tempCaution"):active==="fire"?t("fireMapCaution"):active==="moisture"?t("moistureMapMeaning"):rt("indexCaution"),source=sourceForProduct(x);
   const isFire=String(x.product||"").toLowerCase()==="fire";
-  const fireCounts=isFire?'<div class="ce-fire-counts"><span>'+rt("beforeCount")+'<strong>'+Number(x.before_detection_count||0).toLocaleString()+'</strong></span><span>'+rt("afterCount")+'<strong>'+Number(x.after_detection_count||0).toLocaleString()+'</strong></span><span>'+rt("netCount")+'<strong>'+((Number(x.net_detection_change)>0?"+":"")+Number(x.net_detection_change||0).toLocaleString())+'</strong></span></div>':"";
-  const extent=summary.spatial_extent||rt("extentUnknown");
+  const fireCounts=isFire?'<div class="ce-fire-counts"><span>'+t("beforeCount")+'<strong>'+Number(x.before_detection_count||0).toLocaleString()+'</strong></span><span>'+t("afterCount")+'<strong>'+Number(x.after_detection_count||0).toLocaleString()+'</strong></span><span>'+t("netCount")+'<strong>'+((Number(x.net_detection_change)>0?"+":"")+Number(x.net_detection_change||0).toLocaleString())+'</strong></span></div>':"";
+  const extent=summary.spatial_extent||t("extentUnknown");
   const valid=Number.isFinite(Number(x.common_valid_pixel_pct))?Number(x.common_valid_pixel_pct).toFixed(1)+"%":"—";
   cards.push('<article class="ce-change-result"><div class="ce-change-result-top"><strong>'+escapeHtml(t(p.key))+'</strong><span>'+rt("available")+'</span></div>'+
    '<h5>'+rt("title")+'</h5><p>'+rt("period")+': '+x.before_date+' → '+x.after_date+'</p>'+
    (avg===null?"":'<div class="ce-result-average"><span>'+rt("average")+'</span><strong>'+fmt(avg)+'</strong></div>')+
-   '<div class="ce-result-meta"><span>'+rt("source")+': <b>'+escapeHtml(source)+'</b></span><span>'+rt("resolution")+': <b>'+escapeHtml(String(x.resolution_m||"—"))+' m</b></span><span>'+rt("validCoverage")+': <b>'+valid+'</b></span><span>'+rt("extent")+': <b>'+escapeHtml(extent)+'</b></span></div>'+
+   '<div class="ce-result-meta"><span>'+rt("source")+': <b>'+escapeHtml(source)+'</b></span><span>'+rt("resolution")+': <b>'+escapeHtml(String(x.resolution_m||"—"))+' m</b></span><span>'+t("validCoverage")+': <b>'+valid+'</b></span><span>'+t("extent")+': <b>'+escapeHtml(extent)+'</b></span></div>'+
    fireCounts+
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
   const href=x.assets?.delta_preview||x.layer_previews?.delta||x.preview;
   if(href)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href,product:x,meanDelta:avg,units});
  });
- report.textContent=matches.length+" "+rt("matchingProducts");
+ report.textContent=matches.length+" "+t("matchingProducts");
  if(layerInfo)layerInfo.innerHTML=cards.join("");
  if(ceChangeGroup&&ceMap){
   ceChangeGroup.clearLayers();
@@ -1332,24 +1332,24 @@ function updateYearComparison(preferDate=false){
    overlay.on("load",()=>{ceMap.getContainer().dataset.changeLayerStatus="loaded";});
    overlay.on("error",()=>{ceMap.getContainer().dataset.changeLayerStatus="error";console.warn("Published change preview failed to load:",url);});
    const isFire=String(item.product.product||"").toLowerCase()==="fire";
-   const scaleText=isFire?rt("fireScaleNote"):String(item.product.product||"")==="lst"?"RdBu_r · −15 to +15 °C · after − before":["ndvi","ndmi","mndwi"].includes(String(item.product.product||""))?"RdBu_r · −0.5 to +0.5 index · after − before":"RdBu_r · negative / zero / positive · after − before";
+   const scaleText=isFire?t("fireScaleNote"):String(item.product.product||"")==="lst"?"RdBu_r · −15 to +15 °C · after − before":["ndvi","ndmi","mndwi"].includes(String(item.product.product||""))?"RdBu_r · −0.5 to +0.5 index · after − before":"RdBu_r · negative / zero / positive · after − before";
    overlay.bindTooltip(escapeHtml(item.label)+" · "+escapeHtml(item.date)+" · "+escapeHtml(item.source)+" · "+escapeHtml(item.resolution)+" · "+escapeHtml(scaleText));
    const product=item.product,summary=product.spatial_change_summary||{},sectors=summary.sectors||{};
    const unit=item.units||"";
    const meanHtml=Number.isFinite(item.meanDelta)?'<div class="ce-map-popup-measure"><span>'+rt("average")+'</span><strong>'+((item.meanDelta>0?"+":"")+Number(item.meanDelta).toFixed(unit==="index"?3:2))+(unit==="index"?"":" "+escapeHtml(unit))+'</strong></div>':"";
-   const fireHtml=isFire?'<div class="ce-map-popup-counts"><span>'+rt("beforeCount")+' <b>'+Number(product.before_detection_count).toLocaleString()+'</b></span><span>'+rt("afterCount")+' <b>'+Number(product.after_detection_count).toLocaleString()+'</b></span><span>'+rt("netCount")+' <b>'+((Number(product.net_detection_change)>0?"+":"")+Number(product.net_detection_change).toLocaleString())+'</b></span></div>':"";
+   const fireHtml=isFire?'<div class="ce-map-popup-counts"><span>'+t("beforeCount")+' <b>'+Number(product.before_detection_count).toLocaleString()+'</b></span><span>'+t("afterCount")+' <b>'+Number(product.after_detection_count).toLocaleString()+'</b></span><span>'+t("netCount")+' <b>'+((Number(product.net_detection_change)>0?"+":"")+Number(product.net_detection_change).toLocaleString())+'</b></span></div>':"";
    const sectorHtml=["north","east","south","west"].map(direction=>{
     const sector=sectors[direction];
     if(!sector||!Number.isFinite(Number(sector.mean_delta))||!(Number(sector.pixel_count)>0))return "";
     const value=Number(sector.mean_delta),precision=unit==="index"?3:2;
-    return '<div class="ce-map-popup-sector"><span>'+rt(direction)+'</span><b>'+((value>0?"+":"")+value.toFixed(precision))+(unit==="index"?"":" "+escapeHtml(unit))+'</b><small>'+Number(sector.pixel_count).toLocaleString()+" "+rt("validPixels")+'</small></div>';
+    return '<div class="ce-map-popup-sector"><span>'+rt(direction)+'</span><b>'+((value>0?"+":"")+value.toFixed(precision))+(unit==="index"?"":" "+escapeHtml(unit))+'</b><small>'+Number(sector.pixel_count).toLocaleString()+" "+t("validPixels")+'</small></div>';
    }).join("");
    const coverage=Number.isFinite(Number(product.common_valid_pixel_pct))?Number(product.common_valid_pixel_pct).toFixed(1)+"%":"—";
    const explanation=isFire?t("fireMapMeaning"):t("deltaLayerMeaning"),caution=isFire?t("fireMapCaution"):t("deltaLayerCaution");
    const popup='<div class="ce-map-popup"><strong>'+escapeHtml(item.label)+'</strong><p>'+escapeHtml(item.date)+'</p>'+meanHtml+fireHtml+
-    '<dl><dt>'+rt("source")+'</dt><dd>'+escapeHtml(item.source)+'</dd><dt>'+rt("resolution")+'</dt><dd>'+escapeHtml(item.resolution)+'</dd><dt>'+rt("validCoverage")+'</dt><dd>'+coverage+'</dd><dt>CRS</dt><dd>'+escapeHtml(item.crs)+'</dd></dl>'+
+    '<dl><dt>'+rt("source")+'</dt><dd>'+escapeHtml(item.source)+'</dd><dt>'+rt("resolution")+'</dt><dd>'+escapeHtml(item.resolution)+'</dd><dt>'+t("validCoverage")+'</dt><dd>'+coverage+'</dd><dt>CRS</dt><dd>'+escapeHtml(item.crs)+'</dd></dl>'+
     (sectorHtml?'<div class="ce-map-popup-sectors">'+sectorHtml+'</div>':"")+
-    '<div class="ce-map-popup-scale"><b>'+rt("mapScaleTitle")+'</b><span>'+escapeHtml(scaleText)+'</span></div><p>'+escapeHtml(explanation)+'</p><p>'+escapeHtml(caution)+'</p></div>';
+    '<div class="ce-map-popup-scale"><b>'+t("mapScaleTitle")+'</b><span>'+escapeHtml(scaleText)+'</span></div><p>'+escapeHtml(explanation)+'</p><p>'+escapeHtml(caution)+'</p></div>';
    overlay.bindPopup(popup,{maxWidth:340});
    ceChangeGroup.addLayer(overlay);
   });
@@ -1364,7 +1364,7 @@ function updateYearComparison(preferDate=false){
     const value=Number(sector.mean_delta),label=(value>0?"+":"")+value.toFixed(precision)+(units==="index"?"":units?" "+units:"");
     const point=[lat+offsets[direction][0],lon+offsets[direction][1]];
     const marker=L.marker(point,{keyboard:false,icon:L.divIcon({className:"ce-sector-map-icon",html:'<span><b>'+rt(direction)+'</b><strong>'+escapeHtml(label)+'</strong></span>',iconSize:[126,42],iconAnchor:[63,21]})});
-    marker.bindTooltip(rt(direction)+" · "+label+" · "+Number(sector.pixel_count).toLocaleString()+" "+rt("validPixels"));
+    marker.bindTooltip(rt(direction)+" · "+label+" · "+Number(sector.pixel_count).toLocaleString()+" "+t("validPixels"));
     ceChangeGroup.addLayer(marker);
    }
   }
@@ -1374,8 +1374,8 @@ function updateYearComparison(preferDate=false){
  }
  if(layerInfo){
   const first=matches[0],fire=String(first.product||"")==="fire";
-  const mapKey='<section class="ce-map-quantitative-key"><strong>'+rt("mapScaleTitle")+'</strong><div class="ce-delta-ramp"></div><div class="ce-delta-ramp-labels"><span>'+rt("deltaNegative")+'</span><span>'+rt("deltaZero")+'</span><span>'+rt("deltaPositive")+'</span></div>'+
-   (fire?'<p>'+rt("fireScaleNote")+'</p><p>'+rt("beforeCount")+': <b>'+Number(first.before_detection_count||0).toLocaleString()+'</b> · '+rt("afterCount")+': <b>'+Number(first.after_detection_count||0).toLocaleString()+'</b> · '+rt("netCount")+': <b>'+((Number(first.net_detection_change)>0?"+":"")+Number(first.net_detection_change||0).toLocaleString())+'</b> '+rt("detections")+'</p>':
+  const mapKey='<section class="ce-map-quantitative-key"><strong>'+t("mapScaleTitle")+'</strong><div class="ce-delta-ramp"></div><div class="ce-delta-ramp-labels"><span>'+t("deltaNegative")+'</span><span>'+t("deltaZero")+'</span><span>'+t("deltaPositive")+'</span></div>'+
+   (fire?'<p>'+t("fireScaleNote")+'</p><p>'+t("beforeCount")+': <b>'+Number(first.before_detection_count||0).toLocaleString()+'</b> · '+t("afterCount")+': <b>'+Number(first.after_detection_count||0).toLocaleString()+'</b> · '+t("netCount")+': <b>'+((Number(first.net_detection_change)>0?"+":"")+Number(first.net_detection_change||0).toLocaleString())+'</b> '+t("detections")+'</p>':
     '<p>'+(String(first.product||"")==="lst"?"RdBu_r scale: −15 to +15 °C.":["ndvi","ndmi","mndwi"].includes(String(first.product||""))?"RdBu_r scale: −0.5 to +0.5 index.":"Colours show negative, zero and positive after-minus-before differences; use the measured values above.")+'</p>')+
    '</section>';
   layerInfo.insertAdjacentHTML("beforeend",mapKey+'<div class="ce-map-result-note"><strong>'+rt("map")+'</strong><p>'+(fire?t("fireMapMeaning"):t("deltaLayerMeaning"))+'</p><p>'+(fire?t("fireMapCaution"):t("deltaLayerCaution"))+'</p></div>');
