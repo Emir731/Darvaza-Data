@@ -43,8 +43,8 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /ce-map-quantitative-key/);
   assert.match(crater, /before_detection_count/);
   assert.match(crater, /net_detection_change/);
-  assert.match(crater, /sector\\.median_delta/);
-  assert.match(crater, /if\\(hasPublishedSectorMetrics\\(product\\)\\)return Boolean/);
+  assert.match(crater, /sector\.median_delta/);
+  assert.match(crater, /if\(hasPublishedSectorMetrics\(product\)\)return Boolean/);
   assert.match(crater, /return false;/);
   assert.match(crater, /fireScaleNote/);
   assert.match(crater, /fireMapMeaning: "Karta saýlanan döwürlerde/);
