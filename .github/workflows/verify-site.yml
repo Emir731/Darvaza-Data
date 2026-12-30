@@ -280,6 +280,7 @@ jobs:
           fi
           node scripts/checkpoint-run.mjs crater-three-device-rounds --files index.html i18n.js crater-evolution.js crater-evolution.css tests/crater-evolution-responsive.mjs manifest-live.json -- node tests/crater-evolution-responsive.mjs
       - name: Verify deployed GitHub Pages ten times
+        if: github.event_name != 'pull_request'
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
@@ -302,21 +303,25 @@ jobs:
             sleep 10
           done
       - name: Full functional smoke check on live GitHub Pages
+        if: github.event_name != 'pull_request'
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
         run: node scripts/checkpoint-run.mjs live-smoke --files index.html app.js i18n.js country-explorer.js crater-evolution.js crater-evolution.css tests/site-smoke.mjs -- node tests/site-smoke.mjs
       - name: Ten responsive layout rounds on live GitHub Pages
+        if: github.event_name != 'pull_request'
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
         run: node scripts/checkpoint-run.mjs live-responsive-ten-rounds --files index.html styles.css mobile.css country-explorer.css crater-evolution.css tests/responsive-layout.mjs -- node tests/responsive-layout.mjs
       - name: Three crater evolution rounds on live GitHub Pages
+        if: github.event_name != 'pull_request'
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
         run: node scripts/checkpoint-run.mjs live-crater-three-device-rounds --files index.html i18n.js crater-evolution.js crater-evolution.css tests/crater-evolution-responsive.mjs manifest-live.json -- node tests/crater-evolution-responsive.mjs
       - name: Review all geography layers with three personas, three passes each on live Pages
+        if: github.event_name != 'pull_request'
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           BASE_URL: https://emir731.github.io/Darvaza-Data/
