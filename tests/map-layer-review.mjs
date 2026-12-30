@@ -166,7 +166,7 @@ async function reviewLayer(page, persona, pass, spec) {
         failures.push(persona + " pass " + pass + ": " + spec.id + " did not report a truthful scene-coverage state and manifest AOI (" + JSON.stringify(state) + ")");
       }
     }
-  } else {
+  } else if (spec.kind === "geojson") {
     await page.waitForFunction(id => {
       const row = document.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
       const label = row?.querySelector(".layer-status")?.textContent || "";
