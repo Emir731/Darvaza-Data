@@ -104,7 +104,7 @@ test("live comparison fallback restores exact-ID preview paths and locale unit s
   assert.match(app, /const fallbackAssets=fallback\.assets\|\|\{\}/);
   assert.match(app, /mergedAssets=\{\.\.\.fallbackAssets,\.\.\.liveAssets\}/);
   assert.match(crater, /function localizeResultUnits\(value\)/);
-  assert.match(crater, /per\s+source-sized/);
+  assert.ok(crater.includes(String.raw\`per\\s+source-sized\`), "source-sized unit matcher missing");
   for (const locale of ["tm","tr","ru","de","fr","ja"]) {
     const data = JSON.parse(readFileSync(new URL("../locales/" + locale + ".json", import.meta.url), "utf8"));
     assert.ok(data["per source-sized cell"], locale + " missing source-resolution unit translation");
