@@ -1584,5 +1584,8 @@
   "Terrain-corrected VV/VH backscatter.": "Terrain-korrigierte VV/VH Backscatter.",
   "375 m active-fire detections; not a thermal image or crater temperature.": "375 m-Aktivfeuererkennung; keine Wärmebild- oder Kratertemperatur.",
   "Active-fire detections; coarse pixels cannot define the crater rim.": "Aktivfeuererkennung; grobe Pixel können den Kraterrand nicht definieren.",
-  "Multispectral and thermal archive; no local product is assumed until published.": "Multispektrales und thermisches Archiv; kein lokales Produkt wird bis zur Veröffentlichung angenommen."
+  "Multispectral and thermal archive; no local product is assumed until published.": "Multispektrales und thermisches Archiv; kein lokales Produkt wird bis zur Veröffentlichung angenommen.",
+  "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Erkunden Sie ein numerisches Copernicus DEM Höhenraster für Turkmenistan.",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 öffentlich COG · GLO-90 Fallback",
+  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Erkunden Sie die beprobte Höhe in Metern über Turkmenistan. Das nationale Übersichtsraster ist verallgemeinert und kein 30 m-Display."
 }
