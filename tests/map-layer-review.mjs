@@ -81,6 +81,13 @@ async function reviewLayer(page, persona, pass, spec) {
         state.maximum <= state.minimum || state.width !== 720 || state.height !== 540) {
       failures.push(persona + " pass " + pass + ": numeric 2D Copernicus DEM did not load a valid national raster (" + JSON.stringify(state) + ")");
     }
+    // The DOM row is marked ready immediately after the overlay is added;
+    // wait for the browser to decode the generated PNG before inspecting it.
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll("#country-map img.leaflet-image-layer")].some(image =>
+        image.complete && image.naturalWidth === 720 && image.naturalHeight === 540 &&
+        image.src.startsWith("data:image/png")
+      ), { timeout: 15000 }).catch(() => {});
     const raster = await page.locator("#country-map img.leaflet-image-layer").evaluateAll(images =>
       images.map(image => ({ loaded: image.complete && image.naturalWidth > 0, width: image.naturalWidth, height: image.naturalHeight, src: image.src.slice(0, 40) }))
     );
