@@ -16,9 +16,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Dispatch the previously failed site verification once after recovery
+      - name: Wait for the repaired Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 180); do
+            run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=30" --jq '[.workflow_runs[] | select(.name == "Deploy Darvaza Watch" and .head_branch == "main")][0]')"
+            status="$(printf '%s' "$run" | jq -r '.status // "missing"')"
+            conclusion="$(printf '%s' "$run" | jq -r '.conclusion // ""')"
+            number="$(printf '%s' "$run" | jq -r '.run_number // "unknown"')"
+            echo "Pages deployment #${number}: ${status} ${conclusion}"
+            if [ "$status" = "completed" ]; then
+              [ "$conclusion" = "success" ] || { echo "Pages deployment did not succeed." >&2; exit 1; }
+              break
+            fi
+            sleep 60
+          done
+          [ "$status" = "completed" ] && [ "$conclusion" = "success" ] || { echo "Timed out waiting for Pages deployment." >&2; exit 1; }
+      - name: Dispatch responsive and live Pages verification
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh workflow run verify-site.yml --ref main
-          echo "Dispatched responsive and live GitHub Pages verification against the recovered canonical dataset."
+          echo "Dispatched responsive and live GitHub Pages verification after successful deployment."
