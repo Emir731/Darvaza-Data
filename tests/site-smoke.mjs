@@ -654,7 +654,15 @@ try {
       const pairs = (m.change_products && m.change_products.length ? m.change_products : m.before_after_pairs) || [];
       const usablePairs = pairs.filter(p => {
         const a = p.assets || {};
-        return [a.before_preview, a.after_preview, a.delta_preview].every(v => typeof v === "string" && v.trim().length > 0);
+        const previews = [a.before_preview, a.after_preview, a.delta_preview].every(v => typeof v === "string" && v.trim().length > 0);
+        const sectors = p.spatial_change_summary?.sectors || {};
+        const directional = ["north","east","south","west"].every(key => {
+          const s = sectors[key];
+          return s && Number(s.pixel_count) > 0 && Number.isFinite(Number(s.mean_delta)) && Number.isFinite(Number(s.median_delta));
+        });
+        const fire = p.product === "fire" && [p.before_detection_count,p.after_detection_count,p.net_detection_change].every(v => v !== null && v !== undefined && Number.isFinite(Number(v)));
+        const scalar = p.mean_delta !== null && p.mean_delta !== undefined && Number.isFinite(Number(p.mean_delta));
+        return previews && (directional || fire || scalar);
       });
       const pairAssets = pairs.flatMap(p => Object.values(p.assets || {})).filter(v => typeof v === "string");
       const candidateAssets = candidateScenes.flatMap(x => x.assets || []);
@@ -728,6 +736,9 @@ try {
       temperatureValueCount: document.querySelectorAll("#thermal-panel .temperature-summary b").length,
       directionalChangeCount: document.querySelectorAll("#change-metadata .directional-change > span").length,
       changeMetadataText: document.querySelector("#change-metadata")?.textContent || "",
+      changeQuantitativeLegend: !!document.querySelector("#change-metadata .change-delta-key"),
+      changeHasNoDataPlaceholder: /NO VALID PIXELS/i.test(document.querySelector("#change-metadata")?.textContent || ""),
+      fireCountSummary: !!document.querySelector("#change-metadata .fire-detection-counts"),
       aiAttributionLinks: [...document.querySelectorAll("a[href]")].filter(a => /client=chatgpt|source=mcp|utm_source=chatgpt/i.test(a.href)).length,
       thermalImages: document.querySelectorAll("#thermal-panel .analysis-thumb img").length,
       thermalImagesLoaded: [...document.querySelectorAll("#thermal-panel .analysis-thumb img")].filter(img => img.complete && img.naturalWidth > 0).length,
@@ -763,7 +774,9 @@ try {
     if (!state.thermalPanelText.includes("ST_B10") || !state.thermalPanelText.includes("ST_B6") || state.thermalPanelText.includes("Loading published")) failures.push(`${viewport.name}: thermal panel does not identify the Landsat ST_B10/ST_B6 sensor mapping`);
     if (state.temperatureValueCount < 12) failures.push(`${viewport.name}: numeric min/median/mean/max surface temperatures are missing from the three latest scenes`);
     if (state.aiAttributionLinks !== 0) failures.push(`${viewport.name}: public links expose integration/AI attribution parameters`);
-    if (state.changeViewerVisible && state.directionalChangeCount !== 4) failures.push(`${viewport.name}: north/east/south/west change summaries are missing`);
+    if (state.changeViewerVisible && state.changeHasNoDataPlaceholder) failures.push(`${viewport.name}: selected pair still displays a false NO VALID PIXELS placeholder`);
+    if (state.changeViewerVisible && !state.changeQuantitativeLegend) failures.push(`${viewport.name}: selected change layer has no quantitative colour key`);
+    if (state.changeViewerVisible && state.directionalChangeCount !== 4 && !state.fireCountSummary) failures.push(`${viewport.name}: selected product has neither four valid directional summaries nor FIRMS detection totals`);
     if (state.changeViewerVisible && !state.changeMetadataText.includes("3 KM")) failures.push(`${viewport.name}: directional summary does not identify its crater-centred 3 km window`);
     if (state.changeViewerVisible && !state.changeMetadataText.includes("validated boundaries")) failures.push(`${viewport.name}: crater expansion caveat is missing`);
     const footprintReady = state.footprintPanelText.includes("SENTINEL-2 CATALOGUE SCENES") || state.footprintPanelText.includes("SCENES SEGMENTED");
