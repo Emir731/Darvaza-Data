@@ -25,4 +25,17 @@ test("German, French, Japanese, Turkish and Russian dictionaries are substantive
     assert.ok(Object.values(dictionary).every(value => typeof value === "string" && value.trim()), name + " contains empty translations");
   }
   assert.ok(Object.values(dictionaries.tm).every(value => !/[А-Яа-яЁё]/.test(value)), "Turkmen catalogue contains Russian/Cyrillic text");
+  const dynamicMapLabels = [
+    "BEFORE DETECTIONS","AFTER DETECTIONS","NET CHANGE","MAP COLOUR SCALE",
+    "LESS / NEGATIVE","NO CHANGE","MORE / POSITIVE","COMMON VALID COVERAGE",
+    "PIXELS","NO VALID PIXELS","NORTH","EAST","SOUTH","WEST",
+    "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW",
+    "FIRMS hotspot detections are counts per source-sized grid cell, not a fire perimeter or heat map. Zero detections do not prove that no fire occurred."
+  ];
+  for (const name of ["tm","tr","ru","de","fr","ja"]) {
+    for (const key of dynamicMapLabels) {
+      assert.ok(dictionaries[name][key], name + " missing dynamic map label: " + key);
+      assert.notEqual(dictionaries[name][key], key, name + " leaves dynamic map label in English: " + key);
+    }
+  }
 });
