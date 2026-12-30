@@ -63,27 +63,13 @@ try {
       });
     }
     let elevationRequestCount = 0;
-    let elevation429Count = 0;
+    // Keep the shared published DEM cache available to both the 2D relief layer
+    // and elevation profile. The API retry branch is covered by source-level
+    // regression tests; this browser smoke test verifies the production cache path.
     await page.route("https://api.open-meteo.com/v1/elevation**", async route => {
       elevationRequestCount++;
-      if (elevationRequestCount === 1) {
-        elevation429Count++;
-        await route.fulfill({ status: 429, headers: { "Retry-After": "0" }, body: "rate limited" });
-        return;
-      }
-      const url = new URL(route.request().url());
-      const count = (url.searchParams.get("latitude") || "").split(",").length;
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({ elevation: Array.from({ length: count }, (_, index) => 100 + index * 2) })
-      });
+      await route.fulfill({ status: 500, contentType: "text/plain", body: "unexpected API fallback while published DEM cache is available" });
     });
-    // Force the live-API fallback so this test actually exercises the 429 retry path;
-    // production runs should use the published elevation cache when it is available.
-    await page.route("**/geography/assets/elevation-cache.json*", route =>
-      route.fulfill({ status: 404, contentType: "text/plain", body: "cache intentionally unavailable in retry test" })
-    );
     await page.route("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi**", async route => {
       const requestUrl = new URL(route.request().url());
       if ((requestUrl.searchParams.get("REQUEST") || "").toLowerCase() === "describedomains") {
@@ -115,13 +101,12 @@ try {
     await page.waitForFunction(() => !!document.querySelector("#elevation-profile-result svg"), null, { timeout: 12000 }).catch(() => {
       failures.push(`${viewport.name}: elevation profile did not recover from a simulated HTTP 429 response`);
     });
-    if (elevation429Count !== 1 || elevationRequestCount < 2) {
-      failures.push(`${viewport.name}: elevation profile did not retry its simulated 429 response (429=${elevation429Count}, requests=${elevationRequestCount})`);
+    if (elevationRequestCount !== 0) {
+      failures.push(`${viewport.name}: published DEM profile unexpectedly fell back to the elevation API (${elevationRequestCount} request(s))`);
     }
-    const elevationRequestsAfterFirstLoad = elevationRequestCount;
     await elevationProfileButton.click();
     await page.waitForTimeout(200);
-    if (elevationRequestCount !== elevationRequestsAfterFirstLoad) {
+    if (elevationRequestCount !== 0) {
       failures.push(`${viewport.name}: cached elevation profile unexpectedly called the API again`);
     }
     if (viewport.name === "desktop") {
