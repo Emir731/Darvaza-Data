@@ -9537,13 +9537,13 @@
   Object.assign(translationsRU, translationsRUSatelliteSourceNotes);
   const translationsTMDEMExplorerLabels = {
   "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Türkmenistanyň sanly Copernicus DEM beýiklik rasterini öwreniň.",
-  "Открытый COG Copernicus DEM GLO-30 · резервное покрытие GLO-90": "Copernicus DEM GLO-30 açyk COG · GLO-90 ätiýaçlyk çeşmesi",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 açyk COG · GLO-90 ätiýaçlyk çeşmesi",
   "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Türkmenistanyň çäginde metr bilen berlen beýiklik nusgalaryny öwreniň. Milli umumy görnüş rasteri umumylaşdyrylandyr we 30 m çözgütli karta däldir."
 };
   Object.assign(translations, translationsTMDEMExplorerLabels);
   const translationsRUDEMExplorerLabels = {
   "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Исследуйте числовой растр высот Copernicus DEM для Туркменистана.",
-  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 public COG · GLO-90 fallback",
+  "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Открытый COG Copernicus DEM GLO-30 · резервное покрытие GLO-90",
   "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Изучайте выборочные значения высоты в метрах по всему Туркменистану. Национальный обзорный растр обобщён и не является картой с разрешением 30 м."
 };
   Object.assign(translationsRU, translationsRUDEMExplorerLabels);
