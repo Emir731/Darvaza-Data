@@ -27,6 +27,11 @@ try {
       if (/request=getlegendgraphic|request=getcapabilities|\/legend\?f=pjson/.test(url)) legendProviderRequests++;
     });
     page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error" && /COPERNICUS DEM|Published Copernicus raster cache/i.test(message.text())) {
+        pageErrors.push("browser console: " + message.text());
+      }
+    });
     if (viewport.name === "desktop") {
       await page.route("https://archive-api.open-meteo.com/v1/archive**", async route => {
         const url = new URL(route.request().url());
@@ -233,16 +238,42 @@ try {
     if (await topographyToggle.count() !== 1) {
       failures.push(`${viewport.name}: numeric Copernicus DEM layer toggle is missing`);
     } else {
-      await topographyToggle.check();
-      const demReady = await page.waitForFunction(() => {
+      const demAssetCheck = await page.evaluate(async () => {
+        try {
+          const response = await fetch("./geography/assets/elevation-cache.json", { cache: "no-store" });
+          return { ok: response.ok, status: response.status, type: response.headers.get("content-type") };
+        } catch (error) { return { ok: false, error: error.message }; }
+      });
+      const boundaryCheck = await page.evaluate(async () => {
+        try {
+          const response = await fetch("./geography/turkmenistan-boundary.geojson", { cache: "no-store" });
+          const feature = response.ok ? await response.json() : null;
+          return { ok: response.ok, status: response.status, type: feature?.type, geometry: feature?.geometry?.type };
+        } catch (error) { return { ok: false, error: error.message }; }
+      });
+      await topographyToggle.click();
+      const demState = await page.waitForFunction(() => {
         const row = document.querySelector('[data-layer-id="topography"]');
-        const legend = document.querySelector("#country-active-legend .dem-legend");
-        return row?.dataset.status === "available" &&
-          row.querySelector(".layer-status")?.textContent.includes("COPERNICUS DEM") &&
-          !!legend;
-      }, null, { timeout: 45000 }).then(() => true).catch(() => false);
-      if (!demReady) failures.push(`${viewport.name}: numeric DEM did not render into the 2D relief map and elevation legend`);
-      await topographyToggle.uncheck();
+        if (!row) return false;
+        if (row.dataset.status === "available" || row.dataset.status === "error") {
+          return {
+            status: row.dataset.status,
+            detail: row.querySelector(".layer-status")?.title || "",
+            label: row.querySelector(".layer-status")?.textContent || "",
+            samples: row.dataset.elevationSamples || ""
+          };
+        }
+        return false;
+      }, null, { timeout: 45000 }).then(handle => handle.jsonValue()).catch(() => null);
+      const demReady = demState?.status === "available" &&
+        demState.label.includes("COPERNICUS DEM") &&
+        await page.locator("#country-active-legend .dem-legend").count() === 1 &&
+        await topographyToggle.isChecked();
+      if (!demReady) {
+        const relevantErrors = pageErrors.filter(message => /COPERNICUS DEM|Published Copernicus raster cache/i.test(message));
+        failures.push(`${viewport.name}: numeric DEM 2D layer failed; state=${JSON.stringify(demState)}; asset=${JSON.stringify(demAssetCheck)}; boundary=${JSON.stringify(boundaryCheck)}; browserErrors=${relevantErrors.join(" | ")}`);
+      }
+      if (await topographyToggle.isChecked()) await topographyToggle.uncheck();
     }
     const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
     if (await whyMapToggle.count() !== 1) {
