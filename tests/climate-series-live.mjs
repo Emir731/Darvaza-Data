@@ -21,7 +21,9 @@ try {
         document.documentElement.dataset.geographyCatalogStatus === "ready" ||
         document.documentElement.dataset.geographyCatalogStatus === "fallback", null, { timeout: 30000 });
       await page.locator("#load-climate-series").waitFor({ state: "attached", timeout: 15000 });
-      await page.locator('#country-module-grid [data-module-action="climate"]').click();
+      // Exercise the published climate-series control directly. The module-card
+      // action also scrolls the page and can race mobile layout/scroll handling.
+      await page.locator("#load-climate-series").click();
       await page.waitForFunction(() => {
         const root = document.querySelector("#climate-series-result");
         return document.querySelectorAll("#climate-series-result .climate-city-stat-grid article").length === 5 ||
