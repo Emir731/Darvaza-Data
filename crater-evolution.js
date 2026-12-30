@@ -1275,6 +1275,8 @@ function updateYearComparison(preferDate=false){
  const p=PARAMS.find(x=>x.id===active)||PARAMS[0],types=productTypesFor(active),dateSelect=$("ce-date-pair");
  const yearPairAvailable=moduleYearPairs(active).some(pair=>pair.from===y1&&pair.to===y2);
  let matches=[];
+ const noProductHtml=active==="fire"?
+  '<div class="ce-map-result-note"><p>'+t("fireMapMeaning")+'</p><p>'+t("fireMapCaution")+'</p><p>'+t("mapNoProduct")+'</p></div>':"";
  if(!preferDate&&yearPairAvailable){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&hasComparableProductMetrics(x)&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  }else if(dateSelect&&!$("ce-date-compare")?.hidden&&dateSelect.value){
@@ -1284,12 +1286,12 @@ function updateYearComparison(preferDate=false){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&hasComparableProductMetrics(x)&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  }else{
   report.textContent=rt("noYears");
-  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>';
+  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>'+noProductHtml;
   clearComparisonMap();return;
  }
  if(!matches.length){
   report.textContent=t("noPairForYears").replace("{a}",y1).replace("{b}",y2);
-  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>';
+  if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>'+noProductHtml;
   clearComparisonMap();return;
  }
  const cards=[],mapItems=[];

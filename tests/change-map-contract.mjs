@@ -53,6 +53,9 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /ce-map-popup-sectors/);
   assert.match(crater, /ce-map-popup-measure/);
   assert.match(crater, /mapScaleTitle/);
+  assert.match(crater, /const noProductHtml=active==="fire"/);
+  assert.match(crater, /t\("fireMapMeaning"\)/);
+  assert.match(crater, /t\("fireMapCaution"\)/);
   assert.match(crater, /fireScaleNote/);
   assert.match(crater, /fireMapMeaning: "Karta saýlanan döwürlerde/);
   assert.match(crater, /fireMapMeaning: "The map shows FIRMS hotspot detection-count/);
