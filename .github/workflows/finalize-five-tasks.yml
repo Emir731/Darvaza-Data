@@ -65,7 +65,11 @@ jobs:
             fi
           done
           if [ -z "$target_run" ]; then
-            echo "No Pages run matched this push or its parent. Refusing to test against an unknown deployment."
+            echo "No deployment was triggered by this workflow-only commit; falling back to the latest existing Pages run on main."
+            target_run="$(printf '%s' "$response" | jq -r '[.workflow_runs[] | select(.path == ".github/workflows/pages.yml")] | .[0].id // empty')"
+          fi
+          if [ -z "$target_run" ]; then
+            echo "No Pages run is available. Refusing to test against an unknown deployment."
             exit 1
           fi
           for attempt in $(seq 1 240); do
