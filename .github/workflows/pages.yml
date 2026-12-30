@@ -43,7 +43,7 @@ jobs:
           set -euo pipefail
           quiet_rounds=0
           for attempt in $(seq 1 175); do
-            response="$(curl --fail --silent --show-error --retry 2 --retry-delay 5 \
+            response="$(curl --fail --silent --show-error --retry 2 --retry-delay 2 --connect-timeout 15 --max-time 45 \
               -H "Accept: application/vnd.github+json" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
               -H "Authorization: Bearer ${GH_TOKEN}" \
@@ -60,7 +60,7 @@ jobs:
               quiet_rounds=0
               echo "$active Darvaza Pipeline workflow run(s) are queued or active; waiting before reading the manifest."
             fi
-            sleep 120
+            sleep 15
           done
           echo "Darvaza Pipeline did not become idle within 72 minutes; refusing to verify/deploy against a moving manifest."
           exit 1
