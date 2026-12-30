@@ -137,7 +137,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 2 "$BASE_URL" --output .github-checkpoints/live-index.html
-          node scripts/checkpoint-run.mjs live-desktop-mobile --files .github-checkpoints/live-index.html tests/map-layer-review.mjs tests/responsive-layout.mjs tests/site-smoke.mjs app.js crater-evolution.js i18n.js -- bash -euo pipefail -c '
+          node scripts/checkpoint-run.mjs live-desktop-mobile --files .github-checkpoints/live-index.html tests/map-layer-review.mjs tests/responsive-layout.mjs tests/site-smoke.mjs app.js crater-evolution.js country-explorer.js i18n.js locales/tm.json locales/tr.json locales/ru.json locales/de.json locales/fr.json locales/ja.json -- bash -euo pipefail -c '
             npm install --no-save playwright@1.56.1
             npx playwright install --with-deps chromium
             BASE_URL="$BASE_URL" node tests/map-layer-review.mjs
