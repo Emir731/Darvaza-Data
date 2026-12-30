@@ -70,7 +70,7 @@ function publishedChangeProducts(){
  const current=manifest?.change_products;
  return Array.isArray(current)&&current.length?current:(manifest?.before_after_pairs||[]);
 }
-// Year-to-year controls must use distinct calendar years only; same-year pairs stay in the date-pair selector.
+// Year-to-year controls use UTC calendar years and exclude same-year pairs; those remain in the date-pair selector.
 function moduleYearPairs(moduleId){
  const types=productTypesFor(moduleId),seen=new Set();
  return publishedChangeProducts().filter(p=>types.includes(String(p.product||"").toLowerCase()))
