@@ -158,7 +158,7 @@ def main():
     requested[CRATER_PHOTO_URL] = "./site-assets/darvaza-crater-reference.jpg"
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     results = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(download, (url, fixed, url in optional_urls)) for url, fixed in requested.items()]
         for future in concurrent.futures.as_completed(futures):
             url, name = future.result()
