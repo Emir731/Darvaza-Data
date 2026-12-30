@@ -9515,6 +9515,26 @@
   "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Цветовая шкала поставляется NASA GIBS и архивируется на Hugging Face. Не делайте выводы о численных температурах из местного образца или только из цвета экрана."
 };
   Object.assign(translationsRU, translationsRUGeographyLegend);
+  const translationsTMSatelliteSourceNotes = {
+  "Optical indices and thermal infrared; LST is surface temperature, not flame temperature.": "Optiki indeksler we ýylylyk infragyzyl maglumatlary; LST ýer üstüniň temperaturasydyr, alawyň temperaturasy däl.",
+  "Multispectral surface reflectance; no thermal band.": "Köp spektrli ýerüsti şöhle serpikdirmesi; ýylylyk zolagy ýok.",
+  "C-band SAR backscatter; not a temperature measurement.": "C-zolakly SAR yzyna serpikmesi; temperatura ölçegi däl.",
+  "Terrain-corrected VV/VH backscatter.": "Ýer relýefine görä düzedilen VV/VH yzyna serpikmesi.",
+  "375 m active-fire detections; not a thermal image or crater temperature.": "375 m ölçegli işjeň ýangyn anyklamalary; ýylylyk şekili ýa-da krateriň temperaturasy däl.",
+  "Active-fire detections; coarse pixels cannot define the crater rim.": "Işjeň ýangyn anyklamalary; pes çözgüt krateriň gyrasyny kesgitlemäge mümkinçilik bermeýär.",
+  "Multispectral and thermal archive; no local product is assumed until published.": "Köp spektrli we ýylylyk arhiwi; çap edilýänçä ýerli önüm bar diýlip hasap edilmeýär."
+};
+  Object.assign(translations, translationsTMSatelliteSourceNotes);
+  const translationsRUSatelliteSourceNotes = {
+  "Optical indices and thermal infrared; LST is surface temperature, not flame temperature.": "Оптические индексы и тепловой инфракрасный; LST - температура поверхности, а не температура пламени.",
+  "Multispectral surface reflectance; no thermal band.": "Многоспектральное отражение поверхности; нет тепловой полосы.",
+  "C-band SAR backscatter; not a temperature measurement.": "C-диапазон SAR обратно рассеивается, а не измеряет температуру.",
+  "Terrain-corrected VV/VH backscatter.": "Обратный разброс VV/VH.",
+  "375 m active-fire detections; not a thermal image or crater temperature.": "375 м обнаружения активного огня, а не теплового изображения или температуры кратера.",
+  "Active-fire detections; coarse pixels cannot define the crater rim.": "Активное обнаружение огня; грубые пиксели не могут определить края кратера.",
+  "Multispectral and thermal archive; no local product is assumed until published.": "Мультиспектральный и термальный архив; до опубликования локальный продукт не предполагается."
+};
+  Object.assign(translationsRU, translationsRUSatelliteSourceNotes);
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
