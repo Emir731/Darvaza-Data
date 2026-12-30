@@ -197,7 +197,7 @@ async function reviewPersona(persona, pass) {
   await page.setViewportSize(persona.viewport);
   page.setDefaultTimeout(12000);
   const pageErrors = [];
-  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("pageerror", error => pageErrors.push(error.stack || error.message));
   // Only count failed requests from Macrostrat; NASA GIBS and other providers are audited separately.
   const macrostratTileFailures = new Set();
   page.on("console", message => {
