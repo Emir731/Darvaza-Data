@@ -1587,5 +1587,14 @@
   "Multispectral and thermal archive; no local product is assumed until published.": "Multispectral ve termal arşiv; yayınlanmaya kadar yerel bir ürün kabul edilmez.",
   "Explore a numeric Copernicus DEM elevation raster for Turkmenistan.": "Türkmenistan için sayısal bir Copernicus DEM yükseltgenini keşfedin.",
   "Copernicus DEM GLO-30 public COG · GLO-90 fallback": "Copernicus DEM GLO-30 halk COG · GLO-90 geri dönüş",
-  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Türkmenistan'da metrede örnekli yükseklik keşfedin. Ulusal genel bakış raster genelleştirilir ve bir 30 m ekran değildir."
+  "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Türkmenistan'da metrede örnekli yükseklik keşfedin. Ulusal genel bakış raster genelleştirilir ve bir 30 m ekran değildir.",
+  "Source:": "Kaynak:",
+  "source resolution(s):": "kaynak çözünürlüğü:",
+  "national overview grid:": "ulusal genel görünüm ızgarası:",
+  "approximately": "yaklaşık",
+  "km spacing": "km aralığı",
+  "in-country samples:": "ülke içi örnekler:",
+  "elevation range:": "yükseklik aralığı:",
+  "This is a generalised national overview, not a 30 m map.": "Bu, genelleştirilmiş bir ulusal genel görünümdür; 30 m çözünürlüklü bir harita değildir.",
+  "Loading the published Copernicus DEM raster and country boundary…": "Yayımlanmış Copernicus DEM rasteri ve ülke sınırı yükleniyor…"
 }
