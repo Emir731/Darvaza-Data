@@ -40,7 +40,10 @@ test("topography module exposes the published numeric Copernicus DEM raster", ()
   assert.match(topography.display_note, /not a 30 m national display/);
   const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
   assert.match(script, /function makeElevationRasterLayer/);
+  assert.match(script, /record\.id==="topography"\|\|record\.type==="dem"/);
   assert.match(script, /L\.imageOverlay/);
+  assert.match(script, /COPERNICUS DEM · RASTER READY/);
+  assert.match(script, /DEM DATA UNAVAILABLE/);
   assert.match(script, /Copernicus DEM · sampled grid value/);
   assert.match(script, /dem-legend-ramp/);
 });

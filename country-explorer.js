@@ -66,7 +66,7 @@
     if (!publishedElevationCachePromise) {
       publishedElevationCachePromise = (async () => {
         const assetUrl = new URL("geography/assets/elevation-cache.json", document.baseURI);
-        assetUrl.searchParams.set("v", "20261209-dem-720x540-v5");
+        assetUrl.searchParams.set("v", "20261230-dem-720x540-v6");
         let lastError = null;
         for (let attempt = 0; attempt < 3; attempt++) {
           try {

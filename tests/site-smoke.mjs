@@ -229,6 +229,21 @@ try {
     const allModuleIds = ["topography", "desertification", "rivers", "water", "land-cover", "geology", "elevation-3d", "caspian-coast", "climate", "change-detection", "temperature", "darvaza"];
     const renderedModuleIds = await page.locator("#country-module-grid .country-module-card").evaluateAll(nodes => nodes.map(node => node.dataset.moduleId));
     if (allModuleIds.some(id => !renderedModuleIds.includes(id))) failures.push(`${viewport.name}: one or more named geography modules are missing`);
+    const topographyToggle = page.locator('#country-layer-list input[data-layer-toggle="topography"]');
+    if (await topographyToggle.count() !== 1) {
+      failures.push(`${viewport.name}: numeric Copernicus DEM layer toggle is missing`);
+    } else {
+      await topographyToggle.check();
+      const demReady = await page.waitForFunction(() => {
+        const row = document.querySelector('[data-layer-id="topography"]');
+        const legend = document.querySelector("#country-active-legend .dem-legend");
+        return row?.dataset.status === "available" &&
+          row.querySelector(".layer-status")?.textContent.includes("COPERNICUS DEM") &&
+          !!legend;
+      }, null, { timeout: 45000 }).then(() => true).catch(() => false);
+      if (!demReady) failures.push(`${viewport.name}: numeric DEM did not render into the 2D relief map and elevation legend`);
+      await topographyToggle.uncheck();
+    }
     const whyMapToggle = page.locator('#country-layer-list input[data-layer-toggle="water-groundwater-resources"]');
     if (await whyMapToggle.count() !== 1) {
       failures.push(`${viewport.name}: WHYMAP groundwater layer toggle is missing`);
