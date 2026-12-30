@@ -1396,6 +1396,7 @@ function sourceForProduct(product){
 
 function sourcesName(id){return sourceMap().get(id)?.name||id}
 function setLanguage(next){language=COPY[next]?next:"en";refreshMapControl();const mapTitle=ROOT.querySelector("[data-ce-copy=\"map\"]");if(mapTitle)mapTitle.textContent=t("map");const mapNote=$("ce-map-note");if(mapNote&&!manifest)mapNote.textContent=t("mapPending");ROOT.querySelectorAll("[data-ce-copy]").forEach(el=>{el.textContent=t(el.dataset.ceCopy)});render()}
+// Keep directional map overlays tied to measured, published pixels; never infer empty sectors.
 function hasPublishedSectorMetrics(product){
  const sectors=product?.spatial_change_summary?.sectors||{};
  return ["north","east","south","west"].every(direction=>{
