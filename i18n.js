@@ -9646,6 +9646,9 @@
   function convert(value) {
     if (language === "en" || !value) return value;
     const activeMap = translationMaps[language];
+    // Dynamic map labels can be inserted before the async locale dictionary finishes loading.
+    // Keep source text intact until the dictionary is ready; setLanguage() re-walks the DOM afterward.
+    if (!activeMap) return String(value);
     // A single pass prevents dictionary keys from matching inside translated output.
     return String(value).replace(translationPattern, match => {
       const target = activeMap.get(match.toLocaleLowerCase("en"));
