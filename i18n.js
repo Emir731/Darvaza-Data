@@ -9547,6 +9547,30 @@
   "Explore sampled elevation in metres across Turkmenistan. The national overview raster is generalised and is not a 30 m display.": "Изучайте выборочные значения высоты в метрах по всему Туркменистану. Национальный обзорный растр обобщён и не является картой с разрешением 30 м."
 };
   Object.assign(translationsRU, translationsRUDEMExplorerLabels);
+  const translationsTMDEMMapLegend = {
+  "Source:": "Çeşme:",
+  "source resolution(s):": "Çeşmäniň çözgüdi:",
+  "national overview grid:": "Milli umumy görnüş torunyň ölçegi:",
+  "approximately": "takmynan",
+  "km spacing": "km tor aralygy",
+  "in-country samples:": "Ýurt içindäki nusgalar:",
+  "elevation range:": "Beýiklik aralygy:",
+  "This is a generalised national overview, not a 30 m map.": "Bu umumylaşdyrylan milli umumy görnüşdir, 30 m çözgütli karta däldir.",
+  "Loading the published Copernicus DEM raster and country boundary…": "Çap edilen Copernicus DEM rasteri we ýurt araçägi ýüklenýär…"
+};
+  Object.assign(translations, translationsTMDEMMapLegend);
+  const translationsRUDEMMapLegend = {
+  "Source:": "Источник:",
+  "source resolution(s):": "разрешение источника:",
+  "national overview grid:": "национальная обзорная сетка:",
+  "approximately": "примерно",
+  "km spacing": "шаг сетки, км",
+  "in-country samples:": "образцы внутри страны:",
+  "elevation range:": "диапазон высот:",
+  "This is a generalised national overview, not a 30 m map.": "Это обобщённая национальная обзорная карта, а не карта с разрешением 30 м.",
+  "Loading the published Copernicus DEM raster and country boundary…": "Загружается опубликованный растр Copernicus DEM и граница страны…"
+};
+  Object.assign(translationsRU, translationsRUDEMMapLegend);
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
