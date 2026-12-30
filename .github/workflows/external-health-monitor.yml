@@ -6,7 +6,7 @@ on:
     paths:
       - ".github/workflows/external-health-monitor.yml"
   push:
-    branches: ["feature/**"]
+    branches: ["main", "feature/**"]
     paths:
       - ".github/workflows/external-health-monitor.yml"
   schedule:
@@ -29,6 +29,7 @@ jobs:
         env:
           SITE_URL: https://emir731.github.io/Darvaza-Data/
           DATASET_URL: https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: |
           python - <<'PY'
           import json
@@ -149,6 +150,49 @@ jobs:
                   raise RuntimeError("NASA GIBS returned no MODIS NDVI availability domains")
               return f"HTTP {status}; {len(domains)} availability domain(s) published"
           check("NASA GIBS MODIS NDVI available-date catalogue", ndvi_dates_check)
+
+          def firms_check(sensor):
+              key = os.environ.get("FIRMS_MAP_KEY", "").strip()
+              if not key:
+                  raise RuntimeError("FIRMS_MAP_KEY secret is not configured")
+              availability_url = f"https://firms.modaps.eosdis.nasa.gov/api/data_availability/csv/{key}/{sensor}"
+              body, _, status = fetch(availability_url, headers={"Accept": "text/csv"})
+              rows = list(csv.DictReader(io.StringIO(body.decode("utf-8-sig"))))
+              row = next((item for item in rows if item.get("data_id") == sensor), None)
+              if row is None:
+                  raise RuntimeError("FIRMS availability response omitted the requested sensor")
+              latest = datetime.strptime(row["max_date"], "%Y-%m-%d").date()
+              today = datetime.now(timezone.utc).date()
+              age = (today - latest).days
+              if age > 3:
+                  raise RuntimeError(f"provider availability is {age} days behind (latest={latest})")
+              start = today - datetime.timedelta(days=9)
+              west, south, east, north = 58.4, 40.22, 58.48, 40.28
+              bbox = f"{west},{south},{east},{north}"
+              area_url = (f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/"
+                          f"{key}/{sensor}/{bbox}/5/{start.isoformat()}")
+              area_body, _, area_status = fetch(area_url, headers={"Accept": "text/csv"})
+              area_rows = list(csv.DictReader(io.StringIO(area_body.decode("utf-8-sig"))))
+              required = {"latitude", "longitude", "acq_date"}
+              if not area_rows and not required.issubset(set((area_body.decode("utf-8-sig").splitlines() or [""])[0].split(","))):
+                  raise RuntimeError("FIRMS AOI response is missing detection CSV columns")
+              if area_rows and not required.issubset(area_rows[0].keys()):
+                  raise RuntimeError("FIRMS AOI response is missing detection CSV columns")
+              return (f"availability HTTP {status}; latest={latest}; age={age}d; "
+                      f"Darvaza AOI detections in sampled 5-day window={len(area_rows)} "
+                      f"(zero detections are valid observations)")
+          check("NASA FIRMS VIIRS NOAA-21 NRT availability and AOI query",
+                lambda: firms_check("VIIRS_NOAA21_NRT"))
+          check("NASA FIRMS MODIS NRT availability and AOI query",
+                lambda: firms_check("MODIS_NRT"))
+
+          def dlr_stac_check():
+              url = "https://geoservice.dlr.de/eoc/ogc/stac/v1/collections/SWIM_WE"
+              payload, status = json_feed(url)
+              if payload.get("id") != "SWIM_WE":
+                  raise RuntimeError("DLR STAC collection identifier mismatch")
+              return f"HTTP {status}; SWIM_WE collection metadata available"
+          check("DLR SWIM STAC collection (alternate access path)", dlr_stac_check)
 
           check_wms("DLR SWIM WMS primary service (JRC fallback monitored separately)",
                     "https://geoservice.dlr.de/eoc/swim/wms", ["SWIM_WE"], optional=True)
