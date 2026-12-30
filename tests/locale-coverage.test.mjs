@@ -32,10 +32,23 @@ test("German, French, Japanese, Turkish and Russian dictionaries are substantive
     "SURFACE CHANGE BY DIRECTION · 3 KM × 3 KM CRATER-CENTRED WINDOW",
     "FIRMS hotspot detections are counts per source-sized grid cell, not a fire perimeter or heat map. Zero detections do not prove that no fire occurred."
   ];
+  const acceptedSharedTerms = { fr: new Set(["PIXELS"]) }; // "pixel" is the standard French technical term too.
   for (const name of ["tm","tr","ru","de","fr","ja"]) {
     for (const key of dynamicMapLabels) {
       assert.ok(dictionaries[name][key], name + " missing dynamic map label: " + key);
-      assert.notEqual(dictionaries[name][key], key, name + " leaves dynamic map label in English: " + key);
+      if (!acceptedSharedTerms[name]?.has(key)) {
+        assert.notEqual(dictionaries[name][key], key, name + " leaves dynamic map label in English: " + key);
+      }
     }
+  }
+});
+
+test("no language leaves a full explanatory sentence untranslated", () => {
+  const dictionaries = Object.fromEntries(["tm","tr","ru","de","fr","ja"].map(name => [name,locale(name)]));
+  for (const name of Object.keys(dictionaries)) {
+    const unchangedSentences = Object.entries(dictionaries[name])
+      .filter(([key,value]) => key === value && /[.!?]$/.test(key) && key.trim().split(/\\s+/).length >= 4 && !/^\\{a\\}:/.test(key))
+      .map(([key]) => key);
+    assert.deepEqual(unchangedSentences, [], name + " has untranslated explanatory sentences: " + unchangedSentences.slice(0,5).join(" | "));
   }
 });
