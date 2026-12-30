@@ -31,6 +31,7 @@ jobs:
     env:
       BASE_URL: https://emir731.github.io/Darvaza-Data/
       GH_TOKEN: ${{ github.token }}
+      PUSH_BEFORE: ${{ github.event.before }}
     steps:
       - name: Check out the exact source revision
         uses: actions/checkout@v4
@@ -52,8 +53,8 @@ jobs:
           api="https://api.github.com/repos/Emir731/Darvaza-Data/actions/runs?branch=main&per_page=100"
           target_run=""
           candidates=("${GITHUB_SHA}")
-          if [ -n "${GITHUB_EVENT_BEFORE:-}" ] && [ "${GITHUB_EVENT_BEFORE}" != "0000000000000000000000000000000000000000" ]; then
-            candidates+=("${GITHUB_EVENT_BEFORE}")
+          if [ -n "${PUSH_BEFORE:-}" ] && [ "${PUSH_BEFORE}" != "0000000000000000000000000000000000000000" ]; then
+            candidates+=("${PUSH_BEFORE}")
           fi
           for candidate in "${candidates[@]}"; do
             response="$(curl --fail --silent --show-error --retry 3 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "$api")"
@@ -102,9 +103,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/checkpoint-run.mjs crater-map-meaning --files app.js crater-evolution.js i18n.js tests/change-map-contract.mjs -- node --test --test-name-pattern="crater map explains signed changes" tests/change-map-contract.mjs
-          node --check app.js
-          node --check crater-evolution.js
+          node scripts/checkpoint-run.mjs crater-map-meaning --files app.js crater-evolution.js i18n.js tests/change-map-contract.mjs -- bash -euo pipefail -c 'node --test --test-name-pattern="crater map explains signed changes" tests/change-map-contract.mjs; node --check app.js; node --check crater-evolution.js'
 
       - name: Verify all seven language catalogues
         shell: bash
@@ -129,17 +128,14 @@ jobs:
             python -c '"'"'import json; d=json.load(open("manifest-live.json",encoding="utf-8")); ps=[p for p in d.get("change_products",[]) if (p.get("spatial_change_summary") or {}).get("sectors")]; dirs=("north","east","south","west"); assert ps,"live manifest has no published directional comparison products"; bad=[p.get("id","unknown") for p in ps if not all(isinstance((p.get("spatial_change_summary") or {}).get("sectors",{}).get(k),dict) and (p["spatial_change_summary"]["sectors"][k].get("pixel_count") or 0)>0 and isinstance(p["spatial_change_summary"]["sectors"][k].get("mean_delta"),(int,float)) and isinstance(p["spatial_change_summary"]["sectors"][k].get("median_delta"),(int,float)) for k in dirs)]; assert not bad,"invalid directional sectors: "+", ".join(bad); print("PASS:",len(ps),"live products have measured N/E/S/W pixel counts and mean/median deltas")'"'"'
           '
 
-      - name: Install Playwright and Chromium for final desktop/mobile checks
-        run: |
-          npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
-
       - name: Verify deployed interface on desktop and mobile
         shell: bash
         run: |
           set -euo pipefail
           curl --location --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 2 "$BASE_URL" --output .github-checkpoints/live-index.html
           node scripts/checkpoint-run.mjs live-desktop-mobile --files .github-checkpoints/live-index.html tests/map-layer-review.mjs tests/responsive-layout.mjs tests/site-smoke.mjs app.js crater-evolution.js i18n.js -- bash -euo pipefail -c '
+            npm install --no-save playwright@1.56.1
+            npx playwright install --with-deps chromium
             BASE_URL="$BASE_URL" node tests/map-layer-review.mjs
             BASE_URL="$BASE_URL" node tests/responsive-layout.mjs
             BASE_URL="$BASE_URL" node tests/site-smoke.mjs
