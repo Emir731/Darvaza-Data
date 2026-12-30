@@ -9505,6 +9505,16 @@
   "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.": "Национальная обзорная сетка 720 × 540 имеет расстояние примерно 1,65 км; разрешение исходного продукта не соответствует разрешению отображаемой карты. Copernicus DEM - это цифровая модель поверхности, а не голая высота обзора Земли."
 };
   Object.assign(translationsRU, translationsRUCopernicusDemAudit);
+  const translationsTMGeographyLegend = {
+  "This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.": "Bu karta çap edilen Copernicus DEM raster nusgalaryndan göni döredilýär. Reňkler metr bilen ölçenen beýikligi aňladýar; iň ýakyn öýjük bahasyny görmek üçin karta basyň.",
+  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Reňk şkalasy NASA GIBS tarapyndan üpjün edilýär we Hugging Face-de saklanýar. Ýerli döredilen reňk nusgasyna ýa-da diňe ekrandaky reňke seredip sanly temperaturany çaklamaň."
+};
+  Object.assign(translations, translationsTMGeographyLegend);
+  const translationsRUGeographyLegend = {
+  "This map is rendered directly from the published Copernicus DEM raster samples. Colours encode sampled elevation in metres; click the map to inspect the nearest grid value.": "Эта карта отображается непосредственно из опубликованных растровых образцов Copernicus DEM. Цвета кодируют отобранную высоту в метрах; щелкните карту, чтобы проверить ближайшее значение сетки.",
+  "The colour scale is supplied by NASA GIBS and archived on Hugging Face. Do not infer numeric temperatures from a locally invented swatch or from screen colour alone.": "Цветовая шкала поставляется NASA GIBS и архивируется на Hugging Face. Не делайте выводы о численных температурах из местного образца или только из цвета экрана."
+};
+  Object.assign(translationsRU, translationsRUGeographyLegend);
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
