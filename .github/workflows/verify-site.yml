@@ -46,6 +46,7 @@ on:
     paths:
       - "tests/national-geography.test.mjs"
       - "tests/map-layer-review.mjs"
+      - "tests/change-map-contract.mjs"
       - "app.js"
       - "i18n.js"
       - "crater-evolution.js"
