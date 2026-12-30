@@ -1,4 +1,5 @@
 name: Finalize five Darvaza Watch tasks
+# Browser review readiness fix: re-check only the live desktop/mobile stage when its test changes.
 
 on:
   push:
