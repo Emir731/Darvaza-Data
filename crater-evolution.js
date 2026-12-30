@@ -1330,7 +1330,7 @@ function updateYearComparison(preferDate=false){
    const url=/^https?:\/\//i.test(item.href)?item.href:
     (/^(\.\/)?site-assets\//.test(item.href)?new URL(item.href,document.baseURI).href:
      new URL(item.href,"https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/").href);
-   const overlay=L.imageOverlay(url,comparisonPreviewBounds(item.product),{opacity:.9,interactive:true});
+   const overlay=L.imageOverlay(url,comparisonPreviewBounds(item.product),{opacity:.9,interactive:false});
    overlay.on("load",()=>{ceMap.getContainer().dataset.changeLayerStatus="loaded";});
    overlay.on("error",()=>{ceMap.getContainer().dataset.changeLayerStatus="error";console.warn("Published change preview failed to load:",url);});
    const isFire=String(item.product.product||"").toLowerCase()==="fire";
@@ -1348,11 +1348,10 @@ function updateYearComparison(preferDate=false){
    }).join("");
    const coverage=Number.isFinite(Number(product.common_valid_pixel_pct))?Number(product.common_valid_pixel_pct).toFixed(1)+"%":"—";
    const explanation=isFire?t("fireMapMeaning"):t("deltaLayerMeaning"),caution=isFire?t("fireMapCaution"):t("deltaLayerCaution");
-   const popup='<div class="ce-map-popup"><strong>'+escapeHtml(item.label)+'</strong><p>'+escapeHtml(item.date)+'</p>'+meanHtml+fireHtml+
-    '<dl><dt>'+rt("source")+'</dt><dd>'+escapeHtml(item.source)+'</dd><dt>'+rt("resolution")+'</dt><dd>'+escapeHtml(item.resolution)+'</dd><dt>'+t("validCoverage")+'</dt><dd>'+coverage+'</dd><dt>CRS</dt><dd>'+escapeHtml(item.crs)+'</dd></dl>'+
-    (sectorHtml?'<div class="ce-map-popup-sectors">'+sectorHtml+'</div>':"")+
-    '<div class="ce-map-popup-scale"><b>'+t("mapScaleTitle")+'</b><span>'+escapeHtml(scaleText)+'</span></div><p>'+escapeHtml(explanation)+'</p><p>'+escapeHtml(caution)+'</p></div>';
-   overlay.bindPopup(popup,{maxWidth:340});
+   // Keep the map itself purely geographic. Detailed counts, dates, sectors and
+   // the signed colour scale are rendered in the comparison cards below the map.
+   // A tap on mobile must not open a large white popup over the raster.
+   overlay.bindTooltip(escapeHtml(item.label)+" · "+escapeHtml(item.date)+" · "+escapeHtml(item.source)+" · "+escapeHtml(item.resolution)+" · "+escapeHtml(scaleText),{sticky:false});
    ceChangeGroup.addLayer(overlay);
   });
   // Draw north/east/south/west values only from products that passed the published-pixel gate.
