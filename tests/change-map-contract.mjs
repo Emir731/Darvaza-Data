@@ -49,7 +49,8 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /sector\.median_delta/);
   assert.match(crater, /if\(hasPublishedSectorMetrics\(product\)\)return Boolean/);
   assert.match(crater, /return false;/);
-  assert.match(crater, /overlay\.bindPopup\(popup/);
+  assert.match(crater, /overlay\.bindTooltip/);
+  assert.doesNotMatch(crater, /overlay\.bindPopup/);
   assert.match(crater, /ce-map-popup-counts/);
   assert.match(crater, /ce-map-popup-sectors/);
   assert.match(crater, /ce-map-popup-measure/);
@@ -59,7 +60,8 @@ test("crater map explains signed changes and validates all four directional sect
   for (const locale of ["en","tm","tr","ru","de","fr","ja"]) {
     assert.match(copy, new RegExp("\\n  " + locale + ": \\{"));
   }
-  assert.match(crater, /overlay\.bindPopup\(popup/);
+  assert.match(crater, /overlay\.bindTooltip/);
+  assert.doesNotMatch(crater, /overlay\.bindPopup/);
   assert.match(crater, /mapScaleTitle/);
   assert.match(crater, /const noProductHtml=active==="fire"/);
   assert.match(crater, /t\("fireMapMeaning"\)/);
@@ -77,4 +79,7 @@ test("main comparison viewer restores exact-ID published four-sector metrics fro
   assert.match(app, /manifest\.change_products=\[\.\.\.live,\.\.\.additions\]/);
   assert.match(app, /m=await restoreLocalChangeProducts\(m\)/);
   assert.match(app, /manifest=await restoreLocalChangeProducts\(manifest\)/);
+  assert.match(app, /const fallbackAssets=fallback\.assets\|\|\{\}/);
+  assert.match(app, /delta_preview/);
+  assert.match(app, /mergedAssets=\{\.\.\.fallbackAssets,\.\.\.liveAssets\}/);
 });
