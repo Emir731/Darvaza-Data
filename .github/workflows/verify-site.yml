@@ -21,6 +21,7 @@ on:
       - "tests/responsive-layout.mjs"
       - "tests/site-smoke.mjs"
       - "tests/change-map-contract.mjs"
+      - "tests/locale-coverage.test.mjs"
       - "scripts/checkpoint-run.mjs"
       - "scripts/site-contract-check.py"
       - "scripts/elevation-cache-check.py"
@@ -201,6 +202,8 @@ jobs:
         run: python scripts/build-elevation-cache.py
       - name: Validate generated Copernicus DEM raster mesh
         run: node scripts/checkpoint-run.mjs dem-cache-validation --files scripts/elevation-cache-check.py geography/assets/elevation-cache.json -- python scripts/elevation-cache-check.py
+      - name: Run locale coverage tests
+        run: node tests/locale-coverage.test.mjs
       - name: Run change-map metadata contract tests
         run: node tests/change-map-contract.mjs
       - name: Run full functional browser smoke check

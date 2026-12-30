@@ -66,7 +66,5 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /fireScaleNote/);
   assert.match(crater, /fireMapMeaning: "Karta saýlanan döwürlerde/);
   assert.match(crater, /fireMapMeaning: "The map shows FIRMS hotspot detection-count/);
-  const copyStart = crater.indexOf("const COPY =");
-  const copyEnd = crater.indexOf("const PARAMS", copyStart);
   assert.doesNotMatch(crater.slice(copyStart, copyEnd).match(/en: \{[\s\S]*?\n  \},\n  tm:/)?.[0] || "", /Карта показывает/);
 });

@@ -9607,10 +9607,10 @@
   let sourceKeys = [...new Set([...Object.keys(translations),...Object.keys(translationsTR),...Object.keys(translationsRU)])].sort((a,b)=>b.length-a.length);
   const translationByKey = new Map(Object.entries(translations).map(([source,target]) => [source.toLocaleLowerCase("en"),target]));
   const translationMaps = {
-    tm: translationByKey,
-    ru: new Map(Object.entries(translationsRU).map(([source,target]) => [source.toLocaleLowerCase("en"),target]))
+    tm: translationByKey
   };
-  const localeFiles = {tr:"tr.json",de:"de.json",fr:"fr.json",ja:"ja.json"};
+  // Load the full Russian catalogue instead of the small legacy inline subset.
+  const localeFiles = {tr:"tr.json",ru:"ru.json",de:"de.json",fr:"fr.json",ja:"ja.json"};
   let translationPattern;
   function rebuildTranslationPattern(){
     translationPattern = new RegExp(
