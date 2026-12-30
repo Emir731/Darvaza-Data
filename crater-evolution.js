@@ -73,7 +73,7 @@ function publishedChangeProducts(){
 // Year-to-year controls use UTC calendar years and exclude same-year pairs; those remain in the date-pair selector.
 function moduleYearPairs(moduleId){
  const types=productTypesFor(moduleId),seen=new Set();
- return publishedChangeProducts().filter(p=>types.includes(String(p.product||"").toLowerCase()))
+ return publishedChangeProducts().filter(p=>types.includes(String(p.product||"").toLowerCase())&&hasPublishedSectorMetrics(p))
   .map(p=>({from:yearOf(p.before_date),to:yearOf(p.after_date)}))
   .filter(p=>p.from&&p.to&&p.from!==p.to)
   .filter(p=>{const key=p.from+"__"+p.to;if(seen.has(key))return false;seen.add(key);return true;})
@@ -96,7 +96,7 @@ function productAcquisitionTime(product,side){
 }
 function moduleDatePairs(moduleId){
  const types=productTypesFor(moduleId),seen=new Set(),pairs=[];
- publishedChangeProducts().filter(p=>types.includes(String(p.product||"").toLowerCase())).forEach(p=>{
+ publishedChangeProducts().filter(p=>types.includes(String(p.product||"").toLowerCase())&&hasPublishedSectorMetrics(p)).forEach(p=>{
   const before=productAcquisitionTime(p,"before"),after=productAcquisitionTime(p,"after");
   if(!before||!after||before===after)return;
   const level=pairGranularity(before,after);if(!level)return;
@@ -281,8 +281,8 @@ function setLanguage(next){language=COPY[next]?next:"en";refreshMapControl();con
 function hasPublishedSectorMetrics(product){
  const sectors=product?.spatial_change_summary?.sectors||{};
  return Object.values(sectors).some(sector=>
-  sector&&Number.isFinite(Number(sector.pixel_count))&&Number(sector.pixel_count)>0&&
-  Number.isFinite(Number(sector.mean_delta))
+  sector&&sector.pixel_count!==null&&sector.pixel_count!==undefined&&Number.isFinite(Number(sector.pixel_count))&&Number(sector.pixel_count)>0&&
+  sector.mean_delta!==null&&sector.mean_delta!==undefined&&sector.mean_delta!==""&&Number.isFinite(Number(sector.mean_delta))
  );
 }
 async function restoreLocalSectorMetrics(data){
@@ -295,23 +295,23 @@ async function restoreLocalSectorMetrics(data){
   const local=await response.json();
   const localProducts=local.change_products||local.before_after_pairs||[];
   if(!Array.isArray(localProducts)||!localProducts.length)return data;
-  const localById=new Map(localProducts.filter(item=>item?.id).map(item=>[item.id,item]));
-  if(!liveProducts.length){
-   data.change_products=localProducts;
-   console.info("Restored published comparison products from the repository manifest.");
-   return data;
-  }
+  const liveIds=new Set(liveProducts.map(item=>item?.id).filter(Boolean));
+  const eligibleLocal=localProducts.filter(item=>item?.id&&hasPublishedSectorMetrics(item));
+  const additions=eligibleLocal.filter(item=>!liveIds.has(item.id));
+  if(!liveProducts.length)data.change_products=eligibleLocal;
+  else data.change_products=[...liveProducts,...additions];
   let restored=0;
-  for(const product of liveProducts){
+  const localById=new Map(eligibleLocal.map(item=>[item.id,item]));
+  for(const product of data.change_products){
    if(hasPublishedSectorMetrics(product))continue;
    const fallback=localById.get(product?.id);
-   if(fallback&&hasPublishedSectorMetrics(fallback)){
+   if(fallback){
     product.spatial_change_summary=fallback.spatial_change_summary;
     if(product.common_valid_pixel_pct==null)product.common_valid_pixel_pct=fallback.common_valid_pixel_pct;
     restored++;
    }
   }
-  if(restored)console.info("Restored valid sector summaries for "+restored+" comparison product(s).");
+  if(additions.length||restored)console.info("Added "+additions.length+" locally published spatial comparison(s) and restored "+restored+" exact-ID sector summary record(s).");
  }catch(error){
   console.warn("Local sector-summary fallback unavailable; missing values remain missing.",error);
  }
