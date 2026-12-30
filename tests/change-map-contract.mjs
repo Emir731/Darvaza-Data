@@ -15,7 +15,8 @@ test("main comparison viewer only offers products with quantitative metadata", (
   assert.match(app, /before_detection_count/);
   assert.match(app, /after_detection_count/);
   assert.match(app, /net_detection_change/);
-  assert.doesNotMatch(app, /hasScalarChangeMetric/);
+  assert.match(app, /function hasScalarChangeMetric/);
+  assert.match(app, /hasFourDirectionalMetrics\(p\)\|\|hasFireCountMetrics\(p\)\|\|hasScalarChangeMetric\(p\)/);
 });
 
 test("repository comparison products publish all four measured directions", () => {
@@ -46,6 +47,11 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /sector\.median_delta/);
   assert.match(crater, /if\(hasPublishedSectorMetrics\(product\)\)return Boolean/);
   assert.match(crater, /return false;/);
+  assert.match(crater, /overlay\.bindPopup\(popup/);
+  assert.match(crater, /ce-map-popup-counts/);
+  assert.match(crater, /ce-map-popup-sectors/);
+  assert.match(crater, /ce-map-popup-measure/);
+  assert.match(crater, /mapScaleTitle/);
   assert.match(crater, /fireScaleNote/);
   assert.match(crater, /fireMapMeaning: "Karta saýlanan döwürlerde/);
   assert.match(crater, /fireMapMeaning: "The map shows FIRMS hotspot detection-count/);
