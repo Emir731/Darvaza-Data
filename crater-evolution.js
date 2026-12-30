@@ -129,6 +129,7 @@ const COPY = {
     moistureMapMeaning: "This preview represents one approximate ERA5-Land grid cell (~9 km) around the returned coordinate. It is regional reanalysis context, not a crater-scale moisture map.",
     deltaLayerMeaning: "The map overlay is the pixel-by-pixel difference between the two published dates. It covers the documented analysis window, not the entire region.",
     deltaLayerCaution: "Positive and negative values describe the selected satellite metric; they do not automatically mean improvement, damage, or crater growth.",
+    deltaScaleRange: "Measured colour range: ±{limit} {unit} · after − before.",
     datePairLabel: "Available image-date comparison",
     dateComparison: "Published image-date comparison",
     legendEmpty: "Select a monitoring parameter to see the map symbols and data limitations."
@@ -246,6 +247,7 @@ const COPY = {
     extentUnknown: "Görkezilmedik",
     deltaLayerMeaning: "Kartadaky gatlak iki çap edilen senäniň piksel boýunça tapawudyny görkezýär. Ol diňe görkezilen seljeriş meýdanyny öz içine alýar, tutuş sebiti däl.",
     deltaLayerCaution: "Oňyn we ters bahalar saýlanan hemra ölçeginiň signalyny görkezýär; olar awtomatik ýagdaýda gowulaşma, zyýan ýa-da krateriň ulalmagy diýmek däldir.",
+    deltaScaleRange: "Ölçenen reňk aralygy: ±{limit} {unit} · soňky − öňki.",
     datePairLabel: "Elýeterli hemra suratlarynyň seneleri boýunça deňeşdirme",
     dateComparison: "Çap edilen surat seneleriniň deňeşdirmesi",
     legendEmpty: "Kartanyň belgilerini we maglumat çäklendirmelerini görmek üçin parametr saýlaň.",
@@ -366,6 +368,7 @@ const COPY = {
     extentUnknown: "Belirtilmemiş",
     deltaLayerMeaning: "Harita katmanı, yayımlanmış iki tarih arasındaki piksel bazlı farkı gösterir. Tüm bölgeyi değil, belgelenmiş analiz penceresini kapsar.",
     deltaLayerCaution: "Pozitif ve negatif değerler seçilen uydu ölçütünün sinyalini gösterir; otomatik olarak iyileşme, hasar veya krater büyümesi anlamına gelmez.",
+    deltaScaleRange: "Ölçülen renk aralığı: ±{limit} {unit} · sonraki − önceki.",
     datePairLabel: "Mevcut görüntü tarihleri karşılaştırması",
     dateComparison: "Yayımlanmış görüntü tarihleri karşılaştırması",
     legendEmpty: "Harita sembollerini ve veri sınırlamalarını görmek için bir parametre seçin.",
@@ -486,6 +489,7 @@ const COPY = {
     extentUnknown: "Не указано",
     deltaLayerMeaning: "Слой на карте показывает попиксельную разницу между двумя опубликованными датами. Он охватывает указанную область анализа, а не весь регион.",
     deltaLayerCaution: "Положительные и отрицательные значения описывают сигнал выбранного спутникового показателя; они не означают автоматически улучшение, ущерб или рост кратера.",
+    deltaScaleRange: "Измеренный диапазон цветов: ±{limit} {unit} · после − до.",
     datePairLabel: "Сравнение доступных дат снимков",
     dateComparison: "Сравнение опубликованных дат снимков",
     legendEmpty: "Выберите параметр, чтобы увидеть условные обозначения и ограничения данных.",
@@ -609,6 +613,7 @@ const COPY = {
     moistureMapMeaning: "Diese Vorschau zeigt eine ungefähre ERA5-Land-Rasterzelle (~9 km) um die zurückgegebene Koordinate. Sie bietet regionalen Reanalyse-Kontext und ist keine Feuchtigkeitskarte im Kratermaßstab.",
     deltaLayerMeaning: "Die Kartenüberlagerung ist die pixelweise Differenz zwischen den beiden veröffentlichten Daten. Es deckt das dokumentierte Analysefenster ab, nicht die gesamte Region.",
     deltaLayerCaution: "Positive und negative Werte beschreiben die ausgewählte Satellitenmetrik; sie bedeuten nicht automatisch Verbesserung, Schaden oder Kraterwachstum.",
+    deltaScaleRange: "Gemessener Farbbereich: ±{limit} {unit} · danach − davor.",
     datePairLabel: "Verfügbare Bilddatumsvergleiche",
     dateComparison: "Veröffentlichter Bilddatenvergleich",
     legendEmpty: "Wählen Sie einen Überwachungsparameter aus, um die Kartensymbole und Datenbeschränkungen anzuzeigen."
@@ -729,6 +734,7 @@ const COPY = {
     moistureMapMeaning: "Cet aperçu représente une cellule de grille ERA5-Land approximative (~9 km) autour des coordonnées renvoyées. Il fournit un contexte de réanalyse régionale, pas une carte d’humidité à l’échelle du cratère.",
     deltaLayerMeaning: "La superposition de la carte est la différence pixel par pixel entre les deux dates publiées. Il couvre la fenêtre d'analyse documentée, pas toute la région.",
     deltaLayerCaution: "Les valeurs positives et négatives décrivent la métrique du satellite sélectionnée; elles ne signifient pas automatiquement amélioration, dommages ou croissance du cratère.",
+    deltaScaleRange: "Plage de couleurs mesurée : ±{limit} {unit} · après − avant.",
     datePairLabel: "Comparaison des dates d’images disponibles",
     dateComparison: "Comparaison image-date publiée",
     legendEmpty: "Sélectionnez un paramètre de surveillance pour voir les symboles de la carte et les limitations de données."
@@ -849,6 +855,7 @@ const COPY = {
     moistureMapMeaning: "このプレビューは、取得座標周辺の約9 kmのERA5-Landグリッドセルを表します。地域規模の再解析データであり、クレーター規模の水分マップではありません。",
     deltaLayerMeaning: "地図上の値は、公開された2つの日付間の画素ごとの差を示します。解析範囲は明示された地域に限られ、周辺地域全体を表すものではありません。",
     deltaLayerCaution: "正負の値は選択した衛星指標の変化を示します。それだけで改善、損傷、またはクレーターの拡大を意味するものではありません。",
+    deltaScaleRange: "測定された色の範囲：±{limit} {unit} · 後 − 前。",
     datePairLabel: "利用可能な画像日付の比較",
     dateComparison: "公開済み画像の日付比較",
     legendEmpty: "監視項目を選択すると、地図記号とデータの制約が表示されます。"
@@ -1354,7 +1361,9 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    overlay.on("load",()=>{ceMap.getContainer().dataset.changeLayerStatus="loaded";});
    overlay.on("error",()=>{ceMap.getContainer().dataset.changeLayerStatus="error";console.warn("Published change preview failed to load:",url);});
    const isFire=String(item.product.product||"").toLowerCase()==="fire";
-   const scaleText=isFire?t("fireScaleNote"):String(item.product.product||"")==="lst"?"RdBu_r · −15 to +15 °C · after − before":["ndvi","ndmi","mndwi"].includes(String(item.product.product||""))?"RdBu_r · −0.5 to +0.5 index · after − before":"RdBu_r · negative / zero / positive · after − before";
+   const scaleLimit=Number(item.product.delta_scale_limit_98pct);
+   const scaleUnit=String(item.product.product||"")==="lst"?"°C":"index";
+   const scaleText=isFire?t("fireScaleNote"):(Number.isFinite(scaleLimit)&&scaleLimit>0?t("deltaScaleRange").replace("{limit}",scaleLimit.toFixed(scaleUnit==="°C"?2:3)).replace("{unit}",scaleUnit):t("deltaLayerMeaning"));
    overlay.bindTooltip(escapeHtml(item.label)+" · "+escapeHtml(item.date)+" · "+escapeHtml(item.source)+" · "+escapeHtml(item.resolution)+" · "+escapeHtml(scaleText));
    const product=item.product,summary=product.spatial_change_summary||{},sectors=summary.sectors||{};
    const unit=item.units||"";
@@ -1396,9 +1405,10 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
  }
  if(layerInfo){
   const first=matches[0],fire=String(first.product||"")==="fire";
+  const firstScaleLimit=Number(first.delta_scale_limit_98pct),scaleUnit=String(first.product||"")==="lst"?"°C":"index";
+  const scaleDescription=Number.isFinite(firstScaleLimit)&&firstScaleLimit>0?t("deltaScaleRange").replace("{limit}",firstScaleLimit.toFixed(scaleUnit==="°C"?2:3)).replace("{unit}",scaleUnit):t("deltaLayerMeaning");
   const mapKey='<section class="ce-map-quantitative-key"><strong>'+t("mapScaleTitle")+'</strong><div class="ce-delta-ramp"></div><div class="ce-delta-ramp-labels"><span>'+t("deltaNegative")+'</span><span>'+t("deltaZero")+'</span><span>'+t("deltaPositive")+'</span></div>'+
-   (fire?'<p>'+t("fireScaleNote")+'</p><p>'+t("beforeCount")+': <b>'+Number(first.before_detection_count||0).toLocaleString()+'</b> · '+t("afterCount")+': <b>'+Number(first.after_detection_count||0).toLocaleString()+'</b> · '+t("netCount")+': <b>'+((Number(first.net_detection_change)>0?"+":"")+Number(first.net_detection_change||0).toLocaleString())+'</b> '+t("detections")+'</p>':
-    '<p>'+(String(first.product||"")==="lst"?"RdBu_r scale: −15 to +15 °C.":["ndvi","ndmi","mndwi"].includes(String(first.product||""))?"RdBu_r scale: −0.5 to +0.5 index.":"Colours show negative, zero and positive after-minus-before differences; use the measured values above.")+'</p>')+
+   (fire?'<p>'+t("fireScaleNote")+'</p><p>'+t("beforeCount")+': <b>'+Number(first.before_detection_count||0).toLocaleString()+'</b> · '+t("afterCount")+': <b>'+Number(first.after_detection_count||0).toLocaleString()+'</b> · '+t("netCount")+': <b>'+((Number(first.net_detection_change)>0?"+":"")+Number(first.net_detection_change||0).toLocaleString())+'</b> '+t("detections")+'</p>':'<p>'+scaleDescription+'</p>')+
    '</section>';
   layerInfo.insertAdjacentHTML("beforeend",mapKey+'<div class="ce-map-result-note"><strong>'+rt("map")+'</strong><p>'+(fire?t("fireMapMeaning"):t("deltaLayerMeaning"))+'</p><p>'+(fire?t("fireMapCaution"):t("deltaLayerCaution"))+'</p></div>');
  }
