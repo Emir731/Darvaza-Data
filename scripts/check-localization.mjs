@@ -45,21 +45,10 @@ function readObject(name) {
 }
 
 const names = [...i18n.matchAll(/\bconst\s+(translations[A-Za-z0-9]*)\s*=/g)].map(m => m[1]);
-const locales = {
-  tm: { ...readObject("translations") },
-  tr: { ...readObject("translationsTR") },
-  ru: { ...readObject("translationsRU") }
-};
-for (const name of names) {
-  if (name === "translations") continue;
-  const values = readObject(name);
-  if (name.startsWith("translationsTM")) Object.assign(locales.tm, values);
-  if (name.startsWith("translationsTR")) Object.assign(locales.tr, values);
-  if (name.startsWith("translationsRU")) Object.assign(locales.ru, values);
-}
-for (const locale of ["tr","de","fr","ja"]) {
-  locales[locale] = JSON.parse(fs.readFileSync("locales/"+locale+".json", "utf8"));
-}
+const locales = Object.fromEntries(["tm","tr","ru","de","fr","ja"].map(locale => [
+  locale,
+  JSON.parse(fs.readFileSync("locales/"+locale+".json", "utf8"))
+]));
 const sourceKeys = [...new Set([...Object.keys(locales.tm),...Object.keys(locales.tr),...Object.keys(locales.ru),...Object.keys(locales.de),...Object.keys(locales.fr),...Object.keys(locales.ja)])];
 const supportedLocales = ["tm","tr","ru","de","fr","ja"];
 for (const locale of supportedLocales) {

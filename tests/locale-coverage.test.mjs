@@ -17,11 +17,11 @@ test("all seven language choices are wired to a locale", () => {
 
 test("German, French, Japanese, Turkish and Russian dictionaries are substantive", () => {
   const dictionaries = Object.fromEntries(["tm","tr","ru","de","fr","ja"].map(name => [name,locale(name)]));
-  const keys = Object.keys(dictionaries.en || dictionaries.de);
-  assert.equal(Object.keys(dictionaries.tm).length, 1598, "Turkmen catalogue must be complete");
+  const referenceKeys = Object.keys(dictionaries.en || dictionaries.de).sort();
   for (const name of ["tm","tr","ru","de","fr","ja"]) {
     const dictionary = dictionaries[name];
     assert.equal(Object.keys(dictionary).length, 1598, name + " translation catalogue is incomplete");
+    assert.deepEqual(Object.keys(dictionary).sort(), referenceKeys, name + " source-key coverage differs from the complete catalogue");
     assert.ok(Object.values(dictionary).every(value => typeof value === "string" && value.trim()), name + " contains empty translations");
   }
   assert.ok(Object.values(dictionaries.tm).every(value => !/[А-Яа-яЁё]/.test(value)), "Turkmen catalogue contains Russian/Cyrillic text");
