@@ -225,8 +225,8 @@ function hasFireCountMetrics(pair){
   [pair.before_detection_count,pair.after_detection_count,pair.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)));
 }
 async function restoreLocalChangeProducts(manifest){
- const live=Array.isArray(manifest.change_products)?manifest.change_products:[];
- const liveById=new Map(live.filter(item=>item?.id).map(item=>[item.id,item]));
+ const live=Array.isArray(manifest.change_products)?manifest.change_products:Array.isArray(manifest.before_after_pairs)?manifest.before_after_pairs:[];
+ manifest.change_products=live;
  try{
   const response=await fetch("./manifest.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Repository comparison manifest HTTP "+response.status);
