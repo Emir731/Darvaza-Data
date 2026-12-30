@@ -1313,11 +1313,11 @@ function updateYearComparison(preferDate=false){
   fr:"par cellule à la résolution de la source",
   ja:"元データ解像度の各セルあたり"
  };
- if(/^(?:detections?|detection)\s+per\s+source-sized(?:\s+grid)?\s+cells?$/i.test(raw)){
+ if(/(?:detections?|detection)?\s*per\s+source-sized(?:\s+grid)?\s+cells?/i.test(raw)){
   const noun={en:"detections",tm:"anyklama",tr:"tespit",ru:"обнаружений",de:"Erkennungen",fr:"détections",ja:"検出"}[key]||"detections";
   return noun+" "+(labels[key]||labels.en);
  }
- if(/^per\s+source-sized(?:\s+grid)?\s+cells?$/i.test(raw))return labels[key]||labels.en;
+ if(/source-sized/i.test(raw))return labels[key]||labels.en;
  return raw;
 }
 const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflectance")?"reflectance fraction":String(x.product||"").includes("backscatter")||["vv","vh"].includes(x.product)?"dB":["ndvi","ndmi","mndwi"].includes(x.product)?"index":""),units=localizeResultUnits(rawUnits),precision=units==="index"?3:2;
