@@ -11,14 +11,18 @@ test("all seven language choices are wired to a locale", () => {
     assert.match(index, new RegExp('data-language="' + code + '"'));
     assert.match(i18n, new RegExp('"' + code + '"'));
   }
-  assert.match(i18n, /localeFiles = \{tr:"tr\.json",ru:"ru\.json",de:"de\.json",fr:"fr\.json",ja:"ja\.json"\}/);
-  assert.doesNotMatch(i18n, /ru: new Map\(Object\.entries\(translationsRU\)/);
+  assert.match(i18n, /localeFiles = \{tm:"tm\.json",tr:"tr\.json",ru:"ru\.json",de:"de\.json",fr:"fr\.json",ja:"ja\.json"\}/);
+  assert.match(i18n, /const translationMaps = \{\}/);
 });
 
 test("German, French, Japanese, Turkish and Russian dictionaries are substantive", () => {
-  for (const name of ["de","fr","ja","tr","ru"]) {
-    const dictionary = locale(name);
-    assert.ok(Object.keys(dictionary).length >= 1100, name + " translation catalogue is incomplete");
+  const dictionaries = Object.fromEntries(["tm","tr","ru","de","fr","ja"].map(name => [name,locale(name)]));
+  const keys = Object.keys(dictionaries.en || dictionaries.de);
+  assert.equal(Object.keys(dictionaries.tm).length, 1598, "Turkmen catalogue must be complete");
+  for (const name of ["tm","tr","ru","de","fr","ja"]) {
+    const dictionary = dictionaries[name];
+    assert.equal(Object.keys(dictionary).length, 1598, name + " translation catalogue is incomplete");
     assert.ok(Object.values(dictionary).every(value => typeof value === "string" && value.trim()), name + " contains empty translations");
   }
+  assert.ok(Object.values(dictionaries.tm).every(value => !/[А-Яа-яЁё]/.test(value)), "Turkmen catalogue contains Russian/Cyrillic text");
 });
