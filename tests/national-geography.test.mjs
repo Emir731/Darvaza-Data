@@ -29,16 +29,21 @@ test("every module has a source description and a scientifically bounded summary
   }
 });
 
-test("topography metadata identifies the actual Esri hillshade service rather than an unconnected DEM", () => {
+test("topography module exposes the published numeric Copernicus DEM raster", () => {
   const topography = catalogue.modules.find(module => module.id === "topography");
-  assert.equal(topography.datasets[0].name, "Esri World Hillshade");
-  assert.match(topography.datasets[0].url, /World_Hillshade\/MapServer$/);
-  assert.match(topography.display_note, /not a numeric DEM/);
-  assert.match(topography.display_note, /Copernicus DEM raster processing is not part of this hillshade layer/);
-  assert.match(topography.display_note, /720 × 540 country-clipped mesh/);
-  assert.match(topography.display_note, /not a 30 m display/);
+  assert.equal(topography.type, "dem");
+  assert.equal(topography.status, "available");
+  assert.equal(topography.datasets[0].name, "Copernicus DEM GLO-30 public COG");
+  assert.match(topography.datasets[0].url, /copernicus-dem-30m/);
+  assert.match(topography.display_note, /numeric raster elevations in metres/);
+  assert.match(topography.display_note, /720 × 540/);
+  assert.match(topography.display_note, /not a 30 m national display/);
+  const script = readFileSync(new URL("../country-explorer.js", import.meta.url), "utf8");
+  assert.match(script, /function makeElevationRasterLayer/);
+  assert.match(script, /L\.imageOverlay/);
+  assert.match(script, /Copernicus DEM · sampled grid value/);
+  assert.match(script, /dem-legend-ramp/);
 });
-
 test("climate catalogue documents the published 1991–2020 normals tool", () => {
   const climate = catalogue.modules.find(module => module.id === "climate");
   assert.match(climate.display_note, /1991–2020 reference climatology/);
@@ -60,8 +65,9 @@ test("GeoJSON country filter retains features whose geometry crosses the country
 
 test("all configured live layers use supported HTTPS service types", () => {
   for (const module of catalogue.modules.filter(item => item.type)) {
-    assert.ok(["tile", "wms", "manifest", "geojson"].includes(module.type), module.id + " unsupported layer type");
-    assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
+    assert.ok(["tile", "wms", "manifest", "geojson", "dem"].includes(module.type), module.id + " unsupported layer type");
+    if (module.type !== "dem") assert.equal(new URL(module.url.replace("{z}", "1").replace("{x}", "1").replace("{y}", "1")).protocol, "https:");
+    if (module.type === "dem") assert.equal(module.id, "topography");
     if (module.type === "wms") assert.ok(module.layers, module.id + " missing WMS layer name");
     if (module.type === "geojson") assert.ok(new URL(module.url).pathname.endsWith(".geojson"), module.id + " missing GeoJSON endpoint");
     if (module.type === "manifest") assert.match(module.url, /manifest\.json/);

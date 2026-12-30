@@ -187,3 +187,9 @@
 .provider-legend-local-title{display:block;margin:10px 0 7px;color:var(--text);font-size:13px;font-weight:700;letter-spacing:.025em}.provider-legend-meaning{margin:8px 0 10px;padding:9px 10px;border-left:2px solid var(--accent);background:var(--surface-2);color:var(--text);font-size:12px;line-height:1.55}.provider-legend-entry-meaning{display:block;margin:0 0 8px 38px;color:var(--muted);font-size:11px;line-height:1.45}.provider-legend-key{margin-bottom:3px}
 
 .provider-legend-sampled-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 12px}.provider-legend-palette-stop{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:6px;color:var(--muted);font-size:10px;line-height:1.4}.provider-legend-palette-swatch{display:block;width:22px;height:22px;border:1px solid var(--line);border-radius:4px}
+
+/* Numeric Copernicus DEM legend for the 2D national relief raster. */
+.dem-legend{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
+.dem-legend-ramp{height:14px;border-radius:3px;background:linear-gradient(90deg,#dac69d 0%,#b2b180 28%,#849d7d 52%,#68858b 76%,#e0e2da 100%)}
+.dem-legend-values{display:flex;justify-content:space-between;gap:10px;margin-top:6px;color:var(--text);font:10px var(--mono)}
+.dem-legend small{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}

@@ -360,6 +360,9 @@
       }catch(error){
         console.error("COPERNICUS DEM 2D RELIEF FAILED",error);
         setLayerError(record.id,"DEM DATA UNAVAILABLE",error.message);
+        activeLayers.delete(record.id);
+        const checkbox=document.querySelector('[data-layer-toggle="'+CSS.escape(record.id)+'"]');
+        if(checkbox)checkbox.checked=false;
         if(group._map)group.remove();
       }
     })();
