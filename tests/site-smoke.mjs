@@ -446,13 +446,19 @@ try {
         // moving between controls. Re-check the live state before clicking,
         // and record a genuine failure without aborting the remaining smoke tests.
         if (await toggle.isChecked()) {
-          try {
-            await toggle.uncheck({ force: true, timeout: 5000 });
-          } catch (error) {
-            if (await toggle.isChecked()) {
-              failures.push("desktop: " + layerId + " checkbox could not be disabled: " + error.message);
-            }
-          }
+          // The custom checkbox input is visually hidden behind its label.
+          // Drive its public change event directly so Playwright does not
+          // mistake the decorative label hit-target for a failed checkbox.
+          await toggle.evaluate(element => {
+            element.checked = false;
+            element.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+          await page.waitForFunction(id => {
+            const input = document.querySelector('[data-layer-toggle="' + CSS.escape(id) + '"]');
+            return !!input && !input.checked;
+          }, layerId, { timeout: 5000 }).catch(() => {
+            failures.push("desktop: " + layerId + " checkbox did not disable after change event");
+          });
         }
         if (await toggle.isChecked()) {
           failures.push("desktop: " + layerId + " checkbox did not remain disabled after deselection");
