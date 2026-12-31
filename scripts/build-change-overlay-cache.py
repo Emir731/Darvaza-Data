@@ -12,7 +12,7 @@ from rasterio.transform import array_bounds
 from rasterio.warp import transform, transform_bounds
 from rasterio.windows import Window
 
-ROOT=Path("."); MANIFEST=ROOT/"manifest-live.json"; OUT=ROOT/"site-assets"
+ROOT=Path("."); MANIFEST=ROOT/"manifest-live.json"; LOCAL_MANIFEST=ROOT/"manifest.json"; OUT=ROOT/"site-assets"
 BASE="https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/"
 LON,LAT=58.43933,40.25258
 PRODUCTS={"ndvi","ndmi","mndwi","lst"}
