@@ -65,6 +65,7 @@ on:
       - "tests/map-layer-review.mjs"
       - "tests/site-smoke.mjs"
       - "tests/change-map-contract.mjs"
+      - "tests/crater-evolution-responsive.mjs"
       - "app.js"
       - "i18n.js"
       - "crater-evolution.js"
