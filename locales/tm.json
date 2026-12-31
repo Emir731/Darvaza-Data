@@ -529,7 +529,7 @@
   "3D TERRAIN · SAMPLED ELEVATION GRID": "3D RELÝEF · NUSGALANAN BEÝIKLIK TORy",
   "Turkmenistan 3D terrain preview": "Türkmenistanyň 3D relýef görnüşi",
   "Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.": "Copernicus GLO-90 (90 m) maglumatlaryndan alnan, ýurduň araçägine görä kesilen beýiklik modeli. Aýlamak üçin süýşüriň; bu milli syn görnüşidir, doly çözgütli relýef modeli däldir.",
-  "Loading the published Copernicus raster-derived terrain mesh…": "Çap edilen Copernicus raster maglumatlaryndan döredilen relýef modeli ýüklenýär…",
+  "Loading the published Copernicus raster-derived terrain mesh…": "Neşir edilen Copernicus rasterinden döredilen relýef torunyň ýüklenmegi…",
   "Natural Earth country outline HTTP": "Natural Earth ýurt araçägi HTTP ýalňyşlygy:",
   "Country outline geometry is unavailable": "Ýurt araçäginiň geometriýasy elýeterli däl",
   "Expected 1,296 valid elevation samples": "1 296 dogry beýiklik nusgasy garaşylýardy",
@@ -1624,5 +1624,13 @@
   "higher": "ýokarrak",
   "Click inside the country to inspect the nearest DEM grid sample.": "Iň ýakyn DEM gözenek nokadynyň beýiklik bahasyny görmek üçin ýurduň içindäki karta basyň.",
   "m · lower": "m · pesräk",
-  "m · higher": "m · ýokarrak"
+  "m · higher": "m · ýokarrak",
+  "of 32 candidate positions; only in-country points shown": "32 mümkin bolan nokadyň içinden; diňe ýurduň içindäki nokatlar görkezilýär",
+  "Profile unavailable": "Profil elýeterli däl",
+  "Copernicus DEM · sampled grid value": "Copernicus DEM · beýiklik torundan alnan baha",
+  "COPERNICUS DEM · RASTER READY": "COPERNICUS DEM · RASTER TAÝÝAR",
+  "DEM DATA UNAVAILABLE": "DEM MAGLUMATLARY ELÝETERLI DÄL",
+  "Zoom in": "Ýakynlaşdyr",
+  "Zoom out": "Uzaklaşdyr",
+  "Layers": "Gatlaklar"
 }
