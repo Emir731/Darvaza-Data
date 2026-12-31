@@ -1036,8 +1036,8 @@
   "A 3D model of Turkmenistan itself: the country outline forms one continuous terrain surface, and each grid point is raised according to its Copernicus DEM elevation. The low, broad Karakum interior contrasts with higher relief along the Kopet Dag border and around Köýtendag. This is a 720 × 540 national overview (~1.65 km grid), not a building model or a 30 m detailed view. Drag to rotate; scroll to zoom.": "トルクメニスタン自体の3Dモデル: 国の輪郭は1つの連続的な地形の表面を形作り、各格子点はコペルニクスDEMの高度に従って上げられます。 コペット・ダグのボーダーとKöýtendagの周りに沿って、より高リリーフで広いカラクムインテリアのコントラスト。 建物モデルや30mの詳細なビューではなく、720×540の全国概観(〜1.65 km格子)です。 ドラッグして回転します。ズームにスクロールします。",
   "3D ELEVATION SURFACE · ": "3D ELEVATION SURFACE・",
   "3D ELEVATION SURFACE ·  ": "3D ELEVATION SURFACE ・",
-  "LOWER GROUND": "ローワーグラウンド",
-  "HIGHER GROUND": "ハイアラウンド",
+  "LOWER GROUND": "低地",
+  "HIGHER GROUND": "高地",
   "One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.": "トルクメニスタンの1面: 輪郭は国です; 高さはコペルニクスの高度ピクセルから来ます。 セントラル・カラクムは、主に低く、穏やかに傾斜しています。コペット・ダグのボーダーとKöýtendagのエリアが高まります。",
   "vertical display scale 8× (metres converted to kilometres)": "縦表示スケール 8× (メートルはキロメートルに変換)",
   "3D ELEVATION SURFACE": "3D電気の監視",
@@ -1619,5 +1619,8 @@
   "OPEN TEMPERATURE COG ↗": "温度COGを開く ↗",
   "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "クレーター中心の解析範囲 · 3 km × 3 km",
   "Sentinel-2 water observations ↗": "Sentinel-2の水域観測 ↗",
-  "Sentinel-2 optical water observations ↗": "Sentinel-2光学水域観測 ↗"
+  "Sentinel-2 optical water observations ↗": "Sentinel-2光学水域観測 ↗",
+  "lower": "低い",
+  "higher": "高い",
+  "Click inside the country to inspect the nearest DEM grid sample.": "国の内側をクリックすると、最も近いDEMグリッド点の標高を確認できます。"
 }
