@@ -25,8 +25,8 @@ def absolute(href):
     path = value.lstrip("/")
     # The pipeline's co-registered change previews are stored in the canonical
     # change folder, while older manifest entries contain only the PNG basename.
-    if "/" not in path and path.endswith(".png") and "_ndvi_" in path or (
-        "/" not in path and path.endswith(".png") and any(f"_{index}_" in path for index in ("ndmi", "mndwi", "lst"))
+    if "/" not in path and path.endswith(".png") and (
+        "_ndvi_" in path or any(f"_{index}_" in path for index in ("ndmi", "mndwi", "lst"))
     ):
         path = "assets/landsat-processing/change/" + path
     return urllib.parse.urljoin(HF_BASE, path)
@@ -105,15 +105,23 @@ def main():
 
     requested = {}
     optional_urls = set()
+    required_urls = set()
     def collect(href, fixed=None, optional=False):
         if not isinstance(href, str) or not href.strip():
             return
         url = absolute(href)
         if urllib.parse.urlparse(url).scheme not in {"http", "https"}:
             raise RuntimeError(f"unsupported image URL: {href}")
-        requested.setdefault(url, fixed)
+        if url not in requested or (requested[url] is None and fixed is not None):
+            requested[url] = fixed
+        # A URL used by any required gallery/thermal asset must never become
+        # optional merely because a comparison card references the same image.
         if optional:
-            optional_urls.add(url)
+            if url not in required_urls:
+                optional_urls.add(url)
+        else:
+            required_urls.add(url)
+            optional_urls.discard(url)
 
     processed = [
         o for o in observations

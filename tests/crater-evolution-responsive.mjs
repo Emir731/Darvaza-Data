@@ -27,7 +27,21 @@ try{
    const context=await browser.newContext(contextOptions);
    const page=await context.newPage();
    const errors=[];
+   const assetFailures=[];
+   const siteOrigin=new URL(base).origin;
+   const isSiteAsset=url=>{
+    try{
+     const parsed=new URL(url);
+     return parsed.origin===siteOrigin&&(/\\/site-assets\\//.test(parsed.pathname)||/\\/manifest(?:-live)?\\.json$/.test(parsed.pathname));
+    }catch{return false;}
+   };
    page.on("pageerror",e=>errors.push(e.message));
+   page.on("response",response=>{
+    if(isSiteAsset(response.url())&&response.status()>=400)assetFailures.push(response.status()+" "+response.url());
+   });
+   page.on("requestfailed",request=>{
+    if(isSiteAsset(request.url()))assetFailures.push((request.failure()?.errorText||"request failed")+" "+request.url());
+   });
    const response=await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
    assert(response&&response.ok(),"site response failed: "+preset.name);
    await page.locator("#crater-evolution").waitFor({state:"visible",timeout:30000});
@@ -66,19 +80,24 @@ try{
     assert((await page.locator("#ce-date-pair option").count())>0,"available image-date pairs should be selectable");
     const dateOptions = await page.locator("#ce-date-pair option").evaluateAll(options => options.map(option => option.value));
     assert(dateOptions.length > 0, "published date-pair options should be available");
-    // The published manifest can expose more date pairs than have georeferenced
-    // delta overlays. Probe the real options and select the first pair whose
-    // generated raster actually appears; do not hardcode acquisition dates.
-    let selectedPair = null;
-    for (const candidate of dateOptions) {
-     await page.locator("#ce-date-pair").selectOption(candidate);
-     try {
-      await page.waitForFunction(()=>document.querySelectorAll("#ce-map .leaflet-image-layer").length>0,{timeout:4000});
-      selectedPair = candidate;
-      break;
-     } catch {}
-    }
-    assert(selectedPair, "none of the published vegetation date pairs produced a georeferenced NDVI overlay; available pairs: "+dateOptions.join(", "));
+    // Select a pair that the generated manifest explicitly marks as a
+    // georeferenced raster. The UI's local fallback products are merged by the
+    // overlay builder, so selectable data and map data must share exact IDs.
+    const overlayPairKeys = await page.evaluate(async () => {
+     const response = await fetch("./manifest-live.json", {cache:"no-store"});
+     if (!response.ok) throw new Error("Generated live manifest HTTP "+response.status);
+     const data = await response.json();
+     return (data.change_products || data.before_after_pairs || [])
+      .filter(product => String(product.product || "").toLowerCase() === "ndvi"
+       && product.delta_preview_type === "transparent-georeferenced-raster"
+       && typeof product.assets?.delta_overlay_preview === "string"
+       && product.assets.delta_overlay_preview.length > 0)
+      .map(product => (product.before_acquired_at || product.before_date) + "__" + (product.after_acquired_at || product.after_date));
+    });
+    const selectedPair = dateOptions.find(value => overlayPairKeys.includes(value));
+    assert(selectedPair, "vegetation date selector must expose a generated georeferenced NDVI overlay; selectable pairs: "+dateOptions.join(", ")+"; generated overlay pairs: "+overlayPairKeys.join(", "));
+    await page.locator("#ce-date-pair").selectOption(selectedPair);
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("#ce-map img.leaflet-image-layer")).some(image => image.complete && image.naturalWidth > 0), {timeout:30000});
     const [beforeValue, afterValue] = selectedPair.split("__");
     const beforeDate = new Date(beforeValue);
     const afterDate = new Date(afterValue);
@@ -87,7 +106,7 @@ try{
     if (beforeDate.getUTCFullYear() !== afterDate.getUTCFullYear()) expectedGranularity = "Year";
     else if (beforeDate.getUTCMonth() !== afterDate.getUTCMonth()) expectedGranularity = "Month";
     else if (beforeDate.getUTCDate() !== afterDate.getUTCDate()) expectedGranularity = "Day";
-    else if (/T\\d{2}:\\d{2}/i.test(beforeValue) && /T\\d{2}:\\d{2}/i.test(afterValue) && beforeDate.getUTCHours() !== afterDate.getUTCHours()) expectedGranularity = "Hour";
+    else if (/T\d{2}:\d{2}/i.test(beforeValue) && /T\d{2}:\d{2}/i.test(afterValue) && beforeDate.getUTCHours() !== afterDate.getUTCHours()) expectedGranularity = "Hour";
     assert(expectedGranularity,"distinct published acquisition dates must have a supported temporal granularity");
     assert.equal(await page.locator("#ce-time-granularity").inputValue(),expectedGranularity,"published date pairs must use their actual temporal granularity");
     const granularityLabels = {
@@ -121,6 +140,7 @@ try{
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
    assert.match(await layerControl.locator(".leaflet-control-layers-list").innerText(),/Hemra suraty|Ýer relýefi/,"Turkmen map controls should be translated");
    assert.deepEqual(errors,[],"browser errors: "+errors.join("; "));
+   assert.deepEqual(assetFailures,[],"same-origin manifest/raster asset failures: "+assetFailures.join("; "));
    console.log("PASS round "+round+" · "+preset.name+" · "+JSON.stringify(dimensions));
    await context.close();
   }

@@ -9,6 +9,9 @@ const pages = readFileSync(new URL("../.github/workflows/pages.yml", import.meta
 const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const mobile = readFileSync(new URL("../mobile.css", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+const overlayBuilder = readFileSync(new URL("../scripts/build-change-overlay-cache.py", import.meta.url), "utf8");
+const imageBuilder = readFileSync(new URL("../scripts/build-site-image-cache.py", import.meta.url), "utf8");
+const verify = readFileSync(new URL("../.github/workflows/verify-site.yml", import.meta.url), "utf8");
 
 test("main comparison viewer only offers products with quantitative metadata", () => {
   assert.match(app, /function hasFourDirectionalMetrics/);
@@ -41,6 +44,28 @@ test("Pages includes local valid comparisons omitted from the upstream manifest"
   assert.match(pages, /def has_four_direction_metrics/);
   assert.match(pages, /eligible_local = \[item for item in local_products if item.get\("id"\) and has_four_direction_metrics\(item\)\]/);
   assert.match(pages, /additions = \[item for item in eligible_local if item.get\("id"\) not in live_ids\]/);
+});
+
+test("overlay builder merges exact-ID local products and requires real georeferenced output per family", () => {
+  assert.match(overlayBuilder, /LOCAL_MANIFEST/);
+  assert.match(overlayBuilder, /def has_sector_metrics/);
+  assert.match(overlayBuilder, /local_by_id/);
+  assert.match(overlayBuilder, /success_by_product/);
+  assert.match(overlayBuilder, /delta_overlay_preview/);
+  assert.match(overlayBuilder, /ds\.crs\.is_projected/);
+  assert.match(imageBuilder, /required_urls\.add\(url\)/);
+  assert.match(imageBuilder, /optional_urls\.discard\(url\)/);
+});
+
+test("verification checkpoints fingerprint all inputs and test changes trigger CI", () => {
+  assert.match(verify, /localization-audit --files[^\n]*locales\/\*\.json/);
+  assert.match(verify, /local-smoke --files[^\n]*manifest-live\.json/);
+  assert.match(verify, /crater-three-device-rounds --files[^\n]*locales\/\*\.json/);
+  assert.match(verify, /seven-language-coverage --files/);
+  assert.match(verify, /change-map-contract --files/);
+  for (const path of ["tests/locale-coverage.test.mjs","tests/responsive-layout.mjs","tests/map-layer-review.mjs","scripts/checkpoint-run.mjs","scripts/build-change-overlay-cache.py","scripts/build-site-image-cache.py"]) {
+    assert.ok(verify.includes(`- "${path}"`), "verify-site push path filter missing "+path);
+  }
 });
 
 test("crater map explains signed changes and validates all four directional sectors", () => {
