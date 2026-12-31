@@ -1619,5 +1619,8 @@
   "OPEN TEMPERATURE COG ↗": "SICAKLIK COG DOSYASINI AÇ ↗",
   "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "KRATER MERKEZLİ 3 KM × 3 KM ANALİZ ALANI",
   "Sentinel-2 water observations ↗": "Sentinel-2 su gözlemleri ↗",
-  "Sentinel-2 optical water observations ↗": "Sentinel-2 optik su gözlemleri ↗"
+  "Sentinel-2 optical water observations ↗": "Sentinel-2 optik su gözlemleri ↗",
+  "lower": "daha düşük",
+  "higher": "daha yüksek",
+  "Click inside the country to inspect the nearest DEM grid sample.": "En yakın DEM ızgara örneğinin yüksekliğini incelemek için ülkenin içindeki haritaya tıklayın."
 }
