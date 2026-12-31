@@ -626,7 +626,7 @@
   "3D TERRAIN · SAMPLED ELEVATION GRID": "3D-РЕЛЬЕФ · СЕТКА ВЫБОРОЧНЫХ ВЫСОТ",
   "Turkmenistan 3D terrain preview": "Предварительный просмотр рельефа Туркменистана в 3D",
   "Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.": "Выборочная сетка Copernicus GLO-90 (90 м), обрезанная по границам страны. Перетаскивайте для вращения; это обзор страны, а не модель рельефа полного разрешения.",
-  "Loading the published Copernicus raster-derived terrain mesh…": "Загрузка опубликованной сетки рельефа, полученной из растров Copernicus…",
+  "Loading the published Copernicus raster-derived terrain mesh…": "Загрузка модели рельефа, построенной по опубликованному растру Copernicus…",
   "Natural Earth country outline HTTP": "HTTP контура страны Natural Earth",
   "Country outline geometry is unavailable": "Геометрия контура страны недоступна",
   "Expected 1,296 valid elevation samples": "Ожидалось 1 296 допустимых выборок высот",
@@ -889,7 +889,7 @@
   "ELEVATION PROFILE · PUBLISHED DEM SAMPLES": "ПРОФИЛЬ ВЫСОТ · ОПУБЛИКОВАННЫЕ ВЫБОРКИ DEM",
   "Copernicus DEM GLO-90 via Open-Meteo Elevation API": "Copernicus DEM GLO-90 через API высот Open-Meteo",
   "Copernicus DEM GLO-90 public COG coverage fallback": "Резервное общедоступное покрытие COG Copernicus DEM GLO-90",
-  "nominal DEM resolution": "номинальное разрешение DEM",
+  "nominal DEM resolution": "номинальное разрешение ЦМР",
   "elevation samples": "выборки высот",
   "coarse sampled slope": "уклон по грубой выборке",
   "mesh spacing": "шаг сетки",
@@ -1624,5 +1624,13 @@
   "higher": "выше",
   "Click inside the country to inspect the nearest DEM grid sample.": "Нажмите внутри страны, чтобы посмотреть ближайшее значение высоты в узле сетки DEM.",
   "m · lower": "м · ниже",
-  "m · higher": "м · выше"
+  "m · higher": "м · выше",
+  "of 32 candidate positions; only in-country points shown": "из 32 возможных точек; показаны только точки внутри страны",
+  "Profile unavailable": "Профиль недоступен",
+  "Copernicus DEM · sampled grid value": "Copernicus DEM · значение из ячейки растра",
+  "COPERNICUS DEM · RASTER READY": "COPERNICUS DEM · РАСТР ГОТОВ",
+  "DEM DATA UNAVAILABLE": "ДАННЫЕ DEM НЕДОСТУПНЫ",
+  "Zoom in": "Увеличить",
+  "Zoom out": "Уменьшить",
+  "Layers": "Слои"
 }
