@@ -1617,5 +1617,7 @@
   "per source-sized cell": "pro Rasterzelle in Quellauflösung",
   "CRATER REFERENCE · FIELD PHOTOGRAPH": "REFERENZFOTO DES KRATERS · FELDAUFNAHME",
   "OPEN TEMPERATURE COG ↗": "TEMPERATUR-COG ÖFFNEN ↗",
-  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "KRATERZENTRIERTES ANALYSEFENSTER · 3 KM × 3 KM"
+  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "KRATERZENTRIERTES ANALYSEFENSTER · 3 KM × 3 KM",
+  "Sentinel-2 water observations ↗": "Sentinel-2-Wasserbeobachtungen ↗",
+  "Sentinel-2 optical water observations ↗": "Optische Wasserbeobachtungen von Sentinel-2 ↗"
 }
