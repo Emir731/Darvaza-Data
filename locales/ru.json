@@ -1617,5 +1617,7 @@
   "per source-sized cell": "на каждую ячейку исходного разрешения",
   "CRATER REFERENCE · FIELD PHOTOGRAPH": "СПРАВОЧНОЕ ФОТОГРАФИЧЕСКОЕ ИЗОБРАЖЕНИЕ КРАТЕРА",
   "OPEN TEMPERATURE COG ↗": "ОТКРЫТЬ COG С ТЕМПЕРАТУРОЙ ↗",
-  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "ОБЛАСТЬ АНАЛИЗА 3 × 3 КМ С ЦЕНТРОМ НА КРАТЕРЕ"
+  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "ОБЛАСТЬ АНАЛИЗА 3 × 3 КМ С ЦЕНТРОМ НА КРАТЕРЕ",
+  "Sentinel-2 water observations ↗": "Наблюдения за водой Sentinel-2 ↗",
+  "Sentinel-2 optical water observations ↗": "Оптические наблюдения за водой Sentinel-2 ↗"
 }
