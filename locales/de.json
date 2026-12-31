@@ -529,7 +529,7 @@
   "3D TERRAIN · SAMPLED ELEVATION GRID": "3D-GELÄNDE · ABGETASTETES HÖHENRASTER",
   "Turkmenistan 3D terrain preview": "3D-Geländevorschau Turkmenistans",
   "Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.": "Von Copernicus GLO-90 beprobte Landmaschen (90 m). Drag to rotation; dies ist eine nationale Übersicht, kein vollauflösendes Geländemodell.",
-  "Loading the published Copernicus raster-derived terrain mesh…": "Laden des veröffentlichten Copernicus Raster-abgeleiteten Terrain Mesh...",
+  "Loading the published Copernicus raster-derived terrain mesh…": "Aus dem veröffentlichten Copernicus-Raster abgeleitetes Geländemodell wird geladen…",
   "Natural Earth country outline HTTP": "Natural Earth Länderbeschreibung HTTP",
   "Country outline geometry is unavailable": "Länderumrissgeometrie ist nicht verfügbar",
   "Expected 1,296 valid elevation samples": "Voraussichtliche 1.296 gültige Erhebungsproben",
@@ -939,7 +939,7 @@
   "NASA GIBS date catalogue unavailable: ": "NASA GIBS Datumskatalog nicht verfügbar:",
   "The comparison is disabled until valid dates can be confirmed.": "Der Vergleich wird deaktiviert, bis gültige Daten bestätigt werden können.",
   "No valid data points are available for this profile.": "Für dieses Profil sind keine gültigen Datenpunkte verfügbar.",
-  "Elevation profile west to east": "Höhenprofil West nach Ost",
+  "Elevation profile west to east": "Höhenprofil von West nach Ost",
   "Source elevation samples: ": "Erhebungsproben:",
   " metres": "Meter",
   "Vegetation sample series unavailable: ": "Vegetationsprobenreihe nicht verfügbar:",
@@ -1624,5 +1624,13 @@
   "higher": "höher",
   "Click inside the country to inspect the nearest DEM grid sample.": "Klicken Sie innerhalb des Landes auf die Karte, um den nächstgelegenen DEM-Rasterwert anzuzeigen.",
   "m · lower": "m · niedriger",
-  "m · higher": "m · höher"
+  "m · higher": "m · höher",
+  "of 32 candidate positions; only in-country points shown": "von 32 möglichen Positionen; angezeigt werden nur Punkte innerhalb des Landes",
+  "Profile unavailable": "Profil nicht verfügbar",
+  "Copernicus DEM · sampled grid value": "Copernicus DEM · abgetasteter Rasterwert",
+  "COPERNICUS DEM · RASTER READY": "COPERNICUS DEM · RASTER BEREIT",
+  "DEM DATA UNAVAILABLE": "DEM-DATEN NICHT VERFÜGBAR",
+  "Zoom in": "Vergrößern",
+  "Zoom out": "Verkleinern",
+  "Layers": "Ebenen"
 }
