@@ -22,57 +22,35 @@
   "modules": [
     {
       "id": "topography",
-      "measurement_group": "shaded-relief-visualization",
+      "measurement_group": "numeric-digital-surface-model",
       "primary": {
-        "id": "ESRI_WORLD_HILLSHADE",
-        "name": "Esri World Hillshade",
-        "provider": "Esri",
-        "resolution": "Multi-source rendered hillshade; no single national pixel size stated",
-        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer",
+        "id": "COPERNICUS_DEM_GLO30",
+        "name": "Copernicus DEM GLO-30 public COG",
+        "provider": "ESA / Copernicus",
+        "resolution": "30 m source raster; national mesh ~1.65 km",
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+        "integration_status": "integrated_numeric_2d_raster",
         "role": "primary",
-        "measurement_group": "shaded-relief-visualization",
-        "automatic_substitution": false,
-        "integration_status": "connected_primary_layer"
+        "measurement_group": "numeric-digital-surface-model",
+        "automatic_substitution": false
       },
       "backups": [],
-      "quality_gate": "The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.",
-      "scientific_limitations": "The live layer is a rendered Esri hillshade. DEMs are contextual elevation datasets and are not interchangeable with this rendered layer until independently processed into aligned hillshades.",
+      "quality_gate": "Published raster cache is validated for schema, dimensions, finite values, source resolutions and plausible national elevation range.",
+      "scientific_limitations": "The national 720 × 540 overview grid is approximately 1.65 km spacing; source product resolution does not equal rendered map resolution. The Copernicus DEM is a digital surface model, not bare-earth survey elevation.",
       "context_sources": [
         {
-          "id": "COPERNICUS_DEM_GLO30",
-          "name": "Copernicus DEM GLO-30",
-          "provider": "ESA Copernicus / AWS Open Data",
-          "resolution": "30 m DSM source raster; current 720 × 540 national mesh ~1.65 km",
-          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "id": "COPERNICUS_DEM_GLO90",
+          "name": "Copernicus DEM GLO-90",
+          "provider": "ESA / Copernicus",
+          "resolution": "90 m source raster",
+          "url": "https://copernicus-dem-90m.s3.amazonaws.com/readme.html",
+          "integration_status": "coverage_fallback_only",
           "role": "context_only",
-          "measurement_group": "shaded-relief-visualization",
-          "automatic_substitution": false,
-          "integration_status": "context_only_not_a_backup"
-        },
-        {
-          "id": "ALOS_AW3D30",
-          "name": "ALOS World 3D 30m",
-          "provider": "JAXA",
-          "resolution": "~30 m DSM candidate; not yet processed into a comparable hillshade",
-          "url": "https://www.eorc.jaxa.jp/ALOS/en/aw3d30/",
-          "role": "context_only",
-          "measurement_group": "shaded-relief-visualization",
-          "automatic_substitution": false,
-          "integration_status": "context_only_not_a_backup"
-        },
-        {
-          "id": "NASADEM_HGT",
-          "name": "NASADEM",
-          "provider": "NASA / USGS",
-          "resolution": "30 m elevation model candidate; not yet processed into a comparable hillshade",
-          "url": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
-          "role": "context_only",
-          "measurement_group": "shaded-relief-visualization",
-          "automatic_substitution": false,
-          "integration_status": "context_only_not_a_backup"
+          "measurement_group": "numeric-digital-surface-model",
+          "automatic_substitution": false
         }
       ],
-      "backup_policy": "No directly comparable backup is currently configured; contextual datasets are not substitutes."
+      "backup_policy": "GLO-90 is used only to fill missing GLO-30 raster samples; it is not presented as an equivalent higher-resolution source."
     },
     {
       "id": "desertification",
