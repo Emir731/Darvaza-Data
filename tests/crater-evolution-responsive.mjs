@@ -30,7 +30,9 @@ try{
    const response=await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
    assert(response&&response.ok(),"site response failed: "+preset.name);
    await page.locator("#crater-evolution").waitFor({state:"visible",timeout:30000});
-   await page.waitForFunction(()=>document.querySelector("#crater-evolution")?.dataset.status==="loaded",{timeout:30000});
+   await page.waitForFunction(()=>["loaded","error"].includes(document.querySelector("#crater-evolution")?.dataset.status),{timeout:60000});
+   const loadState=await page.locator("#crater-evolution").getAttribute("data-status");
+   assert.equal(loadState,"loaded","crater catalogue failed to initialize; loading text: "+(await page.locator("#ce-loading").textContent().catch(()=>"(missing)"))+"; browser errors: "+errors.join("; "));
    const dimensions=await page.evaluate(()=>{
     const r=document.querySelector("#crater-evolution").getBoundingClientRect();
     return {width:r.width,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,buttons:document.querySelectorAll("#ce-parameter-list button").length};
