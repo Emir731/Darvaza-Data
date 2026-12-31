@@ -23,6 +23,7 @@ on:
       - "mobile.css"
       - "country-explorer.css"
       - "tests/map-layer-review.mjs"
+      - "tests/site-smoke.mjs"
       - "tests/responsive-layout.mjs"
       - "tests/site-smoke.mjs"
       - "tests/change-map-contract.mjs"
