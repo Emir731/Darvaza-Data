@@ -129,13 +129,17 @@ def main():
     required=next((pair for pair in eligible if pair.get("id")==required_id),None)
     if required is None:
         raise SystemExit("Required published MNDWI comparison is missing from canonical and local manifests: "+required_id)
-    counts={}; selected=[]; selected_ids=set()
-    selected.append(required); selected_ids.add(str(required.get("id")))
+    available_families={str(pair.get("product","")).lower() for pair in eligible}
+    missing_inputs=sorted(PRODUCTS-available_families)
+    if missing_inputs:
+        raise SystemExit("No validated delta COG inputs for required product families: "+", ".join(missing_inputs))
+    counts={str(required.get("product","")).lower():1}; selected=[required]; selected_ids={str(required.get("id"))}
     for pair in eligible:
+        pair_id=str(pair.get("id",""))
+        if pair_id==required_id: continue
         key=str(pair.get("product","")).lower()
         if counts.get(key,0)>=3: continue
         counts[key]=counts.get(key,0)+1
-        pair_id=str(pair.get("id",""))
         if pair_id not in selected_ids:
             selected.append(pair); selected_ids.add(pair_id)
     failures=[]; required_failure=None; success_by_product={}
@@ -155,7 +159,7 @@ def main():
             print("OVERLAY SKIP | "+failures[-1])
     MANIFEST.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     families=sorted({str(pair.get("product","")).lower() for pair in selected})
-    missing=[family for family in families if success_by_product.get(family,0)==0]
+    missing=[family for family in sorted(PRODUCTS) if success_by_product.get(family,0)==0]
     print(f"Local fallback comparisons added: {local_added} · exact-ID metric summaries restored: {restored}")
     print(f"Transparent change overlays: {len(selected)-len(failures)}/{len(selected)} · families: {', '.join(families)}")
     if required_failure:
@@ -165,4 +169,5 @@ def main():
     if not selected:
         raise SystemExit("No eligible georeferenced change products were found")
 
-
+if __name__=="__main__":
+    main()

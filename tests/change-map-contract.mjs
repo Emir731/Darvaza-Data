@@ -53,6 +53,8 @@ test("overlay builder merges exact-ID local products and requires real georefere
   assert.match(overlayBuilder, /success_by_product/);
   assert.match(overlayBuilder, /delta_overlay_preview/);
   assert.match(overlayBuilder, /ds\.crs\.is_projected/);
+  assert.match(overlayBuilder, /missing_inputs/);
+  assert.match(overlayBuilder, /if __name__=="__main__":\s*main\(\)/);
   assert.match(imageBuilder, /required_urls\.add\(url\)/);
   assert.match(imageBuilder, /optional_urls\.discard\(url\)/);
 });

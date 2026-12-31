@@ -32,7 +32,7 @@ try{
    const isSiteAsset=url=>{
     try{
      const parsed=new URL(url);
-     return parsed.origin===siteOrigin&&(/\\/site-assets\\//.test(parsed.pathname)||/\\/manifest(?:-live)?\\.json$/.test(parsed.pathname));
+     return parsed.origin===siteOrigin&&(parsed.pathname.includes("/site-assets/")||/manifest(?:-live)?\.json$/.test(parsed.pathname));
     }catch{return false;}
    };
    page.on("pageerror",e=>errors.push(e.message));
