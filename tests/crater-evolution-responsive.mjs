@@ -18,6 +18,7 @@ assert.match(craterScript, /net_detection_change/);
 assert.match(craterScript, /fireScaleNote/);
 assert.match(craterScript, /ce-map-quantitative-key/);
 assert.match(craterScript, /ce-sector-map-icon/);
+assert.match(craterScript, /x\.assets\?\.delta_overlay_preview\|\|x\.assets\?\.delta_preview\|\|x\.layer_previews\?\.delta/, "published delta preview assets must be accepted as map overlays");
 
 try{
  for(let round=1;round<=3;round++){
