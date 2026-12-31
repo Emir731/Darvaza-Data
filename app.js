@@ -291,7 +291,7 @@ function renderChangePairs(m){
   .filter(p=>p._previews.before&&p._previews.after&&p._previews.delta&&
    assetUrl(p._previews.before)&&assetUrl(p._previews.after)&&assetUrl(p._previews.delta)&&
    (hasFourDirectionalMetrics(p)||hasFireCountMetrics(p)))
-  .sort((a,b)=>String(b.after_date||"").localeCompare(String(a.after_date||"")));
+  .sort((a,b)=>Number(hasFourDirectionalMetrics(b))-Number(hasFourDirectionalMetrics(a))||String(b.after_date||"").localeCompare(String(a.after_date||"")));
  if(!pairs.length){root.hidden=true;empty.hidden=false;return}
  empty.hidden=true;root.hidden=false;
  select.innerHTML=pairs.map((p,i)=>'<option value="'+i+'">'+esc(p.before_date)+' → '+esc(p.after_date)+' · '+esc(String(p.product||"").toUpperCase())+'</option>').join("");
