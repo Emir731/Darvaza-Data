@@ -110,9 +110,10 @@ try{
     assert(expectedGranularity,"distinct published acquisition dates must have a supported temporal granularity");
     assert.equal(await page.locator("#ce-time-granularity").inputValue(),expectedGranularity,"published date pairs must use their actual temporal granularity");
     const granularityLabels = {
-     Month: /Month to month|Aydan aya|Aýdan aýa|Месяц к месяцу/i,
-     Day: /Day to day|Günden güne|Günden güne|День ко дню/i,
-     Hour: /Hour to hour|Sagatdan saga|Час к часу/i
+     Year: /Year to year|Ýyldan ýyla|Yıldan yıla|Год к году|Jahr für Jahr|Années|年ごと/i,
+     Month: /Month to month|Aydan aya|Aýdan aýa|Месяц к месяцу|Monat zu Monat|Mois à mois|月ごと/i,
+     Day: /Day to day|Günden güne|День ко дню|Tag für Tag|Jour après jour|日ごと/i,
+     Hour: /Hour to hour|Sagatdan saga|Saatten saate|Час к часу|Stunde zu Stunde|Heure à heure|時間ごと/i
     };
     assert.match(await page.locator("#ce-time-granularity").locator("option:checked").textContent(),granularityLabels[expectedGranularity],"temporal granularity label should match the selected acquisition dates and be localized");
 
@@ -131,12 +132,14 @@ try{
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
    assert.match(await layerControl.locator(".leaflet-control-layers-list").innerText(),/Uydu görüntüsü|Topoğrafya/,"Turkish map controls should be translated");
    await page.locator('[data-language="ru"]').click();
-   assert.match(await page.locator("#ce-detail-title").textContent(),/Растительность/,"Russian module title should be translated");
+   await page.waitForFunction(()=>/Растительность/i.test(document.querySelector("#ce-detail-title")?.textContent()||""),{timeout:10000});
+   assert.match(await page.locator("#ce-detail-title").textContent(),/Растительность/i,"Russian module title should be translated after the locale switch completes");
    mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
    assert.match(await layerControl.locator(".leaflet-control-layers-list").innerText(),/Спутниковый снимок|Топографическая карта/,"Russian map controls should be translated");
    await page.locator('[data-language="tm"]').click();
-   assert.match(await page.locator("#ce-detail-title").textContent(),/Ösümlikler/,"Turkmen module title should be translated");
+   await page.waitForFunction(()=>/Ösümlikler/i.test(document.querySelector("#ce-detail-title")?.textContent()||""),{timeout:10000});
+   assert.match(await page.locator("#ce-detail-title").textContent(),/Ösümlikler/i,"Turkmen module title should be translated after the locale switch completes");
    mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
    assert.match(await layerControl.locator(".leaflet-control-layers-list").innerText(),/Hemra suraty|Ýer relýefi/,"Turkmen map controls should be translated");
