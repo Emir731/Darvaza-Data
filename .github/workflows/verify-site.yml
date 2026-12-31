@@ -59,6 +59,7 @@ on:
       - "scripts/build-site-image-cache.py"
       - "scripts/build-change-overlay-cache.py"
       - "tests/map-layer-review.mjs"
+      - "tests/site-smoke.mjs"
       - "tests/change-map-contract.mjs"
       - "app.js"
       - "i18n.js"
