@@ -284,7 +284,12 @@ def collect_records(catalog: dict) -> tuple[dict, dict]:
         if not module_id:
             continue
         ids = []
-        if module.get("url") and module.get("type") in {"wms", "tile", "arcgis-export", "geojson", "manifest"}:
+        if module.get("type") == "dem":
+            datasets = module.get("datasets", [])
+            source_url = datasets[0].get("url") if datasets else None
+            records[module_id] = {**module, "url": source_url, "parent_module_id": module_id}
+            ids.append(module_id)
+        elif module.get("url") and module.get("type") in {"wms", "tile", "arcgis-export", "geojson", "manifest"}:
             records[module_id] = {**module, "parent_module_id": module_id}
             ids.append(module_id)
         for extra in module.get("additional_layers", []):
@@ -338,6 +343,13 @@ def build_legend(record: dict, output: Path, root: Path) -> dict:
             "source_url": ESA_WORLDCOVER_SOURCE,
             "label": "ESA WorldCover 2021 v200 official class codes and palette",
             "note": "The colours and class codes are the official ESA WorldCover product palette. Class 0 is no data.",
+        }
+    if layer_id == "topography" and record.get("type") == "dem":
+        return {
+            "type": "notice",
+            "source_type": "numeric_dem_rendered_scale",
+            "message": "Numeric Copernicus DEM elevations are rendered by the application. The map colour ramp is an application display scale, not a separate provider-published class legend.",
+            "source_url": record.get("url"),
         }
     if layer_id == "topography":
         tile_marker = "/tile/{z}/{y}/{x}"
