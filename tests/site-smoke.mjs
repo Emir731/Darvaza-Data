@@ -432,7 +432,7 @@ try {
           if (id === "topography") {
             const legend = document.querySelector("#country-active-legend .dem-legend");
             const values = legend?.querySelector(".dem-legend-values")?.textContent || "";
-            return !!legend && /-?\\d+\\s*m/.test(values) && /lower/i.test(values) && /higher/i.test(values);
+            return !!legend && /-?\d+\s*m/.test(values) && /lower/i.test(values) && /higher/i.test(values);
           }
           const slot = document.querySelector('[data-provider-legend="' + CSS.escape(id) + '"]');
           if (!slot || !slot.querySelector('[data-legend-archive-status="true"]')) return false;
