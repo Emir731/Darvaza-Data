@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(".")
 MANIFEST = ROOT / "manifest-live.json"
+LOCAL_MANIFEST = ROOT / "manifest.json"
 ASSET_DIR = ROOT / "site-assets"
 HF_BASE = "https://huggingface.co/datasets/drake31/darvaza-watch-data/resolve/main/"
 CRATER_PHOTO_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Darvaza_Gas_Crater_%2842435082502%29.jpg/1280px-Darvaza_Gas_Crater_%2842435082502%29.jpg"
@@ -97,6 +98,7 @@ def main():
     if not MANIFEST.exists():
         raise SystemExit("manifest-live.json is missing")
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    local_manifest = json.loads(LOCAL_MANIFEST.read_text(encoding="utf-8")) if LOCAL_MANIFEST.is_file() else None
     observations = manifest.get("observations")
     if not isinstance(observations, list):
         raise SystemExit("manifest has no observations array")
@@ -159,6 +161,23 @@ def main():
         for key in ("before", "after", "delta"):
             collect(layers.get(key), optional=True)
 
+    # The repository snapshot is also used to restore validated directional
+    # summaries absent from the live HF manifest. Mirror those exact-ID previews
+    # too, otherwise the default comparison can silently point back to HF CDN.
+    local_pairs = []
+    if isinstance(local_manifest, dict):
+        local_pairs = local_manifest.get("change_products") or local_manifest.get("before_after_pairs") or []
+        for pair in local_pairs:
+            sectors = ((pair.get("spatial_change_summary") or {}).get("sectors") or {})
+            if not all(name in sectors for name in ("north", "east", "south", "west")):
+                continue
+            assets = pair.get("assets") or {}
+            for key in ("preview", "before_preview", "after_preview", "delta_preview"):
+                collect(assets.get(key), optional=True)
+            layers = pair.get("layer_previews") or assets.get("layer_previews") or {}
+            for key in ("before", "after", "delta"):
+                collect(layers.get(key), optional=True)
+
     segmentation = (manifest.get("time_series") or {}).get("crater_segmentation") or {}
     candidates = segmentation.get("candidate_scenes") or []
     if candidates:
@@ -209,9 +228,21 @@ def main():
                 if isinstance(a, dict) and str(a.get("href", "")).lower().endswith(".png"):
                     a["href"] = localize(a.get("href"))
 
+    if isinstance(local_manifest, dict):
+        for pair in local_pairs:
+            assets = pair.get("assets") or {}
+            for key in ("preview", "before_preview", "after_preview", "delta_preview"):
+                if key in assets:
+                    assets[key] = localize(assets[key])
+            layers = pair.get("layer_previews") or assets.get("layer_previews") or {}
+            for key in ("before", "after", "delta"):
+                if key in layers:
+                    layers[key] = localize(layers[key])
+        LOCAL_MANIFEST.write_text(json.dumps(local_manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size = sum(p.stat().st_size for p in ASSET_DIR.iterdir() if p.is_file())
-    print(f"Same-origin image cache ready: {len(results)} images · {size:,} bytes · {len(pairs)} selectable date pairs")
+    print(f"Same-origin image cache ready: {len(results)} images · {size:,} bytes · {len(pairs)} live pairs · {len(local_pairs)} local fallback pairs")
 
 if __name__ == "__main__":
     main()
