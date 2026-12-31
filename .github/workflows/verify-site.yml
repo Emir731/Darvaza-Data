@@ -105,35 +105,36 @@ jobs:
           else
             echo "No previous checkpoint found; starting from the first stage."
           fi
-      - name: Wait for Darvaza Pipeline publishers to finish
-        timeout-minutes: 350
+      - name: Wait for canonical Hugging Face publishers to finish
+        timeout-minutes: 30
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           quiet_rounds=0
-          for attempt in $(seq 1 175); do
-            response="$(curl --fail --silent --show-error --retry 2 --retry-delay 5 \
+          publishers='["Discover and publish satellite observations","Process and publish climate temperature change and Darvaza backups","Publish national geography catalogue","Crater segmentation and independent validation"]'
+          for attempt in $(seq 1 120); do
+            response="$(curl --fail --silent --show-error --retry 2 --retry-delay 3 \
               -H "Accept: application/vnd.github+json" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               "https://api.github.com/repos/Emir731/Darvaza-Pipeline/actions/runs?per_page=100")"
-            active="$(printf '%s' "$response" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending")] | length')"
+            active="$(printf '%s' "$response" | jq --argjson names "$publishers" '[.workflow_runs[] | select(.name as $n | ($names | index($n)) != null) | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending")] | length')"
             if [ "$active" -eq 0 ]; then
               quiet_rounds=$((quiet_rounds + 1))
-              echo "No active pipeline publisher detected (quiet check $quiet_rounds/2)."
+              echo "No canonical HF publisher active (quiet check $quiet_rounds/2)."
               if [ "$quiet_rounds" -ge 2 ]; then
-                echo "Pipeline is idle; safe to read the canonical Hugging Face manifest."
+                echo "Canonical publishers are idle; safe to read the live manifest."
                 exit 0
               fi
             else
               quiet_rounds=0
-              echo "$active Darvaza Pipeline workflow run(s) are queued or active; waiting before reading the manifest."
+              echo "$active canonical HF publisher run(s) are queued or active; waiting."
             fi
-            sleep 120
+            sleep 15
           done
-          echo "Darvaza Pipeline did not become idle within 72 minutes; refusing to verify/deploy against a moving manifest."
+          echo "Canonical HF publishers did not become idle within 30 minutes."
           exit 1
       - name: Fetch canonical live manifest for browser verification
         run: |
