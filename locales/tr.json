@@ -1614,5 +1614,8 @@
   "Mapped rivers, canals, streams and water bodies are shown with application-defined line and fill symbols. This is a reference hydrography layer, not a live flow measurement.": "Haritalanmış nehirler, kanallar, akarsular ve su kütleleri uygulamanın çizgi ve dolgu sembolleriyle gösterilir. Bu bir referans hidrografya katmanıdır; anlık akış ölçümü değildir.",
   "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "MODIS Terra NDVI, ölçülmüş bir değişim haritası olarak değil, bitki örtüsü indeksi bağlam katmanı olarak gösterilir. NASA ölçeği değişimin miktarını veya nedenini değil, bitki örtüsü indeksi değerlerini açıklar.",
   "MEAN CHANGE": "ORTALAMA DEĞİŞİM",
-  "per source-sized cell": "kaynak çözünürlüğündeki her hücre için"
+  "per source-sized cell": "kaynak çözünürlüğündeki her hücre için",
+  "CRATER REFERENCE · FIELD PHOTOGRAPH": "KRATER REFERANSI · SAHA FOTOĞRAFI",
+  "OPEN TEMPERATURE COG ↗": "SICAKLIK COG DOSYASINI AÇ ↗",
+  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "KRATER MERKEZLİ 3 KM × 3 KM ANALİZ ALANI"
 }
