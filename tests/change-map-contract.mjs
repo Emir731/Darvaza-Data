@@ -49,6 +49,7 @@ test("Pages includes local valid comparisons omitted from the upstream manifest"
 test("overlay builder merges exact-ID local products and requires real georeferenced output per family", () => {
   assert.match(overlayBuilder, /LOCAL_MANIFEST/);
   assert.match(overlayBuilder, /def has_sector_metrics/);
+  assert.match(overlayBuilder, /and has_sector_metrics\(pair\)/);
   assert.match(overlayBuilder, /local_by_id/);
   assert.match(overlayBuilder, /success_by_product/);
   assert.match(overlayBuilder, /delta_overlay_preview/);

@@ -6,6 +6,11 @@ const i18n = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const locale = name => JSON.parse(readFileSync(new URL("../locales/" + name + ".json", import.meta.url), "utf8"));
 
+const isUnchangedSentence = (key, value) => key === value
+  && /[.!?]$/.test(key)
+  && key.trim().split(/\s+/).length >= 4
+  && !/^\{a\}:/.test(key);
+
 test("all seven language choices are wired to a locale", () => {
   for (const code of ["en","tm","tr","ru","de","fr","ja"]) {
     assert.match(index, new RegExp('data-language="' + code + '"'));
@@ -58,8 +63,14 @@ test("no language leaves a full explanatory sentence untranslated", () => {
   const dictionaries = Object.fromEntries(["tm","tr","ru","de","fr","ja"].map(name => [name,locale(name)]));
   for (const name of Object.keys(dictionaries)) {
     const unchangedSentences = Object.entries(dictionaries[name])
-      .filter(([key,value]) => key === value && /[.!?]$/.test(key) && key.trim().split(/\\s+/).length >= 4 && !/^\\{a\\}:/.test(key))
+      .filter(([key,value]) => isUnchangedSentence(key,value))
       .map(([key]) => key);
     assert.deepEqual(unchangedSentences, [], name + " has untranslated explanatory sentences: " + unchangedSentences.slice(0,5).join(" | "));
   }
+});
+
+test("untranslated sentence detector counts words and excludes parameterized templates", () => {
+  assert.equal(isUnchangedSentence("This is an unchanged sentence.", "This is an unchanged sentence."), true);
+  assert.equal(isUnchangedSentence("{a}: {ca}. {b}: {cb}.", "{a}: {ca}. {b}: {cb}."), false);
+  assert.equal(isUnchangedSentence("Short.", "Short."), false);
 });

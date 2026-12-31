@@ -120,6 +120,7 @@ def main():
     eligible=[
         pair for pair in pairs
         if str(pair.get("product","")).lower() in PRODUCTS
+        and has_sector_metrics(pair)
         and (pair.get("assets") or {}).get("delta")
     ]
     # Prefer products that the UI can actually expose with measured four-sector
