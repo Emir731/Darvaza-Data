@@ -47,7 +47,7 @@ jobs:
           USER_AGENT = "DarvazaWatch-ExternalHealth/1.0 (+https://github.com/Emir731/Darvaza-Data)"
           failures = []
 
-          def fetch(url, *, headers=None, timeout=25, attempts=3, expected=(200,)):
+          def fetch(url, *, headers=None, timeout=25, attempts=5, expected=(200,)):
               last = None
               request_headers = {"User-Agent": USER_AGENT, **(headers or {})}
               for attempt in range(attempts):
@@ -61,7 +61,7 @@ jobs:
                   except Exception as error:
                       last = error
                       if attempt + 1 < attempts:
-                          time.sleep(min(2 ** attempt, 8))
+                          time.sleep(min(2 ** (attempt + 1), 20))
               raise RuntimeError(f"{url} failed after {attempts} attempts: {last}")
 
           def check(name, fn):
