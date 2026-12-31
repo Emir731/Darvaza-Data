@@ -1617,5 +1617,7 @@
   "per source-sized cell": "元データ解像度の各セルあたり",
   "CRATER REFERENCE · FIELD PHOTOGRAPH": "クレーターの参考写真 · 現地撮影",
   "OPEN TEMPERATURE COG ↗": "温度COGを開く ↗",
-  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "クレーター中心の解析範囲 · 3 km × 3 km"
+  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "クレーター中心の解析範囲 · 3 km × 3 km",
+  "Sentinel-2 water observations ↗": "Sentinel-2の水域観測 ↗",
+  "Sentinel-2 optical water observations ↗": "Sentinel-2光学水域観測 ↗"
 }
