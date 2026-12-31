@@ -64,7 +64,14 @@ try{
    if(!hasComparableYears){
     assert.equal(await page.locator("#ce-date-compare").isVisible(),true,"published same-year image-date pairs should be offered separately");
     assert((await page.locator("#ce-date-pair option").count())>0,"available image-date pairs should be selectable");
-    const selectedPair = await page.locator("#ce-date-pair").inputValue();
+    const dateOptions = await page.locator("#ce-date-pair option").evaluateAll(options => options.map(option => option.value));
+    assert(dateOptions.length > 0, "published date-pair options should be available");
+    // The local date list is chronological; the overlay cache intentionally keeps
+    // the latest three georeferenced products per index. Select the newest pair so
+    // this browser assertion exercises a published map overlay, not an older pair
+    // that has numeric metrics but no cached spatial preview.
+    const selectedPair = dateOptions.at(-1);
+    await page.locator("#ce-date-pair").selectOption(selectedPair);
     const [beforeValue, afterValue] = selectedPair.split("__");
     const beforeDate = new Date(beforeValue);
     const afterDate = new Date(afterValue);
