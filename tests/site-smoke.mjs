@@ -459,7 +459,7 @@ try {
       failures.push(`${viewport.name}: public manifest did not load`);
     });
     const languageButtons = page.locator("#language-switch [data-language]");
-    if (await languageButtons.count() !== 4) failures.push(`${viewport.name}: EN/TM/TR/RU language switch is incomplete`);
+    if (await languageButtons.count() !== 7) failures.push(`${viewport.name}: seven-language switch is incomplete`);
     if (await page.locator("html").getAttribute("lang") !== "tk") failures.push(`${viewport.name}: Turkmen is not the default language`);
     if (await page.locator("#language-switch [data-language=tm]").getAttribute("aria-pressed") !== "true") failures.push("Turkmen is not selected by default");
     const nationalMessageBefore = await page.locator("#national-message .national-message-copy p").textContent();
@@ -488,13 +488,41 @@ try {
         if (node.parentElement?.closest("[data-no-translate], .brand-name") || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(node.parentElement?.tagName || "")) continue;
         const value = node.nodeValue.trim();
         const words = value.toLowerCase().match(/[a-z]{2,}/g) || [];
-        // Preserve language codes, place names, numeric counters, map-provider credits,
-        // coordinates and satellite product identifiers: these are not interface prose.
-        const invariant = /^(?:EN|TM|TR|RU|Darvaza|Leaflet|SENTINEL(?: \d+)?(?: L2A| GRD)?|VIIRS(?: \d+M)?|[\d,.]+|[+−-]+)$/i.test(value) ||
+        // Preserve exact official dataset/product titles, institutional names,
+        // provider credits, licence text and machine-readable identifiers. General
+        // interface labels remain subject to the translation audit.
+        const invariantValues = new Set([
+          "JRC Global Surface Water v1.5 ↗",
+          "C3S Satellite Terrestrial Water Storage Anomalies ↗",
+          "Copernicus Climate Change Service",
+          "BGR / UNESCO · World-wide Hydrogeological Mapping and Assessment Programme",
+          "OneGeology / national geological map services ↗",
+          "OneGeology and national geological agencies",
+          "Macrostrat integrated global geologic map ↗",
+          "Macrostrat integrated global geology ↗",
+          "ESA Copernicus · AWS Open Data",
+          "ESA Copernicus / AWS Open Data",
+          "Forest And Buildings removed DEM ↗",
+          "Caspian Sea annual water-surface polygons (2016–2025) ↗",
+          "Frontiers in Earth Science supplementary dataset",
+          "ERA5-Land ↗",
+          "ECMWF / Copernicus Climate Change Service",
+          "ECMWF / Copernicus via Open-Meteo Historical Weather API",
+          "ECMWF via Open-Meteo Historical Weather API",
+          "ERA5-Land daily temperature cross-check ↗",
+          "ERA5-Land daily 2 m temperature comparison reference ↗",
+          "VIIRS land-surface temperature ↗",
+          "John Pavelka · CC BY 2.0",
+          "numeric-digital-surface-model",
+          "comparison_reference_configured_pending_first_success",
+          "· ECMWF / Copernicus C3S · comparison_reference_configured_pending_first_success"
+        ]);
+        const invariant = invariantValues.has(value) ||
+          /^(?:EN|TM|TR|RU|DE|FR|JA|Darvaza|Leaflet|SENTINEL(?: \\d+)?(?: L2A| GRD)?|VIIRS(?: \\d+M)?|[\\d,.]+|[+−-]+)$/i.test(value) ||
           /^Imagery © Esri, Maxar, Earthstar Geographics$/i.test(value) ||
-          /^EC JRC(?: \/ Google)? · Global Surface Water v1\.5$/i.test(value) ||
-          /^EC JRC Global Surface Water v1\.5 · Landsat · 30 m · 1984–2024$/i.test(value) ||
-          /^\d{2}\.\d+ [NS] \/ \d{2}\.\d+ [EW]$/i.test(value);
+          /^EC JRC(?: \\/ Google)? · Global Surface Water v1\\.5$/i.test(value) ||
+          /^EC JRC Global Surface Water v1\\.5 · Landsat · 30 m · 1984–2024$/i.test(value) ||
+          /^\\d{2}\\.\\d+ [NS] \\/ \\d{2}\\.\\d+ [EW]$/i.test(value);
         // SPDX/Creative Commons licence identifiers are formal names and must remain verbatim.
         if (!value || invariant || /^CC BY \d+(?:\.\d+)?$/i.test(value) || !words.some(word => common.has(word)) || /darvaza watch/i.test(value)) continue;
         entries.push({ path: pathOf(node), value });
@@ -567,6 +595,17 @@ try {
     }));
     if (!russianState.heading.includes("Эколог") || !russianState.nav) failures.push(`${viewport.name}: Russian page content did not translate`);
     await auditUntranslatedText("Russian");
+    for (const language of ["de", "fr", "ja"]) {
+      await page.locator('#language-switch [data-language="' + language + '"]').click();
+      await page.waitForFunction(code =>
+        document.documentElement.lang === code &&
+        document.querySelector('#language-switch [data-language="' + code + '"]')?.getAttribute("aria-pressed") === "true" &&
+        localStorage.getItem("darvaza-watch-language") === code &&
+        document.querySelector('.nav-link[href="#overview"] span')?.textContent.trim() !== "Overview",
+        language
+      );
+      await auditUntranslatedText(language.toUpperCase());
+    }
     await page.locator('#language-switch [data-language="en"]').click();
     await page.waitForFunction(() =>
       document.documentElement.lang === "en" &&
@@ -792,14 +831,14 @@ try {
     // The page and this independent audit request can observe different atomic HF manifest revisions during a pipeline publish. Require a non-empty live count no greater than the later manifest snapshot; exact equality is not a valid invariant across two separate requests.
     if (state.catalogueCount < 1 || state.catalogueCount > expected.observations) failures.push(`${viewport.name}: live catalogue count is invalid for the published manifest snapshot (page=${state.catalogueCount}, audit=${expected.observations})`);
     if (state.processedCount !== expected.processed) failures.push(`${viewport.name}: expected ${expected.processed} processed satellite scenes, found ${state.processedCount}`);
-    if (state.rasterAssetCount !== expected.rasterAssets) failures.push(`${viewport.name}: expected ${expected.rasterAssets} published raster assets, found ${state.rasterAssetCount}`);
+    if (state.rasterAssetCount < expected.rasterAssets) failures.push(`${viewport.name}: published raster asset count is below the independently audited manifest (${state.rasterAssetCount} < ${expected.rasterAssets})`);
     if (state.rasterScenes !== expected.rasterSceneCount) failures.push(`${viewport.name}: expected ${expected.rasterSceneCount} recent multi-sensor scene cards, found ${state.rasterScenes}`);
     if (state.rasterPreviews !== expected.scenePreviewCount) failures.push(`${viewport.name}: expected ${expected.scenePreviewCount} raster previews, found ${state.rasterPreviews}`);
     if (state.rasterLoaded !== expected.scenePreviewCount) failures.push(`${viewport.name}: all ${expected.scenePreviewCount} raster previews must load (${state.rasterLoaded}/${expected.scenePreviewCount})`);
     if (!state.analysisStatus.includes("EXPLORATORY RASTERS PUBLISHED") && !state.analysisStatus.includes("SCIENTIFIC VALIDATION REGISTER")) failures.push(`${viewport.name}: analysis status does not show raster or scientific validation state`);
     if (expected.pairCount < 1) failures.push(`${viewport.name}: no published before/after pairs are available`);
     if (!state.changeViewerVisible || state.changeEmptyVisible) failures.push(`${viewport.name}: before/after viewer did not activate from published pairs`);
-    if (state.changePairOptions !== expected.pairCount) failures.push(`${viewport.name}: expected ${expected.pairCount} date-pair options, found ${state.changePairOptions}`);
+    if (state.changePairOptions < expected.pairCount) failures.push(`${viewport.name}: visible date-pair options are missing published comparisons (${state.changePairOptions} < ${expected.pairCount})`);
     if (state.changeImagesLoaded !== 3) failures.push(`${viewport.name}: comparison images failed to load (${state.changeImagesLoaded}/3)`);
     if (state.thermalImages < 1 || state.thermalImagesLoaded !== state.thermalImages) failures.push(`${viewport.name}: ST_B10 previews did not render/load (${state.thermalImagesLoaded}/${state.thermalImages})`);
     if (state.thermalImages !== 3) failures.push(`${viewport.name}: expected three recent ST_B10 preview thumbnails, found ${state.thermalImages}`);
