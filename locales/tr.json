@@ -1617,5 +1617,7 @@
   "per source-sized cell": "kaynak çözünürlüğündeki her hücre için",
   "CRATER REFERENCE · FIELD PHOTOGRAPH": "KRATER REFERANSI · SAHA FOTOĞRAFI",
   "OPEN TEMPERATURE COG ↗": "SICAKLIK COG DOSYASINI AÇ ↗",
-  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "KRATER MERKEZLİ 3 KM × 3 KM ANALİZ ALANI"
+  "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "KRATER MERKEZLİ 3 KM × 3 KM ANALİZ ALANI",
+  "Sentinel-2 water observations ↗": "Sentinel-2 su gözlemleri ↗",
+  "Sentinel-2 optical water observations ↗": "Sentinel-2 optik su gözlemleri ↗"
 }
