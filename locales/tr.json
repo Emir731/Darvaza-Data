@@ -563,7 +563,7 @@
   "3D TERRAIN · SAMPLED ELEVATION GRID": "3B ARAZİ · ÖRNEKLENMİŞ YÜKSEKLİK IZGARASI",
   "Turkmenistan 3D terrain preview": "Türkmenistan 3B arazi önizlemesi",
   "Country-clipped sampled mesh from Copernicus GLO-90 (90 m). Drag to rotate; this is a national overview, not a full-resolution terrain model.": "Copernicus GLO-90'dan (90 m) örneklenmiş ve ülke sınırına göre kırpılmış ağ. Döndürmek için sürükleyin; bu, tam çözünürlüklü bir arazi modeli değil, ülke genelinin görünümüdür.",
-  "Loading the published Copernicus raster-derived terrain mesh…": "Yayımlanmış Copernicus rasterlerinden türetilen arazi ağı yükleniyor…",
+  "Loading the published Copernicus raster-derived terrain mesh…": "Yayımlanmış Copernicus rasterinden türetilen arazi ağı yükleniyor…",
   "Natural Earth country outline HTTP": "Natural Earth ülke sınırı HTTP",
   "Country outline geometry is unavailable": "Ülke sınırı geometrisi kullanılamıyor",
   "Expected 1,296 valid elevation samples": "1.296 geçerli yükselti örneği bekleniyordu",
@@ -969,7 +969,7 @@
   "NASA GIBS date catalogue unavailable: ": "NASA GIBS tarih kataloğu kullanılamıyor: ",
   "The comparison is disabled until valid dates can be confirmed.": "Geçerli tarihler doğrulanana kadar karşılaştırma devre dışıdır.",
   "No valid data points are available for this profile.": "Bu profil için geçerli veri noktası yok.",
-  "Elevation profile west to east": "Batıdan doğuya yükselti profili",
+  "Elevation profile west to east": "Batıdan doğuya yükseklik profili",
   "Source elevation samples: ": "Kaynak yükselti örnekleri: ",
   " metres": " metre",
   "Vegetation sample series unavailable: ": "Bitki örtüsü örnek serisi kullanılamıyor: ",
@@ -1624,5 +1624,13 @@
   "higher": "daha yüksek",
   "Click inside the country to inspect the nearest DEM grid sample.": "En yakın DEM ızgara örneğinin yükseklik değerini görmek için ülke içindeki haritaya tıklayın.",
   "m · lower": "m · daha düşük",
-  "m · higher": "m · daha yüksek"
+  "m · higher": "m · daha yüksek",
+  "of 32 candidate positions; only in-country points shown": "32 olası konumdan; yalnızca ülke sınırları içindeki noktalar gösterilir",
+  "Profile unavailable": "Profil kullanılamıyor",
+  "Copernicus DEM · sampled grid value": "Copernicus DEM · örneklenen grid değeri",
+  "COPERNICUS DEM · RASTER READY": "COPERNICUS DEM · RASTER HAZIR",
+  "DEM DATA UNAVAILABLE": "DEM VERİSİ KULLANILAMIYOR",
+  "Zoom in": "Yakınlaştır",
+  "Zoom out": "Uzaklaştır",
+  "Layers": "Katmanlar"
 }
