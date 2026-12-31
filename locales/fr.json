@@ -1036,8 +1036,8 @@
   "A 3D model of Turkmenistan itself: the country outline forms one continuous terrain surface, and each grid point is raised according to its Copernicus DEM elevation. The low, broad Karakum interior contrasts with higher relief along the Kopet Dag border and around Köýtendag. This is a 720 × 540 national overview (~1.65 km grid), not a building model or a 30 m detailed view. Drag to rotate; scroll to zoom.": "Un modèle 3D du Turkménistan lui-même : le contour du pays forme une surface de terrain continue, et chaque point de grille est relevé selon son élévation Copernicus DEM. L'intérieur bas et large du Karakum contraste avec un relief plus élevé le long de la frontière de Kopet Dag et autour de Köýtendag. Il s'agit d'une vue d'ensemble nationale de 720 × 540 (~1,65 km), pas un modèle de bâtiment ou une vue détaillée de 30 m. Faites glisser pour tourner; faites défiler pour zoomer.",
   "3D ELEVATION SURFACE · ": "SURFACE D'ÉLÉVATION 3D ·",
   "3D ELEVATION SURFACE ·  ": "SURFACE D'ÉLÉVATION 3D ·",
-  "LOWER GROUND": "MOINS",
-  "HIGHER GROUND": "MOTIFS SUPÉRIEUR",
+  "LOWER GROUND": "TERRAIN BAS",
+  "HIGHER GROUND": "TERRAIN ÉLEVÉ",
   "One surface of Turkmenistan: the outline is the country; height comes from Copernicus elevation pixels. Central Karakum is mostly low and gently sloping; the Kopet Dag border and Köýtendag area rise higher.": "Une surface du Turkménistan: le contour est le pays; la hauteur vient de Copernicus altitude pixels. Le Karakum central est généralement bas et légèrement incliné; la frontière de Kopet Dag et la région de Köýtendag s'élèvent plus haut.",
   "vertical display scale 8× (metres converted to kilometres)": "échelle d'affichage verticale 8× (mètres convertis en kilomètres)",
   "3D ELEVATION SURFACE": "SURFACE D'ÉLEVATION 3D",
@@ -1619,5 +1619,8 @@
   "OPEN TEMPERATURE COG ↗": "OUVRIR LE COG DE TEMPÉRATURE ↗",
   "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "ZONE D’ANALYSE CENTRÉE SUR LE CRATÈRE · 3 KM × 3 KM",
   "Sentinel-2 water observations ↗": "Observations d’eau Sentinel-2 ↗",
-  "Sentinel-2 optical water observations ↗": "Observations optiques de l’eau Sentinel-2 ↗"
+  "Sentinel-2 optical water observations ↗": "Observations optiques de l’eau Sentinel-2 ↗",
+  "lower": "plus bas",
+  "higher": "plus élevé",
+  "Click inside the country to inspect the nearest DEM grid sample.": "Cliquez à l’intérieur du pays pour afficher la valeur du point de grille MNT le plus proche."
 }
