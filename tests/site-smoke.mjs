@@ -411,7 +411,7 @@ try {
         failures.push("desktop: active desertification legend did not identify the Hugging Face archive");
       });
       const archivedLayerIds = [
-        "topography", "desertification", "rivers", "water",
+        "desertification", "rivers", "water",
         "water-groundwater-resources", "water-occurrence-jrc",
         "land-cover", "geology", "geology-lithology",
         "caspian-coast", "caspian-water-occurrence-jrc",
@@ -429,11 +429,18 @@ try {
           continue;
         }
         await page.waitForFunction(id => {
+          if (id === "topography") {
+            const legend = document.querySelector("#country-active-legend .dem-legend");
+            const values = legend?.querySelector(".dem-legend-values")?.textContent || "";
+            return !!legend && /-?\\d+\\s*m/.test(values) && /lower/i.test(values) && /higher/i.test(values);
+          }
           const slot = document.querySelector('[data-provider-legend="' + CSS.escape(id) + '"]');
           if (!slot || !slot.querySelector('[data-legend-archive-status="true"]')) return false;
           return [...slot.querySelectorAll("img")].every(image => image.complete && image.naturalWidth > 0);
         }, layerId, { timeout: 20000 }).catch(() => {
-          failures.push("desktop: " + layerId + " did not load its complete archived legend");
+          failures.push(layerId === "topography"
+            ? "desktop: numeric Copernicus DEM legend did not load its measured metre range"
+            : "desktop: " + layerId + " did not load its complete archived legend");
         });
         // A manifest-backed layer can finish hydrating while the test is
         // moving between controls. Re-check the live state before clicking,
@@ -492,6 +499,11 @@ try {
         // provider credits, licence text and machine-readable identifiers. General
         // interface labels remain subject to the translation audit.
         const invariantValues = new Set([
+          // Valid language cognates and official institutional/product names.
+          "Observations", "SATELLITE", "SOURCE", "04 / SOURCES", "STATUS",
+          "Macrostrat / University of Wisconsin–Madison",
+          "Sentinel-2 water observations ↗",
+          "Sentinel-2 optical water observations ↗",
           "JRC Global Surface Water v1.5 ↗",
           "C3S Satellite Terrestrial Water Storage Anomalies ↗",
           "Copernicus Climate Change Service",
