@@ -354,4 +354,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
           include-hidden-files: true
-
+      - name: Save verification checkpoint cache even when a stage fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .github-checkpoints/verify-site.json
+          key: darvaza-verify-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
