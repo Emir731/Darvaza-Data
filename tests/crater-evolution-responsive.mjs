@@ -126,19 +126,19 @@ try{
     assert.equal(craterScript,true,"crater comparison module should remain mounted");
    }
    await page.locator('[data-language="tr"]').click();
-   await page.waitForFunction(()=>/Bitki örtüsü/i.test(document.querySelector("#ce-detail-title")?.textContent()||""),{timeout:10000});
+   await page.waitForFunction(()=>/Bitki örtüsü/i.test(document.querySelector("#ce-detail-title")?.textContent||""),{timeout:10000});
    assert.match(await page.locator("#ce-detail-title").textContent(),/Bitki örtüsü/i,"Turkish module title should be translated after the locale switch completes");
    let mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
    assert.match(await layerControl.locator(".leaflet-control-layers-list").innerText(),/Uydu görüntüsü|Topoğrafya/,"Turkish map controls should be translated");
    await page.locator('[data-language="ru"]').click();
-   await page.waitForFunction(()=>/Растительность/i.test(document.querySelector("#ce-detail-title")?.textContent()||""),{timeout:10000});
+   await page.waitForFunction(()=>/Растительность/i.test(document.querySelector("#ce-detail-title")?.textContent||""),{timeout:10000});
    assert.match(await page.locator("#ce-detail-title").textContent(),/Растительность/i,"Russian module title should be translated after the locale switch completes");
    mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
    assert.match(await layerControl.locator(".leaflet-control-layers-list").innerText(),/Спутниковый снимок|Топографическая карта/,"Russian map controls should be translated");
    await page.locator('[data-language="tm"]').click();
-   await page.waitForFunction(()=>/Ösümlikler/i.test(document.querySelector("#ce-detail-title")?.textContent()||""),{timeout:10000});
+   await page.waitForFunction(()=>/Ösümlikler/i.test(document.querySelector("#ce-detail-title")?.textContent||""),{timeout:10000});
    assert.match(await page.locator("#ce-detail-title").textContent(),/Ösümlikler/i,"Turkmen module title should be translated after the locale switch completes");
    mapToggle=layerControl.locator(".leaflet-control-layers-toggle");if(await mapToggle.isVisible())await mapToggle.evaluate(el=>el.click());
    await layerControl.locator(".leaflet-control-layers-list").waitFor({state:"visible"});
