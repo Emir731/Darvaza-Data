@@ -756,7 +756,7 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 }
 
 
-/* Four-language selector adapted from the supplied switch design. */
+/* Seven-language selector adapted from the supplied switch design. */
 .language-switch{padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:inline-flex;flex:none;gap:3px}
 .language-switch-track{display:flex;align-items:center;gap:3px}
 .language-option{position:relative;min-width:32px;height:27px;padding:0 7px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:700 10px var(--mono);letter-spacing:.05em;cursor:pointer;transition:transform .22s cubic-bezier(.3,1.5,.5,1),background .22s,color .22s,border-color .22s,box-shadow .25s}
@@ -790,7 +790,7 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 @media(max-width:520px){.crater-guide-card{padding:15px}.crater-guide-card h3{font-size:15px}.crater-guide-card p,.crater-guide-list{font-size:13px;line-height:1.7}}
 
 
-/* Four-language sliding selector: EN / TM / TR / RU */
+/* Seven-language selector: EN / TM / TR / RU / DE / FR / JA */
 .language-switch{
   padding:3px;
   border-radius:9px;
@@ -821,6 +821,9 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 .language-switch-track:has(.language-option[data-language="tm"].is-active)::before{transform:translateX(34px)}
 .language-switch-track:has(.language-option[data-language="tr"].is-active)::before{transform:translateX(68px)}
 .language-switch-track:has(.language-option[data-language="ru"].is-active)::before{transform:translateX(102px)}
+.language-switch-track:has(.language-option[data-language="de"].is-active)::before{transform:translateX(136px)}
+.language-switch-track:has(.language-option[data-language="fr"].is-active)::before{transform:translateX(170px)}
+.language-switch-track:has(.language-option[data-language="ja"].is-active)::before{transform:translateX(204px)}
 .language-switch .language-option{
   position:relative;
   z-index:1;
@@ -859,6 +862,9 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
   .language-switch-track:has(.language-option[data-language="tm"].is-active)::before{transform:translateX(29px)}
   .language-switch-track:has(.language-option[data-language="tr"].is-active)::before{transform:translateX(58px)}
   .language-switch-track:has(.language-option[data-language="ru"].is-active)::before{transform:translateX(87px)}
+  .language-switch-track:has(.language-option[data-language="de"].is-active)::before{transform:translateX(116px)}
+  .language-switch-track:has(.language-option[data-language="fr"].is-active)::before{transform:translateX(145px)}
+  .language-switch-track:has(.language-option[data-language="ja"].is-active)::before{transform:translateX(174px)}
 }
 
 /* Quantitative key for the published before/after comparison viewer. */
@@ -928,3 +934,17 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 
 /* Keep the neon language frame luminous but stationary: no orbiting border or glow. */
 .language-switch--neon::before,.language-switch--neon::after{animation:none!important;transform:none!important}
+
+@media(max-width:480px){
+  .topbar-right #last-updated,.topbar-right .topbar-divider{display:none}
+  .language-switch .language-option{width:23px;min-width:23px;height:23px;font-size:7px}
+  .language-switch-track::before{width:23px;height:23px}
+  .language-switch-track:has(.language-option[data-language="en"].is-active)::before{transform:translateX(0)}
+  .language-switch-track:has(.language-option[data-language="tm"].is-active)::before{transform:translateX(25px)}
+  .language-switch-track:has(.language-option[data-language="tr"].is-active)::before{transform:translateX(50px)}
+  .language-switch-track:has(.language-option[data-language="ru"].is-active)::before{transform:translateX(75px)}
+  .language-switch-track:has(.language-option[data-language="de"].is-active)::before{transform:translateX(100px)}
+  .language-switch-track:has(.language-option[data-language="fr"].is-active)::before{transform:translateX(125px)}
+  .language-switch-track:has(.language-option[data-language="ja"].is-active)::before{transform:translateX(150px)}
+  .breadcrumb{min-width:0;max-width:calc(100vw - 245px);overflow-wrap:anywhere}
+}
