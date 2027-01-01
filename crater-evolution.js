@@ -1324,6 +1324,12 @@ function updateYearComparison(preferDate=false){
   return labels[key]||labels.en;
  }
  if(/source-sized/i.test(raw))return labels[key]||labels.en;
+ if(/reflectance[_\s-]*fraction/i.test(raw)){
+  return ({en:"reflectance fraction",tm:"paý",tr:"yansıtma oranı",ru:"доля отражения",de:"Reflexionsanteil",fr:"fraction réfléchie",ja:"反射率"})[key]||"reflectance fraction";
+ }
+ if(/^index$/i.test(raw)){
+  return ({en:"index",tm:"indeks",tr:"indeks",ru:"индекс",de:"Index",fr:"indice",ja:"指数"})[key]||"index";
+ }
  return raw;
 }
 const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflectance")?"reflectance fraction":String(x.product||"").includes("backscatter")||["vv","vh"].includes(x.product)?"dB":["ndvi","ndmi","mndwi"].includes(x.product)?"index":""),units=localizeResultUnits(rawUnits),precision=units==="index"?3:2;
@@ -1406,7 +1412,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
  }
  if(layerInfo){
   const first=matches[0],fire=String(first.product||"")==="fire";
-  const firstScaleLimit=Number(first.delta_scale_limit_98pct),scaleUnit=String(first.product||"")==="lst"?"°C":"index";
+  const firstScaleLimit=Number(first.delta_scale_limit_98pct),scaleUnit=String(first.product||"")==="lst"?"°C":(first.units||"index");
   const scaleDescription=Number.isFinite(firstScaleLimit)&&firstScaleLimit>0?t("deltaScaleRange").replace("{limit}",firstScaleLimit.toFixed(scaleUnit==="°C"?2:3)).replace("{unit}",scaleUnit):t("deltaLayerMeaning");
   const mapKey='<section class="ce-map-quantitative-key"><strong>'+t("mapScaleTitle")+'</strong><div class="ce-delta-ramp"></div><div class="ce-delta-ramp-labels"><span>'+t("deltaNegative")+'</span><span>'+t("deltaZero")+'</span><span>'+t("deltaPositive")+'</span></div>'+
    (fire?'<p>'+t("fireScaleNote")+'</p><p>'+t("beforeCount")+': <b>'+Number(first.before_detection_count||0).toLocaleString()+'</b> · '+t("afterCount")+': <b>'+Number(first.after_detection_count||0).toLocaleString()+'</b> · '+t("netCount")+': <b>'+((Number(first.net_detection_change)>0?"+":"")+Number(first.net_detection_change||0).toLocaleString())+'</b> '+t("detections")+'</p>':'<p>'+scaleDescription+'</p>')+

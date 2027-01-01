@@ -288,3 +288,30 @@
  #crater-evolution .ce-map-quantitative-key p,
  #crater-evolution .ce-map-result-note p{font-size:11px}
 }
+
+
+/* Responsive map + interpretation guide: keep the legend adjacent to the map. */
+#crater-evolution .ce-layout{grid-template-columns:minmax(0,1fr);align-items:start}
+#crater-evolution .ce-map-card{grid-column:1;grid-row:auto}
+#crater-evolution .ce-map-guide-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:14px;align-items:start}
+#crater-evolution .ce-map-visual-column{min-width:0}
+#crater-evolution #ce-map{height:390px;min-width:0}
+#crater-evolution .ce-active-legend{min-width:0;margin:0;height:100%;align-self:stretch}
+#crater-evolution .ce-legend-cards{grid-template-columns:1fr}
+#crater-evolution .ce-selected-layer{margin-top:10px}
+#crater-evolution .ce-result-average{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+#crater-evolution .ce-result-average span{min-width:0;width:auto;flex:none;overflow-wrap:normal;word-break:normal;line-height:1.45}
+#crater-evolution .ce-result-average strong{min-width:0;max-width:100%;font-size:clamp(13px,1.6vw,19px);line-height:1.35;text-align:right;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:900px){
+ #crater-evolution .ce-map-guide-layout{grid-template-columns:minmax(0,1fr)}
+ #crater-evolution #ce-map{height:300px}
+ #crater-evolution .ce-active-legend{height:auto}
+ #crater-evolution .ce-legend-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #crater-evolution .ce-map-guide-layout{gap:10px}
+ #crater-evolution #ce-map{height:250px}
+ #crater-evolution .ce-legend-cards{grid-template-columns:1fr}
+ #crater-evolution .ce-result-average{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #crater-evolution .ce-result-average strong{font-size:13px}
+}
