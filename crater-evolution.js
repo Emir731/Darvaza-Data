@@ -1333,7 +1333,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    const pos=Number(v.positive_change_area_km2||0),neg=Number(v.negative_change_area_km2||0);
    return '<div class="ce-result-sector ce-result-sector-detail"><span>'+rt(k)+'</span><strong>'+fmt(v.mean_delta)+'</strong><small>'+t("positiveSignal")+': '+pos.toFixed(3)+' km² · '+t("negativeSignal")+': '+neg.toFixed(3)+' km²</small></div>';
   }).join("");
-  const caution=active==="temperature"?rt("tempCaution"):active==="fire"?t("fireMapCaution"):active==="moisture"?t("moistureMapMeaning"):rt("indexCaution"),source=sourceForProduct(x);
+  const caution=active==="crater"?(summary.interpretation||rt("indexCaution")):active==="temperature"?rt("tempCaution"):active==="fire"?t("fireMapCaution"):active==="moisture"?t("moistureMapMeaning"):rt("indexCaution"),source=sourceForProduct(x);
   const isFire=String(x.product||"").toLowerCase()==="fire";
   const fireCounts=isFire?'<div class="ce-fire-counts"><span>'+t("beforeCount")+'<strong>'+Number(x.before_detection_count||0).toLocaleString()+'</strong></span><span>'+t("afterCount")+'<strong>'+Number(x.after_detection_count||0).toLocaleString()+'</strong></span><span>'+t("netCount")+'<strong>'+((Number(x.net_detection_change)>0?"+":"")+Number(x.net_detection_change||0).toLocaleString())+'</strong></span></div>':"";
   const extent=summary.spatial_extent||t("extentUnknown");
@@ -1346,7 +1346,8 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
   const hasGeoreferencedDelta=x.delta_preview_type==="transparent-georeferenced-raster"&&Boolean(x.assets?.delta_overlay_preview);
-  if(hasGeoreferencedDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:x.assets.delta_overlay_preview,product:x,meanDelta:avg,units});
+  const hasCraterCandidateDelta=active==="crater"&&String(x.product||"")==="crater_morphology"&&Boolean(x.assets?.delta_preview||x.preview)&&Array.isArray(x.preview_bounds_wgs84);
+  if(hasGeoreferencedDelta||hasCraterCandidateDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:hasGeoreferencedDelta?x.assets.delta_overlay_preview:(x.assets?.delta_preview||x.preview),product:x,meanDelta:avg,units});
  });
  report.textContent=matches.length+" "+t("matchingProducts");
  if(layerInfo)layerInfo.innerHTML=cards.join("");
@@ -1374,7 +1375,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
     return '<div class="ce-map-popup-sector"><span>'+rt(direction)+'</span><b>'+((value>0?"+":"")+value.toFixed(precision))+(unit==="index"?"":" "+escapeHtml(unit))+'</b><small>'+Number(sector.pixel_count).toLocaleString()+" "+t("validPixels")+'</small></div>';
    }).join("");
    const coverage=Number.isFinite(Number(product.common_valid_pixel_pct))?Number(product.common_valid_pixel_pct).toFixed(1)+"%":"—";
-   const explanation=isFire?t("fireMapMeaning"):t("deltaLayerMeaning"),caution=isFire?t("fireMapCaution"):t("deltaLayerCaution");
+   const explanation=isFire?t("fireMapMeaning"):t("deltaLayerMeaning"),caution=active==="crater"?(summary.interpretation||t("deltaLayerCaution")):isFire?t("fireMapCaution"):t("deltaLayerCaution");
    // Keep the map itself purely geographic. Detailed counts, dates, sectors and
    // the signed colour scale are rendered in the comparison cards below the map.
    // A tap on mobile must not open a large white popup over the raster.
@@ -1437,6 +1438,12 @@ function hasPublishedSectorMetrics(product){
 function hasComparableProductMetrics(product){
  if(String(product?.product||"").toLowerCase()==="fire"){
   return [product.before_detection_count,product.after_detection_count,product.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
+ }
+ if(String(product?.product||"").toLowerCase()==="crater_morphology"){
+  return product.change_method==="experimental_candidate_consensus_difference"&&
+   product.scientific_status==="exploratory_candidates_not_verified"&&
+   Boolean(product.assets?.delta_preview||product.preview)&&
+   Array.isArray(product.preview_bounds_wgs84)&&product.preview_bounds_wgs84.length===4;
  }
  if(hasPublishedSectorMetrics(product))return Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
  return false;
