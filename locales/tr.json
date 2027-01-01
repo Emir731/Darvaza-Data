@@ -1634,5 +1634,6 @@
   "Zoom out": "Uzaklaştır",
   "Layers": "Katmanlar",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra 8 günlük NDVI · 250 m · kalite ve mevsim etkileri geçerlidir",
-  "not reported": "bildirilmedi"
+  "not reported": "bildirilmedi",
+  "candidate consensus score": "Olası sınırların uzlaşma puanı"
 }

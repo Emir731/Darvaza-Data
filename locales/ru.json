@@ -1634,5 +1634,6 @@
   "Zoom out": "Уменьшить",
   "Layers": "Слои",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra, 8-дневный NDVI · 250 м · учитывайте влияние качества данных и сезона",
-  "not reported": "не указано"
+  "not reported": "не указано",
+  "candidate consensus score": "Оценка согласованности предполагаемых границ"
 }

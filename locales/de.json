@@ -1634,5 +1634,6 @@
   "Zoom out": "Verkleinern",
   "Layers": "Ebenen",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra, 8-Tage-NDVI · 250 m · Qualitäts- und Saisonabhängigkeit beachten",
-  "not reported": "nicht angegeben"
+  "not reported": "nicht angegeben",
+  "candidate consensus score": "Übereinstimmungswert möglicher Kratergrenzen"
 }

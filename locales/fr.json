@@ -1634,5 +1634,6 @@
   "Zoom out": "Zoom arrière",
   "Layers": "Couches",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · NDVI MODIS Terra sur 8 jours · 250 m · tenir compte de la qualité et de la saison",
-  "not reported": "non renseigné"
+  "not reported": "non renseigné",
+  "candidate consensus score": "Score de concordance des limites candidates"
 }

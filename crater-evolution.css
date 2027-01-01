@@ -332,3 +332,81 @@
  #crater-evolution .ce-legend-modules>div{grid-template-columns:minmax(0,1fr)}
  #crater-evolution .ce-legend-modules span{font-size:11px}
 }
+
+
+/* Mobile typography and metric wrapping: prevent long labels from colliding with values. */
+@media(max-width:640px){
+ #crater-evolution .ce-change-result,
+ #crater-evolution .ce-result-average,
+ #crater-evolution .ce-result-meta,
+ #crater-evolution .ce-result-sector,
+ #crater-evolution .ce-map-quantitative-key,
+ #crater-evolution .ce-active-legend,
+ #crater-evolution .ce-legend-card,
+ #crater-evolution .ce-selected-layer{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+ }
+ #crater-evolution .ce-result-average{
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:4px;
+ }
+ #crater-evolution .ce-result-average span{
+  min-width:0;
+  width:auto;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.5;
+ }
+ #crater-evolution .ce-result-average strong{
+  justify-self:start;
+  max-width:100%;
+  text-align:left;
+  overflow-wrap:anywhere;
+  word-break:normal;
+ }
+ #crater-evolution .ce-result-meta{
+  grid-template-columns:minmax(0,1fr);
+ }
+ #crater-evolution .ce-result-meta>*{
+  min-width:0;
+  overflow-wrap:anywhere;
+ }
+ #crater-evolution .ce-result-sector{
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+ }
+ #crater-evolution .ce-change-result-top{
+  flex-wrap:wrap;
+  align-items:flex-start;
+ }
+ #crater-evolution .ce-delta-ramp-labels{
+  flex-wrap:wrap;
+ }
+ .ce-map-popup-measure{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+  min-width:0;
+  overflow-wrap:anywhere;
+ }
+ .ce-map-popup dl{
+  grid-template-columns:minmax(0,1fr);
+  gap:2px;
+ }
+ .ce-map-popup dd{
+  text-align:left;
+  overflow-wrap:anywhere;
+ }
+ .ce-map-popup-counts span{
+  min-width:0;
+  overflow-wrap:anywhere;
+ }
+}
+@media(max-width:380px){
+ #crater-evolution .ce-result-average strong{font-size:12px}
+ #crater-evolution .ce-result-meta{padding:8px}
+ #crater-evolution .ce-map-quantitative-key{padding:10px}
+}

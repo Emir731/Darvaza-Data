@@ -41,6 +41,19 @@ test("German, French, Japanese, Turkish and Russian dictionaries are substantive
       assert.notEqual(dictionaries[name][key], key, name + " leaves live map explanation untranslated: " + key.slice(0, 70));
     }
   }
+  const candidateScoreLabel = "candidate consensus score";
+  const expectedCandidateScore = {
+    tm: "Mümkin bolan araçäkleriň ylalaşyk görkezijisi",
+    tr: "Olası sınırların uzlaşma puanı",
+    ru: "Оценка согласованности предполагаемых границ",
+    de: "Übereinstimmungswert möglicher Kratergrenzen",
+    fr: "Score de concordance des limites candidates",
+    ja: "候補境界の一致スコア"
+  };
+  for (const name of ["tm","tr","ru","de","fr","ja"]) {
+    assert.equal(dictionaries[name][candidateScoreLabel], expectedCandidateScore[name],
+      name + " must translate the candidate consensus score label");
+  }
   const dynamicMapLabels = [
     "BEFORE DETECTIONS","AFTER DETECTIONS","NET CHANGE","MAP COLOUR SCALE",
     "LESS / NEGATIVE","NO CHANGE","MORE / POSITIVE","COMMON VALID COVERAGE",

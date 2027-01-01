@@ -1426,7 +1426,7 @@
   "Surface reflectance & albedo": "表面反射及びalbedo",
   "Radar backscatter": "レーダーバックスキャッター",
   "Land cover": "ランドカバー",
-  "Terrain & elevation": "地理的および高度化",
+  "Terrain & elevation": "地形と標高",
   "Catalogue records only": "カタログレコードのみ",
   "Loading evidence and limitations…": "証拠と制限をロードする...",
   "Published catalogue coverage": "公開カタログ掲載",
@@ -1634,5 +1634,6 @@
   "Zoom out": "縮小",
   "Layers": "レイヤー",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS・MODIS Terra 8日間NDVI・250 m・データ品質と季節による影響に注意",
-  "not reported": "未報告"
+  "not reported": "未報告",
+  "candidate consensus score": "候補境界の一致スコア"
 }
