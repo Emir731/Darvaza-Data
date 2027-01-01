@@ -1037,7 +1037,6 @@ function renderActiveLegend(){
    '<p>'+(isFire?t("fireMapMeaning"):active==="moisture"?t("moistureMapMeaning"):t("deltaLayerMeaning"))+'</p>'+
    (isFire?'<p>'+t("fireMapCaution")+'</p>':'<p>'+t("deltaLayerCaution")+'</p>')+'</section>';
  }
- const moduleList='<section class="ce-legend-modules"><strong>'+t("layers")+'</strong><div>'+PARAMS.map(module=>'<span>'+escapeHtml(t(module.key))+'</span>').join("")+'</div></section>';
  root.innerHTML='<div class="ce-legend-heading"><strong>'+t("mapScaleTitle")+'</strong><span>'+t("map")+'</span></div>'+
   '<div class="ce-legend-cards">'+
   item("ce-legend-point",t("legendReference"),t("legendReferenceDesc"))+
@@ -1045,7 +1044,7 @@ function renderActiveLegend(){
   (comparison?item("ce-legend-delta",rt("deltaLayerTitle"),isFire?t("fireMapMeaning"):active==="moisture"?t("moistureMapMeaning"):t("deltaLayerMeaning")):"")+
   '</div><section class="ce-selected-layer"><div class="ce-selected-layer-kicker">'+t("layerSelected")+'</div><h4>'+t(p.key)+'</h4><p>'+meaning+'</p>'+
   '<p class="ce-layer-map-note">'+(comparison?t("mapProductAvailable"):t("mapNoProduct"))+'</p></section>'+
-  quantitative+moduleList;
+  quantitative;
 }
 
 function drawParameter(){
