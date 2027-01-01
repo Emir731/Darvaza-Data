@@ -1345,9 +1345,11 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    fireCounts+
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
-  const hasGeoreferencedDelta=x.delta_preview_type==="transparent-georeferenced-raster"&&Boolean(x.assets?.delta_overlay_preview);
+  const hasGeoreferencedDelta=String(x.product||"").toLowerCase()!=="soil_moisture"&&
+   Array.isArray(x.preview_bounds_wgs84)&&x.preview_bounds_wgs84.length===4&&
+   Boolean(x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview);
   const hasCraterCandidateDelta=active==="crater"&&String(x.product||"")==="crater_morphology"&&Boolean(x.assets?.delta_preview||x.preview)&&Array.isArray(x.preview_bounds_wgs84);
-  if(hasGeoreferencedDelta||hasCraterCandidateDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:hasGeoreferencedDelta?x.assets.delta_overlay_preview:(x.assets?.delta_preview||x.preview),product:x,meanDelta:avg,units});
+  if(hasGeoreferencedDelta||hasCraterCandidateDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview,product:x,meanDelta:avg,units});
  });
  report.textContent=matches.length+" "+t("matchingProducts");
  if(layerInfo)layerInfo.innerHTML=cards.join("");
@@ -1435,6 +1437,17 @@ function hasPublishedSectorMetrics(product){
    sector.median_delta!==null&&sector.median_delta!==undefined&&sector.median_delta!==""&&Number.isFinite(Number(sector.median_delta));
  });
 }
+function hasPublishedRasterMetrics(product){
+ const before=product?.before_date||product?.before_acquired_at||"";
+ const after=product?.after_date||product?.after_acquired_at||"";
+ const preview=product?.assets?.delta_preview||product?.layer_previews?.delta||product?.preview;
+ const delta=product?.assets?.delta||product?.files?.delta||preview;
+ const bounds=product?.preview_bounds_wgs84;
+ const metric=[product?.mean_delta,product?.changed_area_km2,product?.changed_pixels]
+  .some(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)));
+ return Boolean(before&&after&&before!==after&&metric&&preview&&delta&&
+  Array.isArray(bounds)&&bounds.length===4&&bounds.every(value=>Number.isFinite(Number(value))));
+}
 function hasComparableProductMetrics(product){
  if(String(product?.product||"").toLowerCase()==="fire"){
   return [product.before_detection_count,product.after_detection_count,product.net_detection_change].every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
@@ -1445,7 +1458,8 @@ function hasComparableProductMetrics(product){
    Boolean(product.assets?.delta_preview||product.preview)&&
    Array.isArray(product.preview_bounds_wgs84)&&product.preview_bounds_wgs84.length===4;
  }
- if(hasPublishedSectorMetrics(product))return Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
+ if(hasPublishedSectorMetrics(product)||hasPublishedRasterMetrics(product))
+  return Boolean(product.assets?.delta_preview||product.layer_previews?.delta||product.preview);
  return false;
 }
 async function restoreLocalSectorMetrics(data){
