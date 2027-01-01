@@ -82,7 +82,9 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /return false;/);
   assert.match(crater, /overlay\.bindTooltip/);
   assert.doesNotMatch(crater, /overlay\.bindPopup/);
-  assert.match(crater, /String\(x\.product\|\|""\)\.toLowerCase\(\)\s*!==\s*"soil_moisture"/);
+  assert.match(crater, /function hasRenderableDeltaPreview\(product\)/);
+  assert.match(crater, /if\(kind==="soil_moisture"\)return hasBounds/);
+  assert.match(crater, /const hasGeoreferencedDelta=hasRenderableDeltaPreview\(x\)/);
   assert.match(crater, /Array\.isArray\(x\.preview_bounds_wgs84\)/);
   assert.match(crater, /delta_overlay_preview/);
   assert.match(crater, /deltaScaleRange/);
