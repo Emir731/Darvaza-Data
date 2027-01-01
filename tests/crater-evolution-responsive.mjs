@@ -18,7 +18,8 @@ assert.match(craterScript, /net_detection_change/);
 assert.match(craterScript, /fireScaleNote/);
 assert.match(craterScript, /ce-map-quantitative-key/);
 assert.match(craterScript, /ce-sector-map-icon/);
-assert.match(craterScript, /x\.delta_preview_type===\"transparent-georeferenced-raster\"&&Boolean\(x\.assets\?\.delta_overlay_preview\)/, "only explicitly georeferenced transparent delta overlays may be drawn on the map");
+assert.match(craterScript, /function hasRenderableDeltaPreview\(product\)/, "map previews must pass the shared georeference gate");
+assert.match(craterScript, /const hasGeoreferencedDelta=hasRenderableDeltaPreview\(x\)/, "all modules must use the shared map preview gate");
 
 try{
  for(let round=1;round<=3;round++){
@@ -105,10 +106,15 @@ try{
      if (!response.ok) throw new Error("Generated live manifest HTTP "+response.status);
      const data = await response.json();
      return (data.change_products || data.before_after_pairs || [])
-      .filter(product => String(product.product || "").toLowerCase() === "ndvi"
-       && product.delta_preview_type === "transparent-georeferenced-raster"
-       && typeof product.assets?.delta_overlay_preview === "string"
-       && product.assets.delta_overlay_preview.length > 0)
+      .filter(product => {
+       const href = product.assets?.delta_overlay_preview || product.assets?.delta_preview || product.layer_previews?.delta || product.preview;
+       const bounds = product.preview_bounds_wgs84;
+       return String(product.product || "").toLowerCase() === "ndvi"
+        && typeof href === "string" && href.length > 0
+        && Array.isArray(bounds) && bounds.length === 4
+        && bounds.every(value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)))
+        && Number(bounds[0]) < Number(bounds[2]) && Number(bounds[1]) < Number(bounds[3]);
+      })
       .map(product => (product.before_acquired_at || product.before_date) + "__" + (product.after_acquired_at || product.after_date));
     });
     const selectedPair = dateOptions.find(value => overlayPairKeys.includes(value));
