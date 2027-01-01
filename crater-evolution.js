@@ -1321,9 +1321,10 @@ function updateYearComparison(preferDate=false){
  }else if(yearPairAvailable){
   matches=products.filter(x=>types.includes(String(x.product||"").toLowerCase())&&hasComparableProductMetrics(x)&&yearOf(x.before_date)===y1&&yearOf(x.after_date)===y2);
  }else{
+  activeComparisonProducts=[];
   report.textContent=rt("noYears");
   if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>'+noProductHtml;
-  clearComparisonMap();return;
+  clearComparisonMap();renderActiveLegend();return;
  }
  if(!matches.length){
   activeComparisonProducts=[];
