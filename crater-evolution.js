@@ -147,7 +147,7 @@ const COPY = {
     detections: "anyklama",
     validPixels: "dogry piksel",
     moduleNoProduct: "Saýlanan döwür üçin bu parametr boýunça deňeşdirip bolýan çap edilen önüm ýok.",
-    satelliteBasemap: "Hemra suraty",
+    satelliteBasemap: "Emeli hemra suraty",
     topographicBasemap: "Ýer relýefi",
     yearComparison: "Ýyl boýunça deňeşdirme",
     publishedComparisons: "çap edilen deňeşdirme önümi",
@@ -164,7 +164,7 @@ const COPY = {
     mapMissing: "Karta krateriň ýerleşýän ýerini belleýär. Çap edilen üýtgeşme gatlaklary elýeterli bolanda görkezilýär.",
     eyebrow: "KÖP UÝDULY KRATER GÖZEGÇILIGI",
     title: "Krateriň ösüşi we daşky gurşawa gözegçilik",
-    intro: "Krateri we onuň töweregini dürli hemra arhiwleri arkaly öwreniň. Her netije çap edilen gözegçilik bilen baglanyşykly; ýok maglumatlar oýlanyp tapylmaýar.",
+    intro: "Krateri we onuň töweregini dürli emeli hemra arhiwleri arkaly öwreniň. Her netije çap edilen gözegçilik bilen baglanyşykly; ýok maglumatlar oýlanyp tapylmaýar.",
     layers: "GÖZEGÇILIK PARAMETRLERI",
     temperature: "Ýer üstüniň temperaturasy",
     fire: "Ot çeşmesiniň anyklamalary",
@@ -175,7 +175,7 @@ const COPY = {
     cover: "Ýer örtügi",
     elevation: "Relýef we beýiklik",
     timeline: "GÖZEGÇILIK WAGT ÇIZGISI",
-    sources: "HEMRA ÇEŞMELERI",
+    sources: "EMELI HEMRA ÇEŞMELERI",
     coverage: "Çap edilen katalog maglumatlary",
     sourceNotSpecified: "Çeşme görkezilmedik",
     none: "Bu parametr üçin tassyklanan ölçeg çap edilmedi.",
@@ -185,12 +185,12 @@ const COPY = {
     limited: "Çäklendirilen / goşmaça çeşme",
     status: "MAGLUMAT ÝAGDAÝY",
     warning: "Ylmy çäklendirmeler",
-    warningText: "Ot çeşmesiniň anyklanmagy krateriň temperaturasy däldir. Hemra indeksleriniň üýtgemegi synag signalydyr we belli bir daşky gurşaw sebäbini özbaşdak subut etmeýär. Dürli sensorlaryň maglumatlary gizlin çalşyrylmaýar ýa-da ortaça alynmaýar.",
+    warningText: "Ot çeşmesiniň anyklanmagy krateriň temperaturasy däldir. Emeli hemra indeksleriniň üýtgemegi synag signalydyr we belli bir daşky gurşaw sebäbini özbaşdak subut etmeýär. Dürli sensorlaryň maglumatlary gizlin çalşyrylmaýar ýa-da ortaça alynmaýar.",
     range: "Gözegçilik seneleri",
     records: "katalog ýazgysy",
     noData: "Ýüklenen sanawda gözegçilik ýok.",
-    loading: "Çap edilen hemra ýazgylary ýüklenýär…",
-    error: "Hemra katalogy ýüklenmedi. Ölçegler görkezilmeýär.",
+    loading: "Çap edilen emeli hemra ýazgylary ýüklenýär…",
+    error: "Emeli hemra katalogy ýüklenmedi. Ölçegler görkezilmeýär.",
     sourceNote: "Çeşme we çözgüt aýratyn görkezilýär; katalogda bolmagy işlenen önümiň bardygyny aňlatmaýar.",
     year: "Ýyl",
     all: "Ähli ýyllar",
@@ -205,25 +205,25 @@ const COPY = {
     layerMeaning: "Bu gatlak nämäni görkezýär?",
     layerSources: "Maglumat çeşmesi(leri)",
     layerAvailability: "Maglumatyň elýeterliligi",
-    layerCatalogue: "Hemra suratlary katalogda bar, ýöne bu mowzuk üçin işlenen seljeriş kartasy entek ýok.",
+    layerCatalogue: "Emeli hemra suratlary katalogda bar, ýöne bu mowzuk üçin işlenen seljeriş kartasy entek ýok.",
     layerProcessed: "Bu mowzuk üçin işlenen maglumat çap edildi, ýöne ol awtomatik ýagdaýda kartada reňkli gatlak hökmünde görkezilmeýär.",
-    layerNoSource: "Häzirki katalogda bu mowzuga degişli hemra maglumat çeşmesi ýok.",
-    layerNoOverlay: "Üns beriň: bu mowzugy saýlamak kartanyň reňklerini üýtgetmeýär. Kartada hemra suraty, ýerleşýän ýer nokady we bar bolan synag krater çyzyklary görkezilýär.",
+    layerNoSource: "Häzirki katalogda bu mowzuga degişli emeli hemra maglumat çeşmesi ýok.",
+    layerNoOverlay: "Üns beriň: bu mowzugy saýlamak kartanyň reňklerini üýtgetmeýär. Kartada emeli hemra suraty, ýerleşýän ýer nokady we bar bolan synag krater çyzyklary görkezilýär.",
     meaningCrater: "Sputnik suratlarynda krateriň gyrasy bolup biljek şekilleri gözleýär. Bu çyzyklar öwrenmek üçin çaklamalardyr, ölçenen krater meýdany däldir.",
-    meaningTemperature: "Hemra üçin ýer üstüniň nähili ýyly görünýändigini görkezýär. Howanyň ýa-da alawyň temperaturasyny görkezmeýär.",
-    meaningFire: "Hemranyň mümkin bolan işjeň ot hökmünde anyklan ýerlerini belleýär. Bellik otuň takyk araçägi ýa-da alawyň temperaturasy däldir.",
-    meaningVegetation: "Hemra suratynda ýeriň nähili ýaşyl görünýändigini görkezýär. Bu ösümlikleriň sagdynlygyny ýa-da çölleşmegiň bolup geçýändigini özbaşdak subut etmeýär.",
+    meaningTemperature: "Emeli hemra üçin ýer üstüniň nähili ýyly görünýändigini görkezýär. Howanyň ýa-da alawyň temperaturasyny görkezmeýär.",
+    meaningFire: "Emeli hemranyň mümkin bolan işjeň ot hökmünde anyklan ýerlerini belleýär. Bellik otuň takyk araçägi ýa-da alawyň temperaturasy däldir.",
+    meaningVegetation: "Emeli hemra suratynda ýeriň nähili ýaşyl görünýändigini görkezýär. Bu ösümlikleriň sagdynlygyny ýa-da çölleşmegiň bolup geçýändigini özbaşdak subut etmeýär.",
     meaningMoisture: "Yza serpilen şöhle arkaly ýeriň otnositel çygly ýa-da gurak görünýändigini çaklaýar. Ýerasty suwy ýa-da topragyň çuň gatlagyndaky suwy ölçemeýär.",
     meaningReflectance: "Ýer üstüniň gün şöhlesiniň näçe bölegini yzyna serpikdirýändigini görkezýär. Dürli ýüzler ýagtylygy dürli möçberde serpikdirýär.",
-    meaningRadar: "Radar signalynyň näçe böleginiň hemra gaýdyp gelýändigini görkezýär. Çyglylyk, üstüň büdür-südürligi we serediş burçy oňa täsir edýär; şonuň üçin tapawut hemişe ýerdäki hakyky üýtgeşme däldir.",
+    meaningRadar: "Radar signalynyň näçe böleginiň emeli hemra gaýdyp gelýändigini görkezýär. Çyglylyk, üstüň büdür-südürligi we serediş burçy oňa täsir edýär; şonuň üçin tapawut hemişe ýerdäki hakyky üýtgeşme däldir.",
     meaningCover: "Ýeriň üstüni açyk toprak, ösümlik ýa-da jaýlar ýaly görnüşlere bölýär. Diňe bir seneli karta ýeriň nähili üýtgändigini görkezip bilmeýär.",
     meaningElevation: "Ýeriň beýikligini we relýefiň görnüşini görkezýär. Gaýtalanýan ölçegler bolmasa, krateriň düýbüniň wagtyň geçmegi bilen nähili üýtgeýändigini görkezmeýär.",
     legendReference: "Krateriň ýerleşýän ýerini görkezýän nokat",
-    legendCandidate: "Seneli hemra suratyndan tapylan mümkin bolan gyrasy",
-    legendBasemap: "Fon hökmünde ulanylýan hemra suraty",
+    legendCandidate: "Seneli emeli hemra suratyndan tapylan mümkin bolan gyrasy",
+    legendBasemap: "Fon hökmünde ulanylýan emeli hemra suraty",
     legendReferenceDesc: "Kiçi nokat krateriň ýerleşýän ýerini görkezýär. Ol krateriň gyrasy däldir.",
-    legendCandidateDesc: "Her bir nokat çyzyk belli bir senedäki hemra suratyndan tapylan mümkin bolan gyrany görkezýär. Onuň krateriň hakyky gyrasydygy tassyklanmady.",
-    legendBasemapDesc: "Bu, kartanyň fonundaky hemra suratydyr; seljermäniň netijesi däldir.",
+    legendCandidateDesc: "Her bir nokat çyzyk belli bir senedäki emeli hemra suratyndan tapylan mümkin bolan gyrany görkezýär. Onuň krateriň hakyky gyrasydygy tassyklanmady.",
+    legendBasemapDesc: "Bu, kartanyň fonundaky emeli hemra suratydyr; seljermäniň netijesi däldir.",
     legendNotMapped: "Saýlanan mowzuk aşakdaky maglumatlary düşündirýär. Aýratyn karta gatlagy ýok bolsa, ol bu karta täze reňkli gatlak goşmaýar.",
     legendCandidateNote: "Dürli reňkli nokat çyzyklar dürli senelerdäki suratlaryň mümkin bolan araçäklerini görkezýär. Reňk howpy, ýylylygy ýa-da krateriň näçe üýtgändigini aňlatmaýar.",
     compareHint: "Bir gözegçilik parametrini saýlaň. Ýyl sanawlarynda diňe şol parametr üçin göni deňeşdirip bolýan çap edilen maglumatlary bolan ýyllar görkeziler.",
@@ -248,13 +248,13 @@ const COPY = {
     extent: "Seljeriş meýdany",
     extentUnknown: "Görkezilmedik",
     deltaLayerMeaning: "Kartadaky gatlak iki çap edilen senäniň piksel boýunça tapawudyny görkezýär. Ol diňe görkezilen seljeriş meýdanyny öz içine alýar, tutuş sebiti däl.",
-    deltaLayerCaution: "Oňyn we ters bahalar saýlanan hemra ölçeginiň signalyny görkezýär; olar awtomatik ýagdaýda gowulaşma, zyýan ýa-da krateriň ulalmagy diýmek däldir.",
+    deltaLayerCaution: "Oňyn we ters bahalar saýlanan emeli hemra ölçeginiň signalyny görkezýär; olar awtomatik ýagdaýda gowulaşma, zyýan ýa-da krateriň ulalmagy diýmek däldir.",
     deltaScaleRange: "Ölçenen reňk aralygy: ±{limit} {unit} · soňky − öňki.",
-    datePairLabel: "Elýeterli hemra suratlarynyň seneleri boýunça deňeşdirme",
+    datePairLabel: "Elýeterli emeli hemra suratlarynyň seneleri boýunça deňeşdirme",
     dateComparison: "Çap edilen surat seneleriniň deňeşdirmesi",
     legendEmpty: "Kartanyň belgilerini we maglumat çäklendirmelerini görmek üçin parametr saýlaň.",
     fireMapMeaning: "Karta saýlanan döwürlerde FIRMS tarapyndan anyklanan ot nokatlarynyň çeşmäniň piksel ölçegine laýyk öýjükler boýunça sanynyň tapawudyny görkezýär; bu ýangynyň araçägi ýa-da ýylylyk kartasy däldir.",
-    fireMapCaution: "Anyklanan nokatlaryň sany hemranyň geçişine, bulutlara, sensor çözgüdine we anyklaýyş çäklerine baglydyr. Nol anyklama ýangynyň bolmandygyny subut etmeýär.",
+    fireMapCaution: "Anyklanan nokatlaryň sany emeli hemranyň geçişine, bulutlara, sensor çözgüdine we anyklaýyş çäklerine baglydyr. Nol anyklama ýangynyň bolmandygyny subut etmeýär.",
     moistureMapMeaning: "Bu deslapky görnüş gaýtarylan koordinatyň töweregindäki takmynan 9 km ölçegli bir ERA5-Land gözenek öýjügini görkezýär. Bu sebitleýin gaýtadan seljeriş maglumatydyr, krater ölçegindäki çyglylyk kartasy däldir."
   },
   tr: {
@@ -880,6 +880,7 @@ const PARAMS=[
  {id:"crater",key:"crater",sources:[],match:o=>false,detail:"Crater morphology and area require validated, dated boundary measurements. Experimental candidate outlines are deliberately excluded."},
 ];
 let manifest=null,active="temperature",language="en";
+let activeComparisonProducts=[];
 const selectedModules=new Set(["temperature"]);
 let ceChangeGroup=null;
 const t=k=>(COPY[language]||COPY.en)[k]||COPY.en[k]||k;
@@ -1000,19 +1001,40 @@ function render(){
  drawParameter();
 }
 
+function hasRenderableDeltaPreview(product){
+ const kind=String(product?.product||"").toLowerCase();
+ if(kind==="fire")return Boolean(product?.assets?.delta_preview||product?.preview);
+ if(kind==="soil_moisture")return false;
+ if(kind==="crater_morphology")return Boolean(product?.assets?.delta_preview||product?.preview)&&Array.isArray(product?.preview_bounds_wgs84);
+ return product?.delta_preview_type==="transparent-georeferenced-raster"&&Boolean(product?.assets?.delta_overlay_preview)&&Array.isArray(product?.preview_bounds_wgs84)&&product.preview_bounds_wgs84.length===4;
+}
 function renderActiveLegend(){
  const root=$("ce-active-legend");if(!root)return;
  const p=PARAMS.find(x=>x.id===active)||PARAMS[0];
- const products=publishedChangeProducts().filter(x=>productTypesFor(p.id).includes(String(x.product||"").toLowerCase())&&hasComparableProductMetrics(x));
+ const comparison=activeComparisonProducts.find(hasRenderableDeltaPreview)||null;
+ const isFire=String(comparison?.product||"").toLowerCase()==="fire";
  const meaning=t("meaning"+p.id.charAt(0).toUpperCase()+p.id.slice(1));
  const item=(symbol,title,description)=>'<article class="ce-legend-card"><div class="ce-legend-card-top"><span class="ce-legend-symbol '+symbol+'"></span><strong>'+title+'</strong></div><p>'+description+'</p></article>';
- root.innerHTML='<div class="ce-legend-heading"><strong>'+t("legend")+'</strong><span>'+t(p.key)+'</span></div>'+
+ let quantitative="";
+ if(comparison){
+  const limit=Number(comparison.delta_scale_limit_98pct);
+  const unit=String(comparison.product||"")==="lst"?"°C":(comparison.units||"index");
+  const scaleDescription=Number.isFinite(limit)&&limit>0?t("deltaScaleRange").replace("{limit}",limit.toFixed(unit==="°C"?2:3)).replace("{unit}",unit):t("deltaLayerMeaning");
+  const counts=isFire?'<p>'+t("beforeCount")+': <b>'+Number(comparison.before_detection_count||0).toLocaleString()+'</b> · '+t("afterCount")+': <b>'+Number(comparison.after_detection_count||0).toLocaleString()+'</b> · '+t("netCount")+': <b>'+((Number(comparison.net_detection_change)>0?"+":"")+Number(comparison.net_detection_change||0).toLocaleString())+'</b> '+t("detections")+'</p>':'<p>'+scaleDescription+'</p>';
+  quantitative='<section class="ce-map-quantitative-key"><strong>'+t("mapScaleTitle")+'</strong><div class="ce-delta-ramp"></div><div class="ce-delta-ramp-labels"><span>'+t("deltaNegative")+'</span><span>'+t("deltaZero")+'</span><span>'+t("deltaPositive")+'</span></div>'+
+   (isFire?'<p>'+t("fireScaleNote")+'</p>':'')+counts+
+   '<p>'+(isFire?t("fireMapMeaning"):active==="moisture"?t("moistureMapMeaning"):t("deltaLayerMeaning"))+'</p>'+
+   (isFire?'<p>'+t("fireMapCaution")+'</p>':'<p>'+t("deltaLayerCaution")+'</p>')+'</section>';
+ }
+ const moduleList='<section class="ce-legend-modules"><strong>'+t("layers")+'</strong><div>'+PARAMS.map(module=>'<span>'+escapeHtml(t(module.key))+'</span>').join("")+'</div></section>';
+ root.innerHTML='<div class="ce-legend-heading"><strong>'+t("mapScaleTitle")+'</strong><span>'+t("map")+'</span></div>'+
   '<div class="ce-legend-cards">'+
   item("ce-legend-point",t("legendReference"),t("legendReferenceDesc"))+
   item("ce-legend-basemap",t("legendBasemap"),t("legendBasemapDesc"))+
-  (products.length?item("ce-legend-delta",rt("deltaLayerTitle"),active==="fire"?t("fireMapMeaning"):active==="moisture"?t("moistureMapMeaning"):t("deltaLayerMeaning")):"")+
+  (comparison?item("ce-legend-delta",rt("deltaLayerTitle"),isFire?t("fireMapMeaning"):active==="moisture"?t("moistureMapMeaning"):t("deltaLayerMeaning")):"")+
   '</div><section class="ce-selected-layer"><div class="ce-selected-layer-kicker">'+t("layerSelected")+'</div><h4>'+t(p.key)+'</h4><p>'+meaning+'</p>'+
-  '<p class="ce-layer-map-note">'+(products.length?t("mapProductAvailable"):t("mapNoProduct"))+'</p></section>';
+  '<p class="ce-layer-map-note">'+(comparison?t("mapProductAvailable"):t("mapNoProduct"))+'</p></section>'+
+  quantitative+moduleList;
 }
 
 function drawParameter(){
@@ -1105,7 +1127,7 @@ const RESULT_COPY = {
     resolution: "Piksel ölçegi",
     source: "Çeşme",
     noMap: "Sanly deňeşdirme bar, ýöne kartada görkezmek üçin geografik deslapky şekil çap edilmedi.",
-    indexCaution: "Indeksiň üýtgemegi hemra signalydyr; ol daşky gurşaw sebäbini özbaşdak subut etmeýär.",
+    indexCaution: "Indeksiň üýtgemegi emeli hemra signalydyr; ol daşky gurşaw sebäbini özbaşdak subut etmeýär.",
     tempCaution: "Bu ýer üstüniň temperaturasynyň üýtgemegidir, alawyň temperaturasy däldir.",
     available: "Deňeşdirme önümi çap edildi",
     notAvailable: "Deňeşdirip bolýan çap edilen önüm ýok"
@@ -1304,12 +1326,14 @@ function updateYearComparison(preferDate=false){
   clearComparisonMap();return;
  }
  if(!matches.length){
+  activeComparisonProducts=[];
   report.textContent=t("noPairForYears").replace("{a}",y1).replace("{b}",y2);
   if(layerInfo)layerInfo.innerHTML='<p class="ce-no-map-layer">'+t("noYearsForModule")+'</p>'+noProductHtml;
-  clearComparisonMap();return;
+  clearComparisonMap();renderActiveLegend();return;
  }
+ activeComparisonProducts=matches;
  const cards=[],mapItems=[];
- matches.forEach(x=>{
+matches.forEach(x=>{
   const summary=x.spatial_change_summary||{},sectors=summary.sectors||{};
   const sectorValues=Object.values(sectors).filter(v=>Number.isFinite(Number(v.mean_delta)));
   const totalPixels=sectorValues.reduce((sum,v)=>sum+Number(v.pixel_count||0),0);
@@ -1358,11 +1382,8 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    fireCounts+
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
-  const hasGeoreferencedDelta=String(x.product||"").toLowerCase()!=="soil_moisture"&&
-   x.delta_preview_type==="transparent-georeferenced-raster"&&Boolean(x.assets?.delta_overlay_preview)&&
-   Array.isArray(x.preview_bounds_wgs84)&&x.preview_bounds_wgs84.length===4;
-  const hasCraterCandidateDelta=active==="crater"&&String(x.product||"")==="crater_morphology"&&Boolean(x.assets?.delta_preview||x.preview)&&Array.isArray(x.preview_bounds_wgs84);
-  if(hasGeoreferencedDelta||hasCraterCandidateDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview,product:x,meanDelta:avg,units});
+  const hasGeoreferencedDelta=hasRenderableDeltaPreview(x);
+  if(hasGeoreferencedDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_acquired_at||x.before_date+" → "+(x.after_acquired_at||x.after_date),source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview,product:x,meanDelta:avg,units});
  });
  report.textContent=matches.length+" "+t("matchingProducts");
  if(layerInfo)layerInfo.innerHTML=cards.join("");
@@ -1417,15 +1438,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
   if(!mapItems.length&&ceMap.hasLayer(ceChangeGroup))ceMap.removeLayer(ceChangeGroup);
   if(mapItems.length){const bounds=ceChangeGroup.getBounds();if(bounds.isValid())ceMap.fitBounds(bounds.pad(.18),{maxZoom:18});}
  }
- if(layerInfo){
-  const first=matches[0],fire=String(first.product||"")==="fire";
-  const firstScaleLimit=Number(first.delta_scale_limit_98pct),scaleUnit=String(first.product||"")==="lst"?"°C":(first.units||"index");
-  const scaleDescription=Number.isFinite(firstScaleLimit)&&firstScaleLimit>0?t("deltaScaleRange").replace("{limit}",firstScaleLimit.toFixed(scaleUnit==="°C"?2:3)).replace("{unit}",scaleUnit):t("deltaLayerMeaning");
-  const mapKey='<section class="ce-map-quantitative-key"><strong>'+t("mapScaleTitle")+'</strong><div class="ce-delta-ramp"></div><div class="ce-delta-ramp-labels"><span>'+t("deltaNegative")+'</span><span>'+t("deltaZero")+'</span><span>'+t("deltaPositive")+'</span></div>'+
-   (fire?'<p>'+t("fireScaleNote")+'</p><p>'+t("beforeCount")+': <b>'+Number(first.before_detection_count||0).toLocaleString()+'</b> · '+t("afterCount")+': <b>'+Number(first.after_detection_count||0).toLocaleString()+'</b> · '+t("netCount")+': <b>'+((Number(first.net_detection_change)>0?"+":"")+Number(first.net_detection_change||0).toLocaleString())+'</b> '+t("detections")+'</p>':'<p>'+scaleDescription+'</p>')+
-   '</section>';
-  layerInfo.insertAdjacentHTML("beforeend",mapKey+'<div class="ce-map-result-note"><strong>'+rt("map")+'</strong><p>'+(fire?t("fireMapMeaning"):t("deltaLayerMeaning"))+'</p><p>'+(fire?t("fireMapCaution"):t("deltaLayerCaution"))+'</p></div>');
- }
+ renderActiveLegend();
 }
 function sourceForProduct(product){
  if(product.source_id)return sourcesName(product.source_id);
