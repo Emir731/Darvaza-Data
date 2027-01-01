@@ -1632,5 +1632,7 @@
   "DEM DATA UNAVAILABLE": "DEM MAGLUMATLARY ELÝETERLI DÄL",
   "Zoom in": "Ýakynlaşdyr",
   "Zoom out": "Uzaklaşdyr",
-  "Layers": "Gatlaklar"
+  "Layers": "Gatlaklar",
+  "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra 8 günlük NDVI · 250 m · hil we pasyl täsirleri göz öňünde tutulmalydyr",
+  "not reported": "habar berilmedi"
 }
