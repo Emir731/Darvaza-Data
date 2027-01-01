@@ -1002,11 +1002,22 @@ function render(){
 }
 
 function hasRenderableDeltaPreview(product){
+ // All modules use the same published delta-preview contract. Do not require
+ // one particular producer's optional delta_preview_type/overlay filename:
+ // older and newer processors publish the georeferenced raster under
+ // assets.delta_preview, layer_previews.delta, or preview.
  const kind=String(product?.product||"").toLowerCase();
- if(kind==="fire")return Boolean(product?.assets?.delta_preview||product?.preview);
- if(kind==="soil_moisture")return false;
- if(kind==="crater_morphology")return Boolean(product?.assets?.delta_preview||product?.preview)&&Array.isArray(product?.preview_bounds_wgs84);
- return product?.delta_preview_type==="transparent-georeferenced-raster"&&Boolean(product?.assets?.delta_overlay_preview)&&Array.isArray(product?.preview_bounds_wgs84)&&product.preview_bounds_wgs84.length===4;
+ const href=product?.assets?.delta_overlay_preview||product?.assets?.delta_preview||product?.layer_previews?.delta||product?.preview;
+ const bounds=product?.preview_bounds_wgs84;
+ const hasBounds=Array.isArray(bounds)&&bounds.length===4&&bounds.every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Number(bounds[0])<Number(bounds[2])&&Number(bounds[1])<Number(bounds[3]);
+ if(!href)return false;
+ // Regional reanalysis products must not be stretched over the crater unless
+ // the published product supplies its own valid geographic footprint.
+ if(kind==="soil_moisture")return hasBounds;
+ // Fire previews may use the documented crater-centred fallback footprint;
+ // all other products require their own published georeferencing.
+ if(kind==="fire")return hasBounds||Boolean(product?.preview_crater_center_wgs84);
+ return hasBounds;
 }
 function renderActiveLegend(){
  const root=$("ce-active-legend");if(!root)return;
