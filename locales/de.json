@@ -160,7 +160,7 @@
   "Loading available dates…": "Verfügbare Daten laden...",
   "COMPARE DATES": "VERGLEICHEN DATEN",
   "LOAD LAST 12 MONTHS": "LETZTE 12 MONATE",
-  "LOAD 1991–2020 CLIMATE NORMALS": "LOAD 1991–2020 KLIMANORMALE",
+  "LOAD 1991–2020 CLIMATE NORMALS": "1991–2020-Klimanormalwerte laden",
   "Climate normals unavailable: ": "Klimanormale nicht verfügbar:",
   "Climate series unavailable: ": "Klimareihe nicht verfügbar:",
   "Profile unavailable: ": "Profil nicht verfügbar:",
@@ -545,7 +545,7 @@
   "SEASON-MATCHED VEGETATION SAMPLES · NASA MODIS": "SAISONSGLEICHE VEGETATIONSPROBEN · NASA MODIS",
   "Summer vegetation sample series": "Sommervegetationsprobenreihe",
   "Compare mid-July MOD13Q1 250 m samples for five city-centred windows from 2016–2025. Only VI quality class 0 pixels are retained; this is not a national desertification trend.": "Vergleichen Sie Mitte Juli MOD13Q1 250 m Proben für fünf stadtzentrierte Fenster von 2016-2025. Es werden nur Pixel der Qualitätsklasse VI beibehalten; dies ist kein nationaler Desertifikationstrend.",
-  "LOAD 2016–2025 SAMPLES": "LOAD 2016-2025 SAMPLES",
+  "LOAD 2016–2025 SAMPLES": "Stichproben 2016–2025 laden",
   "Vegetation sample series not loaded.": "Vegetationsprobenreihe nicht geladen.",
   "NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-day composite · strict good-quality pixels only": "NASA MODIS MOD13Q1 · ORNL DAAC TESViS · 250 m · 16-Tage-Komposit · nur strenge Pixel mit guter Qualität",
   "Loading published MODIS sample series…": "Loading veröffentlichte MODIS Sample Series...",
@@ -761,7 +761,7 @@
   "Turkmenbashi": "Turkmenbashi",
   "Dashoguz": "Dashoguz",
   "Turkmenabat": "Turkmenabat",
-  "Mary": "Maria",
+  "Mary": "Mary",
   "Failed to fetch": "Nicht abrufen",
   "Explore where Landsat observations detected surface water during 1984–2024. This historical map does not show current water levels or local groundwater depth.": "Erkunden Sie, wo Landsat-Beobachtungen Oberflächenwasser in den Jahren 1984-2024 entdeckt haben. Diese historische Karte zeigt keine aktuellen Wasserstände oder lokale Grundwassertiefe.",
   "Explore the historical distribution of surface water along Turkmenistan's Caspian coast. This is not a dated shoreline survey or a measured retreat result.": "Erkunden Sie die historische Verteilung des Oberflächenwassers entlang der kaspischen Küste Turkmenistans. Dies ist keine datierte Küstenlinie oder ein gemessenes Rückzugsergebnis.",
@@ -1632,5 +1632,7 @@
   "DEM DATA UNAVAILABLE": "DEM-DATEN NICHT VERFÜGBAR",
   "Zoom in": "Vergrößern",
   "Zoom out": "Verkleinern",
-  "Layers": "Ebenen"
+  "Layers": "Ebenen",
+  "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra, 8-Tage-NDVI · 250 m · Qualitäts- und Saisonabhängigkeit beachten",
+  "not reported": "nicht angegeben"
 }
