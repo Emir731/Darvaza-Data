@@ -1346,8 +1346,8 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
    (sectorRows?'<div class="ce-result-sectors"><strong>'+rt("sector")+'</strong>'+sectorRows+'</div>':"")+
    '<p class="ce-result-caution">'+escapeHtml(caution)+'</p><p class="ce-result-status">'+rt("status")+'</p></article>');
   const hasGeoreferencedDelta=String(x.product||"").toLowerCase()!=="soil_moisture"&&
-   Array.isArray(x.preview_bounds_wgs84)&&x.preview_bounds_wgs84.length===4&&
-   Boolean(x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview);
+   x.delta_preview_type==="transparent-georeferenced-raster"&&Boolean(x.assets?.delta_overlay_preview)&&
+   Array.isArray(x.preview_bounds_wgs84)&&x.preview_bounds_wgs84.length===4;
   const hasCraterCandidateDelta=active==="crater"&&String(x.product||"")==="crater_morphology"&&Boolean(x.assets?.delta_preview||x.preview)&&Array.isArray(x.preview_bounds_wgs84);
   if(hasGeoreferencedDelta||hasCraterCandidateDelta)mapItems.push({module:active,label:x.label||x.product,date:x.before_date+" → "+x.after_date,source,resolution:(x.resolution_m||"—")+" m",crs:x.crs||"—",status:x.scientific_status||"exploratory_not_independently_validated",href:x.assets?.delta_overlay_preview||x.assets?.delta_preview||x.layer_previews?.delta||x.preview,product:x,meanDelta:avg,units});
  });
