@@ -55,6 +55,7 @@ const COPY = {
     timeline: "OBSERVATION TIMELINE",
     sources: "SATELLITE SOURCES",
     coverage: "Published catalogue coverage",
+    sourceNotSpecified: "Source not specified",
     none: "No validated measurement is currently published for this parameter.",
     catalogue: "Catalogue records only",
     processed: "Processed raster published",
@@ -176,6 +177,7 @@ const COPY = {
     timeline: "GÖZEGÇILIK WAGT ÇIZGISI",
     sources: "HEMRA ÇEŞMELERI",
     coverage: "Çap edilen katalog maglumatlary",
+    sourceNotSpecified: "Çeşme görkezilmedik",
     none: "Bu parametr üçin tassyklanan ölçeg çap edilmedi.",
     catalogue: "Diňe katalog ýazgylary",
     processed: "Işlenen raster çap edildi",
@@ -539,6 +541,7 @@ const COPY = {
     timeline: "BEOBACHUNGSTIMELINE",
     sources: "SATELLITQUELLEN",
     coverage: "Veröffentlichte Katalogabdeckung",
+    sourceNotSpecified: "Quelle nicht angegeben",
     none: "Für diesen Parameter wird derzeit keine validierte Messung veröffentlicht.",
     catalogue: "Nur Katalogaufzeichnungen",
     processed: "Verarbeitetes Raster veröffentlicht",
@@ -660,6 +663,7 @@ const COPY = {
     timeline: "CALENDRIER DE L'OBSERVATION",
     sources: "SOURCES DE SATELLITE",
     coverage: "Couverture du catalogue publié",
+    sourceNotSpecified: "Source non indiquée",
     none: "Aucune mesure validée n'est actuellement publiée pour ce paramètre.",
     catalogue: "Catalogue seulement",
     processed: "Traitement de raster publié",
@@ -1421,6 +1425,7 @@ const rawUnits=summary.units||x.units||(String(x.product||"").includes("reflecta
  }
 }
 function sourceForProduct(product){
+ if(product.source_id)return sourcesName(product.source_id);
  if(product.source_id==="viirs-375m")return "VIIRS · 375 m";
  if(product.source_id==="modis-thermal")return "MODIS · approx. 1 km";
  const id=String(product.before_scene_id||"");
@@ -1428,7 +1433,7 @@ function sourceForProduct(product){
  if(/^S2[A-Z_]/.test(id))return "Sentinel-2";
  if(/^S1[A-Z_]/.test(id))return "Sentinel-1";
  if(/VIIRS|VNP|NOAA/i.test(id))return "VIIRS";
- return product.product||"Satellite product";
+ return t("sourceNotSpecified");
 }
 
 function sourcesName(id){return sourceMap().get(id)?.name||id}
