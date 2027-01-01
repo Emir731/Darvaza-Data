@@ -126,7 +126,7 @@ jobs:
             echo "No previous checkpoint found; starting from the first stage."
           fi
       - name: Wait for canonical Hugging Face publishers to finish
-        timeout-minutes: 30
+        timeout-minutes: 150
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -134,13 +134,14 @@ jobs:
           set -euo pipefail
           quiet_rounds=0
           publishers='["Discover and publish satellite observations","Process and publish climate temperature change and Darvaza backups","Publish national geography catalogue","Crater segmentation and independent validation"]'
-          for attempt in $(seq 1 120); do
+          for attempt in $(seq 1 480); do
             response="$(curl --fail --silent --show-error --retry 2 --retry-delay 3 \
               -H "Accept: application/vnd.github+json" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               "https://api.github.com/repos/Emir731/Darvaza-Pipeline/actions/runs?per_page=100")"
-            active="$(printf '%s' "$response" | jq --argjson names "$publishers" '[.workflow_runs[] | select(.name as $n | ($names | index($n)) != null) | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending")] | length')"
+            active_runs="$(printf '%s' "$response" | jq -c --argjson names "$publishers" '[.workflow_runs[] | select(.name as $n | ($names | index($n)) != null) | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending") | {id,name,status,head_sha,updated_at}]')"
+            active="$(printf '%s' "$active_runs" | jq 'length')"
             if [ "$active" -eq 0 ]; then
               quiet_rounds=$((quiet_rounds + 1))
               echo "No canonical HF publisher active (quiet check $quiet_rounds/2)."
@@ -150,11 +151,11 @@ jobs:
               fi
             else
               quiet_rounds=0
-              echo "$active canonical HF publisher run(s) are queued or active; waiting."
+              echo "$active canonical HF publisher run(s) remain active: $active_runs"
             fi
             sleep 15
           done
-          echo "Canonical HF publishers did not become idle within 30 minutes."
+          echo "Canonical HF publishers did not become idle within 120 minutes; refusing to read a potentially changing manifest."
           exit 1
       - name: Fetch canonical live manifest for browser verification
         run: |
