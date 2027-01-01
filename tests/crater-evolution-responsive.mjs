@@ -58,6 +58,23 @@ try{
    assert.equal(await page.locator("#ce-timeline").count(),0,"raw observation timeline should be removed from this section");
    assert(dimensions.scrollWidth<=dimensions.clientWidth+1,"horizontal overflow on "+preset.name+": "+JSON.stringify(dimensions));
    assert.equal(await page.locator("#ce-map .leaflet-popup").count(),0,"map taps must not open a large detail popup over the raster");
+   const mapGuide = await page.evaluate(() => {
+    const map = document.querySelector("#ce-map").getBoundingClientRect();
+    const guide = document.querySelector("#ce-active-legend").getBoundingClientRect();
+    const averageLabel = document.querySelector(".ce-result-average span");
+    const average = averageLabel?.getBoundingClientRect();
+    return {map:{left:map.left,right:map.right,bottom:map.bottom},guide:{left:guide.left,right:guide.right,top:guide.top},average:average?{width:average.width,height:average.height}:null};
+   });
+   if(preset.viewport.width>900){
+    assert(mapGuide.guide.left>=mapGuide.map.right-2,"desktop interpretation guide must sit beside the map: "+JSON.stringify(mapGuide));
+   }else{
+    assert(mapGuide.guide.top>=mapGuide.map.bottom-2,"mobile interpretation guide must stack below the map: "+JSON.stringify(mapGuide));
+   }
+   if(mapGuide.average){
+    assert(mapGuide.average.width>=90,"average-change label must retain readable width: "+JSON.stringify(mapGuide.average));
+    assert(mapGuide.average.height<=48,"average-change label must not wrap one character per line: "+JSON.stringify(mapGuide.average));
+   }
+
    const layerControl=page.locator("#ce-map .leaflet-control-layers");
    await layerControl.waitFor({state:"visible",timeout:30000});
    const layerToggle=layerControl.locator(".leaflet-control-layers-toggle");
