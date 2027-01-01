@@ -77,11 +77,13 @@ test("crater map explains signed changes and validates all four directional sect
   assert.match(crater, /before_detection_count/);
   assert.match(crater, /net_detection_change/);
   assert.match(crater, /sector\.median_delta/);
-  assert.match(crater, /function hasPublishedRasterMetrics\(product\)/);\n  assert.match(crater, /hasPublishedSectorMetrics\(product\)\|\|hasPublishedRasterMetrics\(product\)/);
+  assert.match(crater, /function hasPublishedRasterMetrics\(product\)/);
+  assert.match(crater, /hasPublishedSectorMetrics\(product\)\|\|hasPublishedRasterMetrics\(product\)/);
   assert.match(crater, /return false;/);
   assert.match(crater, /overlay\.bindTooltip/);
   assert.doesNotMatch(crater, /overlay\.bindPopup/);
-  assert.match(crater, /String\(x\.product\|\|""\)\s*!==\s*"soil_moisture"/);\n  assert.match(crater, /Array\.isArray\(x\.preview_bounds_wgs84\)/);
+  assert.match(crater, /String\(x\.product\|\|""\)\s*!==\s*"soil_moisture"/);
+  assert.match(crater, /Array\.isArray\(x\.preview_bounds_wgs84\)/);
   assert.match(crater, /delta_overlay_preview/);
   assert.match(crater, /deltaScaleRange/);
   assert.match(crater, /ce-change-result/);
