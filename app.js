@@ -479,7 +479,31 @@ async function refreshCanonicalManifest(){
   clearTimeout(timeout);
  }
 }
-async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{let m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");m=await restoreLocalChangeProducts(m);lastManifest=m;all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live";if(m._feedSource==="Repository backup snapshot")refreshCanonicalManifest()}catch(e){console.error("Live manifest unavailable:",e);$("metric-observations-note").textContent="Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';const count=$("table-count");if(count)count.textContent="CATALOGUE UNAVAILABLE";const pageLabel=$("page-label");if(pageLabel)pageLabel.textContent="—";const body=$("observations-body");if(body)body.innerHTML='<tr><td colspan="6"><div class="table-empty">Published catalogue unavailable. Refresh after the live feed is restored.</div></td></tr>';const sourceGrid=$("source-grid");if(sourceGrid)sourceGrid.innerHTML='<div class="source-empty">Source status unavailable because the published manifest could not be loaded.</div>';const activity=$("latest-list");if(activity)activity.innerHTML='<div class="empty-state"><strong>Published observation feed unavailable</strong><p>The catalogue is not confirmed empty; the live data source could not be reached.</p></div>';$("page-prev").disabled=true;$("page-next").disabled=true;document.documentElement.dataset.dataStatus="error"}}
+async function loadSummaryFallback(){
+ try{
+  const response=await fetch("./dashboard-metrics.json?_"+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Summary HTTP "+response.status);
+  const summary=await response.json();
+  const values={
+   "metric-observations":summary.observations,
+   "metric-processed":summary.processed,
+   "metric-products":summary.products,
+   "metric-sources":summary.sources,
+   "metric-runs":summary.runs
+  };
+  for(const [id,value] of Object.entries(values)){
+   if(!Number.isFinite(Number(value)))throw new Error("Invalid summary field: "+id);
+   $(id).textContent=fmt(Number(value));
+  }
+  $("metric-observations-note").textContent="Published summary snapshot · "+(summary.generated_at?date(summary.generated_at):"date unavailable");
+  $("last-updated").textContent=summary.generated_at?"SUMMARY · "+date(summary.generated_at).toUpperCase():"SUMMARY AVAILABLE";
+  return true;
+ }catch(error){
+  console.warn("Compact published summary unavailable:",error);
+  return false;
+ }
+}
+async function load(){$("metric-observations").textContent="—";$("metric-processed").textContent="—";$("metric-products").textContent="—";$("metric-sources").textContent="—";$("metric-runs").textContent="—";$("metric-observations-note").textContent="Loading the latest published manifest…";$("last-updated").textContent="LOADING LIVE DATA";try{let m=await fetchManifestWithRetry();if(!Array.isArray(m.observations)||!Array.isArray(m.sources))throw Error("Manifest schema mismatch");m=await restoreLocalChangeProducts(m);lastManifest=m;all=m.observations;metrics(m);latest();sources(m.sources);table();renderRasterProducts(m);renderChangePairs(m);renderAnalysisPanels(m);document.documentElement.dataset.dataStatus="live";if(m._feedSource==="Repository backup snapshot")refreshCanonicalManifest()}catch(e){console.error("Live manifest unavailable:",e);const summaryLoaded=await loadSummaryFallback();$("metric-observations-note").textContent=summaryLoaded?"Published summary available · detailed manifest unavailable":"Live manifest unavailable · counts withheld";$("last-updated").textContent="LIVE DATA UNAVAILABLE";const status=$("analysis-status");if(status)status.innerHTML='<span class="analysis-status-dot"></span><div><strong>LIVE DATA COULD NOT BE LOADED</strong><p>The website could not retrieve its published manifest. Counts and raster products are withheld rather than replaced with stale zero values.</p></div>';const root=$("raster-products");if(root)root.innerHTML='<div class="raster-empty"><i class="ph ph-cloud-warning"></i><div><strong>Published data feed unavailable</strong><p>Refresh the page later. No claim is made that raster products are absent.</p></div></div>';const count=$("table-count");if(count)count.textContent="CATALOGUE UNAVAILABLE";const pageLabel=$("page-label");if(pageLabel)pageLabel.textContent="—";const body=$("observations-body");if(body)body.innerHTML='<tr><td colspan="6"><div class="table-empty">Published catalogue unavailable. Refresh after the live feed is restored.</div></td></tr>';const sourceGrid=$("source-grid");if(sourceGrid)sourceGrid.innerHTML='<div class="source-empty">Source status unavailable because the published manifest could not be loaded.</div>';const activity=$("latest-list");if(activity)activity.innerHTML='<div class="empty-state"><strong>Published observation feed unavailable</strong><p>The catalogue is not confirmed empty; the live data source could not be reached.</p></div>';$("page-prev").disabled=true;$("page-next").disabled=true;document.documentElement.dataset.dataStatus="error"}}
 
 document.addEventListener("darvaza-language-change",()=>{
  if(!lastManifest)return;
