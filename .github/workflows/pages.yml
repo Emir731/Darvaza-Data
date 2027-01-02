@@ -135,6 +135,39 @@ jobs:
               raise SystemExit(f"Canonical manifest has too few processed scenes: {processed}")
           output = Path("manifest-live.json")
           output.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          processed_count = sum(
+              1 for item in observations
+              if item.get("processed_at") and not str(item.get("processing_version", "")).startswith(("catalogue-discovery/", "firms-discovery/"))
+          )
+          candidate_scenes = ((manifest.get("time_series") or {}).get("crater_segmentation") or {}).get("candidate_scenes") or []
+          processed_assets = [
+              asset for item in observations
+              if item.get("processed_at") and not str(item.get("processing_version", "")).startswith(("catalogue-discovery/", "firms-discovery/"))
+              for asset in (item.get("assets") or [])
+          ]
+          candidate_assets = [asset for item in candidate_scenes for asset in (item.get("assets") or [])]
+          pair_records = manifest.get("change_products") or manifest.get("before_after_pairs") or []
+          pair_assets = [
+              value for pair in pair_records for value in (pair.get("assets") or {}).values()
+              if isinstance(value, str) and value
+          ]
+          previews = sum(1 for asset in processed_assets if asset.get("role") == "preview")
+          cogs = sum(1 for asset in processed_assets if asset.get("role") == "cog")
+          previews += sum(1 for value in pair_assets if value.lower().endswith(".png"))
+          cogs += sum(1 for value in pair_assets if value.lower().endswith((".tif", ".tiff")))
+          candidate_previews = sum(1 for asset in candidate_assets if str(asset.get("href", "")).lower().endswith(".png"))
+          candidate_files = len(candidate_assets) - candidate_previews
+          summary = {
+              "generated_at": manifest.get("generated_at"),
+              "observations": len(observations),
+              "processed": processed_count + len(candidate_scenes),
+              "products": previews + cogs + candidate_files + candidate_previews,
+              "sources": sum(1 for source_item in sources if int(source_item.get("scene_count") or 0) > 0),
+              "runs": sum(1 for run in (manifest.get("pipeline_runs") or []) if run.get("status") == "success")
+          }
+          Path("dashboard-metrics.json").write_text(json.dumps(summary, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          print("Published compact dashboard summary:", summary)
+
           print(f"Published site manifest: {len(observations):,} observations · {processed:,} processed scenes · {raster_assets:,} preview/COG assets · {output.stat().st_size:,} bytes (source {source.stat().st_size:,} bytes)")
           PY
       - name: Mirror analysis previews to same-origin Pages assets
