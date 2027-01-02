@@ -99,7 +99,9 @@ on:
 
 concurrency:
   group: darvaza-site-verification
-  cancel-in-progress: true
+  # Preserve checkpointed verification when several related commits land close together.
+  # Queue the latest revision instead of interrupting an active browser run.
+  cancel-in-progress: false
 
 permissions:
   actions: read
