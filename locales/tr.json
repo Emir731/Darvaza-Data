@@ -1635,5 +1635,11 @@
   "Layers": "Katmanlar",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra 8 günlük NDVI · 250 m · kalite ve mevsim etkileri geçerlidir",
   "not reported": "bildirilmedi",
-  "candidate consensus score": "Olası sınırların uzlaşma puanı"
+  "candidate consensus score": "Olası sınırların uzlaşma puanı",
+  "· MEDIAN Δ": "· MEDYAN Δ",
+  "HIDE LAYER": "KATMANI GİZLE",
+  "LOADING COPERNICUS DEM RASTER…": "COPERNICUS DEM RASTERİ YÜKLENİYOR…",
+  "NASA GIBS date catalogue unavailable": "NASA GIBS tarih kataloğuna ulaşılamıyor",
+  "Loading ERA5-Land temperature and ERA5 precipitation for ": "ERA5-Land sıcaklığı ve ERA5 yağış verileri yükleniyor: ",
+  "Shared vertical scale:": "Ortak dikey ölçek:"
 }
