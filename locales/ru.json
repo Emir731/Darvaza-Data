@@ -1635,5 +1635,11 @@
   "Layers": "Слои",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra, 8-дневный NDVI · 250 м · учитывайте влияние качества данных и сезона",
   "not reported": "не указано",
-  "candidate consensus score": "Оценка согласованности предполагаемых границ"
+  "candidate consensus score": "Оценка согласованности предполагаемых границ",
+  "· MEDIAN Δ": "· МЕДИАНА Δ",
+  "HIDE LAYER": "СКРЫТЬ СЛОЙ",
+  "LOADING COPERNICUS DEM RASTER…": "ЗАГРУЗКА РАСТРА COPERNICUS DEM…",
+  "NASA GIBS date catalogue unavailable": "Каталог дат NASA GIBS недоступен",
+  "Loading ERA5-Land temperature and ERA5 precipitation for ": "Загрузка температуры ERA5-Land и осадков ERA5 для ",
+  "Shared vertical scale:": "Единая вертикальная шкала:"
 }
