@@ -899,8 +899,9 @@ async function initMap(){
  if(!window.L){root.innerHTML='<p class="ce-map-fallback">Interactive map library unavailable. Spatial measurements are withheld.</p>';return}
  const craterPoint=[40.25258,58.43933];
  ceMap=L.map(root,{scrollWheelZoom:false,zoomControl:true,preferCanvas:true}).setView(craterPoint,17);
- const imagery=L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"});
- const topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"Map data © OpenStreetMap contributors · SRTM | Map style © OpenTopoMap"});
+ // Reuse the highest reliable native tiles at closer zooms rather than requesting blank tiles.
+ const imagery=L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:17,maxZoom:20,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"});
+ const topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxNativeZoom:17,maxZoom:20,attribution:"Map data © OpenStreetMap contributors · SRTM | Map style © OpenTopoMap"});
  imagery.addTo(ceMap);
  L.control.scale({imperial:false,metric:true,position:"bottomleft",maxWidth:110}).addTo(ceMap);
  const locationIcon=L.divIcon({className:"ce-crater-location-icon",html:'<span class="ce-crater-location-pulse"></span><span class="ce-crater-location-core"></span>',iconSize:[28,28],iconAnchor:[14,14]});
@@ -1002,23 +1003,22 @@ function render(){
 }
 
 function hasRenderableDeltaPreview(product){
- // All modules use the same published delta-preview contract. Do not require
- // one particular producer's optional delta_preview_type/overlay filename:
- // older and newer processors publish the georeferenced raster under
- // assets.delta_preview, layer_previews.delta, or preview.
- const kind=String(product?.product||"").toLowerCase();
- const href=product?.assets?.delta_overlay_preview||product?.assets?.delta_preview||product?.layer_previews?.delta||product?.preview;
- const bounds=product?.preview_bounds_wgs84;
- const hasBounds=Array.isArray(bounds)&&bounds.length===4&&bounds.every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Number(bounds[0])<Number(bounds[2])&&Number(bounds[1])<Number(bounds[3]);
- if(!href)return false;
- // Regional reanalysis products must not be stretched over the crater unless
- // the published product supplies its own valid geographic footprint.
- if(kind==="soil_moisture")return hasBounds;
- // Fire previews may use the documented crater-centred fallback footprint;
- // all other products require their own published georeferencing.
- if(kind==="fire")return hasBounds||Boolean(product?.preview_crater_center_wgs84);
- return hasBounds;
-}
+  const kind=String(product?.product||"").toLowerCase();
+  const href=product?.assets?.delta_overlay_preview||product?.assets?.delta_preview||product?.layer_previews?.delta||product?.preview;
+  const bounds=product?.preview_bounds_wgs84;
+  const hasBounds=Array.isArray(bounds)&&bounds.length===4&&bounds.every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Number(bounds[0])<Number(bounds[2])&&Number(bounds[1])<Number(bounds[3]);
+  const center=product?.preview_crater_center_wgs84;
+  const hasCenter=Array.isArray(center)&&center.length===2&&center.every(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))&&Math.abs(Number(center[0]))<=180&&Math.abs(Number(center[1]))<=90;
+  if(!href)return false;
+  // Regional reanalysis products must keep their actual grid-cell footprint.
+  if(kind==="soil_moisture")return hasBounds;
+  // Fire products document a crater-centred 3 km grid. Landsat previews may
+  // use the same fallback only when the processor confirms a crater crop.
+  if(kind==="fire")return hasBounds||hasCenter;
+  if(hasBounds)return true;
+  return hasCenter&&product?.preview_crater_crop_applied===true;
+ }
+
 function renderActiveLegend(){
  const root=$("ce-active-legend");if(!root)return;
  const p=PARAMS.find(x=>x.id===active)||PARAMS[0];
