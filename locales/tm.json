@@ -1641,5 +1641,16 @@
   "LOADING COPERNICUS DEM RASTER…": "COPERNICUS DEM RASTERI ÝÜKLENÝÄR…",
   "NASA GIBS date catalogue unavailable": "NASA GIBS seneler katalogy elýeterli däl",
   "Loading ERA5-Land temperature and ERA5 precipitation for ": "ERA5-Land temperaturasyny we ERA5 ygallaryny ýükleýär: ",
-  "Shared vertical scale:": "Umumy dik ölçeg:"
+  "Shared vertical scale:": "Umumy dik ölçeg:",
+  "DEM asset request returned HTTP ": "DEM aktiwini soramakda HTTP jogaby: ",
+  "Published Copernicus DEM raster cache is unavailable: ": "Çap edilen Copernicus DEM raster keşi elýeterli däl: ",
+  "asset could not be loaded": "aktiw ýüklenip bilinmedi",
+  "Only published observation dates are selectable.": "Diňe çap edilen gözegçilik senelerini saýlap bolýar.",
+  "Climate API HTTP ": "Howa API-siniň HTTP jogaby: ",
+  "Climate API request timed out after 15 seconds": "Howa API-siniň soragy 15 sekuntdan soň möhletini geçirdi",
+  "Open-Meteo returned no data": "Open-Meteo hiç hili maglumat gaýtarmady",
+  "Monthly temperature averages use years with at least 80% valid daily values": "Aýlyk temperatura ortaçalary gündelik maglumatlarynyň azyndan 80%-i ýaramly bolan ýyllar boýunça hasaplanýar",
+  "Annual summaries use at least 330 temperature days": "Ýyllyk jemler azyndan 330 günlük temperatura ölçegini ulanýar",
+  "Monthly precipitation values are climatological averages, not forecasts": "Aýlyk ygallar klimatologik ortaça bahalardyr, çaklama däldir",
+  "These are model-based reference values, not official station normals.": "Bular model esasynda alnan salgylanma bahalarydyr, resmi stansiýa klimat kadalary däldir."
 }
