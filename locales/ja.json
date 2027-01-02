@@ -1641,5 +1641,16 @@
   "LOADING COPERNICUS DEM RASTER…": "COPERNICUS DEM ラスターを読み込み中…",
   "NASA GIBS date catalogue unavailable": "NASA GIBSの日付カタログを利用できません",
   "Loading ERA5-Land temperature and ERA5 precipitation for ": "ERA5-Landの気温とERA5の降水量を読み込み中（対象地点数: ",
-  "Shared vertical scale:": "共通の縦軸スケール:"
+  "Shared vertical scale:": "共通の縦軸スケール:",
+  "DEM asset request returned HTTP ": "DEMリソースのリクエストが返したHTTPステータス: ",
+  "Published Copernicus DEM raster cache is unavailable: ": "公開済みCopernicus DEMラスタキャッシュを利用できません: ",
+  "asset could not be loaded": "リソースを読み込めませんでした",
+  "Only published observation dates are selectable.": "公開済みの観測日のみ選択できます。",
+  "Climate API HTTP ": "気候APIのHTTP応答: ",
+  "Climate API request timed out after 15 seconds": "気候APIのリクエストが15秒でタイムアウトしました",
+  "Open-Meteo returned no data": "Open-Meteoからデータが返されませんでした",
+  "Monthly temperature averages use years with at least 80% valid daily values": "月平均気温は、日別データの80%以上が有効な年を使用して算出しています",
+  "Annual summaries use at least 330 temperature days": "年間集計には少なくとも330日分の気温データを使用します",
+  "Monthly precipitation values are climatological averages, not forecasts": "月降水量は気候学的平均値であり、予報ではありません",
+  "These are model-based reference values, not official station normals.": "これらはモデルに基づく参考値であり、公式観測所の平年値ではありません。"
 }
