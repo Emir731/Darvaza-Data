@@ -1360,7 +1360,7 @@
   "NASA EOSDIS GIBS · MODIS Terra daily daytime land-surface temperature · 1 km": "NASA EOSDIS GIBS · MODIS Terra täglich Tag Landoberflächentemperatur · 1 km",
   "Darvaza Watch published manifest · Hugging Face dataset": "Darvaza Watch veröffentlicht Manifest · Hugging Face Datensatz",
   "Repository backup snapshot · ": "Repository Backup Snapshot",
-  "canonical feed unavailable": "Kanonisches Futter nicht verfügbar",
+  "canonical feed unavailable": "maßgeblicher Datenstrom nicht verfügbar",
   "Live dataset snapshot · ": "Live-Datensatz Snapshot ·",
   "Catalogue records · ": "Katalogeinträge ·",
   "COGs": "COGs",
@@ -1635,5 +1635,11 @@
   "Layers": "Ebenen",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra, 8-Tage-NDVI · 250 m · Qualitäts- und Saisonabhängigkeit beachten",
   "not reported": "nicht angegeben",
-  "candidate consensus score": "Übereinstimmungswert möglicher Kratergrenzen"
+  "candidate consensus score": "Übereinstimmungswert möglicher Kratergrenzen",
+  "· MEDIAN Δ": "· MEDIAN Δ",
+  "HIDE LAYER": "EBENE AUSBLENDEN",
+  "LOADING COPERNICUS DEM RASTER…": "COPERNICUS-DEM-RASTER WIRD GELADEN…",
+  "NASA GIBS date catalogue unavailable": "Der NASA-GIBS-Datenkatalog ist nicht verfügbar",
+  "Loading ERA5-Land temperature and ERA5 precipitation for ": "ERA5-Land-Temperatur und ERA5-Niederschlag werden geladen für ",
+  "Shared vertical scale:": "Gemeinsame vertikale Skala:"
 }
