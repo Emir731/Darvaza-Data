@@ -370,7 +370,7 @@
   "VIEW VEGETATION": "ПОКАЗАТЬ РАСТИТЕЛЬНОСТЬ",
   "SHOW WATER NETWORK": "ПОКАЗАТЬ ВОДНУЮ СЕТЬ",
   "VIEW WATER": "ПОКАЗАТЬ ВОДУ",
-  "SHOW LAND COVER": "ПОКАЗАТЬ ЗЕМНОЙ ПОКРОВ",
+  "SHOW LAND COVER": "ПОКАЗАТЬ РАСТИТЕЛЬНЫЙ ПОКРОВ",
   "SHOW FAULTS": "ПОКАЗАТЬ РАЗЛОМЫ",
   "Macrostrat integrated geology": "Интегрированная геологическая карта Macrostrat",
   "Macrostrat · global geologic map · CC BY 4.0": "Macrostrat · глобальная геологическая карта · CC BY 4.0",
@@ -1615,7 +1615,7 @@
   "MODIS Terra NDVI is shown as a vegetation-index context layer, not as a measured change map. The NASA provider scale describes vegetation-index values, not the amount or cause of change.": "NDVI MODIS Terra показан как справочный слой индекса растительности, а не как карта измеренных изменений. Шкала NASA описывает значения индекса растительности, а не величину или причину изменений.",
   "MEAN CHANGE": "СРЕДНЕЕ ИЗМЕНЕНИЕ",
   "per source-sized cell": "на каждую ячейку исходного разрешения",
-  "CRATER REFERENCE · FIELD PHOTOGRAPH": "СПРАВОЧНОЕ ФОТОГРАФИЧЕСКОЕ ИЗОБРАЖЕНИЕ КРАТЕРА",
+  "CRATER REFERENCE · FIELD PHOTOGRAPH": "СПРАВОЧНОЕ ИЗОБРАЖЕНИЕ КРАТЕРА · ПОЛЕВОЙ СНИМОК",
   "OPEN TEMPERATURE COG ↗": "ОТКРЫТЬ COG С ТЕМПЕРАТУРОЙ ↗",
   "CRATER-CENTRED ANALYSIS WINDOW · 3 KM × 3 KM": "ОБЛАСТЬ АНАЛИЗА 3 × 3 КМ С ЦЕНТРОМ НА КРАТЕРЕ",
   "Sentinel-2 water observations ↗": "Наблюдения Sentinel-2 за водными объектами ↗",
@@ -1652,5 +1652,12 @@
   "Monthly temperature averages use years with at least 80% valid daily values": "Средние месячные температуры рассчитаны по годам, в которых не менее 80% суточных значений действительны",
   "Annual summaries use at least 330 temperature days": "Годовые сводки используют не менее 330 дней температурных наблюдений",
   "Monthly precipitation values are climatological averages, not forecasts": "Месячные значения осадков — климатические средние, а не прогнозы",
-  "These are model-based reference values, not official station normals.": "Это справочные значения на основе моделей, а не официальные климатические нормы метеостанций."
+  "These are model-based reference values, not official station normals.": "Это справочные значения на основе моделей, а не официальные климатические нормы метеостанций.",
+  "Close-up field photograph of the Darvaza gas crater": "Полевой снимок газового кратера Дарваза крупным планом",
+  "Imagery © Esri, Maxar, Earthstar Geographics": "Спутниковые снимки © Esri, Maxar, Earthstar Geographics",
+  "Sentinel-2 cloudless mosaic © EOX / ESA": "Безоблачная мозаика Sentinel-2 © EOX / ESA",
+  "© OpenStreetMap contributors": "© Участники OpenStreetMap",
+  "Cloud Optimized GeoTIFF": "GeoTIFF, оптимизированный для облака",
+  "NUMERIC RASTER": "ЧИСЛОВОЙ РАСТР",
+  "COPERNICUS DEM · NUMERIC RASTER": "COPERNICUS DEM · ЧИСЛОВОЙ РАСТР"
 }
