@@ -1641,5 +1641,16 @@
   "LOADING COPERNICUS DEM RASTER…": "ЗАГРУЗКА РАСТРА COPERNICUS DEM…",
   "NASA GIBS date catalogue unavailable": "Каталог дат NASA GIBS недоступен",
   "Loading ERA5-Land temperature and ERA5 precipitation for ": "Загрузка температуры ERA5-Land и осадков ERA5 для ",
-  "Shared vertical scale:": "Единая вертикальная шкала:"
+  "Shared vertical scale:": "Единая вертикальная шкала:",
+  "DEM asset request returned HTTP ": "Запрос ресурса DEM вернул HTTP: ",
+  "Published Copernicus DEM raster cache is unavailable: ": "Опубликованный растровый кэш Copernicus DEM недоступен: ",
+  "asset could not be loaded": "не удалось загрузить ресурс",
+  "Only published observation dates are selectable.": "Можно выбрать только опубликованные даты наблюдений.",
+  "Climate API HTTP ": "Ответ Climate API HTTP: ",
+  "Climate API request timed out after 15 seconds": "Время ожидания Climate API истекло через 15 секунд",
+  "Open-Meteo returned no data": "Open-Meteo не вернул данные",
+  "Monthly temperature averages use years with at least 80% valid daily values": "Средние месячные температуры рассчитаны по годам, в которых не менее 80% суточных значений действительны",
+  "Annual summaries use at least 330 temperature days": "Годовые сводки используют не менее 330 дней температурных наблюдений",
+  "Monthly precipitation values are climatological averages, not forecasts": "Месячные значения осадков — климатические средние, а не прогнозы",
+  "These are model-based reference values, not official station normals.": "Это справочные значения на основе моделей, а не официальные климатические нормы метеостанций."
 }
