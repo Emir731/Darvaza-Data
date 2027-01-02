@@ -410,3 +410,65 @@
  #crater-evolution .ce-result-meta{padding:8px}
  #crater-evolution .ce-map-quantitative-key{padding:10px}
 }
+
+
+/* Last-loaded crater-specific mobile overrides: labels and long metric values
+   are stacked so translations cannot overlap the numeric result. */
+@media (max-width: 640px) {
+  #crater-evolution .ce-change-result-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 6px;
+  }
+  #crater-evolution .ce-change-result-top > * {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #crater-evolution .ce-result-average {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-items: start;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #crater-evolution .ce-result-average > span,
+  #crater-evolution .ce-result-average > strong {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  #crater-evolution .ce-result-average > strong {
+    font-size: clamp(12px, 3.6vw, 15px);
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  #crater-evolution .ce-result-meta,
+  #crater-evolution .ce-result-sector {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+    gap: 6px;
+  }
+  #crater-evolution .ce-result-meta > *,
+  #crater-evolution .ce-result-sector > * {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  #crater-evolution .ce-card { padding: 10px; }
+  #crater-evolution .ce-result-average > strong { font-size: 12px; }
+}
