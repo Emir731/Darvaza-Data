@@ -456,7 +456,7 @@
   "sample data": "örnek veriler",
   "published manifest": "yayımlanmış manifest",
   "previews": "önizlemeler",
-  "Cloud Optimized GeoTIFFs": "Bulut İçin Optimize Edilmiş GeoTIFF dosyaları",
+  "Cloud Optimized GeoTIFFs": "Bulut için optimize edilmiş GeoTIFF dosyaları",
   "UPDATED": "GÜNCELLENDİ",
   "UPDATE TIME UNKNOWN": "GÜNCELLEME ZAMANI BİLİNMİYOR",
   "Satellite imagery": "Uydu görüntüsü",
@@ -1652,5 +1652,12 @@
   "Monthly temperature averages use years with at least 80% valid daily values": "Aylık sıcaklık ortalamaları, günlük değerlerin en az %80'i geçerli olan yıllar kullanılarak hesaplanır",
   "Annual summaries use at least 330 temperature days": "Yıllık özetlerde en az 330 günlük sıcaklık verisi kullanılır",
   "Monthly precipitation values are climatological averages, not forecasts": "Aylık yağış değerleri iklim ortalamalarıdır, tahmin değildir",
-  "These are model-based reference values, not official station normals.": "Bunlar model tabanlı referans değerleridir; resmî istasyon normalleri değildir."
+  "These are model-based reference values, not official station normals.": "Bunlar model tabanlı referans değerleridir; resmî istasyon normalleri değildir.",
+  "Close-up field photograph of the Darvaza gas crater": "Darvaza gaz kraterinin yakından çekilmiş saha fotoğrafı",
+  "Imagery © Esri, Maxar, Earthstar Geographics": "Uydu görüntüleri © Esri, Maxar, Earthstar Geographics",
+  "Sentinel-2 cloudless mosaic © EOX / ESA": "Sentinel-2 bulutsuz mozaik © EOX / ESA",
+  "© OpenStreetMap contributors": "© OpenStreetMap katkıda bulunanları",
+  "Cloud Optimized GeoTIFF": "Bulut için optimize edilmiş GeoTIFF",
+  "NUMERIC RASTER": "SAYISAL RASTER",
+  "COPERNICUS DEM · NUMERIC RASTER": "COPERNICUS DEM · SAYISAL RASTER"
 }
