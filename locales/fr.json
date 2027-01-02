@@ -1641,5 +1641,16 @@
   "LOADING COPERNICUS DEM RASTER…": "CHARGEMENT DU RASTER COPERNICUS DEM…",
   "NASA GIBS date catalogue unavailable": "Catalogue de dates NASA GIBS indisponible",
   "Loading ERA5-Land temperature and ERA5 precipitation for ": "Chargement de la température ERA5-Land et des précipitations ERA5 pour ",
-  "Shared vertical scale:": "Échelle verticale commune :"
+  "Shared vertical scale:": "Échelle verticale commune :",
+  "DEM asset request returned HTTP ": "La requête de ressource DEM a renvoyé HTTP : ",
+  "Published Copernicus DEM raster cache is unavailable: ": "Le cache raster Copernicus DEM publié est indisponible : ",
+  "asset could not be loaded": "la ressource n’a pas pu être chargée",
+  "Only published observation dates are selectable.": "Seules les dates d’observation publiées peuvent être sélectionnées.",
+  "Climate API HTTP ": "Réponse HTTP de l’API climatique : ",
+  "Climate API request timed out after 15 seconds": "La requête de l’API climatique a expiré après 15 secondes",
+  "Open-Meteo returned no data": "Open-Meteo n’a renvoyé aucune donnée",
+  "Monthly temperature averages use years with at least 80% valid daily values": "Les moyennes mensuelles de température utilisent les années comportant au moins 80 % de valeurs quotidiennes valides",
+  "Annual summaries use at least 330 temperature days": "Les résumés annuels utilisent au moins 330 jours de données de température",
+  "Monthly precipitation values are climatological averages, not forecasts": "Les précipitations mensuelles sont des moyennes climatologiques, et non des prévisions",
+  "These are model-based reference values, not official station normals.": "Il s’agit de valeurs de référence issues de modèles, et non de normales officielles de stations."
 }
