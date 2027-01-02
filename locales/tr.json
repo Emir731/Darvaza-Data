@@ -1641,5 +1641,16 @@
   "LOADING COPERNICUS DEM RASTER…": "COPERNICUS DEM RASTERİ YÜKLENİYOR…",
   "NASA GIBS date catalogue unavailable": "NASA GIBS tarih kataloğuna ulaşılamıyor",
   "Loading ERA5-Land temperature and ERA5 precipitation for ": "ERA5-Land sıcaklığı ve ERA5 yağış verileri yükleniyor: ",
-  "Shared vertical scale:": "Ortak dikey ölçek:"
+  "Shared vertical scale:": "Ortak dikey ölçek:",
+  "DEM asset request returned HTTP ": "DEM varlık isteği HTTP yanıtı verdi: ",
+  "Published Copernicus DEM raster cache is unavailable: ": "Yayımlanmış Copernicus DEM raster önbelleği kullanılamıyor: ",
+  "asset could not be loaded": "varlık yüklenemedi",
+  "Only published observation dates are selectable.": "Yalnızca yayımlanmış gözlem tarihleri seçilebilir.",
+  "Climate API HTTP ": "İklim API'si HTTP yanıtı: ",
+  "Climate API request timed out after 15 seconds": "İklim API isteği 15 saniye içinde yanıt vermedi",
+  "Open-Meteo returned no data": "Open-Meteo veri döndürmedi",
+  "Monthly temperature averages use years with at least 80% valid daily values": "Aylık sıcaklık ortalamaları, günlük değerlerin en az %80'i geçerli olan yıllar kullanılarak hesaplanır",
+  "Annual summaries use at least 330 temperature days": "Yıllık özetlerde en az 330 günlük sıcaklık verisi kullanılır",
+  "Monthly precipitation values are climatological averages, not forecasts": "Aylık yağış değerleri iklim ortalamalarıdır, tahmin değildir",
+  "These are model-based reference values, not official station normals.": "Bunlar model tabanlı referans değerleridir; resmî istasyon normalleri değildir."
 }
