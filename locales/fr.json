@@ -1635,5 +1635,11 @@
   "Layers": "Couches",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · NDVI MODIS Terra sur 8 jours · 250 m · tenir compte de la qualité et de la saison",
   "not reported": "non renseigné",
-  "candidate consensus score": "Score de concordance des limites candidates"
+  "candidate consensus score": "Score de concordance des limites candidates",
+  "· MEDIAN Δ": "· MÉDIANE Δ",
+  "HIDE LAYER": "MASQUER LA COUCHE",
+  "LOADING COPERNICUS DEM RASTER…": "CHARGEMENT DU RASTER COPERNICUS DEM…",
+  "NASA GIBS date catalogue unavailable": "Catalogue de dates NASA GIBS indisponible",
+  "Loading ERA5-Land temperature and ERA5 precipitation for ": "Chargement de la température ERA5-Land et des précipitations ERA5 pour ",
+  "Shared vertical scale:": "Échelle verticale commune :"
 }
