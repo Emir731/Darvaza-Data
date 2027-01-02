@@ -9627,7 +9627,7 @@
     if(locale==="en"||translationMaps[locale])return;
     const filename=localeFiles[locale];
     if(!filename)throw new Error("Unsupported language: "+locale);
-    const response=await fetch("./locales/"+filename+"?v=20270101-locale-v7",{cache:"force-cache"});
+    const response=await fetch("./locales/"+filename+"?v=20270102-locale-v8",{cache:"force-cache"});
     if(!response.ok)throw new Error("Locale "+locale+" returned HTTP "+response.status);
     const dictionary=await response.json();
     const entries=Object.entries(dictionary||{}).filter(([key,value])=>typeof key==="string"&&typeof value==="string"&&value.trim());
