@@ -1635,5 +1635,11 @@
   "Layers": "Gatlaklar",
   "NASA EOSDIS GIBS · MODIS Terra 8-day NDVI · 250 m · quality/season effects apply": "NASA EOSDIS GIBS · MODIS Terra 8 günlük NDVI · 250 m · hil we pasyl täsirleri göz öňünde tutulmalydyr",
   "not reported": "habar berilmedi",
-  "candidate consensus score": "Mümkin bolan araçäkleriň ylalaşyk görkezijisi"
+  "candidate consensus score": "Mümkin bolan araçäkleriň ylalaşyk görkezijisi",
+  "· MEDIAN Δ": "· ORTAÇA TAPAWUT Δ",
+  "HIDE LAYER": "GATLAK GIZLE",
+  "LOADING COPERNICUS DEM RASTER…": "COPERNICUS DEM RASTERI ÝÜKLENÝÄR…",
+  "NASA GIBS date catalogue unavailable": "NASA GIBS seneler katalogy elýeterli däl",
+  "Loading ERA5-Land temperature and ERA5 precipitation for ": "ERA5-Land temperaturasyny we ERA5 ygallaryny ýükleýär: ",
+  "Shared vertical scale:": "Umumy dik ölçeg:"
 }
